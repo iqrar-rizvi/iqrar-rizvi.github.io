@@ -111,3 +111,9 @@ test('clicking the name goes to the site home page', async ({ page }) => {
   await page.locator('a.brand').click();
   await expect(page).toHaveURL(/127\.0\.0\.1:4173\/$/);
 });
+
+test('contact icons link to LinkedIn, Instagram, X and GitHub', async ({ page }) => {
+  await page.goto('/');
+  for (const h of ['https://www.linkedin.com/in/iqrar-rizvi', 'https://www.instagram.com/iqrar.rizvi.ai/', 'https://x.com/iqrar_rizvi_ai', 'https://github.com/rizvihiqrar'])
+    await expect(page.locator(`.cicons a[href="${h}"]`)).toHaveCount(1);
+});

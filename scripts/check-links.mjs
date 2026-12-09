@@ -11,8 +11,10 @@ for (const h of links) {
   for (const method of ['HEAD', 'GET', 'GET']) {
     try { const r = await fetch(h, { method, redirect: 'follow', signal: AbortSignal.timeout(10000), headers: { 'user-agent': 'portfolio-link-check' } }); if (r.status < 400) { ok = true; break; } } catch {}
   }
-  // LinkedIn answers automated clients with 999; treat that as reachable.
-  if (!ok && h.includes('linkedin.com')) ok = true;
+  // Social sites refuse automated clients (999, 403, 429). Accept any answer except 404 or no answer.
+  if (!ok && /^https:\/\/(www\.)?(linkedin\.com|instagram\.com|x\.com)\//.test(h)) {
+    try { const r = await fetch(h, { redirect: 'follow', signal: AbortSignal.timeout(10000), headers: { 'user-agent': 'portfolio-link-check' } }); ok = r.status !== 404; } catch {}
+  }
   if (!ok) { console.error('FAIL unreachable', h); bad++; }
 }
 if (bad) process.exit(1);
