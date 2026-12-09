@@ -30,7 +30,8 @@ var P=[
  {s:'product',t:'Rejected Ticket Triage',tags:[['Coming Soon']],b:'Sorting rejected tickets into causes and fixes.',shows:'Causes counted, fixes chosen',tools:'Ticket data',soon:1},
  {s:'product',t:'Coordinator Tools',tags:[['Coming Soon']],b:'Small tools for project coordination and technical PM work.',shows:'Coordination made lighter',tools:'To be decided',soon:1},
  {s:'writing',t:'Writing Samples',tags:[['Coming Soon']],b:'Curriculum, training and technical writing samples.',shows:'Clear writing for each audience',tools:'Markdown',soon:1},
- {s:'art',t:'Lost Tones',tags:[['Interactive']],b:'84 made-up phones from a 1983 brick to a folding phone. Tap one and it rings its own ringtone.',shows:'A quiet gallery wall',tools:'HTML, sound from plain waves',a:'Open Lost Tones',u:'https://rizvihiqrar.github.io/iqrar-ai-art/lost-tones/'}
+ {s:'art',t:'Lost Tones',tags:[['Interactive']],b:'84 made-up phones from a 1983 brick to a folding phone. Tap one and it rings its own ringtone.',shows:'A quiet gallery wall',tools:'HTML, sound from plain waves',a:'Open Lost Tones',u:'https://rizvihiqrar.github.io/iqrar-ai-art/lost-tones/'},
+ {s:'art',t:'Windows Hum',tags:[['Interactive']],b:'A paper-cut Toronto skyline that lives through a day. At night each lit window hums one note of a lullaby.',shows:'A skyline that sings',tools:'HTML, sound from plain waves',a:'Open Windows Hum',u:'https://rizvihiqrar.github.io/iqrar-ai-art/hum-of-windows/'}
 ];
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 /* animated card thumbnails: a small window that plays a short loop, like the training portfolio previews */
@@ -75,6 +76,11 @@ var TH=(function(){
    s+='<rect class="cursor" x="410" y="226" width="3" height="18" rx="1.5"/>';return win(o.file,s)},
   phones:function(o){var s='',i;for(i=0;i<5;i++){var x=70+i*104,y=i%2?150:80;s+='<rect class="panel2" x="'+x+'" y="'+y+'" width="62" height="100" rx="10"/><rect class="scr a lit" style="--t:'+(.4+i*.6)+'s" x="'+(x+7)+'" y="'+(y+10)+'" width="48" height="70" rx="5"/>'+pop(.6+i*.6,t(x+31,y-6,i%2?'♫':'♪','note',20,'text-anchor="middle"'))}
    return win(o.file,s)},
+  skyline:function(o){var s='',i,j,B=[[40,150,90],[140,110,80],[230,170,70],[310,120,90],[410,160,70],[490,100,80]];
+   for(i=0;i<B.length;i++){var b=B[i];s+='<rect class="panel2" x="'+b[0]+'" y="'+(260-b[1]+20)+'" width="'+b[2]+'" height="'+(b[1]-20)+'" rx="3"/>';
+    for(j=0;j<6;j++){var wx=b[0]+12+(j%3)*Math.floor((b[2]-24)/3),wy=260-b[1]+36+Math.floor(j/3)*30;s+='<rect class="scr a lit" style="--t:'+(.4+((i*6+j)*.37)%3.2)+'s" x="'+wx+'" y="'+wy+'" width="14" height="16" rx="2"/>'}}
+   s+='<rect class="panel2" x="292" y="60" width="6" height="140"/><ellipse class="scr" cx="295" cy="110" rx="13" ry="6"/>'+pop(1.4,t(330,92,'♪','note',20))+pop(2.6,t(262,80,'♪','note',16));
+   return win(o.file,s+t(300,282,o.t,'dimt',12,'text-anchor="middle"'))},
   soon:function(o){return '<svg viewBox="0 0 600 315" aria-hidden="true" focusable="false"><rect x="16" y="16" width="568" height="283" rx="10" fill="none" stroke="var(--border)" stroke-width="2" stroke-dasharray="8 8"/>'+t(300,164,'Coming Soon','dimt',20,'text-anchor="middle" font-weight="600"')+t(300,190,o.t,'dimt',12,'text-anchor="middle"')+'</svg>'}
  };
  return F;
@@ -95,8 +101,9 @@ var THUMBS={
  'Rejected Ticket Triage':['bins',{file:'ticket triage',cols:['Unclear','Duplicate','Out of scope']}],
  'Coordinator Tools':['soon',{t:'Coordinator tools'}],
  'Writing Samples':['soon',{t:'Writing samples'}],
- 'Lost Tones':['phones',{file:'lost-tones'}]
+ 'Lost Tones':['phones',{file:'lost-tones'}],
+ 'Windows Hum':['skyline',{file:'hum-of-windows',t:'Toronto at night'}]
 };
 function thumb(title){var d=THUMBS[title];return d?'<div class="thumb">'+TH[d[0]](d[1])+'</div>':''}
 
-var ONE={'Success Enablement Playbook':'Guides kept in Git, reviewed on a schedule.','Release-to-Knowledge-Base Workflow':'A product change opens a review task for the guide owner.','Training Operations Tools':'Tools for running training at scale.','Onboarding Programs':'Who it was for, the outline and proof of learning.','Technical Enablement':'Hands-on sessions with practice tasks and scoring.','Moodle Course Build':'A course built end to end in an LMS.','Automation Platform':'38 test packages behind one release gate.','Live CI Dashboard':'Pass rates and flaky tests, updated from every run.','CI/CD Pipeline':'One five-stage pipeline on three CI platforms.','Program Management Pages':'Planted problems in documents that the tests catch.','Prioritizing the Ideas Plan':'A long idea list, sized by effort.','Deciding What to Test When Time Is Short':'Choosing the checks that matter most.','Rejected Ticket Triage':'Sorting rejected tickets into causes and fixes.','Coordinator Tools':'Small tools for project coordination.','Writing Samples':'Plain-language samples for each audience.','Lost Tones':'84 phones that each ring their own ringtone.'};
+var ONE={'Windows Hum':'A skyline whose lit windows hum a lullaby.','Success Enablement Playbook':'Guides kept in Git, reviewed on a schedule.','Release-to-Knowledge-Base Workflow':'A product change opens a review task for the guide owner.','Training Operations Tools':'Tools for running training at scale.','Onboarding Programs':'Who it was for, the outline and proof of learning.','Technical Enablement':'Hands-on sessions with practice tasks and scoring.','Moodle Course Build':'A course built end to end in an LMS.','Automation Platform':'38 test packages behind one release gate.','Live CI Dashboard':'Pass rates and flaky tests, updated from every run.','CI/CD Pipeline':'One five-stage pipeline on three CI platforms.','Program Management Pages':'Planted problems in documents that the tests catch.','Prioritizing the Ideas Plan':'A long idea list, sized by effort.','Deciding What to Test When Time Is Short':'Choosing the checks that matter most.','Rejected Ticket Triage':'Sorting rejected tickets into causes and fixes.','Coordinator Tools':'Small tools for project coordination.','Writing Samples':'Plain-language samples for each audience.','Lost Tones':'84 phones that each ring their own ringtone.'};

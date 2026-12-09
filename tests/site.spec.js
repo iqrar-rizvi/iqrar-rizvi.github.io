@@ -25,7 +25,7 @@ test('home page content is in the page without JavaScript', async ({ browser }) 
   await page.goto('http://127.0.0.1:4173/');
   await expect(page.locator('#rail a.item')).toHaveCount(9);
   await expect(page.locator('section[data-sec]')).toHaveCount(6);
-  await expect(page.locator('.card')).toHaveCount(16);
+  await expect(page.locator('.card')).toHaveCount(17);
   await expect(page.locator('#stitle')).toHaveText('Enablement');
   await ctx.close();
 });
