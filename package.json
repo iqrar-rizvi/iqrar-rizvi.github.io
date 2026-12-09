@@ -1,0 +1,18 @@
+{
+  "name": "rizvihiqrar.github.io",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Iqrar Rizvi's portfolio site, built from src/ into plain HTML, CSS and JavaScript.",
+  "scripts": {
+    "build": "node build.mjs",
+    "check:pins": "node scripts/check-pins.mjs",
+    "check:names": "node scripts/scan-names.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "test": "npx playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.2",
+    "@playwright/test": "1.56.1"
+  }
+}

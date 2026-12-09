@@ -1,0 +1,44 @@
+var SUN='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOON='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg>';
+var rail=document.getElementById('rail');
+var items=[].slice.call(rail.querySelectorAll('a.item'));
+function spy(){var y=scrollY+120,cur=0;items.forEach(function(a,i){var el=document.querySelector(a.getAttribute('href'));if(el&&el.offsetParent!==null&&el.getBoundingClientRect().top+scrollY<=y)cur=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-6)cur=items.length-1;items.forEach(function(a,i){a.setAttribute('aria-current',i===cur)})}
+addEventListener('scroll',spy,{passive:true});
+/* robot at the desk */
+var META=[['Enablement','Guides, onboarding and review workflows that keep a team current.'],['Training','Courses with lesson plans, quizzes and proof that people learned.'],['Test Automation','Automated checks and a release gate that catch problems before users do.'],['Product Management','Case studies and decisions, sized by effort, with the numbers shown.'],['Writing','Plain-language samples for curriculum, training and technical writing.'],['Art','Small interactive pieces made with AI.']];
+var show=document.getElementById('show'),world=document.getElementById('world'),ov=document.getElementById('overlay'),sts=[].slice.call(show.querySelectorAll('.st')),dots=document.getElementById('dots'),card=document.getElementById('metacard'),meta=document.getElementById('meta2'),pp=document.getElementById('pp'),arm=document.getElementById('armanim'),stitle=document.getElementById('stitle'),sline=document.getElementById('sline'),i=0,timer,still=matchMedia('(prefers-reduced-motion: reduce)').matches,playing=!still,busy=null;
+sts.forEach(function(_,k){var d=document.createElement('i');d.onclick=function(){go(k);tick()};dots.appendChild(d)});
+var LOOK=[['happy','#0f9d8a'],['grin','#6d4aff'],['cool','#12a150'],['squint','#d9480f'],['blush','#c2255c'],['spark','#1c7ed6']];
+function look(){var L=LOOK[i];[].forEach.call(ov.querySelectorAll('.ey'),function(g){var e=g.dataset.e,on=(e===L[0])||(L[0]==='cool'&&e==='late');g.style.display=on?'':'none'});ov.style.setProperty('--ant',L[1])}
+function setText(){look();stitle.textContent=META[i][0];sline.textContent=META[i][1];card.setAttribute('aria-label','Open '+META[i][0]);card.href='#'+sts[i].dataset.go}
+function go(k){var n=(k+sts.length)%sts.length;if(n===i)return;var dist=Math.abs(n-i),dir=n>i?1:-1;i=n;
+ if(!still){arm.setAttribute('values',dir>0?'0 9 -24;-55 9 -24;0 9 -24':'0 9 -24;35 9 -24;0 9 -24');try{arm.beginElement()}catch(e){}}
+ sts.forEach(function(x,j){x.classList.toggle('on',j===i);x.classList.toggle('out',j<i);});
+ [].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===i)});
+ if(still){setText()}else{meta.classList.add('swap');ov.classList.add('blinking');setTimeout(function(){setText();meta.classList.remove('swap')},260);setTimeout(function(){ov.classList.remove('blinking')},380)}
+ show.classList.toggle('t3',i===2)}
+function push(){if(still)return;arm.setAttribute('values','0 9 -24;-45 9 -24;0 9 -24');try{arm.beginElement()}catch(e){}}
+function tick(){clearInterval(timer);if(playing)timer=setInterval(function(){go(i+1)},9000)}
+function setP(p){playing=p;document.body.classList.toggle('paused',!p);show.classList.toggle('paused',!p);pp.textContent=p?'❚❚':'▶';pp.setAttribute('aria-label',p?'Pause slideshow':'Play slideshow');pp.title=p?'Pause':'Play';tick()}
+document.getElementById('prev').onclick=function(){go(i-1);tick()};document.getElementById('next').onclick=function(){go(i+1);tick()};pp.onclick=function(){setP(!playing)};
+var vx=null,view=document.getElementById('view');
+view.addEventListener('pointerdown',function(e){vx=e.clientX});
+view.addEventListener('pointerup',function(e){if(vx===null)return;var d=e.clientX-vx;vx=null;if(d<-50){go(i+1);tick()}else if(d>50){go(i-1);tick()}});
+view.addEventListener('pointercancel',function(){vx=null});
+(function(){var ths=[].slice.call(document.querySelectorAll('.thumb')),vis=[];function restart(t){t.classList.remove('run');void t.getBoundingClientRect();t.classList.add('run')}
+ if(still||!('IntersectionObserver' in window))return;
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){var k=vis.indexOf(e.target);if(e.isIntersecting){if(k<0)vis.push(e.target);restart(e.target)}else{if(k>-1)vis.splice(k,1);e.target.classList.remove('run')}})},{threshold:.35});
+ ths.forEach(function(t){io.observe(t)});setInterval(function(){if(playing)vis.forEach(restart)},9500)})();
+(function(){var sm=document.getElementById('showmail'),box=document.getElementById('mailbox'),f=document.getElementById('check'),q=document.getElementById('q'),ans=document.getElementById('ans'),err=document.getElementById('err'),rev=document.getElementById('reveal'),addr=document.getElementById('addr'),cp=document.getElementById('copy'),tt=document.getElementById('toast'),x=0,y=0,ok=false;
+ function newQ(){x=2+Math.floor(Math.random()*7);y=2+Math.floor(Math.random()*7);q.textContent='What is '+x+' + '+y+'?';ans.value=''}
+ sm.onclick=function(){var open=box.hidden;box.hidden=!open;sm.setAttribute('aria-expanded',open);if(open&&!ok){newQ();ans.focus()}};
+ f.onsubmit=function(e){e.preventDefault();if(parseInt(ans.value,10)===x+y){ok=true;err.textContent='';f.hidden=true;addr.textContent=atob("aXFyYXIuaC5yaXp2aStwb3J0Zm9saW9AZ21haWwuY29t");rev.hidden=false;cp.focus()}else{err.textContent='Not quite. Try again.';newQ();ans.focus()}};
+ cp.onclick=function(){var t=addr.textContent;try{navigator.clipboard.writeText(t)}catch(e){}tt.textContent='Email copied';tt.classList.add('on');setTimeout(function(){tt.classList.remove('on')},2500)};
+})();
+setText();sts[0].classList.add('on');[].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===0)});setP(playing);
+/* theme */
+(function(){var r=document.documentElement,b=document.getElementById('theme');
+ function set(t){r.setAttribute('data-theme',t);var d=t==='dark';b.innerHTML=d?SUN:MOON;var l=d?'Switch to Light Mode':'Switch to Dark Mode';b.setAttribute('aria-label',l);b.title=l;try{localStorage.setItem('theme',t)}catch(e){}}
+ var s;try{s=localStorage.getItem('theme')}catch(e){}
+ set(s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+ b.onclick=function(){set(r.getAttribute('data-theme')==='dark'?'light':'dark')};})();
+spy();
