@@ -105,3 +105,9 @@ test('page stays under the size budget', async () => {
   const total = ['index.html', 'assets/site.css', 'assets/site.js'].reduce((n, f) => n + fs.statSync(f).size, 0);
   expect(total).toBeLessThan(160 * 1024);
 });
+
+test('clicking the name goes to the site home page', async ({ page }) => {
+  await page.goto('/#contact');
+  await page.locator('a.brand').click();
+  await expect(page).toHaveURL(/127\.0\.0\.1:4173\/$/);
+});
