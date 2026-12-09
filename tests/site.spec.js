@@ -79,15 +79,17 @@ test('pause button stops the slideshow and play resumes it', async ({ page }) =>
   await expect(page.locator('#stitle')).toHaveText('Training');
 });
 
-test('reduced motion shows the first scene still, with no running timers', async ({ page }) => {
+test('reduced motion keeps the first scene still, with no timer running', async ({ page }) => {
+  await page.clock.install();
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
+  await page.clock.fastForward(30000);
+  await expect(page.locator('#stitle')).toHaveText('Enablement');
   await expect(page.locator('#pp')).toHaveAttribute('aria-label', 'Play slideshow');
 });
 
 test('side panel highlights the section being read', async ({ page }) => {
   await page.goto('/');
-  await page.locator('#training').scrollIntoViewIfNeeded();
   await page.evaluate(() => document.getElementById('training').scrollIntoView());
   await expect(page.locator('#rail a[href="#training"]')).toHaveAttribute('aria-current', 'true');
 });

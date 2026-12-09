@@ -32,13 +32,13 @@ view.addEventListener('pointercancel',function(){vx=null});
  function newQ(){x=2+Math.floor(Math.random()*7);y=2+Math.floor(Math.random()*7);q.textContent='What is '+x+' + '+y+'?';ans.value=''}
  sm.onclick=function(){var open=box.hidden;box.hidden=!open;sm.setAttribute('aria-expanded',open);if(open&&!ok){newQ();ans.focus()}};
  f.onsubmit=function(e){e.preventDefault();if(parseInt(ans.value,10)===x+y){ok=true;err.textContent='';f.hidden=true;addr.textContent=atob("aXFyYXIuaC5yaXp2aStwb3J0Zm9saW9AZ21haWwuY29t");rev.hidden=false;cp.focus()}else{err.textContent='Not quite. Try again.';newQ();ans.focus()}};
- cp.onclick=function(){var t=addr.textContent;try{navigator.clipboard.writeText(t)}catch(e){}tt.textContent='Email copied';tt.classList.add('on');setTimeout(function(){tt.classList.remove('on')},2500)};
+ cp.onclick=function(){var t=addr.textContent;function say(m){tt.textContent=m;tt.classList.add('on');setTimeout(function(){tt.classList.remove('on')},2500)}try{navigator.clipboard.writeText(t).then(function(){say('Email copied')},function(){say('Copy blocked. Select the address and press Ctrl+C.')})}catch(e){say('Copy blocked. Select the address and press Ctrl+C.')}};
 })();
 setText();sts[0].classList.add('on');[].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===0)});setP(playing);
 /* theme */
 (function(){var r=document.documentElement,b=document.getElementById('theme');
- function set(t){r.setAttribute('data-theme',t);var d=t==='dark';b.innerHTML=d?SUN:MOON;var l=d?'Switch to Light Mode':'Switch to Dark Mode';b.setAttribute('aria-label',l);b.title=l;try{localStorage.setItem('theme',t)}catch(e){}}
+ function set(t){r.setAttribute('data-theme',t);var d=t==='dark';b.innerHTML=d?SUN:MOON;var l=d?'Switch to Light Mode':'Switch to Dark Mode';b.setAttribute('aria-label',l);b.title=l}
  var s;try{s=localStorage.getItem('theme')}catch(e){}
  set(s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
- b.onclick=function(){set(r.getAttribute('data-theme')==='dark'?'light':'dark')};})();
+ b.onclick=function(){var n=r.getAttribute('data-theme')==='dark'?'light':'dark';set(n);try{localStorage.setItem('theme',n)}catch(e){}};})();
 spy();

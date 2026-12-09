@@ -30,7 +30,7 @@ const sections = run(`SECTIONS.map(function(s){
   return '<section id="'+s.id+'" data-sec="'+s.id+'"><div class="head"><h2>'+s.title+'</h2></div><p class="intro">'+s.intro+'</p><div class="grid">'+cards+'</div></section>';
 }).join('')`);
 
-const body = read('./src/body.html').replace('{{RAIL}}', rail).replace('{{SECTIONS}}', sections);
+const body = read('./src/body.html').replace('{{RAIL}}', () => rail).replace('{{SECTIONS}}', () => sections);
 
 const favicon =
   'data:image/svg+xml,' +

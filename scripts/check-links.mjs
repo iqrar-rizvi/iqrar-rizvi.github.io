@@ -8,8 +8,8 @@ for (const h of links) {
   if (h.startsWith('#')) { if (!ids.has(h.slice(1))) { console.error('FAIL missing anchor', h); bad++; } continue; }
   if (!/^https?:/.test(h)) { if (!fs.existsSync(new URL('../' + h, import.meta.url))) { console.error('FAIL missing file', h); bad++; } continue; }
   let ok = false;
-  for (const method of ['HEAD', 'GET']) {
-    try { const r = await fetch(h, { method, redirect: 'follow', headers: { 'user-agent': 'portfolio-link-check' } }); if (r.status < 400) { ok = true; break; } } catch {}
+  for (const method of ['HEAD', 'GET', 'GET']) {
+    try { const r = await fetch(h, { method, redirect: 'follow', signal: AbortSignal.timeout(10000), headers: { 'user-agent': 'portfolio-link-check' } }); if (r.status < 400) { ok = true; break; } } catch {}
   }
   // LinkedIn answers automated clients with 999; treat that as reachable.
   if (!ok && h.includes('linkedin.com')) ok = true;
