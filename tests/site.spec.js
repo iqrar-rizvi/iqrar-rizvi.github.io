@@ -25,7 +25,7 @@ test('home page content is in the page without JavaScript', async ({ browser }) 
   await page.goto('http://127.0.0.1:4173/');
   await expect(page.locator('#rail a.item')).toHaveCount(9);
   await expect(page.locator('section[data-sec]')).toHaveCount(6);
-  await expect(page.locator('.card')).toHaveCount(16);
+  await expect(page.locator('.card')).toHaveCount(17);
   await expect(page.locator('#stitle')).toHaveText('Enablement');
   await ctx.close();
 });
@@ -104,4 +104,10 @@ test('cards link where they say, and coming-soon cards are not links', async ({ 
 test('page stays under the size budget', async () => {
   const total = ['index.html', 'assets/site.css', 'assets/site.js'].reduce((n, f) => n + fs.statSync(f).size, 0);
   expect(total).toBeLessThan(160 * 1024);
+});
+
+test('clicking the name goes to the site home page', async ({ page }) => {
+  await page.goto('/#contact');
+  await page.locator('a.brand').click();
+  await expect(page).toHaveURL(/127\.0\.0\.1:4173\/$/);
 });

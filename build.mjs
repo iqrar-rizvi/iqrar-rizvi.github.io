@@ -15,7 +15,7 @@ vm.runInContext(read('./src/data.js'), ctx);
 const run = (code) => vm.runInContext(code, ctx);
 
 const rail =
-  '<div class="top"><a class="brand" href="#home">Iqrar Rizvi</a><button class="icon-btn" id="theme" aria-label="Switch to Dark Mode" title="Switch to Dark Mode"></button></div>' +
+  '<div class="top"><a class="brand" href="/">Iqrar Rizvi</a><button class="icon-btn" id="theme" aria-label="Switch to Dark Mode" title="Switch to Dark Mode"></button></div>' +
   run(
     `'<a class="item" href="#home"><span>'+svg('home')+'</span>Home</a>'+SECTIONS.map(function(s){return '<a class="item" href="#'+s.id+'"><span>'+svg(s.icon)+'</span>'+s.rail+'</a>'}).join('')+'<a class="item" href="#about"><span>'+svg('user')+'</span>About</a><a class="item" href="#contact"><span>'+svg('mail')+'</span>Contact</a>'`
   );
