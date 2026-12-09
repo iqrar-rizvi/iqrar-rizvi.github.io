@@ -1,0 +1,68 @@
+// Builds index.html and assets/ from src/. Run: node build.mjs
+import fs from 'node:fs';
+import vm from 'node:vm';
+
+const read = (p) => fs.readFileSync(new URL(p, import.meta.url), 'utf8');
+const write = (p, s) => {
+  const u = new URL(p, import.meta.url);
+  fs.mkdirSync(new URL('.', u), { recursive: true });
+  fs.writeFileSync(u, s);
+};
+
+// data.js is plain browser script: it defines IC, svg, SECTIONS, P, esc, thumb, ONE.
+const ctx = vm.createContext({ Math, String });
+vm.runInContext(read('./src/data.js'), ctx);
+const run = (code) => vm.runInContext(code, ctx);
+
+const rail =
+  '<div class="top"><a class="brand" href="#home">Iqrar Rizvi</a><button class="icon-btn" id="theme" aria-label="Switch to Dark Mode" title="Switch to Dark Mode"></button></div>' +
+  run(
+    `'<a class="item" href="#home"><span>'+svg('home')+'</span>Home</a>'+SECTIONS.map(function(s){return '<a class="item" href="#'+s.id+'"><span>'+svg(s.icon)+'</span>'+s.rail+'</a>'}).join('')+'<a class="item" href="#about"><span>'+svg('user')+'</span>About</a><a class="item" href="#contact"><span>'+svg('mail')+'</span>Contact</a>'`
+  );
+
+const sections = run(`SECTIONS.map(function(s){
+  var cards=P.filter(function(p){return p.s===s.id}).map(function(p){
+    var one=ONE[p.t]||p.b,ext=p.u&&/^https?:/.test(p.u);
+    var inner=thumb(p.t)+'<div class="body"><h3>'+esc(p.t)+(ext?' <span class="ext" aria-hidden="true">\\u2197</span>':'')+'</h3><p class="blurb2">'+esc(one)+'</p></div>';
+    if(p.soon||!p.u)return '<div class="card soon" style="--sc:'+s.color+'">'+inner+'</div>';
+    return '<a class="card" href="'+p.u+'"'+(ext?' target="_blank" rel="noopener"':'')+' style="--sc:'+s.color+'" aria-label="'+esc(p.t+': '+one)+'">'+inner+'</a>';
+  }).join('');
+  return '<section id="'+s.id+'" data-sec="'+s.id+'"><div class="head"><h2>'+s.title+'</h2></div><p class="intro">'+s.intro+'</p><div class="grid">'+cards+'</div></section>';
+}).join('')`);
+
+const body = read('./src/body.html').replace('{{RAIL}}', () => rail).replace('{{SECTIONS}}', () => sections);
+
+const favicon =
+  'data:image/svg+xml,' +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0f766e"/><text x="16" y="22" font-family="Arial" font-size="16" font-weight="700" text-anchor="middle" fill="#fff">IR</text></svg>'
+  );
+
+const desc =
+  'Iqrar Rizvi: enablement, training, test automation and product work, with live examples.';
+const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iqrar Rizvi: Enablement, Training and Test Automation</title>
+<meta name="description" content="${desc}">
+<meta property="og:title" content="Iqrar Rizvi: Enablement, Training and Test Automation">
+<meta property="og:description" content="${desc}">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f1115">
+<link rel="icon" href="${favicon}">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+${body}
+<script src="assets/site.js"></script>
+</body>
+</html>
+`;
+
+write('./index.html', html);
+write('./assets/site.css', read('./src/site.css'));
+write('./assets/site.js', read('./src/client.js'));
+fs.writeFileSync(new URL('./.nojekyll', import.meta.url), '');
+console.log('built index.html', html.length, 'bytes');

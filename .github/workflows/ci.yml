@@ -1,0 +1,30 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Dependencies are pinned
+        run: npm run check:pins
+      - name: No employer names
+        run: npm run check:names
+      - name: Built files match the source
+        run: |
+          node build.mjs
+          test -z "$(git status --porcelain -- index.html assets .nojekyll)" || { git status --porcelain; echo Built files differ from the source; exit 1; }
+      - name: Links work
+        run: npm run check:links
+      - run: npx playwright install --with-deps chromium firefox
+      - name: Browser tests
+        run: npm test

@@ -1,0 +1,102 @@
+var IC={"home":"<path d=\"M3 11l9-8 9 8\"/><path d=\"M5 10v10h14V10\"/><path d=\"M10 20v-6h4v6\"/>","book":"<path d=\"M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2z\"/><path d=\"M12 6v14\"/>","cap":"<path d=\"M2 9l10-5 10 5-10 5z\"/><path d=\"M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5\"/><path d=\"M22 9v6\"/>","shield":"<path d=\"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z\"/><path d=\"M8.5 12l2.5 2.5 4.5-5\"/>","compass":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15.5 8.5l-2 5-5 2 2-5z\"/>","pen":"<path d=\"M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19z\"/><path d=\"M14 7l3 3\"/>","palette":"<path d=\"M12 3a9 9 0 100 18c1.5 0 2-1 1.5-2.2-.5-1.2.3-2.3 1.7-2.3H17a4 4 0 004-4c0-5-4-9.5-9-9.5z\"/><circle cx=\"7.5\" cy=\"11\" r=\"1\"/><circle cx=\"10\" cy=\"7\" r=\"1\"/><circle cx=\"15\" cy=\"7\" r=\"1\"/>","user":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/><path d=\"M6.5 18.5c1.5-2.5 3.2-3.5 5.5-3.5s4 1 5.5 3.5\"/>","mail":"<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 7l9 6 9-6\"/>","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/>","moon":"<path d=\"M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z\"/>"};
+function svg(n){return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+IC[n]+'</svg>'}
+(function(){function g(cx,cy,ro,ri,n,w){var p='';for(var k=0;k<n;k++){var a=k*2*Math.PI/n,t=w,u=w*1.8;function P(r,an){return (cx+r*Math.cos(an)).toFixed(2)+' '+(cy+r*Math.sin(an)).toFixed(2)}p+=(k?'L':'M')+P(ri,a-u)+'L'+P(ro,a-t)+'L'+P(ro,a+t)+'L'+P(ri,a+u)+'L'+P(ri,a+2*Math.PI/n-u-0.0001)}return p+'Z'}
+IC.gearhand='<path d="'+g(13.5,8,7,5.3,8,.2)+'"/>'+'<path d="'+g(13.5,8,3.2,2.3,6,.28)+'"/>'+'<rect x="1.5" y="15.5" width="3.5" height="6.5" rx=".8"/><path d="M5 17.2h5.2c1.2 0 2 .8 2 1.6s-.8 1.5-2 1.5H8.5"/><path d="M5 20.3l4 .8 4.5-1.4 3.2-2.1c.9-.6 1.9.4 1.2 1.2-1.6 2-3.9 3.2-6.4 3.7L5 22.4"/>'})();
+IC.booklight='<circle cx="12" cy="6.2" r="3.8"/><path d="M10.4 10.4v1.6h3.2v-1.6"/><path d="M2.5 14.8c3.5-.8 6.5-.3 9.5 1.5 3-1.8 6-2.3 9.5-1.5V22c-3.5-.8-6.5-.3-9.5 1.5C9 21.7 6 21.2 2.5 22z"/><path d="M12 16.3v7"/>';
+IC.robot='<rect x="5" y="8" width="14" height="11" rx="3.5"/><circle cx="9.5" cy="13" r="1.2" fill="currentColor"/><circle cx="14.5" cy="13" r="1.2" fill="currentColor"/><path d="M10 16.5h4"/><path d="M12 8V5"/><circle cx="12" cy="3.8" r="1.2"/><path d="M3 12v3M21 12v3"/>';
+IC.boxdb='<path d="M1.5 6L7 3l5.5 3v6L7 15l-5.5-3z"/><path d="M1.5 6L7 9l5.5-3M7 9v6"/><ellipse cx="17.5" cy="13.5" rx="4" ry="1.7"/><path d="M13.5 13.5v6c0 1 1.8 1.7 4 1.7s4-.7 4-1.7v-6"/><path d="M13.5 17.5c0 1 1.8 1.7 4 1.7s4-.7 4-1.7"/>';
+IC.penwave='<path d="M16.5 2.8l4.2 4.2L10.3 17.4l-4.6 1 1-4.6z"/><path d="M14 5.3l4.2 4.2"/><path d="M3 22c1.5-2 3 2 4.5 0s3 2 4.5 0 3 2 4.5 0 3 2 4.5 0"/>';
+var SECTIONS=[
+ {id:'enablement',icon:'gearhand',rail:'Enablement',chip:'Enablement',title:'Enablement and Operations',intro:'How I would run product enablement for a team that talks to customers, and the tools that keep it running.',color:'#0f766e'},
+ {id:'training',icon:'booklight',rail:'Training',chip:'Training',title:'Training',intro:'Courses I have designed and taught, with lesson plans, quizzes and scoring guides.',color:'#7c3aed'},
+ {id:'test-automation',icon:'robot',rail:'Test Automation',chip:'Test Automation',title:'Test Automation',intro:'Browser, API, contract, performance, accessibility and AI-assisted testing, with a release gate and a live CI dashboard.',color:'#1d4ed8'},
+ {id:'product',icon:'boxdb',rail:'Product',chip:'Product',title:'Product Management',intro:'Case studies that start with a problem, show the decisions and end with the numbers.',color:'#b45309'},
+ {id:'writing',icon:'penwave',rail:'Writing',chip:'Writing',title:'Writing',intro:'Samples for curriculum, training and technical writer roles.',color:'#be185d'},
+ {id:'art',icon:'palette',rail:'Art',chip:'Art',title:'Art',intro:'Interactive art made with AI. Concept and direction are mine; code and sound by Claude.',color:'#374151'}
+];
+var P=[
+ {s:'enablement',t:'Success Enablement Playbook',tags:[['Invented Product','b']],b:'Onboarding, release notes and troubleshooting guides, each with an owner and a review date.',shows:'Guides kept in Git',tools:'Markdown, GitHub Actions',a:'Open on GitHub',u:'https://github.com/rizvihiqrar/success-enablement-playbook'},
+ {s:'enablement',t:'Release-to-Knowledge-Base Workflow',tags:[['Automation','b']],b:'A customer-facing change opens a review task for the enablement owner.',shows:'A change that triggers a review',tools:'GitHub Actions',a:'Open on GitHub',u:'https://github.com/rizvihiqrar/success-enablement-playbook'},
+ {s:'enablement',t:'Training Operations Tools',tags:[['Coming Soon']],b:'Roster, intake, capacity and content-review tools for running training at scale.',shows:'Operations behind training',tools:'To be decided',soon:1},
+ {s:'training',t:'Onboarding Programs',tags:[['Coming Soon']],b:'Who the course was for, the outline and the proof of learning.',shows:'Outline, quiz and scoring guide',tools:'Slides, quizzes',soon:1},
+ {s:'training',t:'Technical Enablement',tags:[['Coming Soon']],b:'Hands-on technical sessions with practice tasks and a scoring guide.',shows:'Practice tasks with scoring',tools:'Slides, exercises',soon:1},
+ {s:'training',t:'Moodle Course Build',tags:[['Coming Soon']],b:'A learning-management course, built end to end.',shows:'A full course in an LMS',tools:'Moodle',soon:1},
+ {s:'test-automation',t:'Automation Platform',tags:[['Live Site','g'],['~3,300 Checks']],b:'38 test packages in one repo, a release gate and a dashboard that fills itself in from CI.',shows:'One gate across many test types',tools:'Playwright, Cypress, k6, JMeter',a:'Open Live Site',u:'https://rizvihiqrar.github.io/qa-automation-platform/'},
+ {s:'test-automation',t:'Live CI Dashboard',tags:[['Live Data','g']],b:'Pass rates, run times and flaky counts per package, updated from every run on main.',shows:'Flaky tests found and named',tools:'GitHub Actions, JSON',a:'Open Dashboard',u:'https://rizvihiqrar.github.io/qa-automation-platform/'},
+ {s:'test-automation',t:'CI/CD Pipeline',tags:[['Link Only']],b:'One five-stage pipeline written for three CI platforms.',shows:'Same pipeline, three platforms',tools:'GitHub Actions, GitLab CI, Azure DevOps',a:'Open on GitHub',u:'https://github.com/rizvihiqrar/cicd-pipeline-demo'},
+ {s:'test-automation',t:'Program Management Pages',tags:[['Docs']],b:'Statement of work, document review and feedback synthesis, each with planted problems the tests catch.',shows:'5 of 5 planted problems caught',tools:'Node, test runner',a:'Open Live Site',u:'https://rizvihiqrar.github.io/qa-automation-platform/'},
+ {s:'product',t:'Prioritizing the Ideas Plan',tags:[['Coming Soon']],b:'How a long idea list became a plan sized by effort.',shows:'Sizing and ordering decisions',tools:'Spreadsheet, tracker',soon:1},
+ {s:'product',t:'Deciding What to Test When Time Is Short',tags:[['Coming Soon']],b:'A risk-based way to choose the checks that matter most.',shows:'Risk ranking',tools:'Risk matrix',soon:1},
+ {s:'product',t:'Rejected Ticket Triage',tags:[['Coming Soon']],b:'Sorting rejected tickets into causes and fixes.',shows:'Causes counted, fixes chosen',tools:'Ticket data',soon:1},
+ {s:'product',t:'Coordinator Tools',tags:[['Coming Soon']],b:'Small tools for project coordination and technical PM work.',shows:'Coordination made lighter',tools:'To be decided',soon:1},
+ {s:'writing',t:'Writing Samples',tags:[['Coming Soon']],b:'Curriculum, training and technical writing samples.',shows:'Clear writing for each audience',tools:'Markdown',soon:1},
+ {s:'art',t:'Lost Tones',tags:[['Interactive']],b:'84 made-up phones from a 1983 brick to a folding phone. Tap one and it rings its own ringtone.',shows:'A quiet gallery wall',tools:'HTML, sound from plain waves',a:'Open Lost Tones',u:'https://rizvihiqrar.github.io/iqrar-ai-art/lost-tones/'}
+];
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+/* animated card thumbnails: a small window that plays a short loop, like the training portfolio previews */
+var TH=(function(){
+ function win(title,inner){return '<svg viewBox="0 0 600 315" aria-hidden="true" focusable="false"><rect class="panel" x="16" y="16" width="568" height="283" rx="10"/><path class="bar" d="M16 26a10 10 0 0110-10h548a10 10 0 0110 10v14H16z"/><circle cx="32" cy="28" r="4" fill="#ff5f57"/><circle cx="46" cy="28" r="4" fill="#febc2e"/><circle cx="60" cy="28" r="4" fill="#28c840"/><text class="dimt" x="300" y="31" text-anchor="middle" font-size="9">'+esc(title)+'</text>'+inner+'</svg>'}
+ function t(x,y,txt,cls,size,extra){return '<text class="'+cls+'" x="'+x+'" y="'+y+'" font-size="'+(size||12)+'" '+(extra||'')+'>'+esc(txt)+'</text>'}
+ function rv(d,inner){return '<g class="rv" style="--t:'+d+'s">'+inner+'</g>'}
+ function pop(d,inner){return '<g class="a pop" style="--t:'+d+'s">'+inner+'</g>'}
+ function chk(cx,cy,r,d){return pop(d,'<circle class="gr" cx="'+cx+'" cy="'+cy+'" r="'+r+'"/><path class="ck" d="M'+(cx-r*.5)+' '+cy+' l'+(r*.4)+' '+(r*.45)+' l'+(r*.75)+' '+(-r*.85)+'"/>')}
+ function chip(cx,y,w,txt,d){return pop(d,'<rect class="chip-ok" x="'+(cx-w/2)+'" y="'+y+'" width="'+w+'" height="26" rx="13"/>'+t(cx,y+17,txt,'okt',12,'text-anchor="middle" font-weight="600"'))}
+
+ var F={
+  code:function(o){var i,s='';for(i=0;i<o.lines.length;i++)s+=rv(.3+i*.4,t(40,76+i*24,o.lines[i],'ink mono',11.5));
+   var y0=76+o.lines.length*24+8;
+   s+='<path d="M16 '+y0+'h568v273H16z" fill="none"/><rect x="16" y="'+(y0+6)+'" width="568" height="'+(299-y0-6)+'" fill="#0f1a2a"/><path d="M16 290v-1h568v1a10 10 0 01-10 10H26a10 10 0 01-10-10z" fill="#0f1a2a"/>';
+   s+=rv(.3+o.lines.length*.4+.3,t(40,y0+34,'$ '+o.cmd,'mono',12,'fill="#e8eaee"'))+pop(.3+o.lines.length*.4+1.2,t(40,y0+58,'✓ '+o.res,'mono',12,'fill="#4ade80"'));
+   return win(o.file,s)},
+  bars:function(o){var s='',i;for(i=0;i<o.rows.length;i++){var y=72+i*52;s+=rv(.2+i*.3,t(40,y+10,o.rows[i],'ink mono',11.5))+'<rect class="ln" x="230" y="'+y+'" width="260" height="12" rx="6"/><rect class="gr fill" style="--t:'+(.5+i*.5)+'s" x="230" y="'+y+'" width="260" height="12" rx="6"/>'+chk(530,y+6,11,1.3+i*.5)}
+   return win(o.file,s)},
+  pipe:function(o){var s='',i,n=o.st.length,w=92,g=(520-n*w)/(n-1);for(i=0;i<n;i++){var x=40+i*(w+g);
+    if(i)s+='<path class="ln2" d="M'+(x-g)+' 150H'+x+'"/>';
+    s+='<rect class="cell" style="animation:ok .4s '+(.4+i*.7)+'s both" x="'+x+'" y="122" width="'+w+'" height="56" rx="10"/>'+rv(.4+i*.7,t(x+w/2,155,o.st[i],'cardt',12,'text-anchor="middle" font-weight="600"'))}
+   s+=chip(300,222,160,o.done,.4+n*.7+.2);return win(o.file,s)},
+  docs:function(o){var s='',i;for(i=0;i<3;i++){var x=40+i*180;s+='<g class="a drop" style="--t:'+(.3+i*.5)+'s"><rect class="panel2" x="'+x+'" y="66" width="164" height="170" rx="10"/>'+t(x+14,94,o.t[i],'ink',12.5,'font-weight="600"')+'<rect class="ln" x="'+(x+14)+'" y="110" width="120" height="6" rx="3"/><rect class="ln" x="'+(x+14)+'" y="126" width="96" height="6" rx="3"/><rect class="ln" x="'+(x+14)+'" y="142" width="110" height="6" rx="3"/></g>'+chk(x+142,214,12,1.9+i*.4)}
+   s+=chip(300,250,130,o.done,3.4);return win(o.file,s)},
+  flow:function(o){var s='',i,xs=[44,226,408];for(i=0;i<3;i++){s+='<rect class="cell" style="animation:ok .4s '+(.4+i*1.1)+'s both" x="'+xs[i]+'" y="116" width="148" height="64" rx="10"/>'+rv(.4+i*1.1,t(xs[i]+74,152,o.n[i],'cardt',12,'text-anchor="middle" font-weight="600"'));if(i)s+='<path class="ln2" d="M'+(xs[i]-34)+' 148H'+(xs[i]-6)+'"/>'}
+   s+='<circle class="dot" cx="48" cy="204" r="6"/>'+chip(300,234,170,o.done,3.6);return win(o.file,s)},
+  quiz:function(o){var s=t(40,70,o.title,'ink',14,'font-weight="600"'),i;for(i=0;i<3;i++){var y=100+i*50;s+='<rect class="ln" x="40" y="'+y+'" width="'+(300-i*30)+'" height="9" rx="4.5"/><circle class="ring" cx="520" cy="'+(y+5)+'" r="14"/>'+chk(520,y+5,14,.9+i*.7)}
+   s+=chip(470,60,150,o.done,3.2);return win(o.file,s)},
+  outline:function(o){var s='',i;for(i=0;i<4;i++){var y=70+i*52;s+=rv(.2+i*.5,'<circle class="ring" cx="52" cy="'+(y+8)+'" r="14"/>'+t(52,y+13,String(i+1),'ink',12,'text-anchor="middle" font-weight="600"')+'<rect class="ln" x="84" y="'+y+'" width="'+(260-i*20)+'" height="8" rx="4"/><rect class="ln" x="84" y="'+(y+16)+'" width="'+(180-i*10)+'" height="6" rx="3"/>')+'<rect class="gr fill" style="--t:'+(.6+i*.5)+'s" x="420" y="'+(y+4)+'" width="130" height="10" rx="5"/><rect class="ln" x="420" y="'+(y+4)+'" width="130" height="10" rx="5" style="fill:none;stroke:var(--border)"/>'}
+   return win(o.file,s)},
+  sort:function(o){var s='',L=['S','M','L'],dx=[124,124,-248],i;for(i=0;i<3;i++){var x=54+i*168;s+='<g class="a slide1" style="--dx:'+(dx[i]*1.35)+'px;--t:1.2s"><rect class="panel2" x="'+x+'" y="76" width="150" height="150" rx="12"/>'+t(x+18,118,L[i],'ink',30,'font-weight="700"')+'<rect class="ln" x="'+(x+18)+'" y="138" width="100" height="7" rx="3.5"/><rect class="ln" x="'+(x+18)+'" y="156" width="'+(70+i*10)+'" height="7" rx="3.5"/></g>'}
+   s+=chip(300,250,170,o.done,2.8);return win(o.file,s)},
+  grid:function(o){var s='',q=[[110,70],[310,70],[110,166],[310,166]],i;for(i=0;i<4;i++)s+='<rect class="panel2" x="'+q[i][0]+'" y="'+q[i][1]+'" width="188" height="88" rx="10"/>';
+   s+=t(300,285,'Likelihood','dimt',11,'text-anchor="middle"')+t(60,160,'Impact','dimt',11,'transform="rotate(-90 60 160)" text-anchor="middle"');
+   var d=[[150,190],[240,210],[160,110],[390,200]];for(i=0;i<d.length;i++)s+=pop(.5+i*.4,'<circle class="dim-dot" cx="'+d[i][0]+'" cy="'+d[i][1]+'" r="9"/>');
+   s+=pop(2.4,'<circle class="gr" cx="400" cy="108" r="12"/><path class="ck" d="M394 108 l4 5 l8 -10"/>')+chip(404,138,110,o.done,3,'');return win(o.file,s)},
+  bins:function(o){var s='',i,x=[44,226,408];for(i=0;i<3;i++){s+='<rect class="panel2" x="'+x[i]+'" y="70" width="148" height="190" rx="10"/>'+t(x[i]+74,96,o.cols[i],'ink',12,'text-anchor="middle" font-weight="600"');
+    var j;for(j=0;j<2;j++)s+='<g class="a drop" style="--t:'+(.4+i*.5+j*.7)+'s"><rect class="tk" x="'+(x[i]+14)+'" y="'+(112+j*52)+'" width="120" height="40" rx="8"/><rect class="ln" x="'+(x[i]+24)+'" y="'+(124+j*52)+'" width="80" height="6" rx="3"/><rect class="ln" x="'+(x[i]+24)+'" y="'+(136+j*52)+'" width="56" height="6" rx="3"/></g>'}
+   return win(o.file,s)},
+  write:function(o){var s=rv(.1,'<rect class="hd" x="44" y="66" width="170" height="14" rx="7"/>'),L=[500,450,490,360,430],i;for(i=0;i<L.length;i++)s+='<path class="wr" style="--t:'+(.4+i*.6)+'s;--len:'+L[i]+'" d="M44 '+(106+i*30)+'H'+(44+L[i]*.98)+'"/>';
+   s+='<rect class="cursor" x="410" y="226" width="3" height="18" rx="1.5"/>';return win(o.file,s)},
+  phones:function(o){var s='',i;for(i=0;i<5;i++){var x=70+i*104,y=i%2?150:80;s+='<rect class="panel2" x="'+x+'" y="'+y+'" width="62" height="100" rx="10"/><rect class="scr a lit" style="--t:'+(.4+i*.6)+'s" x="'+(x+7)+'" y="'+(y+10)+'" width="48" height="70" rx="5"/>'+pop(.6+i*.6,t(x+31,y-6,i%2?'♫':'♪','note',20,'text-anchor="middle"'))}
+   return win(o.file,s)},
+  soon:function(o){return '<svg viewBox="0 0 600 315" aria-hidden="true" focusable="false"><rect x="16" y="16" width="568" height="283" rx="10" fill="none" stroke="var(--border)" stroke-width="2" stroke-dasharray="8 8"/>'+t(300,164,'Coming Soon','dimt',20,'text-anchor="middle" font-weight="600"')+t(300,190,o.t,'dimt',12,'text-anchor="middle"')+'</svg>'}
+ };
+ return F;
+})();
+var THUMBS={
+ 'Success Enablement Playbook':['docs',{file:'playbook/',t:['Onboarding','Release notes','Troubleshooting'],done:'All reviewed'}],
+ 'Release-to-Knowledge-Base Workflow':['flow',{file:'release-to-kb.yml',n:['PR merged','Label added','Review issue'],done:'Owner notified'}],
+ 'Training Operations Tools':['soon',{t:'Training operations'}],
+ 'Onboarding Programs':['outline',{file:'course outline'}],
+ 'Technical Enablement':['quiz',{file:'scoring guide',title:'Quick check',done:'All answered'}],
+ 'Moodle Course Build':['soon',{t:'Moodle course'}],
+ 'Automation Platform':['code',{file:'login.spec.ts',lines:["// Test: a user can sign in","test('user can sign in', async ({ page }) => {","  await page.goto('/login');","  await expect(page.getByText('Dashboard')).toBeVisible();","});"],cmd:'npx playwright test',res:'1 passed'}],
+ 'Live CI Dashboard':['bars',{file:'ci dashboard',rows:['a11y-aoda-audit','ai-test-generator','banking-api-ui','contract-testing-demo']}],
+ 'CI/CD Pipeline':['pipe',{file:'ci-cd.yml',st:['Lint','Unit','Integration','Build','Deploy'],done:'Deployed'}],
+ 'Program Management Pages':['docs',{file:'docs/program-management',t:['Statement of work','Document review','Feedback themes'],done:'Problems caught'}],
+ 'Prioritizing the Ideas Plan':['sort',{file:'ideas plan',done:'Smallest first'}],
+ 'Deciding What to Test When Time Is Short':['grid',{file:'risk matrix',done:'Test first'}],
+ 'Rejected Ticket Triage':['bins',{file:'ticket triage',cols:['Unclear','Duplicate','Out of scope']}],
+ 'Coordinator Tools':['soon',{t:'Coordinator tools'}],
+ 'Writing Samples':['soon',{t:'Writing samples'}],
+ 'Lost Tones':['phones',{file:'lost-tones'}]
+};
+function thumb(title){var d=THUMBS[title];return d?'<div class="thumb">'+TH[d[0]](d[1])+'</div>':''}
+
+var ONE={'Success Enablement Playbook':'Guides kept in Git, reviewed on a schedule.','Release-to-Knowledge-Base Workflow':'A product change opens a review task for the guide owner.','Training Operations Tools':'Tools for running training at scale.','Onboarding Programs':'Who it was for, the outline and proof of learning.','Technical Enablement':'Hands-on sessions with practice tasks and scoring.','Moodle Course Build':'A course built end to end in an LMS.','Automation Platform':'38 test packages behind one release gate.','Live CI Dashboard':'Pass rates and flaky tests, updated from every run.','CI/CD Pipeline':'One five-stage pipeline on three CI platforms.','Program Management Pages':'Planted problems in documents that the tests catch.','Prioritizing the Ideas Plan':'A long idea list, sized by effort.','Deciding What to Test When Time Is Short':'Choosing the checks that matter most.','Rejected Ticket Triage':'Sorting rejected tickets into causes and fixes.','Coordinator Tools':'Small tools for project coordination.','Writing Samples':'Plain-language samples for each audience.','Lost Tones':'84 phones that each ring their own ringtone.'};
