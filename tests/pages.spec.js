@@ -1,0 +1,77 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+const STUDIES = ['organizing-ideas', 'testing-decisions', 'triaging-tickets', 'changes-to-release-notes'];
+const PAGES = STUDIES.flatMap((s) => [`/product-management/${s}/`, `/product-management/${s}/full/`]);
+
+for (const url of PAGES) {
+  test(`${url} has a title, the AI note, an illustration and no sideways scroll at 390px`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.goto(url);
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('.note')).toHaveText('Drafted with Claude from my own project data, and reviewed by me.');
+    const img = page.locator('img.hero-img');
+    await expect(img).toHaveAttribute('alt', /.{20,}/);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    await expect(page.locator('a.brand')).toHaveAttribute('href', '/');
+  });
+
+  for (const scheme of ['light', 'dark']) {
+    test(`${url} has no serious accessibility problems (${scheme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+      await page.goto(url);
+      await page.waitForLoadState('networkidle');
+      const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+      expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+    });
+  }
+}
+
+test('each Product Management card opens its short page, which links to the full page and back', async ({ page }) => {
+  await page.goto('/');
+  for (const s of STUDIES) {
+    const card = page.locator(`#product a.card[href="/product-management/${s}/"]`);
+    await expect(card).toHaveCount(1);
+  }
+  await page.locator('#product a.card').first().click();
+  await expect(page).toHaveURL(/\/product-management\/organizing-ideas\/$/);
+  await page.getByRole('link', { name: 'Read the full version' }).click();
+  await expect(page).toHaveURL(/\/organizing-ideas\/full\/$/);
+  await page.getByRole('link', { name: 'Short version' }).click();
+  await expect(page).toHaveURL(/\/organizing-ideas\/$/);
+  await page.getByRole('link', { name: /Product Management/ }).click();
+  await expect(page).toHaveURL(/\/#product$/);
+});
+
+test('diagrams are drawn in the page and also given as text, with no diagram script', async ({ browser, request }) => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false });
+  const page = await ctx.newPage();
+  await page.goto('http://127.0.0.1:4173/product-management/testing-decisions/full/');
+  await expect(page.locator('figure.diagram svg')).toHaveCount(2);
+  await expect(page.locator('figure.diagram details pre').first()).toContainText('flowchart');
+  const html = await (await request.get('/product-management/testing-decisions/full/')).text();
+  expect(html).not.toContain('cdn.jsdelivr');
+  expect(html).not.toMatch(/<script[^>]+src="https?:/);
+  await ctx.close();
+});
+
+test('the page title tells the short and full versions apart, and the current section is marked in the side panel', async ({ page }) => {
+  await page.goto('/product-management/organizing-ideas/');
+  await expect(page).toHaveTitle('Organizing Ideas | Iqrar Rizvi');
+  await expect(page.locator('#rail a[aria-current="true"]')).toHaveAttribute('href', '/#product');
+  await page.goto('/product-management/organizing-ideas/full/');
+  await expect(page).toHaveTitle('Organizing Ideas: Full Version | Iqrar Rizvi');
+});
+
+test('the side panel on a case-study page links back to the home page sections', async ({ page }) => {
+  await page.goto('/product-management/triaging-tickets/');
+  await expect(page.locator('#rail a[href="/#training"]')).toHaveCount(1);
+  await expect(page.locator('#rail a[href="#training"]')).toHaveCount(0);
+});
+
+test('theme toggle works on a case-study page', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/product-management/triaging-tickets/');
+  await page.locator('#theme').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+});

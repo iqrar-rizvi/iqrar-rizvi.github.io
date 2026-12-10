@@ -260,3 +260,25 @@ button.btn{font:inherit;font-weight:500;cursor:pointer}
 .why{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--text-3)}.why b{color:var(--text-2);font-weight:600}
 .grp{margin:22px 0 10px;font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-3)}
 .nocards{margin:14px 0 0}.nocards a{color:var(--accent);font-weight:500}
+
+/* case-study pages */
+.prose{max-width:760px}
+.prose h1{font-size:clamp(28px,4vw,38px);line-height:1.15;margin:8px 0 6px}
+.prose h2{font-size:22px;margin:34px 0 10px}
+.prose h3{font-size:18px;margin:24px 0 8px}
+.prose p,.prose li{line-height:1.65;color:var(--text-2)}
+.prose a{color:var(--accent)}
+.prose strong{color:var(--text)}
+.prose .crumb{font-size:14px;margin:0 0 6px}
+.prose .note{font-size:14px;color:var(--text-3);margin:0 0 18px}
+.prose .hero-img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--border);margin:0 0 26px}
+.prose table{border-collapse:collapse;margin:14px 0}
+.prose th,.prose td{border:1px solid var(--border);padding:8px 12px;text-align:left;vertical-align:top;font-size:15px}
+.prose th{background:var(--card);color:var(--text)}
+.prose pre{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.5}
+.prose code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+.prose :not(pre)>code{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:1px 5px}
+.prose .tablewrap{overflow-x:auto;max-width:100%}.prose .tablewrap table{display:table}
+.prose .diagram{background:#fff;color:#1b1f24;border:1px solid var(--border);border-radius:12px;padding:12px;margin:18px 0;overflow-x:auto}.prose .diagram svg{width:100%;min-width:860px;max-width:none;height:auto;display:block}
+.prose .diagram svg p,.prose .diagram svg span,.prose .diagram svg div{color:#1b1f24}
+.prose .diagram details{margin-top:10px;font-size:14px}.prose .diagram summary{cursor:pointer;color:#1d4ed8}.prose .diagram pre{background:#f6f7f9;color:#1b1f24;margin:8px 0 0}

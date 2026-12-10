@@ -1,6 +1,7 @@
 // Builds index.html and assets/ from src/. Run: node build.mjs
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { buildPages } from './src/pages.mjs';
 
 const read = (p) => fs.readFileSync(new URL(p, import.meta.url), 'utf8');
 const write = (p, s) => {
@@ -64,6 +65,12 @@ ${body}
 
 write('./index.html', html);
 write('./assets/site.css', read('./src/site.css'));
-write('./assets/site.js', read('./src/client.js'));
+write('./assets/site.js', read('./src/theme.js') + read('./src/client.js'));
+write('./assets/page.js', read('./src/theme.js'));
+const pages = buildPages({ rail, favicon });
+const built = new Set(pages.map((p) => p.url));
+for (const u of run('P.map(function(p){return p.u||""})')) {
+  if (u.startsWith('/') && !built.has(u)) throw new Error('Card links to a page that is not built: ' + u);
+}
 fs.writeFileSync(new URL('./.nojekyll', import.meta.url), '');
-console.log('built index.html', html.length, 'bytes');
+console.log('built index.html', html.length, 'bytes and', pages.length, 'pages');

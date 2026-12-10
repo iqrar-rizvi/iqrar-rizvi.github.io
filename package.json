@@ -9,10 +9,16 @@
     "check:pins": "node scripts/check-pins.mjs",
     "check:names": "node scripts/scan-names.mjs",
     "check:links": "node scripts/check-links.mjs",
-    "test": "npx playwright test"
+    "test": "npx playwright test",
+    "diagrams": "node scripts/render-diagrams.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.10.2",
-    "@playwright/test": "1.56.1"
+    "@playwright/test": "1.56.1",
+    "mermaid": "11.4.0"
+  },
+  "dependencies": {
+    "marked": "15.0.12",
+    "marked-gfm-heading-id": "4.1.5"
   }
 }

@@ -14,7 +14,10 @@ Everything except the robot slideshow, the contact check and the theme switch wo
 | `src/data.js` | Sections, cards, icons and the animated card pictures |
 | `src/body.html` | Page markup (the side panel and cards are filled in at build time) |
 | `src/site.css` | All styles, light and dark |
-| `src/client.js` | Slideshow, scroll highlight, theme, contact check |
+| `src/pages.mjs` | Turns the Markdown in `content/` into case-study pages (a short page and a full page for each) |
+| `content/` | Case-study Markdown, one folder per section. The illustrations are in `assets/<section>/` |
+| `src/client.js` | Slideshow, scroll highlight, contact check |
+| `src/theme.js` | Light and dark switch, used by the home page and every case-study page |
 | `build.mjs` | Builds the three output files |
 
 ## Change something
@@ -31,7 +34,11 @@ Everything except the robot slideshow, the contact check and the theme switch wo
 |---|---|
 | `npm run check:pins` | Every dependency is an exact version |
 | `npm run check:names` | No employer, product or client names in any file |
-| `npm run check:links` | Every link on the page works |
+| `npm run check:links` | Every link and image on every page works, including anchors |
 | `npm test` | Accessibility (axe, light and dark), no sideways scroll on a phone, page works without JavaScript, email not in the source, contact check, theme, pause, size budget; Chrome and Firefox |
+
+Diagrams in the full case studies are drawn once with Mermaid (`npm run diagrams`) and saved as SVG files in `content/`, so no diagram script runs on the page. Each diagram also has its text version under it.
+
+Every case-study page carries a note that it was drafted with Claude and reviewed by me.
 
 The email address is never written in the page. It is assembled by a script after a short sum is answered.
