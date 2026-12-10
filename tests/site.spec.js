@@ -23,8 +23,8 @@ test('home page content is in the page without JavaScript', async ({ browser }) 
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const page = await ctx.newPage();
   await page.goto('http://127.0.0.1:4173/');
-  await expect(page.locator('#rail a.item')).toHaveCount(9);
-  await expect(page.locator('section[data-sec]')).toHaveCount(6);
+  await expect(page.locator('#rail a.item')).toHaveCount(10);
+  await expect(page.locator('section[data-sec]')).toHaveCount(7);
   await expect(page.locator('.card')).toHaveCount(17);
   await expect(page.locator('#stitle')).toHaveText('Enablement');
   await ctx.close();
@@ -116,4 +116,13 @@ test('contact icons link to LinkedIn, Instagram, X and GitHub', async ({ page })
   await page.goto('/');
   for (const h of ['https://www.linkedin.com/in/iqrar-rizvi', 'https://www.instagram.com/iqrar.rizvi.ai/', 'https://x.com/iqrar_rizvi_ai', 'https://github.com/rizvihiqrar'])
     await expect(page.locator(`.cicons a[href="${h}"]`)).toHaveCount(1);
+});
+
+test('roadmap holds the future cards in Now and Next, and Enablement and Writing have no placeholders', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#roadmap .grp')).toHaveText(['Now', 'Next']);
+  await expect(page.locator('#roadmap div.card.soon')).toHaveCount(4);
+  await expect(page.locator('#enablement div.card.soon, #writing div.card.soon')).toHaveCount(0);
+  await expect(page.locator('#writing .nocards a')).toBeVisible();
+  expect(await page.locator('.why').count()).toBe(8);
 });
