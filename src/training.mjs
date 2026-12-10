@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import mammoth from 'mammoth';
 import { render, pageShell, read, write, esc } from './pages.mjs';
 import { withHero } from './heroes.mjs';
+import { markLesson, withLesson } from './lessons.mjs';
 
 const root = new URL('../', import.meta.url);
 const SEC = { dir: 'training', label: 'Training', anchor: 'training' };
@@ -118,8 +119,8 @@ export async function buildTraining({ rail, favicon, art }) {
       const md = hideAnswers(moved(read(`${dir}/${file}`)));
       const url = addressOf(course, file);
       const title = md.match(/^# (.+)$/m)[1];
-      const html = render(file === 'README.md' ? md + coursePack(course) : md, '', '', rewriter(course, file));
-      const page = withHead(html, file === 'README.md' ? sectionCrumb : courseCrumb);
+      const html = render(markLesson(file === 'README.md' ? md + coursePack(course) : md, url), '', '', rewriter(course, file));
+      const page = withHead(withLesson(html, md, url), file === 'README.md' ? sectionCrumb : courseCrumb);
       emit(url, title, withHero(page, url, NOTE_COURSE, art));
     }
 

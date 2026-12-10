@@ -340,6 +340,30 @@ button.btn{font:inherit;font-weight:500;cursor:pointer}
 .hero-art figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;font-size:14px;color:var(--text-3)}
 .replay{font:inherit;font-size:14px;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:8px;padding:6px 14px;min-height:36px;cursor:pointer;flex:0 0 auto}
 @media(prefers-reduced-motion:reduce){.replay{display:none}}
+
+/* lessons and copy boxes */
+.tool{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:14px;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:8px;padding:6px 14px;min-height:36px;cursor:pointer}
+.tool[hidden],.lesson-controls[hidden]{display:none}
+.lesson{margin:0 0 14px;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--card)}
+.lesson-bar,.copybar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 16px;border-bottom:1px solid var(--border);font-size:13px;color:var(--text-2)}
+.lesson-tab{font-family:var(--mono)}
+.lesson-body{padding:14px 16px}
+.prose .lesson-ask{margin:0 0 12px;padding:10px 14px;border-radius:10px;background:var(--page);white-space:pre-wrap;font-size:14.5px}
+.lesson-ask b{display:block;font-size:12px;color:var(--text-2)}
+.prose .lesson pre{margin:0;border:0;padding:0;background:none;overflow:visible;white-space:pre-wrap;overflow-wrap:anywhere}
+.lesson pre .l{display:block;min-height:1.5em}
+.lesson .cmd{font-weight:700}
+.lesson .done{color:var(--accent);font-weight:700}
+.lesson-controls{display:flex;gap:8px;padding:0 16px 14px}
+.lesson-controls .tool{min-width:84px}
+.lesson.wait .l{opacity:0}
+.lesson.run .l{animation:line .35s var(--t) ease-out both}
+.lesson.held .l{animation-play-state:paused}
+@keyframes line{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.copybox{margin:0 0 18px;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--card)}
+.copybox .tool{min-width:96px}
+@media print{.lesson .l{opacity:1!important;animation:none!important}.lesson-controls,.copy{display:none!important}}
+.prose .copybox pre{margin:0;border:0;border-radius:0;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:1000px){.prose .hero{grid-template-columns:minmax(0,1fr);gap:18px}}
 .thumb text.mono{white-space:pre}
 @media(prefers-reduced-motion:reduce){.thumb .dot{display:none}}
