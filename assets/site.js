@@ -1,4 +1,10 @@
 var SUN='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOON='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg>';
+/* theme */
+(function(){var r=document.documentElement,b=document.getElementById('theme');
+ function set(t){r.setAttribute('data-theme',t);var d=t==='dark';b.innerHTML=d?SUN:MOON;var l=d?'Switch to Light Mode':'Switch to Dark Mode';b.setAttribute('aria-label',l);b.title=l}
+ var s;try{s=localStorage.getItem('theme')}catch(e){}
+ set(s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+ b.onclick=function(){var n=r.getAttribute('data-theme')==='dark'?'light':'dark';set(n);try{localStorage.setItem('theme',n)}catch(e){}};})();
 var rail=document.getElementById('rail');
 var items=[].slice.call(rail.querySelectorAll('a.item'));
 function spy(){var y=scrollY+120,cur=0;items.forEach(function(a,i){var el=document.querySelector(a.getAttribute('href'));if(el&&el.offsetParent!==null&&el.getBoundingClientRect().top+scrollY<=y)cur=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-6)cur=items.length-1;items.forEach(function(a,i){a.setAttribute('aria-current',i===cur)})}
@@ -35,10 +41,4 @@ view.addEventListener('pointercancel',function(){vx=null});
  cp.onclick=function(){var t=addr.textContent;function say(m){tt.textContent=m;tt.classList.add('on');setTimeout(function(){tt.classList.remove('on')},2500)}try{navigator.clipboard.writeText(t).then(function(){say('Email copied')},function(){say('Copy blocked. Select the address and press Ctrl+C.')})}catch(e){say('Copy blocked. Select the address and press Ctrl+C.')}};
 })();
 setText();sts[0].classList.add('on');[].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===0)});setP(playing);
-/* theme */
-(function(){var r=document.documentElement,b=document.getElementById('theme');
- function set(t){r.setAttribute('data-theme',t);var d=t==='dark';b.innerHTML=d?SUN:MOON;var l=d?'Switch to Light Mode':'Switch to Dark Mode';b.setAttribute('aria-label',l);b.title=l}
- var s;try{s=localStorage.getItem('theme')}catch(e){}
- set(s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
- b.onclick=function(){var n=r.getAttribute('data-theme')==='dark'?'light':'dark';set(n);try{localStorage.setItem('theme',n)}catch(e){}};})();
 spy();

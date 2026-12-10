@@ -1,0 +1,122 @@
+// Builds one short page and one full page per case study from content/<section>/*.md.
+import fs from 'node:fs';
+import { Marked } from 'marked';
+import { gfmHeadingId } from 'marked-gfm-heading-id';
+
+const root = new URL('../', import.meta.url);
+const read = (p) => fs.readFileSync(new URL(p, root), 'utf8').replaceAll('\r\n', '\n');
+const write = (p, s) => {
+  const u = new URL(p, root);
+  fs.mkdirSync(new URL('.', u), { recursive: true });
+  fs.writeFileSync(u, s);
+};
+
+const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+export const NOTE = 'Drafted with Claude from my own project data, and reviewed by me.';
+
+// The slug is the page address, so a card can link to it and a renamed heading cannot move the page.
+const SECTIONS = [
+  {
+    dir: 'product-management',
+    label: 'Product Management',
+    anchor: 'product',
+    files: [
+      { md: '01-prioritizing-the-ideas-plan', svg: '01-prioritizing', slug: 'organizing-ideas' },
+      { md: '02-deciding-what-to-test-when-time-is-short', svg: '02-testing', slug: 'testing-decisions' },
+      { md: '03-rejected-ticket-triage', svg: '03-rejected-ticket-triage', slug: 'triaging-tickets' },
+      { md: '08-release-notes-to-a-change-brief', svg: '08-release-notes-to-a-change-brief', slug: 'changes-to-release-notes' },
+    ],
+  },
+];
+
+function render(md, fullHref, diagramBase) {
+  let n = 0;
+  const marked = new Marked();
+  marked.use(gfmHeadingId());
+  marked.use({
+    renderer: {
+      code({ text, lang }) {
+        if (lang === 'mermaid') {
+          n++;
+          const svg = read(`${diagramBase}-${n}.svg`).trim();
+          return `<figure class="diagram" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on small screens">${svg}<details><summary>Diagram as text</summary><pre tabindex="0">${esc(text)}</pre></details></figure>`;
+        }
+        return `<pre tabindex="0"><code${lang ? ` class="language-${esc(lang)}"` : ''}>${esc(text)}</code></pre>`;
+      },
+      link({ href, title, tokens }) {
+        const text = this.parser.parseInline(tokens);
+        const ext = /^https?:/.test(href);
+        return `<a href="${esc(href)}"${title ? ` title="${esc(title)}"` : ''}${ext ? ' target="_blank" rel="noopener"' : ''}>${text}</a>`;
+      },
+    },
+  });
+  let src = md.replace(/<!--\s*\/?site:[^>]*-->\n?/g, '');
+  src = src.replace(/\]\(full\/[^)]+\.md\)/g, `](${fullHref})`);
+  return marked
+    .parse(src)
+    .replace(
+      /<table>[\s\S]*?<\/table>/g,
+      (t) => `<div class="tablewrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens">${t}</div>`
+    );
+}
+
+export function buildPages({ rail, favicon }) {
+  const made = [];
+  for (const sec of SECTIONS) {
+    const pageRail = rail
+      .replace(/href="#/g, 'href="/#')
+      .replace(`<a class="item" href="/#${sec.anchor}"`, `<a class="item" aria-current="true" href="/#${sec.anchor}"`);
+    for (const f of sec.files) {
+      const shortMd = read(`content/${sec.dir}/${f.md}.md`);
+      const fullMd = read(`content/${sec.dir}/full/${f.md}.md`);
+      const h1 = shortMd.match(/^# (.+)$/m)[1];
+      const svg = read(`assets/${sec.dir}/${f.svg}.svg`);
+      const alt = (svg.match(/<desc[^>]*>([^<]+)<\/desc>/) || [, h1])[1];
+      const base = `/${sec.dir}/${f.slug}/`;
+      const img = `<img class="hero-img" src="/assets/${sec.dir}/${f.svg}.svg" alt="${alt}" width="1200" height="630">`;
+      for (const kind of ['short', 'full']) {
+        const md = kind === 'short' ? shortMd : fullMd;
+        const body = render(md, `${base}full/`, `content/${sec.dir}/diagrams/${f.md}`);
+        const m = body.match(/<h1[^>]*>[\s\S]*?<\/h1>/);
+        const title = kind === 'short' ? h1 : `${h1}: Full Version`;
+        const crumb =
+          kind === 'short'
+            ? `<p class="crumb"><a href="/#${sec.anchor}">&larr; ${sec.label}</a></p>`
+            : `<p class="crumb"><a href="${base}">&larr; Short version</a> · <a href="/#${sec.anchor}">${sec.label}</a></p>`;
+        const article = body.replace(m[0], `${crumb}${m[0]}<p class="note">${esc(NOTE)}</p>${img}`);
+        const url = kind === 'short' ? base : `${base}full/`;
+        write(`.${url}index.html`, pageShell({ title, rail: pageRail, favicon, article, sec }));
+        made.push({ url, title, kind, section: sec.dir });
+      }
+    }
+  }
+  return made;
+}
+
+function pageShell({ title, rail, favicon, article, sec }) {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)} | Iqrar Rizvi</title>
+<meta name="description" content="${esc(title)}: a ${esc(sec.label)} case study by Iqrar Rizvi.">
+<meta property="og:title" content="${esc(title)} | Iqrar Rizvi">
+<meta name="theme-color" content="#0f1115">
+<link rel="icon" href="${favicon}">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to Content</a>
+<nav class="rail" id="rail" aria-label="Sections">${rail}</nav>
+<main id="main"><div class="inner"><article class="prose">
+${article}
+</article></div></main>
+<footer>Iqrar Rizvi. Built with plain HTML, CSS and a little JavaScript.</footer>
+<script src="/assets/page.js"></script>
+</body>
+</html>
+`;
+}
