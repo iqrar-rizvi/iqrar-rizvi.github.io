@@ -2,6 +2,7 @@
 owner: Iqrar Rizvi
 last_reviewed: 2026-11-12
 applies_to: Tasklane 4.2
+summary: Questions to ask and what to listen for
 ---
 
 # Discovery Call Guide

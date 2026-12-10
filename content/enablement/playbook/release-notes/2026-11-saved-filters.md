@@ -2,6 +2,7 @@
 owner: Iqrar Rizvi
 last_reviewed: 2026-11-12
 applies_to: Tasklane 4.2
+summary: Private saved views and their limits
 ---
 
 # Release 4.2: Saved Filters

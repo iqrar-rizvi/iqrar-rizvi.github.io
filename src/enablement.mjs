@@ -74,6 +74,7 @@ export function buildEnablement({ rail, favicon }) {
       const slug = file.replace(/\.md$/, '');
       const title = body.match(/^# (.+)$/m)[1];
       const url = `${PLAYBOOK}${dir}/${slug}/`;
+      if (!meta.summary) throw new Error(`${dir}/${file} has no summary line`);
       guides.push({ dir, label, slug, title, url, meta });
       const html = render(body, '', '', rewriter(dir));
       const metaLine = `<p class="meta">Owner: ${esc(meta.owner)} · Last reviewed: ${esc(meta.last_reviewed)} · Applies to: ${esc(meta.applies_to)}</p>`;
@@ -95,11 +96,11 @@ export function buildEnablement({ rail, favicon }) {
     let table = '';
     for (const [dir, label] of GROUPS) {
       table += `### ${label}\n\n| Guide | Owner | Last reviewed | Applies to |\n| --- | --- | --- | --- |\n`;
-      for (const g of guides.filter((x) => x.dir === dir)) table += `| [${g.title}](${g.url}) | ${g.meta.owner} | ${g.meta.last_reviewed} | ${g.meta.applies_to} |\n`;
+      for (const g of guides.filter((x) => x.dir === dir)) table += `| [${g.title}](${g.url})<br><small>${g.meta.summary.replaceAll('|', '\\|')}</small> | ${g.meta.owner} | ${g.meta.last_reviewed} | ${g.meta.applies_to} |\n`;
       table += '\n';
     }
     table += 'Every release note is listed in the [changelog](/enablement/playbook/changelog/).\n';
-    const md = read('content/enablement/playbook.md').replace('{{GUIDES}}', table);
+    const md = read('content/enablement/playbook.md').replace('{{GUIDES}}', () => table);
     emit(PLAYBOOK, 'Success Enablement Playbook', withHead(render(md, '', ''), sectionCrumb));
   }
 

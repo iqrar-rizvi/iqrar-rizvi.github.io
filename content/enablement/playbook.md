@@ -2,15 +2,15 @@
 
 A small, working example of how I would run product enablement for a team that talks to customers. The written guides live in Git, a change to the product opens a review task for the enablement owner, and new hires practise on a short simulator before they take real cases.
 
-The product is made up. **Tasklane** is an imaginary team to-do app with reminders and saved filters, so nothing here comes from a real company or a real customer.
+The guides are for **Tasklane**, a team to-do app with reminders and saved filters.
 
 ## The Three Parts
 
 | Part | What it shows |
 | --- | --- |
-| [The guides, below](#the-guides) | Onboarding, release notes and troubleshooting written as Markdown, each with an owner, a review date and the product version it applies to |
-| [Release-to-Knowledge-Base workflow](/enablement/release-to-kb/) | A merged pull request labelled `customer-facing` opens a review issue for the enablement owner, with a draft summary and a checklist |
-| [Triage simulator](https://rizvihiqrar.github.io/success-enablement-playbook/) | A three-scenario practice page: pick the right next step and read why |
+| **The guides**<br>[Jump to the guides ↓](#the-guides) | Onboarding, release notes and troubleshooting written as Markdown, each with an owner, a review date and the product version it applies to |
+| **Release-to-Knowledge-Base workflow**<br>[See the workflow →](/enablement/release-to-kb/) | A merged pull request labelled `customer-facing` opens a review issue for the enablement owner, with a draft summary and a checklist |
+| **Triage simulator**<br>[Open the simulator ↗](https://rizvihiqrar.github.io/success-enablement-playbook/) | A three-scenario practice page: pick the right next step and read why |
 
 ## How the Parts Work Together
 

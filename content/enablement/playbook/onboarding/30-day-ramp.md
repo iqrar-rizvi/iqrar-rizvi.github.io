@@ -2,6 +2,7 @@
 owner: Iqrar Rizvi
 last_reviewed: 2026-11-12
 applies_to: Tasklane 4.2
+summary: Week-by-week tasks for new team members
 ---
 
 # 30-Day Ramp For New Customer Team Members
