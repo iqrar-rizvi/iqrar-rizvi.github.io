@@ -100,6 +100,27 @@ export function buildPages({ rail, favicon }) {
   return made;
 }
 
+// The writing samples: one page each, from content/writing/<slug>.md.
+const SAMPLES = ['reminder-snooze'];
+
+export function buildWriting({ rail, favicon }) {
+  const sec = { label: 'Writing', anchor: 'writing' };
+  const pageRail = rail
+    .replace(/href="#/g, 'href="/#')
+    .replace('<a class="item" href="/#writing"', '<a class="item" aria-current="true" href="/#writing"');
+  return SAMPLES.map((slug) => {
+    const md = read(`content/writing/${slug}.md`);
+    const title = md.match(/^# (.+)$/m)[1];
+    const body = render(md);
+    const [h1] = body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
+    const crumb = '<p class="crumb"><a href="/#writing">&larr; Writing</a></p>';
+    const article = body.replace(h1, () => `${crumb}${h1}<p class="note">${esc(NOTE_GUIDES)}</p>`);
+    const url = `/writing/${slug}/`;
+    write(`.${url}index.html`, pageShell({ title, rail: pageRail, favicon, article, sec }));
+    return { url, title };
+  });
+}
+
 export function pageShell({ title, rail, favicon, article, sec }) {
   return `<!DOCTYPE html>
 <html lang="en">

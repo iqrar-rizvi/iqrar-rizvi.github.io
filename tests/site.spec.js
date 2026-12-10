@@ -118,13 +118,13 @@ test('contact icons link to LinkedIn, Instagram, X and GitHub', async ({ page })
     await expect(page.locator(`.cicons a[href="${h}"]`)).toHaveCount(1);
 });
 
-test('roadmap holds the future cards in Now and Next, and Enablement and Writing have no placeholders', async ({ page }) => {
+test('roadmap holds only future cards and no empty group, and Enablement and Writing have no placeholders', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#roadmap .grp')).toHaveText(['Now', 'Next']);
-  await expect(page.locator('#roadmap div.card.soon')).toHaveCount(4);
+  await expect(page.locator('#roadmap .grp')).toHaveText(['Next']);
+  await expect(page.locator('#roadmap div.card.soon')).toHaveCount(3);
   await expect(page.locator('#enablement div.card.soon, #writing div.card.soon')).toHaveCount(0);
-  await expect(page.locator('#writing .nocards a')).toBeVisible();
-  expect(await page.locator('.why').count()).toBe(16);
+  await expect(page.locator('#writing a.card')).toHaveAttribute('href', '/writing/reminder-snooze/');
+  expect(await page.locator('.why').count()).toBe(17);
 });
 
 test('Apps sits between Product and Writing, with its own icon and slideshow scene', async ({ page }) => {
