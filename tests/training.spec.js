@@ -18,6 +18,8 @@ for (const url of PAGES) {
     await page.goto(url);
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('.note')).toHaveText('Drafted with Claude and reviewed by me.');
+    // CI's Linux fonts are wider than a developer machine's, so test with the widest common case.
+    await page.addStyleTag({ content: '.prose, .prose * { font-family: "Courier New", monospace !important }' });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
     await expect(page.locator('#rail a[aria-current="true"]')).toHaveAttribute('href', '/#training');
   });

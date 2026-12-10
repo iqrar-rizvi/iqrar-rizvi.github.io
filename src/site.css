@@ -285,3 +285,4 @@ button.btn{font:inherit;font-weight:500;cursor:pointer}
 .prose .meta{font-size:14px;color:var(--text-3);margin:0 0 6px}.prose .source{margin-top:28px;font-size:14px}
 .prose p{margin:0 0 14px}.prose ol,.prose ul{margin:0 0 14px;padding-left:24px}
 .prose a{overflow-wrap:anywhere}
+.prose .handout p,.prose .handout li{overflow-wrap:anywhere}
