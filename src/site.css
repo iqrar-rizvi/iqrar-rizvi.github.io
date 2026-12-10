@@ -48,7 +48,7 @@ a{color:inherit;text-underline-offset:3px}
 main{margin-left:280px;padding:0 40px 80px}
 .inner{max-width:1160px;margin:0 auto}
 section{padding:48px 0 8px}
-.hero{padding-top:36px}
+section.hero{padding-top:36px}
 h1{font-size:clamp(28px,3.4vw,36px)}
 h2{font-size:clamp(24px,3vw,30px);margin-bottom:8px}
 .intro{color:var(--text-2);max-width:none;margin-bottom:24px;text-wrap:pretty}
@@ -330,7 +330,7 @@ button.btn{font:inherit;font-weight:500;cursor:pointer}
 .prose:has(.hero)>.hero,.prose:has(.hero)>.hero+.tablewrap{max-width:none}
 .hero+.tablewrap table{width:100%}
 .prose:has(.hero)>.hero-img{margin:30px auto 26px}
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px;align-items:center;margin:6px 0 26px}
+.prose .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px;align-items:center;margin:6px 0 26px}
 .prose .hero h1{margin:0 0 14px;padding:0}
 .prose .hero .lead{font-size:19px;font-weight:600;color:var(--text);line-height:1.5}
 .prose .hero .facts{list-style:none;padding:0}
@@ -340,6 +340,6 @@ button.btn{font:inherit;font-weight:500;cursor:pointer}
 .hero-art figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;font-size:14px;color:var(--text-3)}
 .replay{font:inherit;font-size:14px;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:8px;padding:6px 14px;min-height:36px;cursor:pointer;flex:0 0 auto}
 @media(prefers-reduced-motion:reduce){.replay{display:none}}
-@media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media(max-width:1000px){.prose .hero{grid-template-columns:minmax(0,1fr);gap:18px}}
 .thumb text.mono{white-space:pre}
 @media(prefers-reduced-motion:reduce){.thumb .dot{display:none}}
