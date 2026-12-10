@@ -288,6 +288,9 @@ button.btn{font:inherit;font-weight:500;cursor:pointer}
 .prose a{overflow-wrap:anywhere}
 .prose .handout p,.prose .handout li{overflow-wrap:anywhere}
 
+.rail .item .ic-dab:nth-of-type(1){fill:#e53935;stroke:#e53935}
+.rail .item .ic-dab:nth-of-type(2){fill:#fbc02d;stroke:#fbc02d}
+.rail .item .ic-dab:nth-of-type(3){fill:#1e88e5;stroke:#1e88e5}
 /* Each menu icon moves once on hover, keyboard focus or press. */
 @media(prefers-reduced-motion:no-preference){
 .rail .item [class^=ic-]{transform-box:fill-box;transform-origin:center}
@@ -316,7 +319,7 @@ button.btn{font:inherit;font-weight:500;cursor:pointer}
 @keyframes ic-wiggle{25%{transform:rotate(-14deg)}55%{transform:rotate(12deg)}80%{transform:rotate(-6deg)}}
 @keyframes ic-hop{35%{transform:translateY(-3px)}60%{transform:translateY(1px)}}
 @keyframes ic-pop{0%{transform:scale(0)}70%{transform:scale(1.25)}}
-@keyframes ic-dab{50%{transform:scale(2);fill:#e0457b;stroke:#e0457b}}
+@keyframes ic-dab{50%{transform:scale(2)}}
 @keyframes ic-draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
 @keyframes ic-nod{30%,70%{transform:translateY(2px)}50%{transform:none}}
 @keyframes ic-flap{40%,65%{transform:scaleY(-.8)}}
