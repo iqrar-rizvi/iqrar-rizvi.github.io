@@ -1,7 +1,7 @@
 // Builds index.html and assets/ from src/. Run: node build.mjs
 import fs from 'node:fs';
 import vm from 'node:vm';
-import { buildPages } from './src/pages.mjs';
+import { buildPages, buildWriting } from './src/pages.mjs';
 import { buildEnablement } from './src/enablement.mjs';
 import { buildTraining } from './src/training.mjs';
 
@@ -30,7 +30,7 @@ const sections = run(`SECTIONS.map(function(s){
     if(p.soon||!p.u)return '<div class="card soon" style="--sc:'+s.color+'">'+inner+'</div>';
     return '<a class="card" href="'+p.u+'"'+(ext?' target="_blank" rel="noopener"':'')+' style="--sc:'+s.color+'" aria-label="'+esc(p.t+': '+one)+'">'+inner+'</a>';
   }
-  var cards=s.id==='roadmap'?['Now','Next'].map(function(g){return '<p class="grp">'+g+'</p><div class="grid">'+P.filter(function(p){return p.s===s.id&&p.g===g}).map(card).join('')+'</div>'}).join(''):(P.some(function(p){return p.s===s.id})?'<div class="grid">'+P.filter(function(p){return p.s===s.id}).map(card).join('')+'</div>':'<p class="nocards">'+(s.none||'Nothing here yet.')+'</p>');
+  var cards=s.id==='roadmap'?['Now','Next'].filter(function(g){return P.some(function(p){return p.s===s.id&&p.g===g})}).map(function(g){return '<p class="grp">'+g+'</p><div class="grid">'+P.filter(function(p){return p.s===s.id&&p.g===g}).map(card).join('')+'</div>'}).join(''):(P.some(function(p){return p.s===s.id})?'<div class="grid">'+P.filter(function(p){return p.s===s.id}).map(card).join('')+'</div>':'<p class="nocards">'+(s.none||'Nothing here yet.')+'</p>');
   return '<section id="'+s.id+'" data-sec="'+s.id+'"><div class="head"><h2>'+s.title+'</h2></div><p class="intro">'+s.intro+'</p>'+cards+'</section>';
 }).join('')`);
 
@@ -69,8 +69,8 @@ write('./index.html', html);
 write('./assets/site.css', read('./src/site.css'));
 write('./assets/site.js', read('./src/theme.js') + read('./src/client.js'));
 write('./assets/page.js', read('./src/theme.js'));
-for (const dir of ['enablement', 'product-management', 'training']) fs.rmSync(new URL(`./${dir}/`, import.meta.url), { recursive: true, force: true });
-const pages = [...buildPages({ rail, favicon }), ...buildEnablement({ rail, favicon }), ...(await buildTraining({ rail, favicon }))];
+for (const dir of ['enablement', 'product-management', 'training', 'writing']) fs.rmSync(new URL(`./${dir}/`, import.meta.url), { recursive: true, force: true });
+const pages = [...buildPages({ rail, favicon }), ...buildEnablement({ rail, favicon }), ...buildWriting({ rail, favicon }), ...(await buildTraining({ rail, favicon }))];
 const built = new Set(pages.map((p) => p.url));
 for (const u of run('P.map(function(p){return p.u||""})')) {
   if (u.startsWith('/') && !built.has(u)) throw new Error('Card links to a page that is not built: ' + u);
