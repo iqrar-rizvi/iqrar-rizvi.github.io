@@ -3,6 +3,8 @@ export default defineConfig({
   testDir: 'tests',
   retries: 0,
   failOnFlakyTests: true,
+  // Many parallel Firefox windows can crash on close (removeBrowserContext), so keep the count low.
+  workers: 3,
   reporter: [['list']],
   projects: [
     { name: 'chromium', use: { browserName: 'chromium' } },

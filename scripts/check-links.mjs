@@ -28,6 +28,7 @@ for (const file of pages) {
   const rel = path.relative(root, file);
   const html = fs.readFileSync(file, 'utf8');
   const refs = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((m) => m[1]).filter((h) => !h.startsWith('data:'));
+  if (/(?:href|src)=""/.test(html)) fail(rel, 'empty link');
   for (const h of new Set(refs)) {
     if (/^https?:/.test(h)) { external.set(h, rel); continue; }
     const [p, hash] = h.split('#');

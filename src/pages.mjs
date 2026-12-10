@@ -58,7 +58,7 @@ export function render(md, fullHref, diagramBase, rewrite = (h) => h) {
     },
   });
   let src = md.replace(/<!--\s*\/?site:[^>]*-->\n?/g, '');
-  src = src.replace(/\]\(full\/[^)]+\.md\)/g, `](${fullHref})`);
+  if (fullHref) src = src.replace(/\]\(full\/[^)]+\.md\)/g, `](${fullHref})`);
   return marked
     .parse(src)
     .replace(

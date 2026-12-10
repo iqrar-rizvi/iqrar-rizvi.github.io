@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import { buildPages } from './src/pages.mjs';
 import { buildEnablement } from './src/enablement.mjs';
+import { buildTraining } from './src/training.mjs';
 
 const read = (p) => fs.readFileSync(new URL(p, import.meta.url), 'utf8');
 const write = (p, s) => {
@@ -68,7 +69,8 @@ write('./index.html', html);
 write('./assets/site.css', read('./src/site.css'));
 write('./assets/site.js', read('./src/theme.js') + read('./src/client.js'));
 write('./assets/page.js', read('./src/theme.js'));
-const pages = [...buildPages({ rail, favicon }), ...buildEnablement({ rail, favicon })];
+for (const dir of ['enablement', 'product-management', 'training']) fs.rmSync(new URL(`./${dir}/`, import.meta.url), { recursive: true, force: true });
+const pages = [...buildPages({ rail, favicon }), ...buildEnablement({ rail, favicon }), ...(await buildTraining({ rail, favicon }))];
 const built = new Set(pages.map((p) => p.url));
 for (const u of run('P.map(function(p){return p.u||""})')) {
   if (u.startsWith('/') && !built.has(u)) throw new Error('Card links to a page that is not built: ' + u);
