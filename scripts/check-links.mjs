@@ -36,14 +36,14 @@ for (const file of pages) {
     if (pathOnly) {
       target = pathOnly.startsWith('/') ? path.join(root, pathOnly) : path.join(path.dirname(file), pathOnly);
       if (fs.existsSync(target) && fs.statSync(target).isDirectory()) target = path.join(target, 'index.html');
-      if (!fs.existsSync(target)) { fail(rel, 'missing file', h); continue; }
+      if (!fs.existsSync(target) || fs.statSync(target).isDirectory()) { fail(rel, 'missing file', h); continue; }
     }
     if (hash && target.endsWith('.html') && !ids(target).has(hash)) fail(rel, 'missing anchor', h);
   }
 }
 
 const social = /^https:\/\/(www\.)?(linkedin\.com|instagram\.com|x\.com)\//;
-for (const [h, from] of external) {
+async function checkOne([h, from]) {
   let ok = false;
   for (const method of ['HEAD', 'GET', 'GET']) {
     try {
@@ -54,5 +54,7 @@ for (const [h, from] of external) {
   }
   if (!ok) fail(from, 'unreachable', h);
 }
+const queue = [...external];
+await Promise.all(Array.from({ length: 6 }, async () => { while (queue.length) await checkOne(queue.shift()); }));
 if (bad) process.exit(1);
 console.log('links ok:', pages.length, 'pages,', external.size, 'external links');

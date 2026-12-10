@@ -2,7 +2,7 @@
 // Run when a diagram changes: npm run diagrams. The SVGs are committed, so the site needs no diagram script.
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium } from 'playwright-core';
+import { chromium } from '@playwright/test';
 
 const root = path.resolve(import.meta.dirname, '..');
 const lib = path.join(root, 'node_modules/mermaid/dist/mermaid.min.js');
@@ -24,7 +24,6 @@ const page = await browser.newPage();
 await page.setContent('<html><body></body></html>');
 await page.addScriptTag({ path: lib });
 await page.evaluate(() => mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'strict', flowchart: { htmlLabels: false } }));
-fs.mkdirSync(path.join(root, 'content/product-management/diagrams'), { recursive: true });
 let n = 0;
 for (const j of jobs) {
   const svg = await page.evaluate(async ({ code, id }) => (await mermaid.render(id, code)).svg, { code: j.code, id: `d${n++}` });
