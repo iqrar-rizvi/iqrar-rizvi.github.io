@@ -1,7 +1,7 @@
 # Iqrar Rizvi: Portfolio Site
 
-One site for my enablement, training, test automation, product, writing and art work.
-Live at https://iqrar-rizvi.github.io/ once GitHub Pages is switched on.
+One site for my enablement, training, test automation, product, apps, writing and art work.
+Live at https://iqrar-rizvi.github.io/.
 
 ## How it works
 

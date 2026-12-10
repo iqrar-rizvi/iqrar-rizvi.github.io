@@ -23,8 +23,8 @@ test('home page content is in the page without JavaScript', async ({ browser }) 
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const page = await ctx.newPage();
   await page.goto('http://127.0.0.1:4173/');
-  await expect(page.locator('#rail a.item')).toHaveCount(10);
-  await expect(page.locator('section[data-sec]')).toHaveCount(7);
+  await expect(page.locator('#rail a.item')).toHaveCount(11);
+  await expect(page.locator('section[data-sec]')).toHaveCount(8);
   await expect(page.locator('.card')).toHaveCount(20);
   await expect(page.locator('#stitle')).toHaveText('Enablement');
   await ctx.close();
@@ -125,4 +125,25 @@ test('roadmap holds the future cards in Now and Next, and Enablement and Writing
   await expect(page.locator('#enablement div.card.soon, #writing div.card.soon')).toHaveCount(0);
   await expect(page.locator('#writing .nocards a')).toBeVisible();
   expect(await page.locator('.why').count()).toBe(16);
+});
+
+test('Apps sits between Product and Writing, with its own icon and slideshow scene', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const ids = await page.locator('section[data-sec]').evaluateAll((s) => s.map((x) => x.id));
+  expect(ids.indexOf('apps')).toBe(ids.indexOf('product') + 1);
+  expect(ids.indexOf('writing')).toBe(ids.indexOf('apps') + 1);
+  await expect(page.locator('#apps .nocards')).toBeVisible();
+  await expect(page.locator('#dots i')).toHaveCount(7);
+  await page.locator('#dots i').nth(4).click();
+  await expect(page.locator('#stitle')).toHaveText('Apps');
+  await expect(page.locator('#rail a[href="#apps"] svg rect')).toHaveCount(5);
+});
+
+test('each test automation card opens its own page in a new tab', async ({ page }) => {
+  await page.goto('/');
+  const links = page.locator('#test-automation a[target="_blank"]');
+  await expect(links).toHaveCount(4);
+  const hrefs = await links.evaluateAll(a => a.map(x => x.href));
+  expect(new Set(hrefs).size).toBe(4);
 });
