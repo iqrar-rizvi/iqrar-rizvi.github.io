@@ -16,7 +16,7 @@ test('every page has the two footer lines', async ({ request }) => {
   expect(all.length).toBeGreaterThan(30);
   for (const url of all) {
     const html = await (await request.get(url)).text();
-    expect(html, url).toContain('<footer><span>© 2026 Iqrar Rizvi. All rights reserved.</span> <span>Built with help from Claude Code, using plain HTML, CSS and a little JavaScript.</span></footer>');
+    expect(html, url).toContain('<footer><span>Built with help from Claude Code, using plain HTML, CSS and a little JavaScript.</span> <span>© 2026 Iqrar Rizvi. All rights reserved.</span></footer>');
   }
 });
 

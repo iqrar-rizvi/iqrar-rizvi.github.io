@@ -10,6 +10,7 @@ export default defineConfig({
     { name: 'chromium', use: { browserName: 'chromium' } },
     { name: 'firefox', use: { browserName: 'firefox' } },
   ],
-  use: { baseURL: 'http://127.0.0.1:4173' },
+  // A failed test keeps a trace, so a one-off failure can still be read afterwards.
+  use: { baseURL: 'http://127.0.0.1:4173', trace: 'retain-on-failure' },
   webServer: { command: 'node scripts/serve.mjs', url: 'http://127.0.0.1:4173', reuseExistingServer: true },
 });
