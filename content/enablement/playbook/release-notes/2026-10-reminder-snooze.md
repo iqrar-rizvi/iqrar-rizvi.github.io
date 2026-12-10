@@ -2,6 +2,7 @@
 owner: Iqrar Rizvi
 last_reviewed: 2026-11-12
 applies_to: Tasklane 4.1
+summary: What changed, what to say and the limit
 ---
 
 # Release 4.1: Reminder Snooze

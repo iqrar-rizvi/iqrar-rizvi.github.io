@@ -2,6 +2,7 @@
 owner: Iqrar Rizvi
 last_reviewed: 2026-11-12
 applies_to: Tasklane 4.2
+summary: Time zone, channel and spam checks
 ---
 
 # Reminders Not Arriving

@@ -59,6 +59,20 @@ test('the workflow page shows the real workflow file and an example issue', asyn
   await page.goto('/enablement/release-to-kb/');
   await expect(page.locator('pre code.language-yaml')).toContainText('name: Release To Knowledge Base');
   await expect(page.locator('pre code.language-yaml')).toContainText("contains(github.event.pull_request.labels.*.name, 'customer-facing')");
-  await expect(page.locator('pre code.language-markdown')).toContainText('Review Checklist');
+  const blocks = page.locator('pre code.language-markdown');
+  await expect(blocks).toHaveCount(3);
+  await expect(blocks.nth(0)).toContainText('## What To Tell Customers');
+  await expect(blocks.nth(1)).toContainText('Missing in the pull request. Ask the author.');
+  await expect(blocks.nth(2)).toContainText('Review Checklist');
   expect(await page.locator('main').innerText()).not.toContain('{{file:');
+});
+
+test('each guide has a few words under its link, and the three parts say where their link goes', async ({ page }) => {
+  await page.goto('/enablement/playbook/');
+  const notes = page.locator('main td small');
+  await expect(notes).toHaveCount(6);
+  for (const t of await notes.allInnerTexts()) expect(t.length).toBeGreaterThan(10);
+  for (const name of ['Jump to the guides', 'See the workflow', 'Open the simulator']) {
+    await expect(page.getByRole('link', { name })).toHaveCount(1);
+  }
 });

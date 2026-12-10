@@ -17,7 +17,6 @@
 <main id="main"><div class="inner"><article class="prose">
 <p class="crumb"><a href="/#enablement">&larr; Enablement and Operations</a></p><h1 id="release-to-knowledge-base-workflow">Release-to-Knowledge-Base Workflow</h1><p class="note">Drafted with Claude and reviewed by me. Tasklane is an imaginary product.</p>
 <p>When a product change will be noticed by customers, someone has to remember to update the guides. This workflow removes the remembering: a change that is merged with the <code>customer-facing</code> label opens a review task for the person who owns the guides.</p>
-<p>Everything here is an example. <strong>Tasklane</strong> is an imaginary app, and the pull request below was made up to show the output.</p>
 <h2 id="what-happens">What Happens</h2>
 <ol>
 <li>The author describes the change in the pull request, answering three questions: what changed, why it matters, and what to tell customers.</li>
@@ -25,9 +24,29 @@
 <li>The workflow reads those three answers and opens an issue for the enablement owner, with a checklist of the guides that may need to change.</li>
 <li>A person reads the draft, corrects it, updates the guides and closes the issue.</li>
 </ol>
-<h2 id="what-a-person-still-does">What a Person Still Does</h2>
-<p>The workflow only drafts and assigns. It never edits a guide or tells a customer anything. If a section is missing from the pull request, the issue says so and asks the author, instead of guessing.</p>
-<h2 id="an-example-review-issue">An Example Review Issue</h2>
+<h2 id="what-the-author-fills-in">What the Author Fills In</h2>
+<p>The pull request template asks the three questions.</p>
+<pre tabindex="0"><code class="language-markdown">## What Changed
+
+Describe the change in one or two sentences, in words a customer would use.
+
+## Why It Matters
+
+Say who it helps and what problem it removes.
+
+## What To Tell Customers
+
+Write the sentences the customer team can say or send. Include limits and anything not promised.
+
+## Checklist
+
+- [ ] Added the `customer-facing` label if customers will notice this change
+- [ ] Release note added in `playbook/release-notes/` and listed in `playbook/CHANGELOG.md`
+- [ ] Affected guides updated, with a new `last_reviewed` date and `applies_to` version</code></pre><h2 id="what-a-person-still-does">What a Person Still Does</h2>
+<p>The workflow only drafts and assigns. It never edits a guide or tells a customer anything. If a section is deleted or left empty in the pull request, the issue says so and asks the author, instead of guessing. This is what the issue shows when <strong>Why It Matters</strong> is left out:</p>
+<pre tabindex="0"><code class="language-markdown">### Why It Matters
+
+_Missing in the pull request. Ask the author._</code></pre><h2 id="an-example-review-issue">An Example Review Issue</h2>
 <p>This is the issue the workflow opened for a made-up pull request about saved filters.</p>
 <pre tabindex="0"><code class="language-markdown">Enablement review: Add saved filters to the task list (PR #14)
 
@@ -54,7 +73,7 @@ Saved filters are in release 4.2. Each person has their own list, and filters ar
 - [ ] Troubleshooting and onboarding guides that mention this area updated
 - [ ] `last_reviewed` and `applies_to` updated in every changed guide
 - [ ] Customer team told, with the sentences from &quot;What To Tell Customers&quot;</code></pre><h2 id="the-workflow-file">The Workflow File</h2>
-<p>This is the real file from the playbook repository. The script that builds the issue writes the pull request text only to files and never runs it as a command.</p>
+<p>This is the real file from the playbook repository. The script that builds the issue writes the pull request text only to files and never runs it as a command. In this example the issue is assigned to the repository owner; a larger team would name an enablement lead there.</p>
 <pre tabindex="0"><code class="language-yaml">name: Release To Knowledge Base
 
 # A merged pull request labelled customer-facing opens a review issue for the enablement owner.
