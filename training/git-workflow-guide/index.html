@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git for New Testers | Iqrar Rizvi</title>
+<meta name="description" content="Git for New Testers, from the Training section of Iqrar Rizvi's portfolio.">
+<meta property="og:title" content="Git for New Testers | Iqrar Rizvi">
+<meta name="theme-color" content="#0f1115">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%230f766e%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22Arial%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EIR%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to Content</a>
+<nav class="rail" id="rail" aria-label="Sections"><div class="top"><a class="brand" href="/">Iqrar Rizvi</a><button class="icon-btn" id="theme" aria-label="Switch to Dark Mode" title="Switch to Dark Mode"></button></div><a class="item" href="/#home"><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>Home</a><a class="item" href="/#enablement"><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.46 6.13L20.36 6.61L20.36 9.39L18.46 9.87L18.33 10.19L18.33 10.19L19.33 11.87L17.37 13.83L15.69 12.83L15.37 12.96L15.37 12.96L14.89 14.86L12.11 14.86L11.63 12.96L11.31 12.83L11.31 12.83L9.63 13.83L7.67 11.87L8.67 10.19L8.54 9.87L8.54 9.87L6.64 9.39L6.64 6.61L8.54 6.13L8.67 5.81L8.67 5.81L7.67 4.13L9.63 2.17L11.31 3.17L11.63 3.04L11.63 3.04L12.11 1.14L14.89 1.14L15.37 3.04L15.69 3.17L15.69 3.17L17.37 2.17L19.33 4.13L18.33 5.81L18.46 6.13Z"/><path d="M15.51 6.89L16.58 7.12L16.58 8.88L15.51 9.11L15.47 9.19L15.47 9.19L15.80 10.22L14.27 11.11L13.55 10.30L13.46 10.30L13.45 10.30L12.73 11.11L11.20 10.22L11.53 9.19L11.49 9.11L11.49 9.11L10.42 8.88L10.42 7.12L11.49 6.89L11.53 6.81L11.53 6.81L11.20 5.78L12.73 4.89L13.45 5.70L13.54 5.70L13.55 5.70L14.27 4.89L15.80 5.78L15.47 6.81L15.51 6.89Z"/><rect x="1.5" y="15.5" width="3.5" height="6.5" rx=".8"/><path d="M5 17.2h5.2c1.2 0 2 .8 2 1.6s-.8 1.5-2 1.5H8.5"/><path d="M5 20.3l4 .8 4.5-1.4 3.2-2.1c.9-.6 1.9.4 1.2 1.2-1.6 2-3.9 3.2-6.4 3.7L5 22.4"/></svg></span>Enablement</a><a class="item" aria-current="true" href="/#training"><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="6.2" r="3.8"/><path d="M10.4 10.4v1.6h3.2v-1.6"/><path d="M2.5 14.8c3.5-.8 6.5-.3 9.5 1.5 3-1.8 6-2.3 9.5-1.5V22c-3.5-.8-6.5-.3-9.5 1.5C9 21.7 6 21.2 2.5 22z"/><path d="M12 16.3v7"/></svg></span>Training</a><a class="item" href="/#test-automation"><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="8" width="14" height="11" rx="3.5"/><circle cx="9.5" cy="13" r="1.2" fill="currentColor"/><circle cx="14.5" cy="13" r="1.2" fill="currentColor"/><path d="M10 16.5h4"/><path d="M12 8V5"/><circle cx="12" cy="3.8" r="1.2"/><path d="M3 12v3M21 12v3"/></svg></span>Test Automation</a><a class="item" href="/#product"><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M1.5 6L7 3l5.5 3v6L7 15l-5.5-3z"/><path d="M1.5 6L7 9l5.5-3M7 9v6"/><ellipse cx="17.5" cy="13.5" rx="4" ry="1.7"/><path d="M13.5 13.5v6c0 1 1.8 1.7 4 1.7s4-.7 4-1.7v-6"/><path d="M13.5 17.5c0 1 1.8 1.7 4 1.7s4-.7 4-1.7"/></svg></span>Product</a><a class="item" href="/#writing"><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.5 2.8l4.2 4.2L10.3 17.4l-4.6 1 1-4.6z"/><path d="M14 5.3l4.2 4.2"/><path d="M3 22c1.5-2 3 2 4.5 0s3 2 4.5 0 3 2 4.5 0 3 2 4.5 0"/></svg></span>Writing</a><a class="item" href="/#art"><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 100 18c1.5 0 2-1 1.5-2.2-.5-1.2.3-2.3 1.7-2.3H17a4 4 0 004-4c0-5-4-9.5-9-9.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></svg></span>Art</a><a class="item" href="/#roadmap"><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="4" cy="4.5" r="3"/><path d="M3 3.2l2.4 1.3L3 5.8z" fill="currentColor"/><path d="M7 4.5h3M14 4.5h3.5a3.75 3.75 0 010 7.5H14M10 12H6.5a3.75 3.75 0 000 7.5H16"/><circle cx="12" cy="4.5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19.5" cy="19.5" r="3.5"/><circle cx="19.5" cy="19.5" r="1" fill="currentColor"/></svg></span>Roadmap</a><a class="item" href="/#about"><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5c1.5-2.5 3.2-3.5 5.5-3.5s4 1 5.5 3.5"/></svg></span>About</a><a class="item" href="/#contact"><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>Contact</a></nav>
+<main id="main"><div class="inner"><article class="prose">
+<p class="crumb"><a href="/#training">&larr; Training</a></p><h1 id="git-for-new-testers">Git for New Testers</h1><p class="note">Drafted with Claude and reviewed by me.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table>
+<thead>
+<tr>
+<th>At a Glance</th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Audience</td>
+<td>Testers and analysts who have never used version control</td>
+</tr>
+<tr>
+<td>Level</td>
+<td>Beginner. No coding needed, and a first look at the VS Code terminal helps.</td>
+</tr>
+<tr>
+<td>Length</td>
+<td>2 hours: 4 sessions of 30 minutes</td>
+</tr>
+<tr>
+<td>Format</td>
+<td>Self-paced or group. Every session ends with something you do.</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td>Git, GitHub, VS Code</td>
+</tr>
+<tr>
+<td>Trainer</td>
+<td>Iqrar Rizvi</td>
+</tr>
+</tbody></table></div>
+<h2 id="getting-started">Getting Started</h2>
+<p>Install these before session 1, and make a free GitHub account:</p>
+<ul>
+<li><a href="https://git-scm.com/downloads" target="_blank" rel="noopener">Git</a>, the tool that keeps the save points</li>
+<li><a href="https://code.visualstudio.com/Download" target="_blank" rel="noopener">VS Code</a>, where you will open the practice project. Open its terminal with Ctrl+`.</li>
+</ul>
+<p>Then type these three lines once, with your own name and email. The first tells Git who you are, the second does the same for your email, and the third keeps <code>git pull</code> simple in session 4:</p>
+<pre tabindex="0"><code class="language-bash">git config --global user.name &quot;Your Name&quot;
+git config --global user.email &quot;you@example.com&quot;
+git config --global pull.rebase false</code></pre><h2 id="the-problem">The Problem</h2>
+<p>A tester copies a test file, edits it and emails it back. A teammate edits the same file, and one change is lost. Nobody can say which version ran last Friday. Version control prevents both, yet most guides begin with commands instead of the idea. This guide begins with one safe habit: never work on the main copy.</p>
+<h2 id="what-i-did">What I Did</h2>
+<ul>
+<li><strong>Taught one idea per session,</strong> in this order: save points, branches, sharing, and conflicts.</li>
+<li><strong>Kept to eight commands,</strong> the only ones a tester needs to send a change for review.</li>
+<li><strong>Used one made-up project,</strong> <code>harbourline-tests</code>, so every learner types the same files and sees the same results.</li>
+<li><strong>Ended each session by doing:</strong> a commit, a branch, a pull request, a fixed conflict.</li>
+<li><strong>Wrote a quiz</strong> that checks the habit, not the vocabulary.</li>
+</ul>
+<pre tabindex="0"><code class="language-prompt">I changed tests/login.spec.ts and want a teammate to review it.
+Give me the Git commands in order, and say what each one does in everyday words.</code></pre><h2 id="the-result">The Result</h2>
+<p>No learner data is published here, so I make no claim about how well it worked. What exists is a complete two-hour plan, an eight-command cheat sheet and an eight-question quiz, all on a made-up project. Below, the answer to the prompt above, as a learner sees it in session 3.</p>
+<pre tabindex="0"><code class="language-bash">$ git switch -c add-login-check
+Switched to a new branch 'add-login-check'
+$ git add tests/login.spec.ts
+$ git commit -m &quot;Add login check&quot;
+[add-login-check 4f2a9c1] Add login check
+$ git push -u origin add-login-check
+Branch 'add-login-check' set up to track 'origin/add-login-check'.
+Next: open a pull request on GitHub</code></pre><p>An example of the idea, not a recording of a real learner. The branch name and commit code are made up.</p>
+<h2 id="what-i-would-change">What I Would Change</h2>
+<ul>
+<li>A practice project learners can break and reset will remove the fear of losing work.</li>
+<li>A fifth session on reviewing a pull request, taught from the reviewer&#39;s side, will close the loop.</li>
+<li>Pairing learners for the conflict session will help, because explaining a conflict beats reading one alone.</li>
+<li>Asking one question a month later will show what stuck.</li>
+</ul>
+<h2 id="units">Units</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table>
+<thead>
+<tr>
+<th>Unit</th>
+<th>Session</th>
+<th>Minutes</th>
+<th>You Will Learn To</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. Save Points</td>
+<td>1</td>
+<td>30</td>
+<td>Say what a commit is and make one with a clear message</td>
+</tr>
+<tr>
+<td>2. Branches</td>
+<td>2</td>
+<td>30</td>
+<td>Start a branch so the main copy stays safe</td>
+</tr>
+<tr>
+<td>3. Sharing</td>
+<td>3</td>
+<td>30</td>
+<td>Push a branch and open a pull request</td>
+</tr>
+<tr>
+<td>4. Conflicts</td>
+<td>4</td>
+<td>30</td>
+<td>Read a conflict and choose what stays</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>4</strong></td>
+<td><strong>120</strong></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<h2 id="eight-commands">Eight Commands</h2>
+<p>Everything a tester needs to send a change for review. Angle brackets mean &quot;put your own name here&quot;.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Use It To</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>git clone &lt;address&gt;</code></td>
+<td>Copy a project to your computer</td>
+</tr>
+<tr>
+<td><code>git status</code></td>
+<td>See what you changed</td>
+</tr>
+<tr>
+<td><code>git switch -c &lt;name&gt;</code></td>
+<td>Start a new branch and move onto it</td>
+</tr>
+<tr>
+<td><code>git add &lt;file&gt;</code></td>
+<td>Choose what goes into the next commit</td>
+</tr>
+<tr>
+<td><code>git commit -m &quot;&lt;message&gt;&quot;</code></td>
+<td>Save the snapshot with a message</td>
+</tr>
+<tr>
+<td><code>git push -u origin &lt;name&gt;</code></td>
+<td>Send your branch to GitHub</td>
+</tr>
+<tr>
+<td><code>git pull</code></td>
+<td>Bring in your teammates&#39; changes</td>
+</tr>
+<tr>
+<td><code>git switch main</code></td>
+<td>Go back to the main copy</td>
+</tr>
+</tbody></table></div>
+<h2 id="quiz">Quiz</h2>
+<p>Try each question, then open its answer. Six or more means you are ready to work on a real project.</p>
+<ol>
+<li><p>What does a commit do?</p>
+<details><summary>Show answer</summary>Saves a snapshot of your changes with a message. A commit is a save point you can return to.</details></li>
+<li><p>Why work on a branch instead of main?</p>
+<details><summary>Show answer</summary>Main stays working while you try your change. Nothing reaches main until someone has reviewed it.</details></li>
+<li><p>Which command starts a new branch and moves you onto it?</p>
+<details><summary>Show answer</summary>git switch -c add-login-check. The -c means create.</details></li>
+<li><p>What does git add do?</p>
+<details><summary>Show answer</summary>Chooses which changes go into the next commit. You can add some files and leave others for later.</details></li>
+<li><p>What does git push do?</p>
+<details><summary>Show answer</summary>Copies your branch's commits to GitHub. Until you push, nobody else can see your work.</details></li>
+<li><p>What is a pull request?</p>
+<details><summary>Show answer</summary>A request for a teammate to review your branch and merge it. It is where the discussion happens.</details></li>
+<li><p>Git says CONFLICT in a file. What happened?</p>
+<details><summary>Show answer</summary>You and a teammate changed the same lines, and you choose what stays. Git will not guess which change is right.</details></li>
+<li><p>Which file should never be committed?</p>
+<details><summary>Show answer</summary>A file with a password or key in it. Once pushed, a secret stays in the history.</details></li>
+</ol>
+<h2 id="see-also">See Also</h2>
+<p>A pull request that is sent back is a decision like any other: does the fix belong in the requirement or in the code? The product portfolio&#39;s <a href="/product-management/triaging-tickets/">Triaging Tickets</a> shows how I decide.</p>
+<p><a href="/training/git-workflow-guide/full/">Read the full version</a>, with the design decisions, the four sessions and how learning was checked.</p>
+<h2 id="in-this-course">In This Course</h2>
+<ul>
+<li><a href="/training/git-workflow-guide/full/">Full version</a></li>
+<li><a href="/training/git-workflow-guide/quiz/">Quiz</a></li>
+</ul>
+
+</article></div></main>
+<footer>Iqrar Rizvi. Built with plain HTML, CSS and a little JavaScript.</footer>
+<script src="/assets/page.js"></script>
+</body>
+</html>

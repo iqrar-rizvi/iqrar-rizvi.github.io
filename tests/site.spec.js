@@ -9,7 +9,7 @@ for (const scheme of ['light', 'dark']) {
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
     await page.goto('/');
     const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
-    expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+    expect(r.violations.flatMap((v) => v.nodes.map((x) => `${v.id}: ${x.html.slice(0, 80)} ${x.any[0]?.message ?? ''}`))).toEqual([]);
   });
 }
 
@@ -25,7 +25,7 @@ test('home page content is in the page without JavaScript', async ({ browser }) 
   await page.goto('http://127.0.0.1:4173/');
   await expect(page.locator('#rail a.item')).toHaveCount(10);
   await expect(page.locator('section[data-sec]')).toHaveCount(7);
-  await expect(page.locator('.card')).toHaveCount(19);
+  await expect(page.locator('.card')).toHaveCount(20);
   await expect(page.locator('#stitle')).toHaveText('Enablement');
   await ctx.close();
 });
@@ -124,5 +124,5 @@ test('roadmap holds the future cards in Now and Next, and Enablement and Writing
   await expect(page.locator('#roadmap div.card.soon')).toHaveCount(4);
   await expect(page.locator('#enablement div.card.soon, #writing div.card.soon')).toHaveCount(0);
   await expect(page.locator('#writing .nocards a')).toBeVisible();
-  expect(await page.locator('.why').count()).toBe(13);
+  expect(await page.locator('.why').count()).toBe(16);
 });

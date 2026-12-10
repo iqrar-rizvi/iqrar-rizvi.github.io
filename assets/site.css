@@ -284,3 +284,4 @@ button.btn{font:inherit;font-weight:500;cursor:pointer}
 .prose .diagram details{margin-top:10px;font-size:14px}.prose .diagram summary{cursor:pointer;color:#1d4ed8}.prose .diagram pre{background:#f6f7f9;color:#1b1f24;margin:8px 0 0}
 .prose .meta{font-size:14px;color:var(--text-3);margin:0 0 6px}.prose .source{margin-top:28px;font-size:14px}
 .prose p{margin:0 0 14px}.prose ol,.prose ul{margin:0 0 14px;padding-left:24px}
+.prose a{overflow-wrap:anywhere}

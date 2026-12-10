@@ -15,6 +15,7 @@ Everything except the robot slideshow, the contact check and the theme switch wo
 | `src/body.html` | Page markup (the side panel and cards are filled in at build time) |
 | `src/site.css` | All styles, light and dark |
 | `src/pages.mjs` | Turns the Markdown in `content/` into case-study pages (a short page and a full page for each) |
+| `src/enablement.mjs`, `src/training.mjs` | Build the playbook pages and the course pages (with previews of the Word handouts) |
 | `content/` | Case-study Markdown, one folder per section. The illustrations are in `assets/<section>/` |
 | `src/client.js` | Slideshow, scroll highlight, contact check |
 | `src/theme.js` | Light and dark switch, used by the home page and every case-study page |
