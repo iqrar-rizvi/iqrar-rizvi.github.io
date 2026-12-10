@@ -4,16 +4,17 @@ import { Marked } from 'marked';
 import { gfmHeadingId } from 'marked-gfm-heading-id';
 
 const root = new URL('../', import.meta.url);
-const read = (p) => fs.readFileSync(new URL(p, root), 'utf8').replaceAll('\r\n', '\n');
-const write = (p, s) => {
+export const read = (p) => fs.readFileSync(new URL(p, root), 'utf8').replaceAll('\r\n', '\n');
+export const write = (p, s) => {
   const u = new URL(p, root);
   fs.mkdirSync(new URL('.', u), { recursive: true });
   fs.writeFileSync(u, s);
 };
 
-const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+export const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 export const NOTE = 'Drafted with Claude from my own project data, and reviewed by me.';
+export const NOTE_GUIDES = 'Drafted with Claude and reviewed by me. Tasklane is an imaginary product.';
 
 // The slug is the page address, so a card can link to it and a renamed heading cannot move the page.
 const SECTIONS = [
@@ -30,7 +31,7 @@ const SECTIONS = [
   },
 ];
 
-function render(md, fullHref, diagramBase) {
+export function render(md, fullHref, diagramBase, rewrite = (h) => h) {
   let n = 0;
   const marked = new Marked();
   marked.use(gfmHeadingId());
@@ -39,14 +40,19 @@ function render(md, fullHref, diagramBase) {
       code({ text, lang }) {
         if (lang === 'mermaid') {
           n++;
+          if (!diagramBase) throw new Error('A mermaid block needs a diagram folder; render it with npm run diagrams first');
           const svg = read(`${diagramBase}-${n}.svg`).trim();
           return `<figure class="diagram" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on small screens">${svg}<details><summary>Diagram as text</summary><pre tabindex="0">${esc(text)}</pre></details></figure>`;
         }
         return `<pre tabindex="0"><code${lang ? ` class="language-${esc(lang)}"` : ''}>${esc(text)}</code></pre>`;
       },
+      checkbox({ checked }) {
+        return `<span aria-hidden="true">${checked ? '☑' : '☐'}</span><span class="sr-only">${checked ? 'Done: ' : 'To do: '}</span> `;
+      },
       link({ href, title, tokens }) {
         const text = this.parser.parseInline(tokens);
         const ext = /^https?:/.test(href);
+        if (!ext) href = rewrite(href);
         return `<a href="${esc(href)}"${title ? ` title="${esc(title)}"` : ''}${ext ? ' target="_blank" rel="noopener"' : ''}>${text}</a>`;
       },
     },
@@ -84,7 +90,7 @@ export function buildPages({ rail, favicon }) {
           kind === 'short'
             ? `<p class="crumb"><a href="/#${sec.anchor}">&larr; ${sec.label}</a></p>`
             : `<p class="crumb"><a href="${base}">&larr; Short version</a> · <a href="/#${sec.anchor}">${sec.label}</a></p>`;
-        const article = body.replace(m[0], `${crumb}${m[0]}<p class="note">${esc(NOTE)}</p>${img}`);
+        const article = body.replace(m[0], () => `${crumb}${m[0]}<p class="note">${esc(NOTE)}</p>${img}`);
         const url = kind === 'short' ? base : `${base}full/`;
         write(`.${url}index.html`, pageShell({ title, rail: pageRail, favicon, article, sec }));
         made.push({ url, title, kind, section: sec.dir });
@@ -94,14 +100,14 @@ export function buildPages({ rail, favicon }) {
   return made;
 }
 
-function pageShell({ title, rail, favicon, article, sec }) {
+export function pageShell({ title, rail, favicon, article, sec }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} | Iqrar Rizvi</title>
-<meta name="description" content="${esc(title)}: a ${esc(sec.label)} case study by Iqrar Rizvi.">
+<meta name="description" content="${esc(title)}, from the ${esc(sec.label)} section of Iqrar Rizvi's portfolio.">
 <meta property="og:title" content="${esc(title)} | Iqrar Rizvi">
 <meta name="theme-color" content="#0f1115">
 <link rel="icon" href="${favicon}">

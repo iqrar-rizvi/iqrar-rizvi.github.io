@@ -25,7 +25,7 @@ test('home page content is in the page without JavaScript', async ({ browser }) 
   await page.goto('http://127.0.0.1:4173/');
   await expect(page.locator('#rail a.item')).toHaveCount(10);
   await expect(page.locator('section[data-sec]')).toHaveCount(7);
-  await expect(page.locator('.card')).toHaveCount(18);
+  await expect(page.locator('.card')).toHaveCount(19);
   await expect(page.locator('#stitle')).toHaveText('Enablement');
   await ctx.close();
 });
@@ -124,5 +124,5 @@ test('roadmap holds the future cards in Now and Next, and Enablement and Writing
   await expect(page.locator('#roadmap div.card.soon')).toHaveCount(4);
   await expect(page.locator('#enablement div.card.soon, #writing div.card.soon')).toHaveCount(0);
   await expect(page.locator('#writing .nocards a')).toBeVisible();
-  expect(await page.locator('.why').count()).toBe(12);
+  expect(await page.locator('.why').count()).toBe(13);
 });
