@@ -18,6 +18,7 @@ a{color:inherit;text-underline-offset:3px}
 .brand{font-size:1.6rem;line-height:1.1;font-weight:600;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}.brand:hover{color:var(--text)}
 .logo{width:44px;height:44px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font-weight:600;text-decoration:none;margin-bottom:10px}
 .rail a.item{display:flex;align-items:center;gap:14px;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--text-2);font-size:16px;line-height:1.2;white-space:nowrap}
+.rail .item svg{width:24px;height:24px;overflow:visible}
 .rail a.item span{flex:0 0 24px;display:grid;place-items:center;transition:transform .15s}
 .rail svg,.icon-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .icon-btn{display:inline-grid;place-items:center;padding:0}
@@ -128,11 +129,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;ma
 @keyframes fix{0%{fill:var(--border)}25%{fill:var(--loop)}70%{fill:var(--loop)}100%{fill:var(--success)}}
 @keyframes steps2{}
 @keyframes ant{from{--ant:#d98e04}}
-.paused *{animation-play-state:paused!important}
+.paused main *{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.a,.pop,.drop,.slide1,.lit,.hop,.ant,.c1,.c2,.cf,.c4,.c5,.c1k,.c2k,.cfk,.c4k,.c5k,.wr,.cursor{animation:none!important}}
-/* name size */
-.brand{font-size:2.1rem}
-@media(max-width:820px){.brand{font-size:1.2rem;display:inline-flex;align-items:center;min-height:44px}}
+/* name size, lined up with the left edge of the icons */
+.brand{font-size:2.1rem;padding-left:14px}
+@media(max-width:820px){.brand{padding-left:0;font-size:1.2rem;display:inline-flex;align-items:center;min-height:44px}}
 
 /* v9: robot stays, scenes slide */
 .meta{display:flex;flex-direction:column;gap:2px}.meta b{font-size:18px}.meta span{font-size:14px;color:var(--text-2)}
@@ -286,3 +287,36 @@ button.btn{font:inherit;font-weight:500;cursor:pointer}
 .prose p{margin:0 0 14px}.prose ol,.prose ul{margin:0 0 14px;padding-left:24px}
 .prose a{overflow-wrap:anywhere}
 .prose .handout p,.prose .handout li{overflow-wrap:anywhere}
+
+/* Each menu icon moves once on hover, keyboard focus or press. */
+@media(prefers-reduced-motion:no-preference){
+.rail .item [class^=ic-]{transform-box:fill-box;transform-origin:center}
+.rail a.item:is(:hover,:focus-visible,:active) .ic-door{transform-origin:left center;animation:ic-door .9s ease-in-out}
+.rail a.item:is(:hover,:focus-visible,:active) .ic-gear{transform-box:view-box;transform-origin:13.5px 8px;animation:ic-gear .9s ease-in-out}
+.rail a.item:is(:hover,:focus-visible,:active) .ic-lamp{animation:ic-lamp 1.2s ease-in-out}
+.rail a.item:is(:hover,:focus-visible,:active) .ic-eye{animation:ic-blink .8s ease-in-out}
+.rail a.item:is(:hover,:focus-visible,:active) .ic-antenna{transform-origin:center bottom;animation:ic-wiggle .8s ease-in-out}
+.rail a.item:is(:hover,:focus-visible,:active) .ic-box{animation:ic-hop .8s ease-in-out}
+.rail a.item:is(:hover,:focus-visible,:active) .ic-tile{animation:ic-pop .45s ease-out both}
+.rail a.item:is(:hover,:focus-visible,:active) .ic-tile:nth-of-type(3){animation-delay:.1s}
+.rail a.item:is(:hover,:focus-visible,:active) .ic-tile:nth-of-type(4){animation-delay:.2s}
+.rail a.item:is(:hover,:focus-visible,:active) .ic-tile:nth-of-type(5){animation-delay:.3s}
+.rail a.item:is(:hover,:focus-visible,:active) .ic-pen{transform-origin:left bottom;animation:ic-wiggle .8s ease-in-out}
+.rail a.item:is(:hover,:focus-visible,:active) .ic-dab{animation:ic-dab .5s ease-in-out}
+.rail a.item:is(:hover,:focus-visible,:active) .ic-dab:nth-of-type(2){animation-delay:.2s}
+.rail a.item:is(:hover,:focus-visible,:active) .ic-dab:nth-of-type(3){animation-delay:.4s}
+.rail a.item:is(:hover,:focus-visible,:active) .ic-path{animation:ic-draw 1s ease-in-out}
+.rail a.item:is(:hover,:focus-visible,:active) .ic-head{animation:ic-nod .8s ease-in-out}
+.rail a.item:is(:hover,:focus-visible,:active) .ic-flap{transform-origin:center top;animation:ic-flap 1s ease-in-out}
+}
+@keyframes ic-door{35%,65%{transform:scaleX(.25)}}
+@keyframes ic-gear{to{transform:rotate(180deg)}}
+@keyframes ic-lamp{35%,70%{fill:#f5b301;stroke:#f5b301}}
+@keyframes ic-blink{30%,60%{transform:scaleY(.1)}45%{transform:none}}
+@keyframes ic-wiggle{25%{transform:rotate(-14deg)}55%{transform:rotate(12deg)}80%{transform:rotate(-6deg)}}
+@keyframes ic-hop{35%{transform:translateY(-3px)}60%{transform:translateY(1px)}}
+@keyframes ic-pop{0%{transform:scale(0)}70%{transform:scale(1.25)}}
+@keyframes ic-dab{50%{transform:scale(2);fill:#e0457b;stroke:#e0457b}}
+@keyframes ic-draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes ic-nod{30%,70%{transform:translateY(2px)}50%{transform:none}}
+@keyframes ic-flap{40%,65%{transform:scaleY(-.8)}}
