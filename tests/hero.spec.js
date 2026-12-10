@@ -9,6 +9,11 @@ test('these pages have a top panel', () => {
     '/training/jira-workflow-guide/',
     '/enablement/playbook/',
     '/enablement/release-to-kb/',
+    '/product-management/organizing-ideas/',
+    '/product-management/testing-decisions/',
+    '/product-management/triaging-tickets/',
+    '/product-management/changes-to-release-notes/',
+    '/writing/reminder-snooze/',
   ]);
 });
 
@@ -62,6 +67,42 @@ for (const url of COURSES) {
     await expect(page.locator('.hero + .tablewrap th')).toHaveAttribute('colspan', '2');
   });
 }
+
+// The facts are typed into the panel, so they must stay equal to the table under it.
+for (const url of Object.keys(HEROES).filter((u) => u.startsWith('/product-management/'))) {
+  test(`${url} shows facts that match At a Glance, with the still illustration under the table`, async ({ page }) => {
+    await page.goto(url);
+    const rows = await page.locator('.hero + .tablewrap tbody tr').evaluateAll((r) => r.map((tr) => [...tr.cells].map((c) => c.textContent.trim()).join(': ')));
+    for (const fact of HEROES[url].facts) expect(rows).toContain(fact);
+    await expect(page.locator('.hero + .tablewrap th')).toHaveAttribute('colspan', '2');
+    await expect(page.locator('.hero + .tablewrap + img.hero-img')).toHaveCount(1);
+  });
+
+  test(`${url}full/ stays a plain reading page`, async ({ page }) => {
+    await page.goto(`${url}full/`);
+    await expect(page.locator('.hero')).toHaveCount(0);
+  });
+}
+
+test('the travelling dot is gone once the flow has finished', async ({ page }) => {
+  await page.goto('/enablement/release-to-kb/');
+  await expect(page.locator('.hero-art .dot')).toHaveCSS('opacity', '0', { timeout: 10000 });
+});
+
+test('the test time bars are as long as their percentages', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/product-management/testing-decisions/');
+  const track = await page.locator('.hero-art rect.ln').evaluateAll((r) => r.map((n) => n.width.baseVal.value));
+  const fill = await page.locator('.hero-art rect.fill').evaluateAll((r) => r.map((n) => n.width.baseVal.value));
+  expect(fill.map((w, i) => Math.round((w / track[i]) * 100))).toEqual([60, 30, 10]);
+});
+
+test('the home page animations match their case studies', async ({ page }) => {
+  await page.goto('/');
+  const thumb = (title) => page.locator('a.card', { hasText: title }).locator('.thumb svg');
+  await expect(thumb('Triaging Tickets')).toContainText('Implementation gap');
+  await expect(thumb('Testing Decisions')).toContainText('60%');
+});
 
 test('the code keeps its indentation', async ({ page }) => {
   await page.goto('/training/qa-automation-onboarding/');

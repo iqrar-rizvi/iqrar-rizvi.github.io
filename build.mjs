@@ -71,7 +71,7 @@ write('./assets/site.js', read('./src/theme.js') + read('./src/client.js'));
 write('./assets/page.js', read('./src/theme.js'));
 for (const dir of ['enablement', 'product-management', 'training', 'writing']) fs.rmSync(new URL(`./${dir}/`, import.meta.url), { recursive: true, force: true });
 const art = ([kind, spec]) => run(`TH.${kind}(${JSON.stringify(spec)})`);
-const pages = [...buildPages({ rail, favicon }), ...buildEnablement({ rail, favicon, art }), ...buildWriting({ rail, favicon }), ...(await buildTraining({ rail, favicon, art }))];
+const pages = [...buildPages({ rail, favicon, art }), ...buildEnablement({ rail, favicon, art }), ...buildWriting({ rail, favicon, art }), ...(await buildTraining({ rail, favicon, art }))];
 const built = new Set(pages.map((p) => p.url));
 for (const u of run('P.map(function(p){return p.u||""})')) {
   if (u.startsWith('/') && !built.has(u)) throw new Error('Card links to a page that is not built: ' + u);
