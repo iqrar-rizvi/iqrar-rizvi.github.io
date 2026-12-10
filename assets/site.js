@@ -5,6 +5,14 @@ var SUN='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle c
  var s;try{s=localStorage.getItem('theme')}catch(e){}
  set(s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
  b.onclick=function(){var n=r.getAttribute('data-theme')==='dark'?'light':'dark';set(n);try{localStorage.setItem('theme',n)}catch(e){}};})();
+
+// Replay an animation on a project page: putting the drawing back in the page starts it again.
+document.querySelectorAll('.replay').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var svg = b.closest('figure').querySelector('svg');
+    svg.replaceWith(svg.cloneNode(true));
+  });
+});
 var rail=document.getElementById('rail');
 var items=[].slice.call(rail.querySelectorAll('a.item'));
 function spy(){var y=scrollY+120,cur=0;items.forEach(function(a,i){var el=document.querySelector(a.getAttribute('href'));if(el&&el.offsetParent!==null&&el.getBoundingClientRect().top+scrollY<=y)cur=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-6)cur=items.length-1;items.forEach(function(a,i){a.setAttribute('aria-current',i===cur)})}

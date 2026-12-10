@@ -323,3 +323,21 @@ button.btn{font:inherit;font-weight:500;cursor:pointer}
 @keyframes ic-draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
 @keyframes ic-nod{30%,70%{transform:translateY(2px)}50%{transform:none}}
 @keyframes ic-flap{40%,65%{transform:scaleY(-.8)}}
+
+/* Top panel on a project page */
+.prose:has(.hero){max-width:1160px}
+.prose:has(.hero)>*{max-width:760px}
+.prose:has(.hero)>.hero,.prose:has(.hero)>.hero+.tablewrap{max-width:none}
+.hero+.tablewrap table{width:100%}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px;align-items:center;margin:6px 0 26px}
+.prose .hero h1{margin:0 0 14px;padding:0}
+.prose .hero .lead{font-size:19px;font-weight:600;color:var(--text);line-height:1.5}
+.prose .hero .facts{list-style:none;padding:0}
+.prose .hero .note{margin:0}
+.hero-art{margin:0}
+.hero-art .thumb{margin:0}
+.hero-art figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;font-size:14px;color:var(--text-3)}
+.replay{font:inherit;font-size:14px;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:8px;padding:6px 14px;min-height:36px;cursor:pointer;flex:0 0 auto}
+@media(prefers-reduced-motion:reduce){.replay{display:none}}
+@media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr);gap:18px}}
+.thumb text.mono{white-space:pre}
