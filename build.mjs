@@ -30,7 +30,7 @@ const sections = run(`SECTIONS.map(function(s){
     if(p.soon||!p.u)return '<div class="card soon" style="--sc:'+s.color+'">'+inner+'</div>';
     return '<a class="card" href="'+p.u+'"'+(ext?' target="_blank" rel="noopener"':'')+' style="--sc:'+s.color+'" aria-label="'+esc(p.t+': '+one)+'">'+inner+'</a>';
   }
-  var cards=s.id==='roadmap'?['Now','Next'].map(function(g){return '<p class="grp">'+g+'</p><div class="grid">'+P.filter(function(p){return p.s===s.id&&p.g===g}).map(card).join('')+'</div>'}).join(''):(P.some(function(p){return p.s===s.id})?'<div class="grid">'+P.filter(function(p){return p.s===s.id}).map(card).join('')+'</div>':'<p class="nocards"><a href="#roadmap">The first samples are on the roadmap.</a></p>');
+  var cards=s.id==='roadmap'?['Now','Next'].map(function(g){return '<p class="grp">'+g+'</p><div class="grid">'+P.filter(function(p){return p.s===s.id&&p.g===g}).map(card).join('')+'</div>'}).join(''):(P.some(function(p){return p.s===s.id})?'<div class="grid">'+P.filter(function(p){return p.s===s.id}).map(card).join('')+'</div>':'<p class="nocards">'+(s.none||'Nothing here yet.')+'</p>');
   return '<section id="'+s.id+'" data-sec="'+s.id+'"><div class="head"><h2>'+s.title+'</h2></div><p class="intro">'+s.intro+'</p>'+cards+'</section>';
 }).join('')`);
 
