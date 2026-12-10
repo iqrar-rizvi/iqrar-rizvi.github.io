@@ -53,6 +53,7 @@ var TH=(function(){
  var F={
   code:function(o){var i,s='';for(i=0;i<o.lines.length;i++)s+=rv(.3+i*.4,t(40,76+i*24,o.lines[i],'ink mono',11.5));
    var y0=76+o.lines.length*24+8;
+   if(!o.cmd)return win(o.file,s);
    s+='<path d="M16 '+y0+'h568v273H16z" fill="none"/><rect x="16" y="'+(y0+6)+'" width="568" height="'+(299-y0-6)+'" fill="#0f1a2a"/><path d="M16 290v-1h568v1a10 10 0 01-10 10H26a10 10 0 01-10-10z" fill="#0f1a2a"/>';
    s+=rv(.3+o.lines.length*.4+.3,t(40,y0+34,'$ '+o.cmd,'mono',12,'fill="#e8eaee"'))+pop(.3+o.lines.length*.4+1.2,t(40,y0+58,'✓ '+o.res,'mono',12,'fill="#4ade80"'));
    return win(o.file,s)},
@@ -95,7 +96,7 @@ var TH=(function(){
 var THUMBS={
  'Success Enablement Playbook':['docs',{file:'playbook/',t:['Onboarding','Release notes','Troubleshooting'],done:'All reviewed'}],
  'Triage Simulator':['quiz',{file:'triage practice',title:'Next step?',done:'Reason shown'}],
- 'Release-to-Knowledge-Base Workflow':['flow',{file:'release-to-kb.yml',n:['PR merged','Label added','Review issue'],done:'Owner notified'}],
+ 'Release-to-Knowledge-Base Workflow':['flow',{file:'release-to-kb.yml',n:['Labelled PR','Merged','Review issue'],done:'Owner notified'}],
  'Training Operations Tools':['soon',{t:'Training operations'}],
  'QA Automation Onboarding':['outline',{file:'course outline'}],
  'Git for New Testers':['flow',{file:'git practice',n:['Branch','Commit','Pull request'],done:'Reviewed'}],

@@ -1,51 +1,78 @@
 import { test, expect } from '@playwright/test';
+import { HEROES } from '../src/heroes.mjs';
 
-const URL = '/training/qa-automation-onboarding/';
-
-test('the course page opens with text beside the animation, then At a Glance', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(URL);
-  await expect(page.locator('h1')).toHaveCount(1);
-  await expect(page.locator('.hero .lead')).toContainText('Ten one-hour days');
-  const text = await page.locator('.hero-text').boundingBox();
-  const art = await page.locator('.hero-art').boundingBox();
-  expect(art.x).toBeGreaterThanOrEqual(text.x + text.width);
-  await expect(page.locator('.hero + .tablewrap th').first()).toHaveText('At a Glance');
+// Named here so that losing a panel fails, not just loses its tests.
+test('these pages have a top panel', () => {
+  expect(Object.keys(HEROES)).toEqual([
+    '/training/qa-automation-onboarding/',
+    '/training/git-workflow-guide/',
+    '/training/jira-workflow-guide/',
+    '/enablement/playbook/',
+    '/enablement/release-to-kb/',
+  ]);
 });
 
-test('the panel stacks on a phone with no sideways scroll', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 800 });
-  await page.goto(URL);
-  await page.addStyleTag({ content: '.prose, .prose * { font-family: "Courier New", monospace !important }' });
-  const text = await page.locator('.hero-text').boundingBox();
-  const art = await page.locator('.hero-art').boundingBox();
-  expect(art.y).toBeGreaterThanOrEqual(text.y + text.height);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-});
-
+const COURSES = Object.keys(HEROES).filter((u) => u.startsWith('/training/'));
 const running = (page) => page.evaluate(() => document.querySelector('.hero-art').getAnimations({ subtree: true }).filter((a) => a.playState === 'running').length);
 
-test('the animation plays, and Replay starts it again after it ends', async ({ page }) => {
-  await page.goto(URL);
-  expect(await running(page)).toBeGreaterThan(0);
-  await expect.poll(() => running(page), { timeout: 15000 }).toBe(0);
-  await page.getByRole('button', { name: 'Replay' }).click();
-  expect(await running(page)).toBeGreaterThan(0);
-});
+for (const [url, hero] of Object.entries(HEROES)) {
+  test(`${url} opens with text beside the animation`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(url);
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('.hero .lead')).toHaveText(hero.line);
+    const text = await page.locator('.hero-text').boundingBox();
+    const art = await page.locator('.hero-art').boundingBox();
+    expect(art.x).toBeGreaterThanOrEqual(text.x + text.width);
+    // Nothing in the drawing may run past its window.
+    const past = await page.locator('.hero-art svg text').evaluateAll((t) => t.filter((n) => { const b = n.getBBox(); return b.x < 16 || b.x + b.width > 584 || b.y + b.height > 299; }).map((n) => n.textContent));
+    expect(past).toEqual([]);
+  });
 
-test('the animation is still for people who ask for reduced motion', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(URL);
-  expect(await running(page)).toBe(0);
-  await expect(page.locator('.replay')).toBeHidden();
-});
+  test(`${url} stacks on a phone with no sideways scroll`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.goto(url);
+    await page.addStyleTag({ content: '.prose, .prose * { font-family: "Courier New", monospace !important }' });
+    const text = await page.locator('.hero-text').boundingBox();
+    const art = await page.locator('.hero-art').boundingBox();
+    expect(art.y).toBeGreaterThanOrEqual(text.y + text.height);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  });
 
-test('the code keeps its indentation and At a Glance heads the whole table', async ({ page }) => {
-  await page.goto(URL);
+  test(`${url} plays its animation, and Replay starts it again`, async ({ page }) => {
+    await page.goto(url);
+    expect(await running(page)).toBeGreaterThan(0);
+    await expect.poll(() => running(page), { timeout: 15000 }).toBe(0);
+    await page.getByRole('button', { name: 'Replay' }).click();
+    expect(await running(page)).toBeGreaterThan(0);
+  });
+
+  test(`${url} is still for people who ask for reduced motion`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(url);
+    expect(await running(page)).toBe(0);
+    await expect(page.locator('.replay')).toBeHidden();
+  });
+}
+
+for (const url of COURSES) {
+  test(`${url} puts At a Glance under the panel, heading the whole table`, async ({ page }) => {
+    await page.goto(url);
+    await expect(page.locator('.hero + .tablewrap th')).toHaveText(['At a Glance']);
+    await expect(page.locator('.hero + .tablewrap th')).toHaveAttribute('colspan', '2');
+  });
+}
+
+test('the code keeps its indentation', async ({ page }) => {
+  await page.goto('/training/qa-automation-onboarding/');
   // Collapsed spaces are not drawn as characters, so every character must be one the drawing counts.
   const lines = await page.locator('.hero-art text.mono').evaluateAll((t) => t.map((n) => [n.textContent, n.getNumberOfChars()]));
   expect(lines.some(([text]) => text.startsWith('  '))).toBe(true);
   for (const [text, drawn] of lines) expect(drawn, text).toBe(text.length);
-  await expect(page.locator('.hero + .tablewrap th')).toHaveCount(1);
-  await expect(page.locator('.hero + .tablewrap th')).toHaveAttribute('colspan', '2');
+});
+
+test('the workflow drawing has no stray dot when motion is reduced', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/enablement/release-to-kb/');
+  await expect(page.locator('.hero-art .dot')).toBeHidden();
 });

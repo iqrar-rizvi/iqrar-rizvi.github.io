@@ -1,6 +1,7 @@
 // Builds the Enablement pages: the playbook (index, guides, changelog) and the release-to-knowledge-base workflow.
 import fs from 'node:fs';
 import { render, pageShell, read, write, esc, NOTE_GUIDES as NOTE } from './pages.mjs';
+import { withHero } from './heroes.mjs';
 
 const root = new URL('../', import.meta.url);
 const SEC = { dir: 'enablement', label: 'Enablement and Operations', anchor: 'enablement' };
@@ -49,7 +50,7 @@ function page({ title, article, rail, favicon }) {
   return pageShell({ title, rail, favicon, article, sec: SEC });
 }
 
-export function buildEnablement({ rail, favicon }) {
+export function buildEnablement({ rail, favicon, art }) {
   const pageRail = rail
     .replace(/href="#/g, 'href="/#')
     .replace(`<a class="item" href="/#${SEC.anchor}"`, `<a class="item" aria-current="true" href="/#${SEC.anchor}"`);
@@ -101,13 +102,14 @@ export function buildEnablement({ rail, favicon }) {
     }
     table += 'Every release note is listed in the [changelog](/enablement/playbook/changelog/).\n';
     const md = read('content/enablement/playbook.md').replace('{{GUIDES}}', () => table);
-    emit(PLAYBOOK, 'Success Enablement Playbook', withHead(render(md, '', ''), sectionCrumb));
+    emit(PLAYBOOK, 'Success Enablement Playbook', withHero(withHead(render(md, '', ''), sectionCrumb), PLAYBOOK, NOTE, art));
   }
 
   // Workflow page.
   {
     const md = withIncludes(read('content/enablement/release-to-kb.md'));
-    emit('/enablement/release-to-kb/', 'Release-to-Knowledge-Base Workflow', withHead(render(md, '', ''), sectionCrumb));
+    const url = '/enablement/release-to-kb/';
+    emit(url, 'Release-to-Knowledge-Base Workflow', withHero(withHead(render(md, '', ''), sectionCrumb), url, NOTE, art));
   }
   return made;
 }
