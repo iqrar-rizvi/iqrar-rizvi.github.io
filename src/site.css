@@ -341,3 +341,4 @@ button.btn{font:inherit;font-weight:500;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.replay{display:none}}
 @media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr);gap:18px}}
 .thumb text.mono{white-space:pre}
+@media(prefers-reduced-motion:reduce){.thumb .dot{display:none}}

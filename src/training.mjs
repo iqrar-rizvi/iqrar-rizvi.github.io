@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import mammoth from 'mammoth';
 import { render, pageShell, read, write, esc } from './pages.mjs';
+import { withHero } from './heroes.mjs';
 
 const root = new URL('../', import.meta.url);
 const SEC = { dir: 'training', label: 'Training', anchor: 'training' };
@@ -27,29 +28,6 @@ const PAGES = {
   'lesson-plan-day-5-practice.md': 'lesson-plan/',
   'rubric-day-10-practical-round.md': 'scoring-guide/',
   'survey.md': 'survey/',
-};
-
-// A course listed here gets a top panel: one line and its facts on the left, an animation on the right.
-const HERO = {
-  'qa-automation-onboarding': {
-    line: 'Ten one-hour days take a tester who has never written code to a running Playwright test.',
-    facts: ['Audience: all-level testers', 'Tools: VS Code, Copilot, Playwright', 'Length: 10 days, 1 hour a day'],
-    alt: 'A Playwright test for signing in is typed line by line, then run in a terminal, where it passes.',
-    caption: 'An example of the idea, not a recording of a real learner.',
-    art: ['code', {
-      file: 'login.spec.ts',
-      lines: [
-        '// Test: a user can sign in and see their dashboard',
-        "test('user can sign in', async ({ page }) => {",
-        "  await page.goto('/login');",
-        "  await page.getByRole('button', { name: 'Sign in' }).click();",
-        "  await expect(page.getByText('Dashboard')).toBeVisible();",
-        '});',
-      ],
-      cmd: 'npx playwright test',
-      res: '1 passed',
-    }],
-  },
 };
 
 const COURSES = ['qa-automation-onboarding', 'git-workflow-guide', 'jira-workflow-guide'];
@@ -128,15 +106,6 @@ export async function buildTraining({ rail, favicon, art }) {
     const m = html.match(/<h1[^>]*>[\s\S]*?<\/h1>/);
     return html.replace(m[0], () => `<p class="crumb">${crumb}</p>${m[0]}<p class="note">${esc(NOTE_COURSE)}</p>`);
   };
-  // Moves the heading and the note into a panel beside the animation.
-  const withHero = (html, hero) => {
-    const h1 = html.match(/<h1[^>]*>[\s\S]*?<\/h1>/)[0];
-    const note = `<p class="note">${esc(NOTE_COURSE)}</p>`;
-    const text = `<div class="hero-text">${h1}<p class="lead">${esc(hero.line)}</p><ul class="facts">${hero.facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>${note}</div>`;
-    const show = `<figure class="hero-art" style="--sc:#7c3aed"><div class="thumb run" role="img" aria-label="${esc(hero.alt)}">${art(hero.art)}</div><figcaption>${esc(hero.caption)} <button type="button" class="replay">Replay</button></figcaption></figure>`;
-    html = html.replace(/<th>At a Glance<\/th>\s*<th><\/th>/, '<th colspan="2">At a Glance</th>');
-    return html.replace(h1 + note, () => `<div class="hero">${text}${show}</div>`);
-  };
   const sectionCrumb = `<a href="/#${SEC.anchor}">&larr; ${SEC.label}</a>`;
 
   for (const course of COURSES) {
@@ -151,7 +120,7 @@ export async function buildTraining({ rail, favicon, art }) {
       const title = md.match(/^# (.+)$/m)[1];
       const html = render(file === 'README.md' ? md + coursePack(course) : md, '', '', rewriter(course, file));
       const page = withHead(html, file === 'README.md' ? sectionCrumb : courseCrumb);
-      emit(url, title, file === 'README.md' && HERO[course] ? withHero(page, HERO[course]) : page);
+      emit(url, title, withHero(page, url, NOTE_COURSE, art));
     }
 
     const materials = new URL(`${dir}/materials/`, root);
