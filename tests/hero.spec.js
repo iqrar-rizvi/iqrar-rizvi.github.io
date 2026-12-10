@@ -89,6 +89,23 @@ test('the travelling dot is gone once the flow has finished', async ({ page }) =
   await expect(page.locator('.hero-art .dot')).toHaveCSS('opacity', '0', { timeout: 10000 });
 });
 
+for (const width of [1440, 1920]) {
+  test(`the home slideshow fills the page width at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const section = await page.locator('#home').boundingBox();
+    const show = await page.locator('#show').boundingBox();
+    expect(show.width).toBeGreaterThan(section.width * 0.9);
+  });
+}
+
+test('the home page and the top panels do not share styles', async ({ page }) => {
+  await page.goto('/enablement/playbook/');
+  await expect(page.locator('.hero')).toHaveCSS('padding-top', '0px');
+  await page.goto('/');
+  await expect(page.locator('#home')).toHaveCSS('padding-top', '36px');
+});
+
 test('the test time bars are as long as their percentages', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/product-management/testing-decisions/');
