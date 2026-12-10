@@ -6,6 +6,53 @@ var SUN='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle c
  set(s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
  b.onclick=function(){var n=r.getAttribute('data-theme')==='dark'?'light':'dark';set(n);try{localStorage.setItem('theme',n)}catch(e){}};})();
 
+// A lesson plays when it scrolls into view. Without this script it is simply all shown.
+(function () {
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.lesson').forEach(function (fig) {
+    if (still || !window.IntersectionObserver) return;
+    var play = fig.querySelector('.lesson-play'), lines = fig.querySelectorAll('.l'), last = lines[lines.length - 1];
+    function label(paused) { fig.classList.toggle('held', paused); play.textContent = paused ? 'Play' : 'Pause'; }
+    function start() {
+      fig.classList.remove('run', 'over');
+      void fig.offsetWidth;
+      fig.classList.add('run');
+      label(false);
+    }
+    fig.classList.add('wait');
+    play.textContent = 'Play';
+    fig.querySelector('.lesson-controls').hidden = false;
+    var seen = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) return;
+      seen.disconnect();
+      start();
+    }, { rootMargin: '0px 0px -25% 0px' });
+    seen.observe(fig);
+    last.addEventListener('animationend', function () { fig.classList.add('over'); play.textContent = 'Play'; });
+    play.addEventListener('click', function () {
+      seen.disconnect();
+      if (!fig.classList.contains('run') || fig.classList.contains('over')) start();
+      else label(!fig.classList.contains('held'));
+    });
+    fig.querySelector('.lesson-again').addEventListener('click', function () { seen.disconnect(); start(); });
+  });
+})();
+
+document.querySelectorAll('.copy').forEach(function (b) {
+  var timer;
+  b.hidden = false;
+  function say(word) {
+    b.textContent = word;
+    clearTimeout(timer);
+    timer = setTimeout(function () { b.textContent = 'Copy'; }, 2000);
+  }
+  b.addEventListener('click', function () {
+    var text = b.closest('.copybox').querySelector('code').textContent.replace(/\n$/, '');
+    if (!navigator.clipboard) return say('Copy failed');
+    navigator.clipboard.writeText(text).then(function () { say('Copied'); }, function () { say('Copy failed'); });
+  });
+});
+
 // Replay an animation on a project page: putting the drawing back in the page starts it again.
 document.querySelectorAll('.replay').forEach(function (b) {
   b.addEventListener('click', function () {

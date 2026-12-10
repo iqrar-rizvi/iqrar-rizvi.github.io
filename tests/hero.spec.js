@@ -114,19 +114,19 @@ test('the test time bars are as long as their percentages', async ({ page }) => 
   expect(fill.map((w, i) => Math.round((w / track[i]) * 100))).toEqual([60, 30, 10]);
 });
 
+test('the code card on the home page keeps its indentation', async ({ page }) => {
+  await page.goto('/');
+  // Collapsed spaces are not drawn as characters, so every character must be one the drawing counts.
+  const lines = await page.locator('a.card', { hasText: 'Automation Platform' }).locator('text.mono').evaluateAll((t) => t.map((n) => [n.textContent, n.getNumberOfChars()]));
+  expect(lines.some(([text]) => text.startsWith('  '))).toBe(true);
+  for (const [text, drawn] of lines) expect(drawn, text).toBe(text.length);
+});
+
 test('the home page animations match their case studies', async ({ page }) => {
   await page.goto('/');
   const thumb = (title) => page.locator('a.card', { hasText: title }).locator('.thumb svg');
   await expect(thumb('Triaging Tickets')).toContainText('Implementation gap');
   await expect(thumb('Testing Decisions')).toContainText('60%');
-});
-
-test('the code keeps its indentation', async ({ page }) => {
-  await page.goto('/training/qa-automation-onboarding/');
-  // Collapsed spaces are not drawn as characters, so every character must be one the drawing counts.
-  const lines = await page.locator('.hero-art text.mono').evaluateAll((t) => t.map((n) => [n.textContent, n.getNumberOfChars()]));
-  expect(lines.some(([text]) => text.startsWith('  '))).toBe(true);
-  for (const [text, drawn] of lines) expect(drawn, text).toBe(text.length);
 });
 
 test('the workflow drawing has no stray dot when motion is reduced', async ({ page }) => {
