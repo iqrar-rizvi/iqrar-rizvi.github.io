@@ -58,3 +58,10 @@ test('pausing the slideshow does not freeze the menu icons', async ({ page }) =>
     expect(states, id).not.toContain('paused');
   }
 });
+
+test('the Art icon has a red, a yellow and a blue dot', async ({ page }) => {
+  await page.goto('/');
+  const colours = await page.locator('#rail .ic-dab').evaluateAll((d) => d.map((x) => [getComputedStyle(x).fill, getComputedStyle(x).stroke]));
+  // The stroke is most of what shows on a dot this small, so both must be coloured.
+  expect(colours).toEqual(['rgb(229, 57, 53)', 'rgb(251, 192, 45)', 'rgb(30, 136, 229)'].map((c) => [c, c]));
+});
