@@ -3,6 +3,8 @@ import { esc } from './pages.mjs';
 
 const TRAINING = '#7c3aed';
 const ENABLEMENT = '#0f766e';
+const PRODUCT = '#b45309';
+const WRITING = '#be185d';
 
 export const HEROES = {
   '/training/qa-automation-onboarding/': {
@@ -79,6 +81,46 @@ export const HEROES = {
     alt: 'A labelled pull request is merged, and a review issue is opened for the owner.',
     caption: 'An illustration of the workflow.',
     art: ['flow', { file: 'release-to-kb.yml', n: ['Labelled PR', 'Merged', 'Review issue'], done: 'Owner notified' }],
+  },
+  '/product-management/organizing-ideas/': {
+    color: PRODUCT,
+    line: "One person, far more ideas than time: how the list was cleaned, sorted and put in order.",
+    facts: ["Method: Clean the list, sort three ways, bundle the small ones, date milestones","Key number: 29 of 171 first-choice ideas built (17%)","Read time: About 2 minutes"],
+    alt: "Ideas slide into three groups by size: small, medium and large.",
+    caption: "An illustration of the sorting step.",
+    art: ['sort', { file: 'ideas plan', done: 'Sorted by size' }],
+  },
+  '/product-management/testing-decisions/': {
+    color: PRODUCT,
+    line: "When test time is fixed, critical flows go first and the report says what was not reached.",
+    facts: ["Rule: Critical first, about 60/30/10 of the time, one whole workflow at a time","Output: A four-line release summary","Read time: About 2 minutes"],
+    alt: "Three bars fill to show the split of test time: 60 percent critical, 30 percent medium and 10 percent low.",
+    caption: "The rule of thumb from the case study, not a measurement.",
+    art: ['split', { file: 'test time', rows: [['Critical', 60], ['Medium', 30], ['Low', 10]], done: 'Critical first' }],
+  },
+  '/product-management/triaging-tickets/': {
+    color: PRODUCT,
+    line: "A rejected ticket gets one question, and the answer decides who fixes it.",
+    facts: ["Rule: Ask one thing: do the written acceptance criteria already say it?","Output: A label (spec gap or implementation gap) and the next step","Read time: About 2 minutes"],
+    alt: "Rejected tickets drop into two groups: spec gap and implementation gap.",
+    caption: "An illustration of the two labels. The tickets are made up.",
+    art: ['bins', { file: 'ticket triage', cols: ['Spec gap', 'Implementation gap'] }],
+  },
+  '/product-management/changes-to-release-notes/': {
+    color: PRODUCT,
+    line: "Release notes are written for the builders. This brief starts with what the customer has to do.",
+    facts: ["Rule: Ask one thing: does the customer have to do something?","Output: A one-page change brief, with the actions first","Read time: About 2 minutes"],
+    alt: "Release notes, the question whether the customer must act, and the brief light up in turn.",
+    caption: "An illustration of the method.",
+    art: ['flow', { file: 'change-brief', n: ['Release notes', 'Customer acts?', 'Brief'], done: 'Actions first' }],
+  },
+  '/writing/reminder-snooze/': {
+    color: WRITING,
+    line: 'The same facts, shaped for each reader.',
+    facts: ['Starts with: a one-line raw note', 'Product: Tasklane', 'Change: Reminder Snooze'],
+    alt: 'One change is written up three times, for the customer, the support agent and the manager.',
+    caption: 'An illustration of the sample below.',
+    art: ['docs', { file: 'reminder-snooze.md', t: ['Customer', 'Support agent', 'Manager'], done: 'Same facts' }],
   },
 };
 

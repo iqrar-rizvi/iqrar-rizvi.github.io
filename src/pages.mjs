@@ -1,5 +1,6 @@
 // Builds one short page and one full page per case study from content/<section>/*.md.
 import fs from 'node:fs';
+import { HEROES, withHero } from './heroes.mjs';
 import { Marked } from 'marked';
 import { gfmHeadingId } from 'marked-gfm-heading-id';
 
@@ -67,7 +68,7 @@ export function render(md, fullHref, diagramBase, rewrite = (h) => h) {
     );
 }
 
-export function buildPages({ rail, favicon }) {
+export function buildPages({ rail, favicon, art }) {
   const made = [];
   for (const sec of SECTIONS) {
     const pageRail = rail
@@ -90,8 +91,13 @@ export function buildPages({ rail, favicon }) {
           kind === 'short'
             ? `<p class="crumb"><a href="/#${sec.anchor}">&larr; ${sec.label}</a></p>`
             : `<p class="crumb"><a href="${base}">&larr; Short version</a> · <a href="/#${sec.anchor}">${sec.label}</a></p>`;
-        const article = body.replace(m[0], () => `${crumb}${m[0]}<p class="note">${esc(NOTE)}</p>${img}`);
         const url = kind === 'short' ? base : `${base}full/`;
+        const noteHtml = `<p class="note">${esc(NOTE)}</p>`;
+        let article = body.replace(m[0], () => `${crumb}${m[0]}${noteHtml}`);
+        // With a top panel, the still illustration moves down under At a Glance.
+        article = HEROES[url]
+          ? withHero(article, url, NOTE, art).replace(/<table>[\s\S]*?<\/table><\/div>/, (t) => t + img)
+          : article.replace(noteHtml, () => noteHtml + img);
         write(`.${url}index.html`, pageShell({ title, rail: pageRail, favicon, article, sec }));
         made.push({ url, title, kind, section: sec.dir });
       }
@@ -103,7 +109,7 @@ export function buildPages({ rail, favicon }) {
 // The writing samples: one page each, from content/writing/<slug>.md.
 const SAMPLES = ['reminder-snooze'];
 
-export function buildWriting({ rail, favicon }) {
+export function buildWriting({ rail, favicon, art }) {
   const sec = { label: 'Writing', anchor: 'writing' };
   const pageRail = rail
     .replace(/href="#/g, 'href="/#')
@@ -114,8 +120,8 @@ export function buildWriting({ rail, favicon }) {
     const body = render(md);
     const [h1] = body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
     const crumb = '<p class="crumb"><a href="/#writing">&larr; Writing</a></p>';
-    const article = body.replace(h1, () => `${crumb}${h1}<p class="note">${esc(NOTE_GUIDES)}</p>`);
     const url = `/writing/${slug}/`;
+    const article = withHero(body.replace(h1, () => `${crumb}${h1}<p class="note">${esc(NOTE_GUIDES)}</p>`), url, NOTE_GUIDES, art);
     write(`.${url}index.html`, pageShell({ title, rail: pageRail, favicon, article, sec }));
     return { url, title };
   });

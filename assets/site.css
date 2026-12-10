@@ -197,11 +197,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;ma
 .thumb svg{display:block;width:100%;height:100%}
 .thumb:not(.run) *{animation:none!important}
 .bar{fill:var(--page)}.panel2{fill:var(--page);stroke:var(--border);stroke-width:1.5}.tk{fill:var(--card);stroke:var(--border)}
-.mono{font-family:var(--mono)}.cardt{fill:var(--card)}.dim-dot{fill:var(--text-3)}.ln2{stroke:var(--text-3);stroke-width:2;fill:none;stroke-linecap:round}
+.mono{font-family:var(--mono)}.cardt{fill:var(--card)}.ln2{stroke:var(--text-3);stroke-width:2;fill:none;stroke-linecap:round}
 .dot{fill:var(--accent);animation:travel 2.8s .4s ease-in-out both}
 .fill{transform-box:fill-box;transform-origin:left;animation:fillx .9s var(--t) ease-out both}
 .rv{transform-box:fill-box;animation:rvx .4s var(--t) both}
-@keyframes travel{to{transform:translateX(504px)}}
+@keyframes travel{85%{opacity:1}to{transform:translateX(504px);opacity:0}}
 @keyframes fillx{from{transform:scaleX(0)}}
 @keyframes rvx{from{opacity:0;transform:translateX(-8px)}}
 .blurb2{font-size:14px;color:var(--text-2)}
@@ -329,6 +329,7 @@ button.btn{font:inherit;font-weight:500;cursor:pointer}
 .prose:has(.hero)>*{max-width:760px}
 .prose:has(.hero)>.hero,.prose:has(.hero)>.hero+.tablewrap{max-width:none}
 .hero+.tablewrap table{width:100%}
+.prose:has(.hero)>.hero-img{margin:30px auto 26px}
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px;align-items:center;margin:6px 0 26px}
 .prose .hero h1{margin:0 0 14px;padding:0}
 .prose .hero .lead{font-size:19px;font-weight:600;color:var(--text);line-height:1.5}

@@ -32,8 +32,8 @@ var P=[
  {s:'test-automation',t:'CI/CD Pipeline',tags:[['Link Only']],b:'One five-stage pipeline written for three CI platforms.',shows:'Same pipeline, three platforms',tools:'GitHub Actions, GitLab CI, Azure DevOps',a:'Open on GitHub',u:'https://github.com/rizvihiqrar/cicd-pipeline-demo'},
  {s:'test-automation',t:'Program Management Pages',tags:[['Docs']],b:'Statement of work, document review and feedback synthesis, each with planted problems the tests catch.',shows:'5 of 5 planted problems caught',tools:'Node, test runner',a:'Open on GitHub',u:'https://github.com/rizvihiqrar/qa-automation-platform/tree/main/docs/program-management'},
  {s:'product',t:'Organizing Ideas',tags:[['Case Study','g']],b:'How a long idea list became a plan sized by effort.',shows:'Sizing and ordering decisions',tools:'Spreadsheet, tracker',a:'Open Case Study',u:'/product-management/organizing-ideas/'},
- {s:'product',t:'Testing Decisions',tags:[['Case Study','g']],b:'A risk-based way to choose the checks that matter most.',shows:'Risk ranking',tools:'Risk matrix',a:'Open Case Study',u:'/product-management/testing-decisions/'},
- {s:'product',t:'Triaging Tickets',tags:[['Case Study','g']],b:'Sorting rejected tickets into causes and fixes.',shows:'Causes counted, fixes chosen',tools:'Ticket data',a:'Open Case Study',u:'/product-management/triaging-tickets/'},
+ {s:'product',t:'Testing Decisions',tags:[['Case Study','g']],b:'A risk-based way to choose the checks that matter most.',shows:'Risk ranking',tools:'Risk tiers, prompt',a:'Open Case Study',u:'/product-management/testing-decisions/'},
+ {s:'product',t:'Triaging Tickets',tags:[['Case Study','g']],b:'One question that sorts rejected tickets into two causes.',shows:'One question picks the owner',tools:'Prompt, acceptance criteria',a:'Open Case Study',u:'/product-management/triaging-tickets/'},
  {s:'product',t:'Changes to Release Notes',tags:[['Case Study','g']],b:'Which changes in a release does a customer need to hear about, and how?',shows:'One question decides',tools:'Brief template',a:'Open Case Study',u:'/product-management/changes-to-release-notes/'},
  {s:'roadmap',g:'Next',t:'Coordinator Tools',tags:[['Coming Soon']],b:'Small tools for project coordination and technical PM work.',shows:'Coordination made lighter',tools:'To be decided',soon:1},
  {s:'writing',t:'One Change, Three Readers',tags:[['Sample','g']],b:'One product change written for a customer, a support agent and a manager.',shows:'The same facts, shaped for each reader',tools:'Markdown',a:'Read Sample',u:'/writing/reminder-snooze/'},
@@ -73,11 +73,9 @@ var TH=(function(){
    return win(o.file,s)},
   sort:function(o){var s='',L=['S','M','L'],dx=[124,124,-248],i;for(i=0;i<3;i++){var x=54+i*168;s+='<g class="a slide1" style="--dx:'+(dx[i]*1.35)+'px;--t:1.2s"><rect class="panel2" x="'+x+'" y="76" width="150" height="150" rx="12"/>'+t(x+18,118,L[i],'ink',30,'font-weight="700"')+'<rect class="ln" x="'+(x+18)+'" y="138" width="100" height="7" rx="3.5"/><rect class="ln" x="'+(x+18)+'" y="156" width="'+(70+i*10)+'" height="7" rx="3.5"/></g>'}
    s+=chip(300,250,170,o.done,2.8);return win(o.file,s)},
-  grid:function(o){var s='',q=[[110,70],[310,70],[110,166],[310,166]],i;for(i=0;i<4;i++)s+='<rect class="panel2" x="'+q[i][0]+'" y="'+q[i][1]+'" width="188" height="88" rx="10"/>';
-   s+=t(300,285,'Likelihood','dimt',11,'text-anchor="middle"')+t(60,160,'Impact','dimt',11,'transform="rotate(-90 60 160)" text-anchor="middle"');
-   var d=[[150,190],[240,210],[160,110],[390,200]];for(i=0;i<d.length;i++)s+=pop(.5+i*.4,'<circle class="dim-dot" cx="'+d[i][0]+'" cy="'+d[i][1]+'" r="9"/>');
-   s+=pop(2.4,'<circle class="gr" cx="400" cy="108" r="12"/><path class="ck" d="M394 108 l4 5 l8 -10"/>')+chip(404,138,110,o.done,3,'');return win(o.file,s)},
-  bins:function(o){var s='',i,x=[44,226,408];for(i=0;i<3;i++){s+='<rect class="panel2" x="'+x[i]+'" y="70" width="148" height="190" rx="10"/>'+t(x[i]+74,96,o.cols[i],'ink',12,'text-anchor="middle" font-weight="600"');
+  split:function(o){var s='',i;for(i=0;i<o.rows.length;i++){var y=78+i*52,w=o.rows[i][1]*3,d=.3+i*.6;s+=rv(d,t(40,y+11,o.rows[i][0],'ink',13,'font-weight="600"'))+'<rect class="ln" x="150" y="'+y+'" width="300" height="14" rx="7"/><rect class="gr fill" style="--t:'+(d+.2)+'s" x="150" y="'+y+'" width="'+w+'" height="14" rx="7"/>'+rv(d+.9,t(470,y+12,o.rows[i][1]+'%','ink',13))}
+   s+=chip(300,250,190,o.done,2.8);return win(o.file,s)},
+  bins:function(o){var s='',i,x=o.cols.length===2?[120,332]:[44,226,408];for(i=0;i<o.cols.length;i++){s+='<rect class="panel2" x="'+x[i]+'" y="70" width="148" height="190" rx="10"/>'+t(x[i]+74,96,o.cols[i],'ink',12,'text-anchor="middle" font-weight="600"');
     var j;for(j=0;j<2;j++)s+='<g class="a drop" style="--t:'+(.4+i*.5+j*.7)+'s"><rect class="tk" x="'+(x[i]+14)+'" y="'+(112+j*52)+'" width="120" height="40" rx="8"/><rect class="ln" x="'+(x[i]+24)+'" y="'+(124+j*52)+'" width="80" height="6" rx="3"/><rect class="ln" x="'+(x[i]+24)+'" y="'+(136+j*52)+'" width="56" height="6" rx="3"/></g>'}
    return win(o.file,s)},
   write:function(o){var s=rv(.1,'<rect class="hd" x="44" y="66" width="170" height="14" rx="7"/>'),L=[500,450,490,360,430],i;for(i=0;i<L.length;i++)s+='<path class="wr" style="--t:'+(.4+i*.6)+'s;--len:'+L[i]+'" d="M44 '+(106+i*30)+'H'+(44+L[i]*.98)+'"/>';
@@ -106,10 +104,10 @@ var THUMBS={
  'Live CI Dashboard':['bars',{file:'ci dashboard',rows:['a11y-aoda-audit','ai-test-generator','banking-api-ui','contract-testing-demo']}],
  'CI/CD Pipeline':['pipe',{file:'ci-cd.yml',st:['Lint','Unit','Integration','Build','Deploy'],done:'Deployed'}],
  'Program Management Pages':['docs',{file:'docs/program-management',t:['Statement of work','Document review','Feedback themes'],done:'Problems caught'}],
- 'Organizing Ideas':['sort',{file:'ideas plan',done:'Smallest first'}],
- 'Testing Decisions':['grid',{file:'risk matrix',done:'Test first'}],
+ 'Organizing Ideas':['sort',{file:'ideas plan',done:'Sorted by size'}],
+ 'Testing Decisions':['split',{file:'test time',rows:[['Critical',60],['Medium',30],['Low',10]],done:'Critical first'}],
  'Changes to Release Notes':['flow',{file:'change-brief',n:['Release notes','Customer acts?','Brief'],done:'Actions first'}],
- 'Triaging Tickets':['bins',{file:'ticket triage',cols:['Unclear','Duplicate','Out of scope']}],
+ 'Triaging Tickets':['bins',{file:'ticket triage',cols:['Spec gap','Implementation gap']}],
  'Coordinator Tools':['soon',{t:'Coordinator tools'}],
  'One Change, Three Readers':['docs',{file:'reminder-snooze.md',t:['Customer','Support agent','Manager'],done:'Same facts'}],
  'Lost Tones':['phones',{file:'lost-tones'}],
