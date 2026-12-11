@@ -15,7 +15,7 @@ var SECTIONS=[
  {id:'product',icon:'boxdb',rail:'Product',chip:'Product',title:'Product Management',intro:'How I work through a problem and decide what to do.',color:'#b45309'},
  {id:'apps',icon:'apps',rail:'Apps',chip:'Apps',title:'Apps',intro:'A home for small apps I build or direct.',color:'#0369a1'},
  {id:'writing',icon:'penwave',rail:'Writing',chip:'Writing',title:'Writing',intro:'Write for the person who needs it.',color:'#be185d'},
- {id:'art',icon:'palette',rail:'Art',chip:'Art',title:'Art',intro:'I direct the ideas; Claude writes the code and sound.',color:'#374151'},
+ {id:'art',icon:'palette',rail:'Art',chip:'Art',title:'Art',intro:'I direct the ideas; Claude writes the code and sound.',color:'#4d7c0f'},
  {id:'roadmap',icon:'roadmap',rail:'Roadmap',chip:'Roadmap',title:'Roadmap',intro:'What I plan to build.',color:'#475569'}
 ];
 var P=[

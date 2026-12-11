@@ -128,24 +128,13 @@ test('roadmap holds only future cards and no empty group, and Enablement and Wri
   await expect(page.locator('#writing a.card')).toHaveAttribute('href', '/writing/reminder-snooze/');
 });
 
-test('the slideshow opens on a welcome that says what the site is, with a tile for each topic', async ({ page }) => {
+test('the slideshow opens on a welcome that says what the site is, with a pill for each topic', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(page.locator('#stitle')).toHaveText('Start Tour');
-  await expect(page.locator('#sline')).toHaveText('Welcome to Iqrar’s Portfolio.');
-  await expect(page.locator('.st.on .tile .name')).toHaveText(['Enablement', 'Training', 'Test Automation', 'Product', 'Writing', 'Art']);
-  // No tile may run out of its box, also in a font as wide as any a visitor may have.
-  await page.addStyleTag({ content: '.tile text { font-family: Verdana, "DejaVu Sans", sans-serif !important }' });
-  const over = await page.locator('.st.on .tile').evaluateAll((t) => t.filter((g) => { const r = g.querySelector('rect').getBBox(); const x = g.querySelector('text').getBBox(); return x.x + x.width > r.x + r.width - 4 || r.x + r.width > 830; }).map((g) => g.textContent));
-  expect(over).toEqual([]);
-  // The tag follows its name closely, whatever the name's length.
-  const gaps = await page.locator('.st.on .tile').evaluateAll((t) => t.map((g) => { const n = g.querySelector('.name'); return g.querySelector('.sub').getStartPositionOfChar(0).x - n.getEndPositionOfChar(n.getNumberOfChars() - 1).x; }));
-  for (const gap of gaps) { expect(gap).toBeGreaterThan(3); expect(gap).toBeLessThan(12); }
-  // Two columns, read downwards.
-  const xs = await page.locator('.st.on .tile .hit').evaluateAll((r) => r.map((x) => Number(x.getAttribute('x'))));
-  expect(xs).toEqual([240, 240, 240, 540, 540, 540]);
-  await expect(page.locator('.st.on .tile .sub')).toHaveCount(6);
-  await expect(page.locator('.st.on .tile .arrow')).toHaveCount(6);
+  await expect(page.locator('#sline')).toHaveText('Welcome to Iqrar’s Portfolio');
+  await expect(page.locator('.topic .topicpill')).toHaveText(['Enablement →', 'Training →', 'Tests →', 'Product →', 'Writing →', 'Art →']);
+  await expect(page.locator('.topic .tg')).toHaveText(['Guides', 'Courses', 'Automation', 'Impact', 'Samples', 'Interactive']);
 });
 
 for (const [how, press] of [['a click', (b) => b.click()], ['Enter', (b) => b.press('Enter')], ['Space', (b) => b.press(' ')]]) {
@@ -185,10 +174,10 @@ test('Start Tour starts a paused show playing', async ({ page }) => {
   await expect(page.locator('#pp')).toHaveAttribute('aria-label', 'Pause slideshow');
 });
 
-test('clicking a welcome tile goes to that topic', async ({ page }) => {
+test('clicking a welcome pill goes to that topic', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await page.locator('.st.on .tile', { hasText: 'Training' }).click();
+  await page.locator('.topic', { hasText: 'Training' }).click();
   await expect(page).toHaveURL(/#training$/);
 });
 
@@ -250,3 +239,119 @@ test('contact icons are the same size as the menu icons', async ({ page }) => {
   await expect(page.locator('.cicon svg')).toHaveCount(5);
   for (const icon of await page.locator('.cicon svg').all()) expect(await size(icon)).toEqual(menu);
 });
+
+const FONT_WIDE = '.topics, .topics * { font-family: Verdana, "DejaVu Sans", sans-serif !important }';
+for (const width of [320, 390, 900, 1100, 1280, 1600]) {
+  test(`the welcome pills are at least full size, inside their place and clear of each other at ${width}px`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await page.addStyleTag({ content: FONT_WIDE });
+    const tour = await page.locator('#metacard').boundingBox();
+    const area = await page.locator('.topics').boundingBox();
+    const boxes = [];
+    for (const l of await page.locator('.topic').all()) boxes.push(await l.boundingBox());
+    expect(boxes).toHaveLength(6);
+    for (const [k, a] of boxes.entries()) {
+      expect(a.x).toBeGreaterThanOrEqual(area.x - 0.5);
+      expect(a.x + a.width).toBeLessThanOrEqual(area.x + area.width + 0.5);
+      expect(a.y + a.height).toBeLessThanOrEqual(area.y + area.height + 0.5);
+      for (const b of boxes.slice(k + 1)) expect(a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y).toBe(true);
+    }
+    for (const pill of await page.locator('.topicpill').all()) {
+      const { height } = await pill.boundingBox();
+      expect(height).toBeGreaterThanOrEqual(tour.height - 0.5);
+      expect(height).toBeLessThanOrEqual(tour.height + 15);
+      expect(await pill.evaluate((e) => e.scrollWidth <= e.clientWidth)).toBe(true);
+    }
+    expect(await page.locator('#show').evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
+  });
+}
+
+test('on a wide screen the pills leave with the welcome and return with it', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  await expect(page.locator('.topics')).toBeVisible();
+  await page.locator('#next').click();
+  await expect(page.locator('.topics')).toBeHidden();
+  await page.locator('#prev').click();
+  await expect(page.locator('.topics')).toBeVisible();
+});
+
+test('Art uses olive green on its pill and its cards', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.topic[href="#art"] .topicpill')).toHaveCSS('background-color', 'rgb(77, 124, 15)');
+  expect(await page.locator('#art [style*="#4d7c0f"]').count()).toBeGreaterThan(0);
+});
+
+for (const width of [1200, 1280, 1920]) {
+  test(`the TV starts level with Start Tour and the greeting is its height at ${width}px`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await expect(page.locator('.topics p')).toHaveText('Welcome to Iqrar’s Portfolio');
+    await expect(page.locator('#sline')).toBeHidden();
+    const tour = await page.locator('#metacard').boundingBox(), tv = await page.locator('.topics').boundingBox(), hi = await page.locator('.hi').boundingBox();
+    expect(Math.abs(tv.y - tour.y)).toBeLessThan(2);
+    expect(tv.x).toBeGreaterThan(tour.x + tour.width);
+    expect(hi.height).toBeCloseTo(tour.height, 0);
+    expect(hi.x + hi.width).toBeLessThanOrEqual(tv.x);
+  });
+}
+
+test('each welcome pill has its words centred and no border of its own', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  for (const pill of await page.locator('.topicpill').all()) expect(await pill.evaluate((e) => { const c = getComputedStyle(e); return [c.borderTopWidth, c.paddingLeft, c.paddingRight, c.boxShadow]; })).toEqual(['0px', '0px', '0px', 'none']);
+});
+
+for (const way of ['the pointer', 'the keyboard']) {
+  test(`the show waits while ${way} is on a topic pill`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.clock.install();
+    await page.goto('/');
+    const pill = page.locator('.topic[href="#training"]');
+    if (way === 'the pointer') await pill.hover(); else await pill.focus();
+    await page.clock.runFor(30000);
+    await expect(page.locator('.st.on')).toHaveAttribute('data-go', 'welcome');
+    if (way === 'the pointer') await page.mouse.move(0, 0); else await pill.blur();
+    await page.clock.runFor(9500);
+    await expect(page.locator('.st.on')).toHaveAttribute('data-go', 'enablement');
+  });
+}
+
+for (const width of [320, 390, 900]) {
+  test(`on a narrow screen the pills stay put as the slides change at ${width}px`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await page.addStyleTag({ content: FONT_WIDE.replace('.topics, .topics *', '#sline, .topics, .topics *') });
+    const top = async () => (await page.locator('.topic').first().boundingBox()).y;
+    const first = await top();
+    const slides = await page.locator('#dots i').count();
+    for (let k = 1; k < slides; k++) {
+      await page.locator('#next').click();
+      await expect(page.locator('.topics p')).toBeHidden();
+      await page.waitForTimeout(50);
+      expect(await top()).toBeCloseTo(first, 0);
+    }
+  });
+}
+
+for (const width of [1200, 1280, 1920]) {
+  test(`the TV still holds its topics when a seventh arrives at ${width}px`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await page.addStyleTag({ content: FONT_WIDE });
+    const over = await page.locator('.topics').evaluate((t) => {
+      const list = t.querySelector('ul');
+      list.append(list.lastElementChild.cloneNode(true));
+      list.style.setProperty('--rows', 4);
+      const box = t.getBoundingClientRect(), top = t.querySelector('p').getBoundingClientRect().top, bottom = list.getBoundingClientRect().bottom;
+      return [box.top + 9 - top, bottom - (box.bottom - 22), list.scrollWidth - t.clientWidth];
+    });
+    for (const px of over) expect(px).toBeLessThanOrEqual(0);
+  });
+}
