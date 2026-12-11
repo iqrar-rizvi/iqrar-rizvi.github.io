@@ -252,11 +252,10 @@ div.card.soon .body{opacity:.9}
 .toast.on{opacity:1}
 [hidden]{display:none!important}
 button.btn{font:inherit;font-weight:500;cursor:pointer}
-.cicons{display:flex;gap:2px;margin:6px 0 0 -8px}
-.cicon{width:36px;height:36px;display:inline-grid;place-items:center;border-radius:50%;border:0;background:none;color:var(--text-3);cursor:pointer;padding:0}
+.cicons{display:flex;gap:2px;margin:6px 0 0 -10px}
+.cicon{width:44px;height:44px;display:inline-grid;place-items:center;border-radius:50%;border:0;background:none;color:var(--text-3);cursor:pointer;padding:0}
 .cicon:hover{background:var(--card);color:var(--text)}
-.cicon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media(pointer:coarse){.cicon{width:40px;height:40px}}
+.cicon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .mailbox{margin-top:12px}
 .plan{list-style:none;margin:0;padding:0;border:1px solid var(--border);border-radius:14px;background:var(--card)}
 .plan li{display:grid;grid-template-columns:minmax(0,16rem) minmax(0,1fr) auto;gap:4px 18px;align-items:baseline;padding:14px 18px}
