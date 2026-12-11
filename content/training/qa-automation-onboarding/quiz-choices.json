@@ -1,0 +1,86 @@
+{
+  "pass": 8,
+  "passMessage": "Ready for the practical round.",
+  "failMessage": "Review the course days before Day 10.",
+  "choices": [
+    {
+      "options": [
+        "Ctrl+Shift+T",
+        "Ctrl+`",
+        "Alt+F4"
+      ],
+      "answer": 1
+    },
+    {
+      "options": [
+        "Shows your open files",
+        "Saves the project",
+        "Runs any VS Code action when you type its name"
+      ],
+      "answer": 2
+    },
+    {
+      "options": [
+        "The folder you are in",
+        "Your password",
+        "A list of files"
+      ],
+      "answer": 0
+    },
+    {
+      "options": [
+        "Runs your tests",
+        "Starts VS Code",
+        "Installs the packages a project lists in package.json"
+      ],
+      "answer": 2
+    },
+    {
+      "options": [
+        "Enter to accept, Delete to dismiss",
+        "Tab to accept, Esc to dismiss",
+        "Ctrl+S to accept, Ctrl+Z to dismiss"
+      ],
+      "answer": 1
+    },
+    {
+      "options": [
+        "It can be wrong or incomplete",
+        "It is always correct",
+        "It runs faster that way"
+      ],
+      "answer": 0
+    },
+    {
+      "options": [
+        "npm start",
+        "node install",
+        "npx playwright test"
+      ],
+      "answer": 2
+    },
+    {
+      "options": [
+        "A: Write a test.",
+        "B: On /checkout, write a test that checks the total changes when the quantity changes."
+      ],
+      "answer": 1
+    },
+    {
+      "options": [
+        "They are the same thing",
+        "A selector finds an element, an assertion checks the result",
+        "An assertion finds an element, a selector checks the result"
+      ],
+      "answer": 1
+    },
+    {
+      "options": [
+        "Playwright codegen (the recorder)",
+        "The Command Palette",
+        "npm install"
+      ],
+      "answer": 0
+    }
+  ]
+}

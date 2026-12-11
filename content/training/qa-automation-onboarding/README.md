@@ -75,7 +75,7 @@ An example of the idea, not a recording of a real learner.
 
 ## Two-Week Schedule
 
-Pick a day to see its goal, time and video.
+Ten days over two weeks, one hour or less each.
 
 <!-- site:schedule -->
 
@@ -126,7 +126,7 @@ One grid for the Day 10 practical round. Score each criterion 1 to 4 and add the
 
 ### Quiz
 
-Try each question, then open its answer. Eight or more means you are ready for the practical round.
+Try each question before you look at the answer. Eight or more means you are ready for the practical round.
 
 <!-- site:quiz -->
 

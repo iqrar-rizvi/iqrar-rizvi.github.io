@@ -1,0 +1,55 @@
+{
+  "pass": 5,
+  "passMessage": "Ready to work on a real project.",
+  "failMessage": "Go back over the three sessions, then try again.",
+  "choices": [
+    {
+      "options": [
+        "The developer’s",
+        "The tester’s",
+        "The triager’s"
+      ],
+      "answer": 1
+    },
+    {
+      "options": [
+        "The ticket number",
+        "The summary",
+        "The expected result"
+      ],
+      "answer": 2
+    },
+    {
+      "options": [
+        "Move it to Reopened and add what still fails",
+        "Open a second ticket for the same bug",
+        "Move it to Done and mention it in chat"
+      ],
+      "answer": 0
+    },
+    {
+      "options": [
+        "It makes the ticket look longer",
+        "So the developer can see the bug without asking",
+        "Jira requires it"
+      ],
+      "answer": 1
+    },
+    {
+      "options": [
+        "Every ticket in the Harbourline project",
+        "Tickets a tester has finished",
+        "Tickets in the Harbourline project that are waiting for a tester"
+      ],
+      "answer": 2
+    },
+    {
+      "options": [
+        "Raise a new ticket and link it",
+        "Reopen the old ticket and add the new bug",
+        "Add the new bug to the Done ticket’s comments"
+      ],
+      "answer": 0
+    }
+  ]
+}
