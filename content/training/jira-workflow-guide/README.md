@@ -84,7 +84,7 @@ The workflow in the practice project. Jira lets a team choose its own, so a real
 
 ## Quiz
 
-Try each question, then open its answer. Five or more means you are ready to work on a real project.
+Try each question before you look at the answer. Five or more means you are ready to work on a real project.
 
 <!-- site:quiz -->
 

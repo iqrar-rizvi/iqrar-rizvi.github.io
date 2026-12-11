@@ -1,0 +1,71 @@
+{
+  "pass": 6,
+  "passMessage": "Ready to work on a real project.",
+  "failMessage": "Go back over the four sessions, then try again.",
+  "choices": [
+    {
+      "options": [
+        "Sends your files to a teammate",
+        "Saves a snapshot of your changes with a message",
+        "Deletes the old version"
+      ],
+      "answer": 1
+    },
+    {
+      "options": [
+        "Branches run faster",
+        "Git does not allow commits on main",
+        "Main stays working while you try your change"
+      ],
+      "answer": 2
+    },
+    {
+      "options": [
+        "git commit -b add-login-check",
+        "git switch -c add-login-check",
+        "git branch main"
+      ],
+      "answer": 1
+    },
+    {
+      "options": [
+        "Chooses which changes go into the next commit",
+        "Sends changes to GitHub",
+        "Creates a new branch"
+      ],
+      "answer": 0
+    },
+    {
+      "options": [
+        "Brings your teammates’ changes to your computer",
+        "Deletes your branch",
+        "Copies your branch’s commits to GitHub"
+      ],
+      "answer": 2
+    },
+    {
+      "options": [
+        "A request to download the project",
+        "A request for a teammate to review your branch and merge it",
+        "A command that undoes a commit"
+      ],
+      "answer": 1
+    },
+    {
+      "options": [
+        "Git lost the file",
+        "Your password is wrong",
+        "You and a teammate changed the same lines, and you choose what stays"
+      ],
+      "answer": 2
+    },
+    {
+      "options": [
+        "A README",
+        "A file with a password or key in it",
+        "A test file"
+      ],
+      "answer": 1
+    }
+  ]
+}

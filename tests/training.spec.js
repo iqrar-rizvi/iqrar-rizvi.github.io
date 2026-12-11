@@ -69,13 +69,17 @@ test('courses link to the case studies on this site, not the old one', async ({ 
   expect(found).toBe(true);
 });
 
-test('quiz answers on a course page stay closed until opened', async ({ page }) => {
-  await page.goto('/training/git-workflow-guide/');
-  await expect(page.locator('main details summary')).toHaveCount(8);
-  const first = page.locator('main details').first();
-  await expect(first).not.toHaveAttribute('open', '');
-  await first.locator('summary').click();
-  await expect(first).toHaveAttribute('open', '');
+test.describe('without scripts', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('without scripts, quiz answers on a course page stay closed until opened', async ({ page }) => {
+    await page.goto('/training/git-workflow-guide/');
+    await expect(page.locator('main details summary')).toHaveCount(8);
+    const first = page.locator('main details').first();
+    await expect(first).not.toHaveAttribute('open', '');
+    await first.locator('summary').click();
+    await expect(first).toHaveAttribute('open', '');
+  });
 });
 
 test('handout tables have one header row and ordinary cells below it', async ({ page }) => {

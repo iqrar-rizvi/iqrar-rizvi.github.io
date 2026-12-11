@@ -38,6 +38,89 @@ var SUN='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle c
   });
 })();
 
+// The schedule and the quiz take the place of the plain table and list.
+document.querySelectorAll('.practice').forEach(function (p) {
+  p.querySelector('.plain').hidden = true;
+  p.querySelector('.app').hidden = false;
+});
+
+document.querySelectorAll('.sched').forEach(function (root) {
+  root.addEventListener('click', function (e) {
+    var day = e.target.closest('.day');
+    if (day) {
+      root.querySelectorAll('.day').forEach(function (d) { d.setAttribute('aria-pressed', d === day); });
+      root.querySelectorAll('.daypanel').forEach(function (p) {
+        p.hidden = p.dataset.for !== day.dataset.day;
+        // Putting the picture back stops a video that is playing in a day no longer shown.
+        var frame = p.hidden && p.querySelector('iframe');
+        if (frame) frame.parentNode.innerHTML = frame.parentNode.poster;
+      });
+      return;
+    }
+    var play = e.target.closest('.vid-play');
+    if (!play) return;
+    // Nothing plays from YouTube until the reader asks for it.
+    var box = play.parentNode, frame = document.createElement('iframe');
+    box.poster = box.innerHTML;
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + box.dataset.id + '?autoplay=1';
+    frame.title = play.getAttribute('aria-label').replace('Play the video', 'Video');
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.allowFullscreen = true;
+    box.replaceChildren(frame);
+    frame.focus();
+  });
+});
+
+document.querySelectorAll('.quiz').forEach(function (root) {
+  var items = root.querySelectorAll('.qitem'), next = root.querySelector('.next'), end = root.querySelector('.qend'),
+    qn = root.querySelector('.qn'), qs = root.querySelector('.qs'), bar = root.querySelector('.qbar i'), i = 0, score = 0;
+  function count() { qs.textContent = score + ' correct'; }
+  function draw() {
+    var over = i >= items.length;
+    items.forEach(function (x, k) { x.hidden = k !== i; });
+    next.hidden = true;
+    end.hidden = !over;
+    bar.style.width = (i * 100 / items.length) + '%';
+    qn.textContent = over ? 'Done' : 'Question ' + (i + 1) + ' of ' + items.length;
+    count();
+    if (over) end.querySelector('p').textContent = 'Score: ' + score + ' of ' + items.length + '. ' + root.getAttribute(score >= +root.dataset.pass ? 'data-pass-message' : 'data-fail-message');
+  }
+  // Focus follows the quiz, so a keyboard or screen reader is never left on a button that has gone.
+  function go() { draw(); (i < items.length ? items[i].querySelector('.qtext') : end.querySelector('p')).focus(); }
+  root.addEventListener('click', function (e) {
+    var opt = e.target.closest('.opt');
+    if (opt) {
+      var item = opt.closest('.qitem');
+      if (item.classList.contains('done')) return;
+      var opts = item.querySelectorAll('.opt'), right = +item.dataset.answer, ok = opts[right] === opt, why = item.querySelector('.why');
+      item.classList.add('done');
+      if (ok) score++;
+      else opt.classList.add('wrong');
+      opts[right].classList.add('right');
+      opts.forEach(function (o) { o.setAttribute('aria-disabled', 'true'); });
+      why.textContent = (ok ? '✓ Correct. ' : '✗ Not quite. The answer is: ' + opts[right].textContent.replace(/\.$/, '') + '. ') + why.dataset.why;
+      count();
+      next.textContent = i === items.length - 1 ? 'See score' : 'Next question';
+      next.hidden = false;
+      next.focus();
+      return;
+    }
+    if (e.target.closest('.next')) { i++; go(); }
+    if (e.target.closest('.again')) {
+      i = 0;
+      score = 0;
+      items.forEach(function (x) {
+        x.classList.remove('done');
+        x.querySelector('.why').textContent = '';
+        x.querySelectorAll('.opt').forEach(function (o) { o.classList.remove('right', 'wrong'); o.removeAttribute('aria-disabled'); });
+      });
+      go();
+    }
+  });
+  draw();
+});
+
 document.querySelectorAll('.copy').forEach(function (b) {
   var timer;
   b.hidden = false;

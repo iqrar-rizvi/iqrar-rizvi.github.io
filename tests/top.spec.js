@@ -22,6 +22,10 @@ for (const url of PAGES) {
       const f = await page.locator('footer').boundingBox();
       expect(b.y + b.height).toBeLessThanOrEqual(f.y);
       expect(b.x + b.width).toBeLessThanOrEqual(size.width);
+      const last = await page.locator('footer span').last().boundingBox();
+      const edge = await page.locator('footer').evaluate((n) => n.getBoundingClientRect().right - parseFloat(getComputedStyle(n).paddingRight));
+      expect(Math.abs(b.x + b.width - edge)).toBeLessThanOrEqual(1);
+      if (name === 'wide') expect(Math.abs(b.x + b.width - (last.x + last.width))).toBeLessThanOrEqual(1);
       await button(page).click();
       await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
       await expect(button(page)).toBeHidden();

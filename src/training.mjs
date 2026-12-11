@@ -4,6 +4,7 @@ import mammoth from 'mammoth';
 import { render, pageShell, read, write, esc } from './pages.mjs';
 import { withHero } from './heroes.mjs';
 import { markLesson, withLesson } from './lessons.mjs';
+import { markPractice, withPractice } from './practice.mjs';
 
 const root = new URL('../', import.meta.url);
 const SEC = { dir: 'training', label: 'Training', anchor: 'training' };
@@ -81,7 +82,7 @@ function coursePack(course) {
 }
 
 // A quiz answer stays closed until the reader opens it.
-const hideAnswers = (md) => md.replace(/^(\d+\. .*?) \*\*Answer:\*\* (.*)$/gm, (_, q, a) => `${q}\n\n   <details><summary>Show answer</summary>${esc(a)}</details>`);
+const hideAnswers = (md) => md.replace(/^((\d+)\. .*?) \*\*Answer:\*\* (.*)$/gm, (_, q, n, a) => `${q}\n\n${' '.repeat(n.length + 2)}<details><summary>Show answer</summary>${esc(a)}</details>`);
 
 // Word marks every row as a repeating header; keep only the first as a header.
 function fixTable(table) {
@@ -119,8 +120,8 @@ export async function buildTraining({ rail, favicon, art }) {
       const md = hideAnswers(moved(read(`${dir}/${file}`)));
       const url = addressOf(course, file);
       const title = md.match(/^# (.+)$/m)[1];
-      const html = render(markLesson(file === 'README.md' ? md + coursePack(course) : md, url), '', '', rewriter(course, file));
-      const page = withHead(withLesson(html, md, url), file === 'README.md' ? sectionCrumb : courseCrumb);
+      const html = render(markPractice(markLesson(file === 'README.md' ? md + coursePack(course) : md, url), url), '', '', rewriter(course, file));
+      const page = withHead(withPractice(withLesson(html, md, url), moved(read(`${dir}/${file}`)), url), file === 'README.md' ? sectionCrumb : courseCrumb);
       emit(url, title, withHero(page, url, NOTE_COURSE, art));
     }
 

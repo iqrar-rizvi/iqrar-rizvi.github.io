@@ -96,7 +96,7 @@ Everything a tester needs to send a change for review. Angle brackets mean "put 
 
 ## Quiz
 
-Try each question, then open its answer. Six or more means you are ready to work on a real project.
+Try each question before you look at the answer. Six or more means you are ready to work on a real project.
 
 <!-- site:quiz -->
 
