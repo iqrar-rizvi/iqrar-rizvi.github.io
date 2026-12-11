@@ -1,7 +1,8 @@
 // Checks every link and image in every built page: local pages, files and anchors must exist;
-// external links must answer (HEAD, then GET twice). Social sites that block robots only fail on 404.
+// external links must answer (see answers.mjs).
 import fs from 'node:fs';
 import path from 'node:path';
+import { whyUnreachable } from './answers.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const pages = [];
@@ -43,17 +44,9 @@ for (const file of pages) {
   }
 }
 
-const social = /^https:\/\/(www\.)?(linkedin\.com|instagram\.com|x\.com)\//;
 async function checkOne([h, from]) {
-  let ok = false;
-  for (const method of ['HEAD', 'GET', 'GET']) {
-    try {
-      const r = await fetch(h, { method, redirect: 'follow', signal: AbortSignal.timeout(10000), headers: { 'user-agent': 'portfolio-link-check' } });
-      if (r.status < 400) { ok = true; break; }
-      if (social.test(h) && r.status !== 404) { ok = true; break; }
-    } catch {}
-  }
-  if (!ok) fail(from, 'unreachable', h);
+  const why = await whyUnreachable(h);
+  if (why) fail(from, 'unreachable', h, `(${why})`);
 }
 const queue = [...external];
 await Promise.all(Array.from({ length: 6 }, async () => { while (queue.length) await checkOne(queue.shift()); }));
