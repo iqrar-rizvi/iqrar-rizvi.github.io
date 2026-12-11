@@ -65,10 +65,14 @@ var items=[].slice.call(rail.querySelectorAll('a.item'));
 function spy(){var y=scrollY+120,cur=0;items.forEach(function(a,i){var el=document.querySelector(a.getAttribute('href'));if(el&&el.offsetParent!==null&&el.getBoundingClientRect().top+scrollY<=y)cur=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-6)cur=items.length-1;items.forEach(function(a,i){a.setAttribute('aria-current',i===cur)})}
 addEventListener('scroll',spy,{passive:true});
 /* robot at the desk */
-var META=[['Enablement','Guides, onboarding and review workflows that keep a team current.'],['Training','Courses with lesson plans, quizzes and proof that people learned.'],['Test Automation','Automated checks and a release gate that catch problems before users do.'],['Product Management','Case studies and decisions, sized by effort, with the numbers shown.'],['Apps','Small apps to open and use. The first ones are being picked.'],['Writing','One change, written for the customer, the support agent and the manager.'],['Art','Small interactive pieces made with AI.']];
+var META=[['Enablement','Guides, onboarding and review workflows that keep a team current.'],['Training','Courses with lesson plans, quizzes and proof that people learned.'],['Test Automation','Automated checks and a release gate that catch problems before users do.'],['Product Management','Case studies that start with a problem and show the decisions.'],['Apps','Small apps to open and use. The first ones are being picked.'],['Writing','One change, written for the customer, the support agent and the manager.'],['Art','Small interactive pieces made with AI.']];
 var show=document.getElementById('show'),world=document.getElementById('world'),ov=document.getElementById('overlay'),sts=[].slice.call(show.querySelectorAll('.st')),dots=document.getElementById('dots'),card=document.getElementById('metacard'),meta=document.getElementById('meta2'),pp=document.getElementById('pp'),arm=document.getElementById('armanim'),stitle=document.getElementById('stitle'),sline=document.getElementById('sline'),i=0,timer,still=matchMedia('(prefers-reduced-motion: reduce)').matches,playing=!still,busy=null;
+// A scene whose section is not on the page is skipped, so it returns when the section does.
+var here=sts.map(function(x){return !!document.getElementById(x.dataset.go)}),on=function(_,k){return here[k]};
+sts=sts.filter(on);META=META.filter(on);
 sts.forEach(function(_,k){var d=document.createElement('i');d.onclick=function(){go(k);tick()};dots.appendChild(d)});
 var LOOK=[['happy','#0f9d8a'],['grin','#6d4aff'],['cool','#12a150'],['squint','#d9480f'],['happy','#0284c7'],['blush','#c2255c'],['spark','#1c7ed6']];
+LOOK=LOOK.filter(on);
 function look(){var L=LOOK[i];[].forEach.call(ov.querySelectorAll('.ey'),function(g){var e=g.dataset.e,on=(e===L[0])||(L[0]==='cool'&&e==='late');g.style.display=on?'':'none'});ov.style.setProperty('--ant',L[1])}
 function setText(){look();stitle.textContent=META[i][0];sline.textContent=META[i][1];card.setAttribute('aria-label','Open '+META[i][0]);card.href='#'+sts[i].dataset.go}
 function go(k){var n=(k+sts.length)%sts.length;if(n===i)return;var dist=Math.abs(n-i),dir=n>i?1:-1;i=n;
@@ -76,7 +80,7 @@ function go(k){var n=(k+sts.length)%sts.length;if(n===i)return;var dist=Math.abs
  sts.forEach(function(x,j){x.classList.toggle('on',j===i);x.classList.toggle('out',j<i);});
  [].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===i)});
  if(still){setText()}else{meta.classList.add('swap');ov.classList.add('blinking');setTimeout(function(){setText();meta.classList.remove('swap')},260);setTimeout(function(){ov.classList.remove('blinking')},380)}
- show.classList.toggle('t3',i===2)}
+ show.classList.toggle('t3',sts[i].dataset.go==='test-automation')}
 function push(){if(still)return;arm.setAttribute('values','0 9 -24;-45 9 -24;0 9 -24');try{arm.beginElement()}catch(e){}}
 function tick(){clearInterval(timer);if(playing)timer=setInterval(function(){go(i+1)},9000)}
 function setP(p){playing=p;document.body.classList.toggle('paused',!p);show.classList.toggle('paused',!p);pp.textContent=p?'❚❚':'▶';pp.setAttribute('aria-label',p?'Pause slideshow':'Play slideshow');pp.title=p?'Pause':'Play';tick()}

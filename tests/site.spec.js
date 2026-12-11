@@ -23,9 +23,9 @@ test('home page content is in the page without JavaScript', async ({ browser }) 
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const page = await ctx.newPage();
   await page.goto('http://127.0.0.1:4173/');
-  await expect(page.locator('#rail a.item')).toHaveCount(11);
-  await expect(page.locator('section[data-sec]')).toHaveCount(8);
-  await expect(page.locator('.card')).toHaveCount(20);
+  await expect(page.locator('#rail a.item')).toHaveCount(10);
+  await expect(page.locator('section[data-sec]')).toHaveCount(7);
+  await expect(page.locator('.card')).toHaveCount(17);
   await expect(page.locator('#stitle')).toHaveText('Enablement');
   await ctx.close();
 });
@@ -98,7 +98,7 @@ test('cards link where they say, and coming-soon cards are not links', async ({ 
   await page.goto('/');
   await expect(page.locator('a.card[href="https://rizvihiqrar.github.io/iqrar-ai-art/lost-tones/"]')).toHaveCount(1);
   expect(await page.locator('a.card[href="#"]').count()).toBe(0);
-  expect(await page.locator('div.card.soon').count()).toBeGreaterThan(0);
+  await expect(page.locator('#roadmap a')).toHaveCount(0);
 });
 
 test('page stays under the size budget', async () => {
@@ -121,23 +121,28 @@ test('contact icons link to LinkedIn, Instagram, X and GitHub', async ({ page })
 test('roadmap holds only future cards and no empty group, and Enablement and Writing have no placeholders', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#roadmap .grp')).toHaveText(['Next']);
-  await expect(page.locator('#roadmap div.card.soon')).toHaveCount(3);
+  await expect(page.locator('#roadmap .plan li')).toHaveCount(3);
+  await expect(page.locator('#roadmap .card, #roadmap svg')).toHaveCount(0);
   await expect(page.locator('#enablement div.card.soon, #writing div.card.soon')).toHaveCount(0);
   await expect(page.locator('#writing a.card')).toHaveAttribute('href', '/writing/reminder-snooze/');
   expect(await page.locator('.why').count()).toBe(17);
+  await expect(page.locator('main')).not.toContainText('Why it mattered');
 });
 
-test('Apps sits between Product and Writing, with its own icon and slideshow scene', async ({ page }) => {
+test('a section with no cards is left off the page, the menu and the slideshow', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  const ids = await page.locator('section[data-sec]').evaluateAll((s) => s.map((x) => x.id));
-  expect(ids.indexOf('apps')).toBe(ids.indexOf('product') + 1);
-  expect(ids.indexOf('writing')).toBe(ids.indexOf('apps') + 1);
-  await expect(page.locator('#apps .nocards')).toBeVisible();
-  await expect(page.locator('#dots i')).toHaveCount(7);
-  await page.locator('#dots i').nth(4).click();
-  await expect(page.locator('#stitle')).toHaveText('Apps');
-  await expect(page.locator('#rail a[href="#apps"] svg rect')).toHaveCount(5);
+  await expect(page.locator('#apps, #rail a[href="#apps"]')).toHaveCount(0);
+  await expect(page.locator('#dots i')).toHaveCount(6);
+  // Each scene still goes with its own title and section.
+  const titles = ['Enablement', 'Training', 'Test Automation', 'Product Management', 'Writing', 'Art'];
+  const targets = ['enablement', 'training', 'test-automation', 'product', 'writing', 'art'];
+  for (let k = 0; k < titles.length; k++) {
+    await page.locator('#dots i').nth(k).click();
+    await expect(page.locator('#stitle')).toHaveText(titles[k]);
+    await expect(page.locator('#metacard')).toHaveAttribute('href', `#${targets[k]}`);
+    await expect(page.locator('.st.on')).toHaveAttribute('data-go', targets[k]);
+  }
 });
 
 test('each test automation card opens its own page in a new tab', async ({ page }) => {

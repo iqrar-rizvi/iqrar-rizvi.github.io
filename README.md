@@ -1,6 +1,6 @@
 # Iqrar Rizvi: Portfolio Site
 
-One site for my enablement, training, test automation, product, apps, writing and art work.
+One site for my enablement, training, test automation, product, writing and art work. An Apps section appears once it has a card.
 Live at https://iqrar-rizvi.github.io/.
 
 ## How it works
