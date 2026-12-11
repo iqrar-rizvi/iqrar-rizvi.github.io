@@ -60,3 +60,33 @@ document.querySelectorAll('.replay').forEach(function (b) {
     svg.replaceWith(svg.cloneNode(true));
   });
 });
+
+// A small button back to the top, shown only once the bottom of the page is reached.
+(function () {
+  var footer = document.querySelector('footer'), main = document.getElementById('main');
+  if (!footer || !main) return;
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'totop';
+  b.setAttribute('aria-label', 'Back to top');
+  b.innerHTML = '<span aria-hidden="true">\u2191</span> Top';
+  document.body.insertBefore(b, footer);
+  function check() {
+    var page = document.documentElement;
+    var on = scrollY > 0 && innerHeight + scrollY >= page.scrollHeight - 6;
+    // Above the footer, so it never covers the footer text, however many lines that takes.
+    if (on) b.style.bottom = footer.offsetHeight + 12 + 'px';
+    b.classList.toggle('on', on);
+  }
+  b.addEventListener('click', function () {
+    // The button disappears on the way up, so the keyboard position goes to the start of the page.
+    main.setAttribute('tabindex', '-1');
+    main.focus({ preventScroll: true });
+    scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  });
+  addEventListener('scroll', check, { passive: true });
+  addEventListener('resize', check);
+  // The page can also grow with no scroll, such as when the email box opens.
+  if (window.ResizeObserver) new ResizeObserver(check).observe(document.body);
+  check();
+})();
