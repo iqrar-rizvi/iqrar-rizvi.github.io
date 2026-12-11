@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const SECTIONS = ['home', 'enablement', 'training', 'test-automation', 'product', 'apps', 'writing', 'art', 'roadmap', 'about', 'contact'];
+const SECTIONS = ['home', 'enablement', 'training', 'test-automation', 'product', 'writing', 'art', 'roadmap', 'about', 'contact'];
 const running = (item) => item.evaluate((a) => a.getAnimations({ subtree: true }).map((x) => x.animationName).filter(Boolean));
 
 test('every menu icon animates on hover and on keyboard focus', async ({ page }) => {
@@ -50,7 +50,7 @@ test('pausing the slideshow does not freeze the menu icons', async ({ page }) =>
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
   await page.locator('#pp').click();
-  for (const id of ['apps', 'roadmap']) {
+  for (const id of ['art', 'roadmap']) {
     const item = page.locator(`#rail a.item[href="#${id}"]`);
     await item.hover();
     const states = await item.evaluate((a) => a.getAnimations({ subtree: true }).filter((x) => x.animationName).map((x) => x.playState));

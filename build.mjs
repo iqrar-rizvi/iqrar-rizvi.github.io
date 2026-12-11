@@ -17,6 +17,9 @@ const ctx = vm.createContext({ Math, String });
 vm.runInContext(read('./src/data.js'), ctx);
 const run = (code) => vm.runInContext(code, ctx);
 
+// A section with nothing in it yet is left off the page and the menu until it has a card.
+run('SECTIONS=SECTIONS.filter(function(s){return P.some(function(p){return p.s===s.id})})');
+
 const rail =
   '<div class="top"><a class="brand" href="/">Iqrar Rizvi</a><button class="icon-btn" id="theme" aria-label="Switch to Dark Mode" title="Switch to Dark Mode"></button></div>' +
   run(
@@ -26,11 +29,14 @@ const rail =
 const sections = run(`SECTIONS.map(function(s){
   function card(p){
     var one=ONE[p.t]||p.b,ext=p.u&&/^https?:/.test(p.u);
-    var inner=thumb(p.t)+'<div class="body"><h3>'+esc(p.t)+(ext?' <span class="ext" aria-hidden="true">\\u2197</span>':'')+'</h3><p class="blurb2">'+esc(one)+'</p>'+(WHY[p.t]?'<p class="why"><b>Why it mattered</b> '+esc(WHY[p.t])+'</p>':'')+'</div>';
+    var inner=thumb(p.t)+'<div class="body"><h3>'+esc(p.t)+(ext?' <span class="ext" aria-hidden="true">\\u2197</span>':'')+'</h3><p class="blurb2">'+esc(one)+'</p>'+(WHY[p.t]?'<p class="why">'+esc(WHY[p.t])+'</p>':'')+'</div>';
     if(p.soon||!p.u)return '<div class="card soon" style="--sc:'+s.color+'">'+inner+'</div>';
     return '<a class="card" href="'+p.u+'"'+(ext?' target="_blank" rel="noopener"':'')+' style="--sc:'+s.color+'" aria-label="'+esc(p.t+': '+one)+'">'+inner+'</a>';
   }
-  var cards=s.id==='roadmap'?['Now','Next'].filter(function(g){return P.some(function(p){return p.s===s.id&&p.g===g})}).map(function(g){return '<p class="grp">'+g+'</p><div class="grid">'+P.filter(function(p){return p.s===s.id&&p.g===g}).map(card).join('')+'</div>'}).join(''):(P.some(function(p){return p.s===s.id})?'<div class="grid">'+P.filter(function(p){return p.s===s.id}).map(card).join('')+'</div>':'<p class="nocards">'+(s.none||'Nothing here yet.')+'</p>');
+  function rows(g){
+    return '<p class="grp">'+g+'</p><ul class="plan">'+P.filter(function(p){return p.s===s.id&&p.g===g}).map(function(p){return '<li><b>'+(p.u?'<a href="'+p.u+'">'+esc(p.t)+'</a>':esc(p.t))+'</b><span>'+esc(p.b)+'</span><em>'+esc(p.tags[0][0])+'</em></li>'}).join('')+'</ul>';
+  }
+  var cards=s.id==='roadmap'?['Now','Next'].filter(function(g){return P.some(function(p){return p.s===s.id&&p.g===g})}).map(rows).join(''):'<div class="grid">'+P.filter(function(p){return p.s===s.id}).map(card).join('')+'</div>';
   return '<section id="'+s.id+'" data-sec="'+s.id+'"><div class="head"><h2>'+s.title+'</h2></div><p class="intro">'+s.intro+'</p>'+cards+'</section>';
 }).join('')`);
 

@@ -258,9 +258,14 @@ button.btn{font:inherit;font-weight:500;cursor:pointer}
 .cicon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(pointer:coarse){.cicon{width:40px;height:40px}}
 .mailbox{margin-top:12px}
-.why{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--text-3)}.why b{color:var(--text-2);font-weight:600}
+.why{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--text-3)}
+.plan{list-style:none;margin:0;padding:0;border:1px solid var(--border);border-radius:14px;background:var(--card)}
+.plan li{display:grid;grid-template-columns:minmax(0,16rem) minmax(0,1fr) auto;gap:4px 18px;align-items:baseline;padding:14px 18px}
+.plan li+li{border-top:1px solid var(--border)}
+.plan span{font-size:15px;color:var(--text-2)}
+.plan em{font-style:normal;font-size:13px;color:var(--text-3)}
+@media(max-width:700px){.plan li{grid-template-columns:minmax(0,1fr)}}
 .grp{margin:22px 0 10px;font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-3)}
-.nocards{margin:14px 0 0}.nocards a{color:var(--accent);font-weight:500}
 
 /* case-study pages */
 .prose{max-width:760px}
