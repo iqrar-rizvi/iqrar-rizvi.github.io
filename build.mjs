@@ -40,13 +40,16 @@ const sections = run(`SECTIONS.map(function(s){
   return '<section id="'+s.id+'" data-sec="'+s.id+'"><div class="head"><h2>'+s.title+'</h2></div><p class="intro">'+s.intro+'</p>'+cards+'</section>';
 }).join('')`);
 
-// The welcome scene lists the topics in two columns, read downwards, so it follows the menu.
-const tiles = run(`(function(){var about={enablement:'Guides',training:'Courses','test-automation':'Tests',product:'Case studies',apps:'Small apps',writing:'Samples',art:'Interactive'};
-  var l=SECTIONS.filter(function(s){return s.id!=='roadmap'}),rows=Math.ceil(l.length/2),h=Math.min(68,Math.floor(220/rows)),top=140-rows*h/2,w=275;
-  return l.map(function(s,k){if(!about[s.id])throw new Error('No welcome tile text for '+s.id);var r=k%rows,x=240+Math.floor(k/rows)*300,y=top+r*h,m=y+h/2;
-    return '          <g class="a pop tile" data-to="'+s.id+'" style="--t:'+(1.6+k*.4).toFixed(1)+'s">'+(r?'<path class="rule" d="M'+x+' '+y+'h'+w+'"/>':'')+'<rect class="hit" x="'+x+'" y="'+(y+4)+'" width="'+w+'" height="'+(h-8)+'" rx="10"/><circle cx="'+(x+13)+'" cy="'+m+'" r="6" fill="'+s.color+'"/><text x="'+(x+28)+'" y="'+(m+6)+'"><tspan class="ink name" font-size="16" font-weight="600">'+esc(s.rail)+'</tspan><tspan class="dimt sub" dx="7" font-size="13">\\u00b7 '+esc(about[s.id])+'</tspan><tspan class="dimt arrow" dx="7" font-size="15" aria-hidden="true">\\u2192</tspan></text></g>'}).join('\\n')})()`);
+// The welcome scene offers one pill per topic, so it follows the menu. The pills are HTML, so they
+// stay the size of Start Tour however small the drawing gets; the drawing gets small copies for phones.
+const welcome = run(`(function(){var about={enablement:'Guides',training:'Courses','test-automation':['Automation','Tests'],product:'Impact',apps:'Small apps',writing:'Samples',art:'Interactive'};
+  var l=SECTIONS.filter(function(s){return s.id!=='roadmap'}),rows=Math.ceil(l.length/2);
+  var links=l.map(function(s){var a=about[s.id];if(!a)throw new Error('No welcome pill text for '+s.id);var tag=[].concat(a)[0],name=[].concat(a)[1]||s.rail;
+    return '        <li><a class="topic" href="#'+s.id+'"><span class="topicpill" style="--c:'+s.color+'">'+esc(name)+' <span aria-hidden="true">\\u2192</span></span><span class="tg">'+esc(tag)+'</span></a></li>'}).join('\\n');
+  var mini=l.map(function(s,k){return '          <rect class="mini" x="'+(300+Math.floor(k/rows)*250)+'" y="'+(52+(k%rows)*Math.min(56,Math.floor(168/rows)))+'" width="210" height="34" rx="17" fill="'+s.color+'"/>'}).join('\\n');
+  return {mini:mini,list:'      <div class="topics"><p>Welcome to Iqrar’s Portfolio</p><ul style="--rows:'+rows+'">\\n'+links+'\\n      </ul></div>'}})()`);
 
-const body = read('./src/body.html').replace('{{TILES}}', () => tiles).replace('{{RAIL}}', () => rail).replace('{{SECTIONS}}', () => sections);
+const body = read('./src/body.html').replace('{{MINI}}', () => welcome.mini).replace('{{TOPICS}}', () => welcome.list).replace('{{RAIL}}', () => rail).replace('{{SECTIONS}}', () => sections);
 
 const favicon =
   'data:image/svg+xml,' +
