@@ -41,9 +41,10 @@ const sections = run(`SECTIONS.map(function(s){
 }).join('')`);
 
 // The welcome scene has one tile per topic, so it follows the menu.
-const tiles = run(`(function(){var l=SECTIONS.filter(function(s){return s.id!=='roadmap'}),rows=Math.ceil(l.length/3),top=140-(rows*70-14)/2;
-  return l.map(function(s,k){var x=232+(k%3)*170,y=top+Math.floor(k/3)*70;
-    return '          <g class="a pop tile" data-to="'+s.id+'" style="--t:'+(1.6+k*.4).toFixed(1)+'s"><rect class="panel" x="'+x+'" y="'+y+'" width="164" height="56" rx="12"/><circle cx="'+(x+18)+'" cy="'+(y+28)+'" r="6" fill="'+s.color+'"/><text class="ink" x="'+(x+32)+'" y="'+(y+32)+'" font-size="12" font-weight="600">'+esc(s.rail)+'</text></g>'}).join('\\n')})()`);
+const tiles = run(`(function(){var about={enablement:'Guides and workflows',training:'Courses and quizzes','test-automation':'Tests and dashboard',product:'Case studies',apps:'Small apps',writing:'Writing samples',art:'Interactive pieces'};
+  var l=SECTIONS.filter(function(s){return s.id!=='roadmap'}),rows=Math.ceil(l.length/3),top=140-(rows*70-14)/2;
+  return l.map(function(s,k){if(!about[s.id])throw new Error('No welcome tile text for '+s.id);var x=232+(k%3)*182,y=top+Math.floor(k/3)*70;
+    return '          <g class="a pop tile" data-to="'+s.id+'" style="--t:'+(1.6+k*.4).toFixed(1)+'s"><rect class="panel" x="'+x+'" y="'+y+'" width="176" height="56" rx="12"/><circle cx="'+(x+15)+'" cy="'+(y+28)+'" r="6" fill="'+s.color+'"/><text class="ink" x="'+(x+27)+'" y="'+(y+24)+'" font-size="12" font-weight="600">'+esc(s.rail)+'</text><text class="dimt sub" x="'+(x+27)+'" y="'+(y+42)+'" font-size="10.5">'+esc(about[s.id])+'</text><text class="dimt arrow" x="'+(x+159)+'" y="'+(y+33)+'" font-size="13" aria-hidden="true">\u2192</text></g>'}).join('\\n')})()`);
 
 const body = read('./src/body.html').replace('{{TILES}}', () => tiles).replace('{{RAIL}}', () => rail).replace('{{SECTIONS}}', () => sections);
 

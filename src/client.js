@@ -3,7 +3,7 @@ var items=[].slice.call(rail.querySelectorAll('a.item'));
 function spy(){var y=scrollY+120,cur=0;items.forEach(function(a,i){var el=document.querySelector(a.getAttribute('href'));if(el&&el.offsetParent!==null&&el.getBoundingClientRect().top+scrollY<=y)cur=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-6)cur=items.length-1;items.forEach(function(a,i){a.setAttribute('aria-current',i===cur)})}
 addEventListener('scroll',spy,{passive:true});
 /* robot at the desk */
-var META=[['Welcome','Iqrar Rizvi\u2019s portfolio: enablement, training, test automation and product work. Take the tour or pick a topic.'],['Enablement','Guides, onboarding and review workflows that keep a team current.'],['Training','Courses with lesson plans, quizzes and proof that people learned.'],['Test Automation','Automated checks and a release gate that catch problems before users do.'],['Product Management','Case studies that start with a problem and show the decisions.'],['Apps','Small apps to open and use. The first ones are being picked.'],['Writing','One change, written for the customer, the support agent and the manager.'],['Art','Small interactive pieces made with AI.']];
+var META=[['Start Tour','Welcome. Iqrar Rizvi\u2019s portfolio: enablement, training, test automation and product work. Take the tour or pick a topic.'],['Enablement','Guides, onboarding and review workflows that keep a team current.'],['Training','Courses with lesson plans, quizzes and proof that people learned.'],['Test Automation','Automated checks and a release gate that catch problems before users do.'],['Product Management','Case studies that start with a problem and show the decisions.'],['Apps','Small apps to open and use. The first ones are being picked.'],['Writing','One change, written for the customer, the support agent and the manager.'],['Art','Small interactive pieces made with AI.']];
 var show=document.getElementById('show'),world=document.getElementById('world'),ov=document.getElementById('overlay'),sts=[].slice.call(show.querySelectorAll('.st')),dots=document.getElementById('dots'),card=document.getElementById('metacard'),meta=document.getElementById('meta2'),pp=document.getElementById('pp'),arm=document.getElementById('armanim'),waving=document.getElementById('waveanim'),stitle=document.getElementById('stitle'),sline=document.getElementById('sline'),i=0,timer,still=matchMedia('(prefers-reduced-motion: reduce)').matches,playing=!still,busy=null;
 // A scene whose section is not on the page is skipped, so it returns when the section does.
 var here=sts.map(function(x){return x.dataset.go==='welcome'||!!document.getElementById(x.dataset.go)}),on=function(_,k){return here[k]};
@@ -12,8 +12,10 @@ sts.forEach(function(_,k){var d=document.createElement('i');d.onclick=function()
 var LOOK=[['grin','#0f9d8a'],['happy','#0f9d8a'],['grin','#6d4aff'],['cool','#12a150'],['squint','#d9480f'],['happy','#0284c7'],['blush','#c2255c'],['spark','#1c7ed6']];
 LOOK=LOOK.filter(on);
 function look(){var L=LOOK[i];[].forEach.call(ov.querySelectorAll('.ey'),function(g){var e=g.dataset.e,on=(e===L[0])||(L[0]==='cool'&&e==='late');g.style.display=on?'':'none'});ov.style.setProperty('--ant',L[1])}
-// The welcome scene stands for no section, so its title starts the tour at the first one.
-function setText(){var w=sts[i].dataset.go==='welcome',to=w?sts[1]:sts[i];look();stitle.textContent=META[i][0];sline.textContent=META[i][1];card.setAttribute('aria-label',w?'Welcome: start with '+META[1][0]:'Open '+META[i][0]);card.href='#'+to.dataset.go}
+// The welcome scene stands for no section. Without this script its title goes to the first one.
+function setText(){var w=sts[i].dataset.go==='welcome',to=w?sts[1]:sts[i];look();stitle.textContent=META[i][0];sline.textContent=META[i][1];card.setAttribute('aria-label',w?META[i][0]:'Open '+META[i][0]);
+// On the welcome scene it moves the show on, so it is a button there and a link elsewhere.
+if(w)card.setAttribute('role','button');else card.removeAttribute('role');card.href='#'+to.dataset.go}
 // A wave, then the arm stays out towards the topics.
 function wave(){if(still)return;try{if(sts[i].dataset.go==='welcome')waving.beginElement();else waving.endElement()}catch(e){}}
 function go(k){var n=(k+sts.length)%sts.length;if(n===i)return;var dist=Math.abs(n-i),dir=n>i?1:-1;i=n;
@@ -26,6 +28,18 @@ function go(k){var n=(k+sts.length)%sts.length;if(n===i)return;var dist=Math.abs
 function push(){if(still)return;arm.setAttribute('values','0 9 -24;-45 9 -24;0 9 -24');try{arm.beginElement()}catch(e){}}
 function tick(){clearInterval(timer);if(playing)timer=setInterval(function(){go(i+1)},9000)}
 function setP(p){playing=p;if(p)ov.unpauseAnimations();else ov.pauseAnimations();document.body.classList.toggle('paused',!p);show.classList.toggle('paused',!p);pp.textContent=p?'❚❚':'▶';pp.setAttribute('aria-label',p?'Pause slideshow':'Play slideshow');pp.title=p?'Pause':'Play';tick()}
+// The title changes a moment after the scene does, so go by what the button says now.
+function says(){return card.getAttribute('role')==='button'}
+function tour(){if(sts[i].dataset.go!=='welcome')return;go(i+1);if(!still&&!playing)setP(true);else tick()}
+card.addEventListener('click',function(e){
+ // The second click of a double-click must not follow the link the button has just become.
+ if(e.detail>1){e.preventDefault();return}
+ if(!says()||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ e.preventDefault();tour()});
+// Space acts when released, as on any button, and never scrolls the page while held.
+var space=false;
+card.addEventListener('keydown',function(e){if(e.key!==' ')return;if(says()&&!e.repeat)space=true;if(says()||space)e.preventDefault()});
+card.addEventListener('keyup',function(e){if(e.key!==' '||!space)return;space=false;tour()});
 // A shortcut for a mouse or finger; the menu does the same for a keyboard.
 [].forEach.call(show.querySelectorAll('.tile'),function(t){t.addEventListener('click',function(){location.hash=t.dataset.to})});
 document.getElementById('prev').onclick=function(){go(i-1);tick()};document.getElementById('next').onclick=function(){go(i+1);tick()};pp.onclick=function(){setP(!playing)};
