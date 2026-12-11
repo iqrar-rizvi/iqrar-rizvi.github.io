@@ -30,3 +30,9 @@ test('the link check lets a social site block robots, but not lose the page', as
   expect(await whyUnreachable('https://www.linkedin.com/in/someone', answer(404))).toBe('status 404');
   expect(await whyUnreachable('https://example.com/', answer(999))).toBe('status 999');
 });
+
+test('the link check treats a site that says too many requests as alive', async () => {
+  const answer = (status) => ({ get: async () => ({ status }), wait: async () => {} });
+  expect(await whyUnreachable('https://example.com/', answer(429))).toBe('');
+  expect(await whyUnreachable('https://example.com/', answer(500))).toBe('status 500');
+});
