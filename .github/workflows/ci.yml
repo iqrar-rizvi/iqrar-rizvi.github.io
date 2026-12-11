@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the repeat step below compares with the base branch
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -28,6 +30,12 @@ jobs:
       - run: npx playwright install --with-deps chromium firefox
       - name: Browser tests
         run: npm test
+      # A timing fault can pass once and fail on main, so new and changed tests run five more times. A change to the site code alone repeats nothing.
+      - name: Repeat the changed tests
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.base_ref }}
+        run: npx playwright test --only-changed="origin/$BASE" --repeat-each=5 --pass-with-no-tests
       - name: Keep the traces of failed tests
         if: failure()
         uses: actions/upload-artifact@v4
