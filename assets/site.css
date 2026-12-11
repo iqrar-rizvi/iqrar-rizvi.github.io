@@ -174,7 +174,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;ma
 .show.t3 .overlay{animation:ant .4s 4s both}
 .metacard .mt{transition:opacity .25s}.metacard.swap .mt{opacity:0}
 .slide{display:none}
-.world{width:100%}.st{opacity:0;transform:translateX(200px);transition:opacity .5s,transform .6s cubic-bezier(.65,0,.35,1)}.st.on{opacity:1;transform:none}.st.out{transform:translateX(-200px)}
+.world{width:100%}.st{opacity:0;transform:translateX(200px);transition:opacity .5s,transform .6s cubic-bezier(.65,0,.35,1)}.st.on{opacity:1;transform:none}.st.out{transform:translateX(-200px)}.st:not(.on){pointer-events:none}.tile{cursor:pointer}.tile:hover rect{stroke:var(--accent)}
 @media(prefers-reduced-motion:reduce){.world,.st,.metacard .mt{transition:none}}
 
 /* v12 */
@@ -258,7 +258,6 @@ button.btn{font:inherit;font-weight:500;cursor:pointer}
 .cicon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(pointer:coarse){.cicon{width:40px;height:40px}}
 .mailbox{margin-top:12px}
-.why{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--text-3)}
 .plan{list-style:none;margin:0;padding:0;border:1px solid var(--border);border-radius:14px;background:var(--card)}
 .plan li{display:grid;grid-template-columns:minmax(0,16rem) minmax(0,1fr) auto;gap:4px 18px;align-items:baseline;padding:14px 18px}
 .plan li+li{border-top:1px solid var(--border)}

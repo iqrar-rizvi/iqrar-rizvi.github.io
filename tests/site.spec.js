@@ -26,7 +26,7 @@ test('home page content is in the page without JavaScript', async ({ browser }) 
   await expect(page.locator('#rail a.item')).toHaveCount(10);
   await expect(page.locator('section[data-sec]')).toHaveCount(7);
   await expect(page.locator('.card')).toHaveCount(17);
-  await expect(page.locator('#stitle')).toHaveText('Enablement');
+  await expect(page.locator('#stitle')).toHaveText('Welcome');
   await ctx.close();
 });
 
@@ -76,7 +76,7 @@ test('pause button stops the slideshow and play resumes it', async ({ page }) =>
   await pp.click();
   await expect(pp).toHaveAttribute('aria-label', 'Play slideshow');
   await page.locator('#next').click();
-  await expect(page.locator('#stitle')).toHaveText('Training');
+  await expect(page.locator('#stitle')).toHaveText('Enablement');
 });
 
 test('reduced motion keeps the first scene still, with no timer running', async ({ page }) => {
@@ -84,7 +84,7 @@ test('reduced motion keeps the first scene still, with no timer running', async 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await page.clock.fastForward(30000);
-  await expect(page.locator('#stitle')).toHaveText('Enablement');
+  await expect(page.locator('#stitle')).toHaveText('Welcome');
   await expect(page.locator('#pp')).toHaveAttribute('aria-label', 'Play slideshow');
 });
 
@@ -120,28 +120,69 @@ test('contact icons link to LinkedIn, Instagram, X and GitHub', async ({ page })
 
 test('roadmap holds only future cards and no empty group, and Enablement and Writing have no placeholders', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#roadmap .grp')).toHaveText(['Next']);
+  // With one group there is no label to repeat what Coming Soon already says.
+  await expect(page.locator('#roadmap .grp')).toHaveCount(0);
   await expect(page.locator('#roadmap .plan li')).toHaveCount(3);
   await expect(page.locator('#roadmap .card, #roadmap svg')).toHaveCount(0);
   await expect(page.locator('#enablement div.card.soon, #writing div.card.soon')).toHaveCount(0);
   await expect(page.locator('#writing a.card')).toHaveAttribute('href', '/writing/reminder-snooze/');
-  expect(await page.locator('.why').count()).toBe(17);
-  await expect(page.locator('main')).not.toContainText('Why it mattered');
+});
+
+test('the slideshow opens on a welcome that says what the site is, with a tile for each topic', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('#stitle')).toHaveText('Welcome');
+  await expect(page.locator('#sline')).toHaveText('Iqrar Rizvi’s portfolio: enablement, training, test automation and product work. Take the tour or pick a topic.');
+  await expect(page.locator('.st.on .tile text')).toHaveText(['Enablement', 'Training', 'Test Automation', 'Product', 'Writing', 'Art']);
+  // No tile may run out of its box, also in a font as wide as any a visitor may have.
+  await page.addStyleTag({ content: '.tile text { font-family: Verdana, "DejaVu Sans", sans-serif !important }' });
+  const over = await page.locator('.st.on .tile').evaluateAll((t) => t.filter((g) => { const r = g.querySelector('rect').getBBox(); const x = g.querySelector('text').getBBox(); return x.x + x.width > r.x + r.width - 6; }).map((g) => g.textContent));
+  expect(over).toEqual([]);
+  await page.getByRole('link', { name: 'Welcome: start with Enablement' }).click();
+  await expect(page).toHaveURL(/#enablement$/);
+});
+
+test('clicking a welcome tile goes to that topic', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.locator('.st.on .tile', { hasText: 'Training' }).click();
+  await expect(page).toHaveURL(/#training$/);
+});
+
+test('the pause button stops the robot arm too', async ({ page }) => {
+  await page.goto('/');
+  const stopped = () => page.locator('#overlay').evaluate((s) => s.animationsPaused());
+  expect(await stopped()).toBe(false);
+  await page.locator('#pp').click();
+  expect(await stopped()).toBe(true);
+  await page.locator('#pp').click();
+  expect(await stopped()).toBe(false);
+});
+
+test('every card has one short sentence', async ({ page }) => {
+  await page.goto('/');
+  const cards = await page.locator('.card').evaluateAll((c) => c.map((x) => [x.querySelector('h3').textContent, [...x.querySelectorAll('.body p')].map((p) => p.textContent)]));
+  expect(cards.length).toBe(17);
+  for (const [title, lines] of cards) {
+    expect(lines.length, title).toBe(1);
+    expect(lines[0].split(/\s+/).length, title).toBeLessThanOrEqual(14);
+    expect(lines[0], title).toMatch(/^[^.!?]+\.$/);
+  }
 });
 
 test('a section with no cards is left off the page, the menu and the slideshow', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(page.locator('#apps, #rail a[href="#apps"]')).toHaveCount(0);
-  await expect(page.locator('#dots i')).toHaveCount(6);
+  await expect(page.locator('#dots i')).toHaveCount(7);
   // Each scene still goes with its own title and section.
-  const titles = ['Enablement', 'Training', 'Test Automation', 'Product Management', 'Writing', 'Art'];
-  const targets = ['enablement', 'training', 'test-automation', 'product', 'writing', 'art'];
+  const titles = ['Welcome', 'Enablement', 'Training', 'Test Automation', 'Product Management', 'Writing', 'Art'];
+  const targets = ['enablement', 'enablement', 'training', 'test-automation', 'product', 'writing', 'art'];
   for (let k = 0; k < titles.length; k++) {
     await page.locator('#dots i').nth(k).click();
     await expect(page.locator('#stitle')).toHaveText(titles[k]);
     await expect(page.locator('#metacard')).toHaveAttribute('href', `#${targets[k]}`);
-    await expect(page.locator('.st.on')).toHaveAttribute('data-go', targets[k]);
+    await expect(page.locator('.st.on')).toHaveAttribute('data-go', k ? targets[k] : 'welcome');
   }
 });
 

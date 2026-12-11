@@ -65,25 +65,31 @@ var items=[].slice.call(rail.querySelectorAll('a.item'));
 function spy(){var y=scrollY+120,cur=0;items.forEach(function(a,i){var el=document.querySelector(a.getAttribute('href'));if(el&&el.offsetParent!==null&&el.getBoundingClientRect().top+scrollY<=y)cur=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-6)cur=items.length-1;items.forEach(function(a,i){a.setAttribute('aria-current',i===cur)})}
 addEventListener('scroll',spy,{passive:true});
 /* robot at the desk */
-var META=[['Enablement','Guides, onboarding and review workflows that keep a team current.'],['Training','Courses with lesson plans, quizzes and proof that people learned.'],['Test Automation','Automated checks and a release gate that catch problems before users do.'],['Product Management','Case studies that start with a problem and show the decisions.'],['Apps','Small apps to open and use. The first ones are being picked.'],['Writing','One change, written for the customer, the support agent and the manager.'],['Art','Small interactive pieces made with AI.']];
-var show=document.getElementById('show'),world=document.getElementById('world'),ov=document.getElementById('overlay'),sts=[].slice.call(show.querySelectorAll('.st')),dots=document.getElementById('dots'),card=document.getElementById('metacard'),meta=document.getElementById('meta2'),pp=document.getElementById('pp'),arm=document.getElementById('armanim'),stitle=document.getElementById('stitle'),sline=document.getElementById('sline'),i=0,timer,still=matchMedia('(prefers-reduced-motion: reduce)').matches,playing=!still,busy=null;
+var META=[['Welcome','Iqrar Rizvi\u2019s portfolio: enablement, training, test automation and product work. Take the tour or pick a topic.'],['Enablement','Guides, onboarding and review workflows that keep a team current.'],['Training','Courses with lesson plans, quizzes and proof that people learned.'],['Test Automation','Automated checks and a release gate that catch problems before users do.'],['Product Management','Case studies that start with a problem and show the decisions.'],['Apps','Small apps to open and use. The first ones are being picked.'],['Writing','One change, written for the customer, the support agent and the manager.'],['Art','Small interactive pieces made with AI.']];
+var show=document.getElementById('show'),world=document.getElementById('world'),ov=document.getElementById('overlay'),sts=[].slice.call(show.querySelectorAll('.st')),dots=document.getElementById('dots'),card=document.getElementById('metacard'),meta=document.getElementById('meta2'),pp=document.getElementById('pp'),arm=document.getElementById('armanim'),waving=document.getElementById('waveanim'),stitle=document.getElementById('stitle'),sline=document.getElementById('sline'),i=0,timer,still=matchMedia('(prefers-reduced-motion: reduce)').matches,playing=!still,busy=null;
 // A scene whose section is not on the page is skipped, so it returns when the section does.
-var here=sts.map(function(x){return !!document.getElementById(x.dataset.go)}),on=function(_,k){return here[k]};
+var here=sts.map(function(x){return x.dataset.go==='welcome'||!!document.getElementById(x.dataset.go)}),on=function(_,k){return here[k]};
 sts=sts.filter(on);META=META.filter(on);
 sts.forEach(function(_,k){var d=document.createElement('i');d.onclick=function(){go(k);tick()};dots.appendChild(d)});
-var LOOK=[['happy','#0f9d8a'],['grin','#6d4aff'],['cool','#12a150'],['squint','#d9480f'],['happy','#0284c7'],['blush','#c2255c'],['spark','#1c7ed6']];
+var LOOK=[['grin','#0f9d8a'],['happy','#0f9d8a'],['grin','#6d4aff'],['cool','#12a150'],['squint','#d9480f'],['happy','#0284c7'],['blush','#c2255c'],['spark','#1c7ed6']];
 LOOK=LOOK.filter(on);
 function look(){var L=LOOK[i];[].forEach.call(ov.querySelectorAll('.ey'),function(g){var e=g.dataset.e,on=(e===L[0])||(L[0]==='cool'&&e==='late');g.style.display=on?'':'none'});ov.style.setProperty('--ant',L[1])}
-function setText(){look();stitle.textContent=META[i][0];sline.textContent=META[i][1];card.setAttribute('aria-label','Open '+META[i][0]);card.href='#'+sts[i].dataset.go}
+// The welcome scene stands for no section, so its title starts the tour at the first one.
+function setText(){var w=sts[i].dataset.go==='welcome',to=w?sts[1]:sts[i];look();stitle.textContent=META[i][0];sline.textContent=META[i][1];card.setAttribute('aria-label',w?'Welcome: start with '+META[1][0]:'Open '+META[i][0]);card.href='#'+to.dataset.go}
+// A wave, then the arm stays out towards the topics.
+function wave(){if(still)return;try{if(sts[i].dataset.go==='welcome')waving.beginElement();else waving.endElement()}catch(e){}}
 function go(k){var n=(k+sts.length)%sts.length;if(n===i)return;var dist=Math.abs(n-i),dir=n>i?1:-1;i=n;
- if(!still){arm.setAttribute('values',dir>0?'0 9 -24;-55 9 -24;0 9 -24':'0 9 -24;35 9 -24;0 9 -24');try{arm.beginElement()}catch(e){}}
+ if(!still&&sts[i].dataset.go!=='welcome'){arm.setAttribute('values',dir>0?'0 9 -24;-55 9 -24;0 9 -24':'0 9 -24;35 9 -24;0 9 -24');try{arm.beginElement()}catch(e){}}
  sts.forEach(function(x,j){x.classList.toggle('on',j===i);x.classList.toggle('out',j<i);});
+ wave();
  [].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===i)});
  if(still){setText()}else{meta.classList.add('swap');ov.classList.add('blinking');setTimeout(function(){setText();meta.classList.remove('swap')},260);setTimeout(function(){ov.classList.remove('blinking')},380)}
  show.classList.toggle('t3',sts[i].dataset.go==='test-automation')}
 function push(){if(still)return;arm.setAttribute('values','0 9 -24;-45 9 -24;0 9 -24');try{arm.beginElement()}catch(e){}}
 function tick(){clearInterval(timer);if(playing)timer=setInterval(function(){go(i+1)},9000)}
-function setP(p){playing=p;document.body.classList.toggle('paused',!p);show.classList.toggle('paused',!p);pp.textContent=p?'❚❚':'▶';pp.setAttribute('aria-label',p?'Pause slideshow':'Play slideshow');pp.title=p?'Pause':'Play';tick()}
+function setP(p){playing=p;if(p)ov.unpauseAnimations();else ov.pauseAnimations();document.body.classList.toggle('paused',!p);show.classList.toggle('paused',!p);pp.textContent=p?'❚❚':'▶';pp.setAttribute('aria-label',p?'Pause slideshow':'Play slideshow');pp.title=p?'Pause':'Play';tick()}
+// A shortcut for a mouse or finger; the menu does the same for a keyboard.
+[].forEach.call(show.querySelectorAll('.tile'),function(t){t.addEventListener('click',function(){location.hash=t.dataset.to})});
 document.getElementById('prev').onclick=function(){go(i-1);tick()};document.getElementById('next').onclick=function(){go(i+1);tick()};pp.onclick=function(){setP(!playing)};
 var vx=null,view=document.getElementById('view');
 view.addEventListener('pointerdown',function(e){vx=e.clientX});
@@ -99,5 +105,5 @@ view.addEventListener('pointercancel',function(){vx=null});
  f.onsubmit=function(e){e.preventDefault();if(parseInt(ans.value,10)===x+y){ok=true;err.textContent='';f.hidden=true;addr.textContent=atob("aXFyYXIuaC5yaXp2aStwb3J0Zm9saW9AZ21haWwuY29t");rev.hidden=false;cp.focus()}else{err.textContent='Not quite. Try again.';newQ();ans.focus()}};
  cp.onclick=function(){var t=addr.textContent;function say(m){tt.textContent=m;tt.classList.add('on');setTimeout(function(){tt.classList.remove('on')},2500)}try{navigator.clipboard.writeText(t).then(function(){say('Email copied')},function(){say('Copy blocked. Select the address and press Ctrl+C.')})}catch(e){say('Copy blocked. Select the address and press Ctrl+C.')}};
 })();
-setText();sts[0].classList.add('on');[].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===0)});setP(playing);
+setText();wave();sts[0].classList.add('on');[].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===0)});setP(playing);
 spy();

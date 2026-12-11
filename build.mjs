@@ -29,18 +29,23 @@ const rail =
 const sections = run(`SECTIONS.map(function(s){
   function card(p){
     var one=ONE[p.t]||p.b,ext=p.u&&/^https?:/.test(p.u);
-    var inner=thumb(p.t)+'<div class="body"><h3>'+esc(p.t)+(ext?' <span class="ext" aria-hidden="true">\\u2197</span>':'')+'</h3><p class="blurb2">'+esc(one)+'</p>'+(WHY[p.t]?'<p class="why">'+esc(WHY[p.t])+'</p>':'')+'</div>';
+    var inner=thumb(p.t)+'<div class="body"><h3>'+esc(p.t)+(ext?' <span class="ext" aria-hidden="true">\\u2197</span>':'')+'</h3><p class="blurb2">'+esc(one)+'</p>'+'</div>';
     if(p.soon||!p.u)return '<div class="card soon" style="--sc:'+s.color+'">'+inner+'</div>';
     return '<a class="card" href="'+p.u+'"'+(ext?' target="_blank" rel="noopener"':'')+' style="--sc:'+s.color+'" aria-label="'+esc(p.t+': '+one)+'">'+inner+'</a>';
   }
   function rows(g){
-    return '<p class="grp">'+g+'</p><ul class="plan">'+P.filter(function(p){return p.s===s.id&&p.g===g}).map(function(p){return '<li><b>'+(p.u?'<a href="'+p.u+'">'+esc(p.t)+'</a>':esc(p.t))+'</b><span>'+esc(p.b)+'</span><em>'+esc(p.tags[0][0])+'</em></li>'}).join('')+'</ul>';
+    return (g!=='Next'||P.some(function(p){return p.s===s.id&&p.g!==g})?'<p class="grp">'+g+'</p>':'')+'<ul class="plan">'+P.filter(function(p){return p.s===s.id&&p.g===g}).map(function(p){return '<li><b>'+(p.u?'<a href="'+p.u+'">'+esc(p.t)+'</a>':esc(p.t))+'</b><span>'+esc(p.b)+'</span><em>'+esc(p.tags[0][0])+'</em></li>'}).join('')+'</ul>';
   }
   var cards=s.id==='roadmap'?['Now','Next'].filter(function(g){return P.some(function(p){return p.s===s.id&&p.g===g})}).map(rows).join(''):'<div class="grid">'+P.filter(function(p){return p.s===s.id}).map(card).join('')+'</div>';
   return '<section id="'+s.id+'" data-sec="'+s.id+'"><div class="head"><h2>'+s.title+'</h2></div><p class="intro">'+s.intro+'</p>'+cards+'</section>';
 }).join('')`);
 
-const body = read('./src/body.html').replace('{{RAIL}}', () => rail).replace('{{SECTIONS}}', () => sections);
+// The welcome scene has one tile per topic, so it follows the menu.
+const tiles = run(`(function(){var l=SECTIONS.filter(function(s){return s.id!=='roadmap'}),rows=Math.ceil(l.length/3),top=140-(rows*70-14)/2;
+  return l.map(function(s,k){var x=232+(k%3)*170,y=top+Math.floor(k/3)*70;
+    return '          <g class="a pop tile" data-to="'+s.id+'" style="--t:'+(1.6+k*.4).toFixed(1)+'s"><rect class="panel" x="'+x+'" y="'+y+'" width="164" height="56" rx="12"/><circle cx="'+(x+18)+'" cy="'+(y+28)+'" r="6" fill="'+s.color+'"/><text class="ink" x="'+(x+32)+'" y="'+(y+32)+'" font-size="12" font-weight="600">'+esc(s.rail)+'</text></g>'}).join('\\n')})()`);
+
+const body = read('./src/body.html').replace('{{TILES}}', () => tiles).replace('{{RAIL}}', () => rail).replace('{{SECTIONS}}', () => sections);
 
 const favicon =
   'data:image/svg+xml,' +
