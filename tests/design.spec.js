@@ -1,0 +1,125 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { decisionsFrom, checksFrom, trainerBoxes, designBlock } from '../src/design.mjs';
+
+const COURSES = [
+  { id: 'qa-automation-onboarding', choices: 7, checks: 5, later: /a week later/i },
+  { id: 'git-workflow-guide', choices: 5, checks: 3, later: /a month later/i },
+  { id: 'jira-workflow-guide', choices: 4, checks: 3, later: /a month later/i },
+];
+
+for (const c of COURSES) {
+  test(`${c.id}: three closed drawers hold the decisions, the checks and the templates`, async ({ page }) => {
+    await page.goto(`/training/${c.id}/`);
+    const drawers = page.locator('.ds-fold');
+    await expect(drawers).toHaveCount(3);
+    for (const d of await drawers.all()) await expect(d).not.toHaveAttribute('open', '');
+    await expect(page.locator('#how-it-was-designed')).toBeVisible();
+
+    await drawers.nth(0).locator('summary').click();
+    await expect(drawers.nth(0).locator('.ds-card')).toHaveCount(c.choices);
+    await expect(drawers.nth(0).locator('.ds-gave').first()).toContainText(/\S/);
+
+    await drawers.nth(1).locator('summary').click();
+    const steps = drawers.nth(1).locator('.ds-steps li');
+    await expect(steps).toHaveCount(c.checks);
+    await expect(steps.last()).toHaveClass(/ds-later/);
+    await expect(steps.last().locator('small')).toHaveText(c.later);
+    await expect(drawers.nth(1).locator('.ds-note')).toContainText(/no learner/i);
+
+    await drawers.nth(2).locator('summary').click();
+    await expect(drawers.nth(2)).toContainText('Open 10');
+    await expect(drawers.nth(2)).toContainText('Close 5');
+  });
+
+  test(`${c.id}: the drawers sit before Units and do not push the page sideways`, async ({ page }) => {
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`/training/${c.id}/`);
+      await page.locator('.ds-fold summary').evaluateAll((s) => s.forEach((x) => x.click()));
+      const order = await page.evaluate(() => [...document.querySelectorAll('#how-it-was-designed,#units')].map((e) => e.id));
+      expect(order).toEqual(['how-it-was-designed', 'units']);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    }
+  });
+}
+
+test('the Day 5 lesson plan shows what to cut, what never to cut and what to record', async ({ page }) => {
+  await page.goto('/training/qa-automation-onboarding/lesson-plan/');
+  const boxes = page.locator('.ds-trainer > div');
+  await expect(boxes).toHaveCount(3);
+  await expect(boxes.nth(0)).toContainText('Prompt 2');
+  await expect(boxes.nth(1)).toContainText('review step');
+  await expect(boxes.nth(2)).toContainText('did not reach the benchmark');
+  // The three notes are told apart by colour, not by position alone.
+  const edges = await boxes.evaluateAll((b) => b.map((x) => getComputedStyle(x).borderTopColor));
+  expect(new Set(edges).size).toBe(3);
+  // Nothing is left behind as a plain paragraph.
+  await expect(page.locator('p', { hasText: /^If time runs short, cut first:/ })).toHaveCount(0);
+});
+
+test('the templates page holds both blank templates and the course drawers link to it', async ({ page }) => {
+  await page.goto('/training/qa-automation-onboarding/');
+  await page.locator('.ds-fold summary').last().click();
+  await page.getByRole('link', { name: /both blank templates/i }).click();
+  await expect(page).toHaveURL(/\/training\/templates\/$/);
+  await expect(page.getByRole('heading', { level: 2, name: 'Course Page Template' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'One-Page Lesson Plan Template' })).toBeVisible();
+  await expect(page.locator('.ds-trainer > div')).toHaveCount(3);
+  await expect(page.locator('table')).toHaveCount(3);
+});
+
+for (const scheme of ['light', 'dark']) {
+  test(`the new sections have no accessibility problems (${scheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+    for (const url of ['/training/qa-automation-onboarding/', '/training/qa-automation-onboarding/lesson-plan/', '/training/templates/']) {
+      await page.goto(url);
+      await page.locator('.ds-fold summary').evaluateAll((s) => s.forEach((x) => x.click()));
+      const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+      expect(r.violations.flatMap((v) => v.nodes.map((x) => `${url} ${v.id}: ${x.html.slice(0, 70)}`))).toEqual([]);
+    }
+  });
+}
+
+// The parsers, on small pretend courses.
+const table = '## Design Decisions\n\n| Decision | Why | What I Gave Up |\n|---|---|---|\n| A **bold** choice | Because `code`. | Speed |\n\n## How Learning Was Checked\n\n- **During:** a check\n- **A week later:** a follow-up\n\nNo learner results are published.\n';
+
+test('a decisions table becomes cards, and bold and code are kept', () => {
+  const cards = decisionsFrom(table, 'x');
+  expect(cards).toHaveLength(1);
+  expect(cards[0]).toContain('<b>bold</b>');
+  expect(cards[0]).toContain('<code>code</code>');
+  expect(cards[0]).toContain('What I gave up');
+});
+
+test('a decisions list ends in one "what it cost" box', () => {
+  const md = '## Design Decisions\n\n- **One.** Why one.\n- **Two.** Why two.\n- **What it cost:** nothing else.\n';
+  const cards = decisionsFrom(md, 'x');
+  expect(cards).toHaveLength(3);
+  expect(cards[2]).toContain('ds-cost');
+  expect(cards[2]).toContain('Nothing else.');
+});
+
+test('the checks must end with a later check and say that no results are published', () => {
+  expect(checksFrom(table, 'x').steps.map((s) => s.label)).toEqual(['During', 'A week later']);
+  expect(() => checksFrom(table.replace('A week later', 'At the end'), 'x')).toThrow(/later/);
+  expect(() => checksFrom(table.replace('No learner results are published.', 'Great results.'), 'x')).toThrow(/no learner results/);
+});
+
+test('markdown the sections cannot show is refused instead of printed raw', () => {
+  expect(() => decisionsFrom(table.replace('Speed', 'See [this](https://example.com)'), 'x')).toThrow(/only bold and code/);
+});
+
+test('the trainer notes need three labelled paragraphs, in order', () => {
+  const ok = '<!-- site:trainer -->\n**If time runs short, cut first:** A.\n\n**Never cut:** B.\n\n**Afterwards, record:** C.\n<!-- /site:trainer -->';
+  expect(trainerBoxes(ok, 'x')).toContain('ds-never');
+  expect(trainerBoxes('no notes here', 'x')).toBeNull();
+  expect(() => trainerBoxes(ok.replace('**Never cut:** B.\n\n', ''), 'x')).toThrow(/three paragraphs/);
+  expect(() => trainerBoxes(ok.replace('Never cut', 'Skip'), 'x')).toThrow(/must start with/);
+});
+
+test('the design block names how many choices and checks it holds', () => {
+  const html = designBlock(table, 'x');
+  expect(html).toContain('1 choice<');
+  expect(html).toContain('2 checks, the last one later');
+});

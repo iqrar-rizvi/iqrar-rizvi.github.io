@@ -5,6 +5,7 @@ import { render, pageShell, read, write, esc } from './pages.mjs';
 import { withHero } from './heroes.mjs';
 import { markLesson, withLesson } from './lessons.mjs';
 import { markPractice, withPractice } from './practice.mjs';
+import { withDesign, withTrainer } from './design.mjs';
 
 const root = new URL('../', import.meta.url);
 const SEC = { dir: 'training', label: 'Training', anchor: 'training' };
@@ -121,7 +122,7 @@ export async function buildTraining({ rail, favicon, art }) {
       const url = addressOf(course, file);
       const title = md.match(/^# (.+)$/m)[1];
       const html = render(markPractice(markLesson(file === 'README.md' ? md + coursePack(course) : md, url), url), '', '', rewriter(course, file));
-      const page = withHead(withPractice(withLesson(html, md, url), moved(read(`${dir}/${file}`)), url), file === 'README.md' ? sectionCrumb : courseCrumb);
+      const page = withHead(withPractice(withLesson(withTrainer(withDesign(html, course, url), md, url), md, url), moved(read(`${dir}/${file}`)), url), file === 'README.md' ? sectionCrumb : courseCrumb);
       emit(url, title, withHero(page, url, NOTE_COURSE, art));
     }
 
@@ -140,5 +141,9 @@ export async function buildTraining({ rail, favicon, art }) {
       emit(`/training/${course}/materials/${name}/`, title, withHead(`<h1>${esc(title)}</h1><div class="handout">${moved(body)}</div>`, courseCrumb));
     }
   }
+  // The two blank templates the course pages point to.
+  const tplMd = read('content/training/templates.md');
+  const tplUrl = '/training/templates/';
+  emit(tplUrl, tplMd.match(/^# (.+)$/m)[1], withHead(withTrainer(render(tplMd, '', ''), tplMd, tplUrl), sectionCrumb));
   return made;
 }

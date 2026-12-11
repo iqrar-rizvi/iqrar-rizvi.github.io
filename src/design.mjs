@@ -1,0 +1,110 @@
+// Course pages: three closed drawers (design decisions, how learning was checked, templates), and
+// the trainer notes on a lesson plan as three boxes. The words come from the course's full version
+// (content/training/<course>/full/) and the lesson plan, so each piece of text lives in one place.
+import { esc, read } from './pages.mjs';
+
+const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+
+// Bold and code are the only markdown these sections use. Anything else would print as raw text.
+function inline(text, where) {
+  if (/\]\(|<|\*[^*]/.test(text.replace(/\*\*[^*]+\*\*/g, ''))) throw new Error(`${where}: only bold and code work here: ${text.slice(0, 60)}`);
+  return esc(cap(text)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>');
+}
+
+function section(md, name, where, optional = false) {
+  const lines = md.replace(/\r\n/g, '\n').split('\n');
+  const start = lines.findIndex((l) => l === `## ${name}`);
+  if (start === -1 && optional) return '';
+  if (start === -1) throw new Error(`${where}: no "${name}" section`);
+  const rest = lines.slice(start + 1);
+  const end = rest.findIndex((l) => /^## /.test(l));
+  return (end === -1 ? rest : rest.slice(0, end)).join('\n').trim();
+}
+
+const card = (decision, why, gave, where) =>
+  `<div class="ds-card"><div class="ds-h"><small>Decision</small>${inline(decision, where)}</div><div><small>Why</small>${inline(why, where)}</div>${gave ? `<div class="ds-gave"><small>What I gave up</small>${inline(gave, where)}</div>` : ''}</div>`;
+
+// A table of decision, why and what I gave up, or a list of "**Decision.** Why." with one "What it cost" line.
+export function decisionsFrom(md, where) {
+  const body = section(md, 'Design Decisions', where);
+  const rows = body.split('\n').filter((l) => /^\|/.test(l)).slice(2);
+  if (rows.length) {
+    return rows.map((r) => {
+      const [d, w, g] = r.replace(/^\||\|$/g, '').split(' | ').map((c) => c.trim());
+      if (!d || !w || !g) throw new Error(`${where}: a Design Decisions row needs three cells: ${r.slice(0, 60)}`);
+      return card(d, w, g, where);
+    });
+  }
+  const items = body.split('\n').filter((l) => /^- /.test(l)).map((l) => l.slice(2));
+  const cost = items.find((i) => /^\*\*What it cost:\*\*/.test(i));
+  const cards = items.filter((i) => i !== cost).map((i) => {
+    const m = i.match(/^\*\*(.+?)\*\* (.+)$/);
+    if (!m) throw new Error(`${where}: a decision needs a bold title: ${i.slice(0, 60)}`);
+    return card(m[1].replace(/\.$/, ''), m[2], '', where);
+  });
+  if (cost) cards.push(`<div class="ds-gave ds-cost"><small>What I gave up</small>${inline(cost.replace(/^\*\*What it cost:\*\*\s*/, ''), where)}</div>`);
+  return cards;
+}
+
+export function checksFrom(md, where) {
+  const body = section(md, 'How Learning Was Checked', where);
+  const steps = body.split('\n').filter((l) => /^- /.test(l)).map((l) => {
+    const m = l.slice(2).match(/^\*\*(.+?):\*\*\s*(.+)$/);
+    if (!m) throw new Error(`${where}: a check needs a bold label: ${l.slice(0, 60)}`);
+    return { label: m[1], text: m[2] };
+  });
+  // The note sits under the checks, or in the Results section when the course keeps it there.
+  const paras = (t) => t.split('\n').filter((l) => l && !/^- /.test(l)).join(' ');
+  const note = [paras(body), paras(section(md, 'Results', where, true))].find((t) => /no learner/i.test(t)) || '';
+  if (!steps.length) throw new Error(`${where}: no checks listed`);
+  if (!/later/i.test(steps[steps.length - 1].label)) throw new Error(`${where}: the last check must be the one done later ("A week later", "A month later")`);
+  if (!/no learner/i.test(note)) throw new Error(`${where}: say that no learner results are published`);
+  return { steps, note };
+}
+
+const TEMPLATES = `<div class="ds-tpl"><div><h3>Course Page Template</h3><ol><li>What a learner can do afterwards</li><li>Audience, goal, length, format, trainer</li><li>Outline, then Materials</li><li>How Learning Was Checked</li><li>Results, then What I Would Improve</li></ol></div><div><h3>One-Page Lesson Plan Template</h3><div class="ds-row"><span>Open 10</span><span>Explain 15</span><span>Demonstrate 15</span><span>Practise 15</span><span>Close 5</span></div><p>Plus Prepare, If time runs short and Afterwards. 60 minutes in all.</p></div></div><p class="ds-link"><a href="/training/templates/">See both blank templates &rarr;</a></p>`;
+
+export function designBlock(courseMd, where) {
+  const cards = decisionsFrom(courseMd, where);
+  const { steps, note } = checksFrom(courseMd, where);
+  const choices = cards.filter((c) => c.startsWith('<div class="ds-card"')).length;
+  const checks = steps.map((s, i) => `<li${i === steps.length - 1 ? ' class="ds-later"' : ''}><small>${esc(s.label.toUpperCase())}</small>${inline(s.text, where)}</li>`).join('');
+  const drawer = (title, tag, body) => `<details class="ds-fold"><summary><b>${title}</b><span>${tag}</span></summary><div class="ds-in">${body}</div></details>`;
+  return `<h2 id="how-it-was-designed">How It Was Designed</h2><p>What I chose and gave up, how I checked that people learned, and the templates I reuse. Each drawer opens on its own.</p><div class="ds-folds">${[
+    drawer('Design Decisions and What I Gave Up', `${choices} choice${choices === 1 ? '' : 's'}`, `<div class="ds-list">${cards.join('')}</div>`),
+    drawer('How Learning Was Checked', `${steps.length} checks, the last one later`, `<ol class="ds-steps">${checks}</ol><p class="ds-note">${inline(note, where)}</p>`),
+    drawer('Reusable Templates', 'Course page and one-page lesson plan', TEMPLATES),
+  ].join('')}</div>`;
+}
+
+export function withDesign(html, course, url) {
+  if (!/^\/training\/[^/]+\/$/.test(url)) return html;
+  const where = `${url}design`;
+  const md = read(`content/training/${course}/full/${course}-full.md`);
+  if (!html.includes('<h2 id="units">')) throw new Error(`${url}: no Units heading to put the design drawers before`);
+  return html.replace('<h2 id="units">', () => `${designBlock(md, where)}<h2 id="units">`);
+}
+
+// <!-- site:trainer --> holds the three bold-labelled paragraphs of a lesson plan's trainer notes.
+const TRAINER = [['cut', 'If time runs short, cut first'], ['never', 'Never cut'], ['after', 'Afterwards, record']];
+export function trainerBoxes(md, where) {
+  const m = md.replace(/\r\n/g, '\n').match(/<!-- site:trainer -->\n([\s\S]*?)\n<!-- \/site:trainer -->/);
+  if (!m) return null;
+  const paras = m[1].split(/\n\n+/);
+  if (paras.length !== 3) throw new Error(`${where}: the trainer notes need three paragraphs`);
+  const boxes = paras.map((p, i) => {
+    const [cls, label] = TRAINER[i];
+    if (!p.startsWith(`**${label}:**`)) throw new Error(`${where}: paragraph ${i + 1} of the trainer notes must start with "${label}:"`);
+    return `<div class="ds-${cls}"><small>${esc(label)}</small>${inline(p.slice(label.length + 5).trim(), where)}</div>`;
+  });
+  return `<div class="ds-trainer">${boxes.join('')}</div>`;
+}
+
+// The notes stay readable as plain paragraphs without styles: the boxes only wrap them.
+export function withTrainer(html, md, url) {
+  const boxes = trainerBoxes(md, url);
+  if (!boxes) return html;
+  const paras = [...html.matchAll(/<p><strong>(If time runs short, cut first|Never cut|Afterwards, record):<\/strong>[\s\S]*?<\/p>/g)].map((x) => x[0]);
+  if (paras.length !== 3) throw new Error(`${url}: could not find the three trainer notes in the page`);
+  return paras.reduce((h, p, i) => h.replace(p, i === 0 ? () => boxes : () => ''), html);
+}

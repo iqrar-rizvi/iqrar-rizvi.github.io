@@ -74,8 +74,9 @@ test.describe('without scripts', () => {
 
   test('without scripts, quiz answers on a course page stay closed until opened', async ({ page }) => {
     await page.goto('/training/git-workflow-guide/');
-    await expect(page.locator('main details summary')).toHaveCount(8);
-    const first = page.locator('main details').first();
+    const answers = page.locator('main details', { has: page.locator('summary', { hasText: 'Show answer' }) });
+    await expect(answers).toHaveCount(8);
+    const first = answers.first();
     await expect(first).not.toHaveAttribute('open', '');
     await first.locator('summary').click();
     await expect(first).toHaveAttribute('open', '');
