@@ -371,3 +371,11 @@ button.btn{font:inherit;font-weight:500;cursor:pointer}
 @media(max-width:1000px){.prose .hero{grid-template-columns:minmax(0,1fr);gap:18px}}
 .thumb text.mono{white-space:pre}
 @media(prefers-reduced-motion:reduce){.thumb .dot{display:none}}
+
+/* back to top */
+.totop{position:fixed;right:20px;bottom:90px;z-index:50;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);font:inherit;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.14);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s,transform .2s,visibility .2s}
+.totop.on{opacity:1;visibility:visible;transform:none}
+.totop:hover{border-color:var(--accent);color:var(--accent)}
+main:focus{outline:none}
+@media(prefers-reduced-motion:reduce){.totop{transition:none}}
+@media print{.totop{display:none}}
