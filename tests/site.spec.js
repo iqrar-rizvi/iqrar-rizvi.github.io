@@ -132,12 +132,18 @@ test('the slideshow opens on a welcome that says what the site is, with a tile f
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(page.locator('#stitle')).toHaveText('Start Tour');
-  await expect(page.locator('#sline')).toHaveText('Welcome. Iqrar Rizvi’s portfolio: enablement, training, test automation and product work. Take the tour or pick a topic.');
+  await expect(page.locator('#sline')).toHaveText('Iqrar Rizvi’s portfolio. Pick a topic or take the tour.');
   await expect(page.locator('.st.on .tile text.ink')).toHaveText(['Enablement', 'Training', 'Test Automation', 'Product', 'Writing', 'Art']);
   // No tile may run out of its box, also in a font as wide as any a visitor may have.
   await page.addStyleTag({ content: '.tile text { font-family: Verdana, "DejaVu Sans", sans-serif !important }' });
-  const over = await page.locator('.st.on .tile').evaluateAll((t) => t.filter((g) => { const r = g.querySelector('rect').getBBox(); const end = g.querySelector('.arrow').getBBox().x; return [...g.querySelectorAll('text:not(.arrow)')].some((n) => { const x = n.getBBox(); return x.x + x.width > end - 2; }) || r.x + r.width > 840; }).map((g) => g.textContent));
+  const over = await page.locator('.st.on .tile').evaluateAll((t) => t.filter((g) => { const r = g.querySelector('rect').getBBox(); const end = g.querySelector('.arrow').getBBox().x; return [...g.querySelectorAll('text:not(.arrow)')].some((n) => { const x = n.getBBox(); return x.x + x.width > end - 2; }) || r.x + r.width > 830; }).map((g) => g.textContent));
   expect(over).toEqual([]);
+  // Nor may a name run into its tag.
+  const touching = await page.locator('.st.on .tile').evaluateAll((t) => t.filter((g) => { const n = g.querySelector('text.ink').getBBox(); return n.x + n.width > g.querySelector('.sub').getBBox().x - 6; }).map((g) => g.textContent));
+  expect(touching).toEqual([]);
+  // Two columns, read downwards.
+  const xs = await page.locator('.st.on .tile .hit').evaluateAll((r) => r.map((x) => Number(x.getAttribute('x'))));
+  expect(xs).toEqual([240, 240, 240, 540, 540, 540]);
   await expect(page.locator('.st.on .tile .sub')).toHaveCount(6);
   await expect(page.locator('.st.on .tile .arrow')).toHaveCount(6);
 });
