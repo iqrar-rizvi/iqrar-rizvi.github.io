@@ -7,6 +7,7 @@ test('the three courses have a lesson', () => {
 });
 
 const opacities = (page) => page.locator('.lesson .l').evaluateAll((l) => l.map((n) => Number(getComputedStyle(n).opacity)));
+const settled = (page) => page.locator('.lesson').evaluate((n) => Promise.all(n.getAnimations({ subtree: true }).map((a) => a.ready)).then(() => {}));
 const shown = async (page) => (await opacities(page)).filter((o) => o === 1).length;
 
 for (const url of Object.keys(LESSONS)) {
@@ -26,6 +27,8 @@ for (const url of Object.keys(LESSONS)) {
     await page.locator('.lesson').scrollIntoViewIfNeeded();
     await expect.poll(() => shown(page)).toBeGreaterThan(0);
     await page.getByRole('button', { name: 'Pause' }).click();
+    // A browser applies a pause on its next frame. Reading before then catches a line still moving.
+    await settled(page);
     const held = await opacities(page);
     await page.waitForTimeout(1200);
     expect(await opacities(page)).toEqual(held);
