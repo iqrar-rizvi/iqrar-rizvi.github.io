@@ -230,3 +230,17 @@ test('each test automation card opens its own page in a new tab', async ({ page 
   const hrefs = await links.evaluateAll(a => a.map(x => x.href));
   expect(new Set(hrefs).size).toBe(4);
 });
+
+test('About says Coming Soon and Contact says only where to find me', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#about p')).toHaveText('Coming Soon');
+  await expect(page.locator('#contact p.intro')).toHaveText('Find me on LinkedIn, Instagram, X and GitHub, or ask for my email.');
+});
+
+test('contact icons are the same size as the menu icons', async ({ page }) => {
+  await page.goto('/');
+  const size = (l) => l.evaluate((e) => [getComputedStyle(e).width, getComputedStyle(e).height]);
+  const menu = await size(page.locator('.rail a.item svg').first());
+  await expect(page.locator('.cicon svg')).toHaveCount(5);
+  for (const icon of await page.locator('.cicon svg').all()) expect(await size(icon)).toEqual(menu);
+});
