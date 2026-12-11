@@ -134,7 +134,8 @@ test('the slideshow opens on a welcome that says what the site is, with a tile f
   await expect(page.locator('#stitle')).toHaveText('Welcome');
   await expect(page.locator('#sline')).toHaveText('Iqrar Rizvi’s portfolio: enablement, training, test automation and product work. Take the tour or pick a topic.');
   await expect(page.locator('.st.on .tile text')).toHaveText(['Enablement', 'Training', 'Test Automation', 'Product', 'Writing', 'Art']);
-  // No tile may run out of its box.
+  // No tile may run out of its box, also in a font as wide as any a visitor may have.
+  await page.addStyleTag({ content: '.tile text { font-family: Verdana, "DejaVu Sans", sans-serif !important }' });
   const over = await page.locator('.st.on .tile').evaluateAll((t) => t.filter((g) => { const r = g.querySelector('rect').getBBox(); const x = g.querySelector('text').getBBox(); return x.x + x.width > r.x + r.width - 6; }).map((g) => g.textContent));
   expect(over).toEqual([]);
   await page.getByRole('link', { name: 'Welcome: start with Enablement' }).click();

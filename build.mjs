@@ -42,8 +42,8 @@ const sections = run(`SECTIONS.map(function(s){
 
 // The welcome scene has one tile per topic, so it follows the menu.
 const tiles = run(`(function(){var l=SECTIONS.filter(function(s){return s.id!=='roadmap'}),rows=Math.ceil(l.length/3),top=140-(rows*70-14)/2;
-  return l.map(function(s,k){var x=250+(k%3)*142,y=top+Math.floor(k/3)*70;
-    return '          <g class="a pop tile" data-to="'+s.id+'" style="--t:'+(1.6+k*.4).toFixed(1)+'s"><rect class="panel" x="'+x+'" y="'+y+'" width="132" height="56" rx="12"/><circle cx="'+(x+18)+'" cy="'+(y+28)+'" r="6" fill="'+s.color+'"/><text class="ink" x="'+(x+32)+'" y="'+(y+32)+'" font-size="12" font-weight="600">'+esc(s.rail)+'</text></g>'}).join('\\n')})()`);
+  return l.map(function(s,k){var x=232+(k%3)*170,y=top+Math.floor(k/3)*70;
+    return '          <g class="a pop tile" data-to="'+s.id+'" style="--t:'+(1.6+k*.4).toFixed(1)+'s"><rect class="panel" x="'+x+'" y="'+y+'" width="164" height="56" rx="12"/><circle cx="'+(x+18)+'" cy="'+(y+28)+'" r="6" fill="'+s.color+'"/><text class="ink" x="'+(x+32)+'" y="'+(y+32)+'" font-size="12" font-weight="600">'+esc(s.rail)+'</text></g>'}).join('\\n')})()`);
 
 const body = read('./src/body.html').replace('{{TILES}}', () => tiles).replace('{{RAIL}}', () => rail).replace('{{SECTIONS}}', () => sections);
 
