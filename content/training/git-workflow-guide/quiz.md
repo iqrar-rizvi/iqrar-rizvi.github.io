@@ -1,4 +1,5 @@
 # Quiz
+<!-- site:blurb: Eight questions after session 4. Six or more means ready for a real project. -->
 
 Eight questions, given after session 4. One point each. Six or more means you are ready to work on a real project. Fewer than six means going back over the sessions in the [full version](full/git-workflow-guide-full.md#the-four-sessions) before you do. The course page has the same quiz, with each answer hidden until you open it.
 

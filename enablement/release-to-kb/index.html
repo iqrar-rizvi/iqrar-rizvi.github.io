@@ -74,33 +74,33 @@ Saved filters are in release 4.2. Each person has their own list, and filters ar
 - [ ] `last_reviewed` and `applies_to` updated in every changed guide
 - [ ] Customer team told, with the sentences from &quot;What To Tell Customers&quot;</code></pre><h2 id="the-workflow-file">The Workflow File</h2>
 <p>This is the real file from the playbook repository. The script that builds the issue writes the pull request text only to files and never runs it as a command. In this example the issue is assigned to the repository owner; a larger team would name an enablement lead there.</p>
-<pre tabindex="0"><code class="language-yaml">name: Release To Knowledge Base
+<pre tabindex="0"><code class="language-yaml"><span class="tk-flag">name</span>: Release To Knowledge Base
 
-# A merged pull request labelled customer-facing opens a review issue for the enablement owner.
-# The workflow only drafts and assigns. A person reads, corrects and closes the issue.
-on:
-  pull_request:
-    types: [closed]
+<span class="tk-com"># A merged pull request labelled customer-facing opens a review issue for the enablement owner.</span>
+<span class="tk-com"># The workflow only drafts and assigns. A person reads, corrects and closes the issue.</span>
+<span class="tk-flag">on</span>:
+  <span class="tk-flag">pull_request</span>:
+    <span class="tk-flag">types</span>: [closed]
 
-permissions:
-  contents: read
-  issues: write
+<span class="tk-flag">permissions</span>:
+  <span class="tk-flag">contents</span>: read
+  <span class="tk-flag">issues</span>: write
 
-jobs:
-  draft-review-issue:
-    if: github.event.pull_request.merged == true &amp;&amp; contains(github.event.pull_request.labels.*.name, 'customer-facing')
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - name: Build the draft from the pull request
-        run: node scripts/release-to-kb.js &quot;$GITHUB_EVENT_PATH&quot; &quot;$RUNNER_TEMP&quot;
-      - name: Open the review issue
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
+<span class="tk-flag">jobs</span>:
+  <span class="tk-flag">draft-review-issue</span>:
+    <span class="tk-flag">if</span>: github.event.pull_request.merged == true &amp;&amp; contains(github.event.pull_request.labels.*.name, 'customer-facing')
+    <span class="tk-flag">runs-on</span>: ubuntu-latest
+    <span class="tk-flag">steps</span>:
+      - <span class="tk-flag">uses</span>: actions/checkout@v4
+      - <span class="tk-flag">uses</span>: actions/setup-node@v4
+        <span class="tk-flag">with</span>:
+          <span class="tk-flag">node-version</span>: 20
+      - <span class="tk-flag">name</span>: Build the draft from the pull request
+        <span class="tk-flag">run</span>: node scripts/release-to-kb.js &quot;$GITHUB_EVENT_PATH&quot; &quot;$RUNNER_TEMP&quot;
+      - <span class="tk-flag">name</span>: Open the review issue
+        <span class="tk-flag">env</span>:
+          <span class="tk-flag">GH_TOKEN</span>: ${{ github.token }}
+        <span class="tk-flag">run</span>: |
           gh label create enablement-review --description &quot;Guides to check after a customer-facing change&quot; --color 0E8A16 || true
           gh issue create \
             --title &quot;$(cat &quot;$RUNNER_TEMP/title.txt&quot;)&quot; \

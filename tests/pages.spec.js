@@ -10,7 +10,7 @@ for (const url of PAGES) {
     await page.goto(url);
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('.note')).toHaveText('Drafted with Claude from my own project data, and reviewed by me.');
-    const img = page.locator('img.hero-img');
+    const img = page.locator(url.endsWith('/full/') ? 'img.hero-img' : '.hero-art img.hero-big');
     await expect(img).toHaveAttribute('alt', /.{20,}/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
     await expect(page.locator('a.brand')).toHaveAttribute('href', '/');

@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import { HEROES, withHero } from './heroes.mjs';
 import { withChanges, withVersions } from './design.mjs';
+import { highlight } from './highlight.mjs';
 import { Marked } from 'marked';
 import { gfmHeadingId } from 'marked-gfm-heading-id';
 
@@ -46,7 +47,7 @@ export function render(md, fullHref, diagramBase, rewrite = (h) => h) {
           const svg = read(`${diagramBase}-${n}.svg`).trim();
           return `<figure class="diagram" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on small screens">${svg}<details><summary>Diagram as text</summary><pre tabindex="0">${esc(text)}</pre></details></figure>`;
         }
-        return `<pre tabindex="0"><code${lang ? ` class="language-${esc(lang)}"` : ''}>${esc(text)}</code></pre>`;
+        return `<pre tabindex="0"><code${lang ? ` class="language-${esc(lang)}"` : ''}>${(lang && highlight(text, lang)) || esc(text)}</code></pre>`;
       },
       checkbox({ checked }) {
         return `<span aria-hidden="true">${checked ? '☑' : '☐'}</span><span class="sr-only">${checked ? 'Done: ' : 'To do: '}</span> `;
@@ -98,7 +99,7 @@ export function buildPages({ rail, favicon, art }) {
         if (kind === 'short' && sec.dir === 'product-management') article = withChanges(article, url);
         // With a top panel, the still illustration moves down under At a Glance.
         article = HEROES[url]
-          ? withHero(article, url, NOTE, art).replace(/<table>[\s\S]*?<\/table><\/div>/, (t) => t + img)
+          ? withHero(article, url, NOTE, art)
           : article.replace(noteHtml, () => noteHtml + img);
         write(`.${url}index.html`, pageShell({ title, rail: pageRail, favicon, article, sec }));
         made.push({ url, title, kind, section: sec.dir });

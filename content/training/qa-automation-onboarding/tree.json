@@ -1,0 +1,89 @@
+{
+  "nodes": [
+    {
+      "depth": 0,
+      "kind": "o",
+      "name": "automation-plan",
+      "title": "The project folder",
+      "text": "Everything for the tests lives here.",
+      "like": "Like the binder that holds every page.",
+      "inside": "Inside: the workflow instructions, the tests, the page cheat sheets and the settings."
+    },
+    {
+      "depth": 1,
+      "kind": "o",
+      "name": ".github/workflows",
+      "title": "Instructions for GitHub",
+      "text": "It tells GitHub what to run, and when.",
+      "like": "Like a standing order: do this every time.",
+      "inside": "Inside: playwright.yml."
+    },
+    {
+      "depth": 2,
+      "kind": "yml",
+      "name": "playwright.yml",
+      "title": "The robot's to-do list",
+      "text": "It runs the tests for you whenever someone changes the code, so nobody has to remember.",
+      "like": "Like an alarm that rings the moment something changes."
+    },
+    {
+      "depth": 1,
+      "kind": "o",
+      "name": "tests",
+      "title": "All the checks, in one place",
+      "text": "Each file here is one check of the website.",
+      "like": "Like the items on an inspection sheet.",
+      "inside": "Inside: smoke and regression."
+    },
+    {
+      "depth": 2,
+      "kind": "o",
+      "name": "smoke",
+      "title": "The quick checks",
+      "text": "A few fast checks of the most important things. If one fails, stop and fix it first.",
+      "like": "Like glancing at the dashboard before driving off.",
+      "inside": "Inside: login.smoke.spec.ts."
+    },
+    {
+      "depth": 3,
+      "kind": "ts",
+      "name": "login.smoke.spec.ts",
+      "title": "One check: can a person sign in?",
+      "text": "Open the page, enter details, press Sign in, and see that it worked.",
+      "like": "Like trying the front door key."
+    },
+    {
+      "depth": 2,
+      "kind": "c",
+      "name": "regression",
+      "title": "The bigger checks",
+      "text": "A larger set that makes sure old features still work after a change. Closed here to keep the picture short.",
+      "like": "Like a full service, not just a glance."
+    },
+    {
+      "depth": 1,
+      "kind": "o",
+      "name": "page-objects",
+      "title": "Cheat sheets for each page",
+      "text": "They name each button and box once. When the page changes, you fix one place, not every check.",
+      "like": "Like a labelled floor plan.",
+      "inside": "Inside: LoginPage.ts."
+    },
+    {
+      "depth": 2,
+      "kind": "ts",
+      "name": "LoginPage.ts",
+      "title": "The sign-in page's cheat sheet",
+      "text": "It says where the email box, the password box and the Sign in button are.",
+      "like": "Like the labels on a fuse box."
+    },
+    {
+      "depth": 1,
+      "kind": "ts",
+      "name": "playwright.config.ts",
+      "title": "The settings",
+      "text": "Which browser to use, how long to wait, and where the website lives.",
+      "like": "Like the settings screen on a phone."
+    }
+  ]
+}

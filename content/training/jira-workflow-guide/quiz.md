@@ -1,4 +1,5 @@
 # Quiz
+<!-- site:blurb: Six questions after session 3. Five or more means ready for a real project. -->
 
 Six questions, given after session 3. One point each. Five or more means you are ready to work on a real project. Fewer than five means going back over the sessions in the [full version](full/jira-workflow-guide-full.md#the-three-sessions) before you do. The course page has the same quiz, with each answer hidden until you open it.
 

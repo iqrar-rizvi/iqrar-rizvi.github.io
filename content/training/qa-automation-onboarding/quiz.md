@@ -1,4 +1,5 @@
 # Quiz
+<!-- site:blurb: Ten questions after Day 9. Eight or more means ready for the practical round. -->
 
 Ten questions, given after Day 9. One point each. Eight or more means you are ready for the practical round. Fewer than eight means going back over the days in the table below before Day 10. The course page has the same quiz, with each answer hidden until you open it.
 

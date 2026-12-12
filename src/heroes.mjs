@@ -1,4 +1,5 @@
 // A page listed here gets a top panel: one line and its facts on the left, an animation on the right.
+import fs from 'node:fs';
 import { esc } from './pages.mjs';
 
 const TRAINING = '#7c3aed';
@@ -49,35 +50,31 @@ export const HEROES = {
   },
   '/product-management/organizing-ideas/': {
     color: PRODUCT,
+    image: '/assets/product-management/01-prioritizing.svg',
     line: "One person, far more ideas than time: how the list was cleaned, sorted and put in order.",
     facts: ["Method: Clean the list, sort three ways, bundle the small ones, date milestones","Key number: 29 of 171 first-choice ideas built (17%)","Read time: About 2 minutes"],
-    alt: "Ideas slide into three groups by size: small, medium and large.",
-    caption: "An illustration of the sorting step.",
-    art: ['sort', { file: 'ideas plan', done: 'Sorted by size' }],
+    caption: "An illustration of the case study.",
   },
   '/product-management/testing-decisions/': {
     color: PRODUCT,
+    image: '/assets/product-management/02-testing.svg',
     line: "When test time is fixed, critical flows go first and the report says what was not reached.",
     facts: ["Rule: Critical first, about 60/30/10 of the time, one whole workflow at a time","Output: A four-line release summary","Read time: About 2 minutes"],
-    alt: "Three bars fill to show the split of test time: 60 percent critical, 30 percent medium and 10 percent low.",
     caption: "The rule of thumb from the case study, not a measurement.",
-    art: ['split', { file: 'test time', rows: [['Critical', 60], ['Medium', 30], ['Low', 10]], done: 'Critical first' }],
   },
   '/product-management/triaging-tickets/': {
     color: PRODUCT,
+    image: '/assets/product-management/03-rejected-ticket-triage.svg',
     line: "A rejected ticket gets one question, and the answer decides who fixes it.",
     facts: ["Rule: Ask one thing: do the written acceptance criteria already say it?","Output: A label (spec gap or implementation gap) and the next step","Read time: About 2 minutes"],
-    alt: "Rejected tickets drop into two groups: spec gap and implementation gap.",
     caption: "An illustration of the two labels. The tickets are made up.",
-    art: ['bins', { file: 'ticket triage', cols: ['Spec gap', 'Implementation gap'] }],
   },
   '/product-management/changes-to-release-notes/': {
     color: PRODUCT,
+    image: '/assets/product-management/08-release-notes-to-a-change-brief.svg',
     line: "Release notes are written for the builders. This brief starts with what the customer has to do.",
     facts: ["Rule: Ask one thing: does the customer have to do something?","Output: A one-page change brief, with the actions first","Read time: About 2 minutes"],
-    alt: "Release notes, the question whether the customer must act, and the brief light up in turn.",
     caption: "An illustration of the method.",
-    art: ['flow', { file: 'change-brief', n: ['Release notes', 'Customer acts?', 'Brief'], done: 'Actions first' }],
   },
   '/writing/reminder-snooze/': {
     color: WRITING,
@@ -99,7 +96,11 @@ export function withHero(html, url, note, art) {
   const crumb = (html.match(new RegExp('<p class="crumb">(?:(?!</p>)[\\s\\S])*</p>(?=' + h1.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')')) || [''])[0];
   if (!html.includes(crumb + h1 + noteHtml)) throw new Error(`${url}: no heading and note to build the top panel from`);
   const text = `<div class="hero-text">${crumb}${h1}<p class="lead">${esc(hero.line)}</p><ul class="facts">${hero.facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>${noteHtml}</div>`;
-  const show = `<figure class="hero-art" style="--sc:${hero.color}"><div class="thumb run" role="img" aria-label="${esc(hero.alt)}">${art(hero.art)}</div><figcaption>${esc(hero.caption)} <button type="button" class="replay">Replay</button></figcaption></figure>`;
+  // A page with a large illustration shows that one; the others show the small animation.
+  const picture = hero.image
+    ? `<img class="hero-big" src="${hero.image}" alt="${esc((fs.readFileSync(new URL('..' + hero.image, import.meta.url), 'utf8').match(/<desc[^>]*>([^<]+)<\/desc>/) || [, hero.alt])[1])}" width="1200" height="630">`
+    : `<div class="thumb run" role="img" aria-label="${esc(hero.alt)}">${art(hero.art)}</div>`;
+  const show = `<figure class="hero-art" style="--sc:${hero.color}">${picture}<figcaption>${esc(hero.caption)} <button type="button" class="replay">Replay</button></figcaption></figure>`;
   // "At a Glance" heads both columns instead of sitting beside an empty heading.
   return html
     .replace(/<th>At a Glance<\/th>\s*<th><\/th>/, '<th colspan="2">At a Glance</th>')

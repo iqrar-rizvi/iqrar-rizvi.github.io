@@ -200,7 +200,7 @@ Feature: Test strategy for a release
     Then the release can ship
 ```
 
-The folder layout of an automation plan. Each folder and file has a note on what it is for.
+The folder layout of an automation plan. Click a folder or file to see what it is for.
 
 <!-- site:tree -->
 

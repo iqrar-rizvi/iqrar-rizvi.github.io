@@ -1,4 +1,5 @@
 # Lesson Plan: Day 5, Practice with VS Code and Copilot
+<!-- site:blurb: The Day 5 midpoint check as a one-page plan, with the trainer’s notes. -->
 
 **Course:** QA automation onboarding  **Session:** Day 5, the midpoint check (the Week 1 benchmark)
 

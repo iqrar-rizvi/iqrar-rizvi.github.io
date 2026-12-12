@@ -90,9 +90,10 @@ test('handout tables have one header row and ordinary cells below it', async ({ 
   await expect(page.locator('.handout tbody th')).toHaveCount(0);
 });
 
-test('no page promises clicking or one-at-a-time questions that are not there', async ({ request }) => {
+test('no page promises clicking or one-at-a-time questions that are not there (the folder explorer is the one place that clicks)', async ({ request }) => {
   for (const url of PAGES) {
     const html = await (await request.get(url)).text();
-    expect(html).not.toMatch(/one question at a time|Click a folder or file|reason after each pick/i);
+    expect(html).not.toMatch(/one question at a time|reason after each pick/i);
+    if (/Click a folder or file/.test(html)) expect(html, url).toContain('data-tree');
   }
 });

@@ -46,6 +46,14 @@ for (const [url, hero] of Object.entries(HEROES)) {
 
   test(`${url} plays its animation, and Replay starts it again`, async ({ page }) => {
     await page.goto(url);
+    // A large illustration is a picture file: Replay loads it again, which starts it over.
+    if (hero.image) {
+      const img = page.locator('.hero-art img.hero-big');
+      await expect(img).toHaveAttribute('src', hero.image);
+      await page.getByRole('button', { name: 'Replay' }).click();
+      await expect(img).toHaveAttribute('src', new RegExp('^' + hero.image + '\\?r=\\d+$'));
+      return;
+    }
     expect(await running(page)).toBeGreaterThan(0);
     await expect.poll(() => running(page), { timeout: 15000 }).toBe(0);
     await page.getByRole('button', { name: 'Replay' }).click();
@@ -70,12 +78,12 @@ for (const url of COURSES) {
 
 // The facts are typed into the panel, so they must stay equal to the table under it.
 for (const url of Object.keys(HEROES).filter((u) => u.startsWith('/product-management/'))) {
-  test(`${url} shows facts that match At a Glance, with the still illustration under the table`, async ({ page }) => {
+  test(`${url} shows facts that match At a Glance, with no second copy of the illustration`, async ({ page }) => {
     await page.goto(url);
     const rows = await page.locator('.hero + .tablewrap tbody tr').evaluateAll((r) => r.map((tr) => [...tr.cells].map((c) => c.textContent.trim()).join(': ')));
     for (const fact of HEROES[url].facts) expect(rows).toContain(fact);
     await expect(page.locator('.hero + .tablewrap th')).toHaveAttribute('colspan', '2');
-    await expect(page.locator('.hero + .tablewrap + img.hero-img')).toHaveCount(1);
+    await expect(page.locator('img.hero-img')).toHaveCount(0);
   });
 
   test(`${url}full/ stays a plain reading page`, async ({ page }) => {
@@ -106,27 +114,12 @@ test('the home page and the top panels do not share styles', async ({ page }) =>
   await expect(page.locator('#home')).toHaveCSS('padding-top', '36px');
 });
 
-test('the test time bars are as long as their percentages', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/product-management/testing-decisions/');
-  const track = await page.locator('.hero-art rect.ln').evaluateAll((r) => r.map((n) => n.width.baseVal.value));
-  const fill = await page.locator('.hero-art rect.fill').evaluateAll((r) => r.map((n) => n.width.baseVal.value));
-  expect(fill.map((w, i) => Math.round((w / track[i]) * 100))).toEqual([60, 30, 10]);
-});
-
 test('the code card on the home page keeps its indentation', async ({ page }) => {
   await page.goto('/');
   // Collapsed spaces are not drawn as characters, so every character must be one the drawing counts.
   const lines = await page.locator('a.card', { hasText: 'Automation Platform' }).locator('text.mono').evaluateAll((t) => t.map((n) => [n.textContent, n.getNumberOfChars()]));
   expect(lines.some(([text]) => text.startsWith('  '))).toBe(true);
   for (const [text, drawn] of lines) expect(drawn, text).toBe(text.length);
-});
-
-test('the home page animations match their case studies', async ({ page }) => {
-  await page.goto('/');
-  const thumb = (title) => page.locator('a.card', { hasText: title }).locator('.thumb svg');
-  await expect(thumb('Triaging Tickets')).toContainText('Implementation gap');
-  await expect(thumb('Testing Decisions')).toContainText('60%');
 });
 
 test('the workflow drawing has no stray dot when motion is reduced', async ({ page }) => {

@@ -139,8 +139,9 @@ document.querySelectorAll('.copy').forEach(function (b) {
 // Replay an animation on a project page: putting the drawing back in the page starts it again.
 document.querySelectorAll('.replay').forEach(function (b) {
   b.addEventListener('click', function () {
-    var svg = b.closest('figure').querySelector('svg');
-    svg.replaceWith(svg.cloneNode(true));
+    var fig = b.closest('figure'), pic = fig.querySelector('img'), svg = fig.querySelector('svg');
+    if (pic) pic.src = pic.getAttribute('src').split('?')[0] + '?r=' + Date.now();
+    else svg.replaceWith(svg.cloneNode(true));
   });
 });
 
@@ -173,6 +174,31 @@ document.querySelectorAll('.replay').forEach(function (b) {
   if (window.ResizeObserver) new ResizeObserver(check).observe(document.body);
   check();
 })();
+
+// The folder explorer on a course page: pick a row, or press Next, to read what that folder or file is for.
+document.querySelectorAll('[data-tree]').forEach(function (root) {
+  var nodes = JSON.parse(root.getAttribute('data-nodes')), kinds = JSON.parse(root.getAttribute('data-kinds'));
+  var rows = root.querySelectorAll('.tr'), info = root.querySelector('.info'), cur = 0;
+  function add(parent, tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; parent.appendChild(e); return e; }
+  function show(i) {
+    cur = i;
+    var n = nodes[i], k = kinds[n[0]];
+    rows.forEach(function (r, j) { r.classList.toggle('on', j === i); r.setAttribute('aria-pressed', j === i); });
+    info.className = 'info k-' + n[0];
+    info.textContent = '';
+    add(info, 'div', 'kind', k[0]); add(info, 'div', 'what', k[1]); add(info, 'div', 'path', n[1]); add(info, 'div', 'ttitle', n[2]);
+    add(info, 'p', '', n[3]); add(info, 'p', 'like', n[4]);
+    if (n[5]) add(info, 'div', 'inside', n[5]);
+    var nav = add(info, 'div', 'nav', ''); add(nav, 'span', '', (i + 1) + ' of ' + nodes.length);
+    var b = add(nav, 'button', '', 'Next'); b.type = 'button'; b.setAttribute('data-next', '');
+  }
+  root.addEventListener('click', function (e) {
+    var r = e.target.closest('.tr');
+    if (r) { show(+r.getAttribute('data-i')); return; }
+    if (e.target.closest('[data-next]')) { show((cur + 1) % nodes.length); root.querySelector('[data-next]').focus(); }
+  });
+  var first = root.querySelector('[data-next]'); if (first) first.hidden = false;
+});
 var rail=document.getElementById('rail');
 var items=[].slice.call(rail.querySelectorAll('a.item'));
 function spy(){var y=scrollY+120,cur=0;items.forEach(function(a,i){var el=document.querySelector(a.getAttribute('href'));if(el&&el.offsetParent!==null&&el.getBoundingClientRect().top+scrollY<=y)cur=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-6)cur=items.length-1;items.forEach(function(a,i){a.setAttribute('aria-current',i===cur)})}

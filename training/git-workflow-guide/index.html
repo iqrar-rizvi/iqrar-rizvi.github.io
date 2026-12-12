@@ -54,9 +54,9 @@
 <li><a href="https://code.visualstudio.com/Download" target="_blank" rel="noopener">VS Code</a>, where you will open the practice project. Open its terminal with Ctrl+`.</li>
 </ul>
 <p>Then type these three lines once, with your own name and email. The first tells Git who you are, the second does the same for your email, and the third keeps <code>git pull</code> simple in session 4:</p>
-<div class="copybox"><div class="copybar"><span>Terminal</span><button type="button" class="tool copy" hidden>Copy</button></div><pre tabindex="0"><code class="language-bash">git config --global user.name &quot;Your Name&quot;
-git config --global user.email &quot;you@example.com&quot;
-git config --global pull.rebase false</code></pre></div><h2 id="the-problem">The Problem</h2>
+<div class="copybox"><div class="copybar"><span>Terminal</span><button type="button" class="tool copy" hidden>Copy</button></div><pre tabindex="0"><code class="language-bash"><span class="tk-fn">git</span> config <span class="tk-flag">--global</span> user.name <span class="tk-str">&quot;Your Name&quot;</span>
+<span class="tk-fn">git</span> config <span class="tk-flag">--global</span> user.email <span class="tk-str">&quot;you@example.com&quot;</span>
+<span class="tk-fn">git</span> config <span class="tk-flag">--global</span> pull.rebase false</code></pre></div><h2 id="the-problem">The Problem</h2>
 <p>A tester copies a test file, edits it and emails it back. A teammate edits the same file, and one change is lost. Nobody can say which version ran last Friday. Version control prevents both, yet most guides begin with commands instead of the idea. This guide begins with one safe habit: never work on the main copy.</p>
 <h2 id="what-i-did">What I Did</h2>
 <ul>
@@ -70,7 +70,7 @@ git config --global pull.rebase false</code></pre></div><h2 id="the-problem">The
 Give me the Git commands in order, and say what each one does in everyday words.</code></pre></div><h2 id="the-result">The Result</h2>
 <p>No learner data is published here, so I make no claim about how well it worked. What exists is a complete two-hour plan, an eight-command cheat sheet and an eight-question quiz, all on a made-up project. Below, the answer to the prompt above, as a learner sees it in session 3.</p>
 <figure class="lesson"><div class="lesson-bar"><span class="lesson-tab">terminal</span><span>Example</span></div><div class="lesson-body" tabindex="0" role="region" aria-label="Worked example: the prompt and its answer"><p class="lesson-ask l" style="--t:0s"><b>Prompt</b>I changed tests/login.spec.ts and want a teammate to review it.
-Give me the Git commands in order, and say what each one does in everyday words.</p><pre><code><span class="l cmd" style="--t:0.90s">$ git switch -c add-login-check</span><span class="l" style="--t:1.45s">Switched to a new branch 'add-login-check'</span><span class="l cmd" style="--t:2.00s">$ git add tests/login.spec.ts</span><span class="l cmd" style="--t:2.55s">$ git commit -m &quot;Add login check&quot;</span><span class="l" style="--t:3.10s">[add-login-check 4f2a9c1] Add login check</span><span class="l cmd" style="--t:3.65s">$ git push -u origin add-login-check</span><span class="l" style="--t:4.20s">Branch 'add-login-check' set up to track 'origin/add-login-check'.</span><span class="l done" style="--t:4.75s">Next: open a pull request on GitHub</span></code></pre></div><div class="lesson-controls" hidden><button type="button" class="tool lesson-play">Pause</button><button type="button" class="tool lesson-again">Start over</button></div></figure>
+Give me the Git commands in order, and say what each one does in everyday words.</p><pre><code><span class="l cmd" style="--t:0.90s"><span class="tk-mute">$</span> <span class="tk-fn">git</span> switch <span class="tk-flag">-c</span> add-login-check</span><span class="l" style="--t:1.45s">Switched to a new branch 'add-login-check'</span><span class="l cmd" style="--t:2.00s"><span class="tk-mute">$</span> <span class="tk-fn">git</span> add tests/login.spec.ts</span><span class="l cmd" style="--t:2.55s"><span class="tk-mute">$</span> <span class="tk-fn">git</span> commit <span class="tk-flag">-m</span> <span class="tk-str">&quot;Add login check&quot;</span></span><span class="l" style="--t:3.10s">[add-login-check 4f2a9c1] Add login check</span><span class="l cmd" style="--t:3.65s"><span class="tk-mute">$</span> <span class="tk-fn">git</span> push <span class="tk-flag">-u</span> origin add-login-check</span><span class="l" style="--t:4.20s">Branch 'add-login-check' set up to track 'origin/add-login-check'.</span><span class="l done" style="--t:4.75s">Next: open a pull request on GitHub</span></code></pre></div><div class="lesson-controls" hidden><button type="button" class="tool lesson-play">Pause</button><button type="button" class="tool lesson-again">Start over</button></div></figure>
 
 <p>An example of the idea, not a recording of a real learner. The branch name and commit code are made up.</p>
 <h2 id="what-i-would-change">What I Would Change</h2>
@@ -191,12 +191,7 @@ Give me the Git commands in order, and say what each one does in everyday words.
 <h2 id="see-also">See Also</h2>
 <p>A pull request that is sent back is a decision like any other: does the fix belong in the requirement or in the code? The product portfolio&#39;s <a href="/product-management/triaging-tickets/">Triaging Tickets</a> shows how I decide.</p>
 <p><a href="/training/git-workflow-guide/full/">Read the full version</a>, with the design decisions, the four sessions and how learning was checked.</p>
-<h2 id="in-this-course">In This Course</h2>
-<ul>
-<li><a href="/training/git-workflow-guide/full/">Full version</a></li>
-<li><a href="/training/git-workflow-guide/quiz/">Quiz</a></li>
-</ul>
-
+<h2 id="in-this-course">In This Course</h2><div class="pk"><h3>Learn</h3><div class="pk-grid"><a class="pk-card" href="/training/git-workflow-guide/full/"><b>Full version<i aria-hidden="true">&rarr;</i></b><span>Who it is for, the choices behind it, the four sessions and how learning was checked.</span></a></div><h3>Check</h3><div class="pk-grid"><a class="pk-card" href="/training/git-workflow-guide/quiz/"><b>Quiz<i aria-hidden="true">&rarr;</i></b><span>Eight questions after session 4. Six or more means ready for a real project.</span></a></div></div>
 </article></div></main>
 <footer><span>Built with help from Claude Code, using plain HTML, CSS and a little JavaScript.</span> <span>© 2026 Iqrar Rizvi. All rights reserved.</span></footer>
 <script src="/assets/page.js"></script>

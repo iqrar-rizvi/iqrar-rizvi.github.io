@@ -1,4 +1,5 @@
 # Rubric: Day 10 Practical Round
+<!-- site:blurb: Five criteria, each scored 1 to 4, out of 20. -->
 
 **The task:** Pick one real user flow in an app you know, then use Playwright's recorder and Copilot to write a test and run it. About 60 minutes. The trainer watches, scores, and gives feedback in the same conversation.
 

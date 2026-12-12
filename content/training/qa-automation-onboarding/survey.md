@@ -1,4 +1,5 @@
 # Learner Survey
+<!-- site:blurb: Given on Day 10 and again one month later. Anonymous. -->
 
 Give it on Day 10, and again one month later. Anonymous. Use a scale of 1 (strongly disagree) to 5 (strongly agree) for the first six.
 

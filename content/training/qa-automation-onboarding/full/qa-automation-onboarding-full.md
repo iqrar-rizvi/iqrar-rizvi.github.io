@@ -1,4 +1,5 @@
 # QA Automation Onboarding: The Full Version
+<!-- site:blurb: Design decisions, how learning was checked, and the materials. -->
 
 After ten one-hour days, a tester who has never written code can open a project in VS Code, ask an AI assistant for help, and write and run a basic automated browser test.
 

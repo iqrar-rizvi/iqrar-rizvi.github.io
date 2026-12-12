@@ -6,6 +6,7 @@ import { withHero } from './heroes.mjs';
 import { markLesson, withLesson } from './lessons.mjs';
 import { markPractice, withPractice } from './practice.mjs';
 import { withDesign, withTrainer } from './design.mjs';
+import { withTree } from './tree.mjs';
 
 const root = new URL('../', import.meta.url);
 const SEC = { dir: 'training', label: 'Training', anchor: 'training' };
@@ -61,26 +62,55 @@ function rewriter(course, from) {
   };
 }
 
-// The sub-pages of a course, listed at the end of its course page.
-function coursePack(course) {
+// The pages of a course, as cards in three groups: Learn, Check and Reference. Each page says in one
+// line what it holds, in a <!-- site:blurb: ... --> comment in its own file; handouts carry a tag instead.
+const GROUPS = ['Learn', 'Check', 'Reference'];
+const PACK = [
+  ['full/{course}-full.md', 'Full version', 'Learn'],
+  ['lesson-plan-day-5-practice.md', 'Day 5 lesson plan', 'Learn'],
+  ['quiz.md', 'Quiz', 'Check'],
+  ['rubric-day-10-practical-round.md', 'Day 10 scoring guide', 'Check'],
+  ['survey.md', 'Learner survey', 'Check'],
+];
+const HANDOUT_GROUP = { 'qa-automation-2-week-schedule': 'Learn' };
+
+export function blurbOf(md, where) {
+  const m = md.match(/<!-- site:blurb: ([^>]+?) -->/);
+  if (!m) throw new Error(`${where}: add a <!-- site:blurb: one line --> comment, it is shown on the course cards`);
+  return m[1];
+}
+
+function packItems(course) {
   const dir = `content/training/${course}`;
   const has = (f) => fs.existsSync(new URL(`${dir}/${f}`, root));
-  const items = [
-    [`full/${course}-full.md`, 'Full version'],
-    ['lesson-plan-day-5-practice.md', 'Day 5 lesson plan'],
-    ['quiz.md', 'Quiz'],
-    ['rubric-day-10-practical-round.md', 'Day 10 scoring guide'],
-    ['survey.md', 'Learner survey'],
-  ].filter(([f]) => has(f));
+  const items = [];
+  for (const [tpl, title, group] of PACK) {
+    const f = tpl.replace('{course}', course);
+    if (!has(f)) continue;
+    items.push({ url: addressOf(course, f), title, group, text: blurbOf(read(`${dir}/${f}`), `${course}/${f}`) });
+  }
   if (has('materials')) {
     for (const f of fs.readdirSync(new URL(`${dir}/materials/`, root)).sort()) {
       const name = f.replace(/\.docx$/, '');
-      if (HANDOUTS[name]) items.push([`materials/${f}`, HANDOUTS[name]]);
+      if (HANDOUTS[name]) items.push({ url: addressOf(course, `materials/${f}`), title: HANDOUTS[name], group: HANDOUT_GROUP[name] || 'Reference', tag: 'Handout' });
     }
   }
-  const list = items.map(([f, t]) => `- [${t}](${f})`).join('\n');
-  return `\n\n## In This Course\n\n${list}\n`;
+  return items;
 }
+
+// The cards; the page being read is left out of its own list.
+function packCards(course, except) {
+  const items = packItems(course).filter((i) => i.url !== except);
+  return GROUPS.map((g) => {
+    const mine = items.filter((i) => i.group === g);
+    if (!mine.length) return '';
+    const cards = mine.map((i) => `<a class="pk-card" href="${i.url}"><b>${esc(i.title)}<i aria-hidden="true">&rarr;</i></b>${i.text ? `<span>${esc(i.text)}</span>` : ''}${i.tag ? `<em>${i.tag}</em>` : ''}</a>`).join('');
+    return `<h3>${g}</h3><div class="pk-grid">${cards}</div>`;
+  }).join('');
+}
+
+const coursePack = (course) => `<h2 id="in-this-course">In This Course</h2><div class="pk">${packCards(course, null)}</div>`;
+const moreInCourse = (course, url) => `<h2 id="more-in-this-course">More in This Course</h2><div class="pk">${packCards(course, url)}</div>`;
 
 // A quiz answer stays closed until the reader opens it.
 const hideAnswers = (md) => md.replace(/^((\d+)\. .*?) \*\*Answer:\*\* (.*)$/gm, (_, q, n, a) => `${q}\n\n${' '.repeat(n.length + 2)}<details><summary>Show answer</summary>${esc(a)}</details>`);
@@ -121,8 +151,10 @@ export async function buildTraining({ rail, favicon, art }) {
       const md = hideAnswers(moved(read(`${dir}/${file}`)));
       const url = addressOf(course, file);
       const title = md.match(/^# (.+)$/m)[1];
-      const html = render(markPractice(markLesson(file === 'README.md' ? md + coursePack(course) : md, url), url), '', '', rewriter(course, file));
-      const page = withHead(withPractice(withLesson(withTrainer(withDesign(html, course, url), md, url), md, url), moved(read(`${dir}/${file}`)), url), file === 'README.md' ? sectionCrumb : courseCrumb);
+      const rendered = render(markPractice(markLesson(md, url), url), '', '', rewriter(course, file));
+      const html = file === 'README.md' ? withTree(rendered, course) : rendered;
+      const tail = file === 'README.md' ? coursePack(course) : moreInCourse(course, url);
+      const page = withHead(withPractice(withLesson(withTrainer(withDesign(html, course, url), md, url), md, url), moved(read(`${dir}/${file}`)), url) + tail, file === 'README.md' ? sectionCrumb : courseCrumb);
       emit(url, title, withHero(page, url, NOTE_COURSE, art));
     }
 
@@ -138,7 +170,7 @@ export async function buildTraining({ rail, favicon, art }) {
         .replace(/<(\/?)h([1-5])>/g, (_, slash, n) => `<${slash}h${Number(n) + 1}>`)
         .replace(/<a href="(https?:[^"]+)"/g, '<a href="$1" target="_blank" rel="noopener"')
         .replace(/<table>[\s\S]*?<\/table>/g, (t) => `<div class="tablewrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens">${fixTable(t)}</div>`);
-      emit(`/training/${course}/materials/${name}/`, title, withHead(`<h1>${esc(title)}</h1><div class="handout">${moved(body)}</div>`, courseCrumb));
+      emit(`/training/${course}/materials/${name}/`, title, withHead(`<h1>${esc(title)}</h1><div class="handout">${moved(body)}</div>${moreInCourse(course, `/training/${course}/materials/${name}/`)}`, courseCrumb));
     }
   }
   // The two blank templates the course pages point to.

@@ -1,3 +1,7 @@
+@font-face{font-family:"Poppins";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/poppins-400.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/poppins-500.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/poppins-600.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;font-display:swap;src:url(fonts/jetbrains-mono.woff2) format("woff2")}
 
 :root{--page:#f6f7f9;--card:#fff;--text:#111418;--text-2:#424955;--text-3:#535a66;--border:#e5e7eb;--accent:#1d4ed8;--success:#15803d;--success-soft:#e8f6ee;--primary:#111418;--on-primary:#fff;--focus:#2563eb;--loop:#c2410c;--font:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--page:#0f1115;--card:#1b1f26;--text:#e8eaee;--text-2:#c4cad3;--text-3:#b1b8c3;--border:#2a2f38;--accent:#9dbcff;--success:#4ade80;--success-soft:rgba(74,222,128,.12);--primary:#e8eaee;--on-primary:#0f1115;--focus:#9dbcff;--loop:#fb923c;color-scheme:dark}}
@@ -280,11 +284,12 @@ button.btn{font:inherit;font-weight:500;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.prose .crumb a:first-child{transition:none}}
 .prose .note{font-size:14px;color:var(--text-3);margin:0 0 18px}
 .prose .hero-img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--border);margin:0 0 26px}
-.prose table{border-collapse:collapse;margin:14px 0}
-.prose th,.prose td{border:1px solid var(--border);padding:8px 12px;text-align:left;vertical-align:top;font-size:15px}
+.prose table{border-collapse:separate;border-spacing:0;margin:14px 0;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.prose th,.prose td{border:0;border-bottom:1px solid var(--border);padding:12px 16px;text-align:left;vertical-align:top;font-size:15px}
+.prose tr:last-child>td,.prose tr:last-child>th{border-bottom:0}
 .prose th{background:var(--card);color:var(--text)}
-.prose pre{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.5}
-.prose code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+.prose pre{background:#1e1e1e;color:#d4d4d4;border:1px solid #333;border-radius:10px;font-family:var(--mono);padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.5}
+.prose code{font-family:var(--mono);font-size:.92em}
 .prose :not(pre)>code{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:1px 5px}
 .prose .tablewrap{overflow-x:auto;max-width:100%}.prose .tablewrap table{display:table}
 .prose .diagram{background:#fff;color:#1b1f24;border:1px solid var(--border);border-radius:12px;padding:12px;margin:18px 0;overflow-x:auto}.prose .diagram svg{width:100%;min-width:860px;max-width:none;height:auto;display:block}
@@ -341,6 +346,9 @@ button.btn{font:inherit;font-weight:500;cursor:pointer}
 .prose .hero .note{margin:0}
 .hero-art{margin:0}
 .hero-art .thumb{margin:0}
+.hero-art .hero-big{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--border)}
+.thumb.big{background:none;border:0;border-radius:12px}
+.thumb.big img{display:block;width:100%;height:100%;object-fit:cover}
 .hero-art figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;font-size:14px;color:var(--text-3)}
 .replay{font:inherit;font-size:14px;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:8px;padding:6px 14px;min-height:36px;cursor:pointer;flex:0 0 auto}
 @media(prefers-reduced-motion:reduce){.replay{display:none}}
@@ -495,3 +503,57 @@ a.card-link:hover{border-color:var(--accent)}
 .ds-trainer .ds-never{border-color:var(--ds-red);background:color-mix(in srgb,var(--ds-red) 9%,var(--card))}.ds-never small{color:var(--ds-red)}
 .ds-trainer .ds-after{border-color:var(--ds-teal);background:color-mix(in srgb,var(--ds-teal) 9%,var(--card))}.ds-after small{color:var(--ds-teal)}
 @media(max-width:760px){.ds-card,.ds-card:not(:has(.ds-gave)){grid-template-columns:1fr}.ds-tpl,.ds-trainer{grid-template-columns:1fr}}
+
+/* Course pages: the pages of a course as cards in groups (Learn, Check, Reference) */
+.pk h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--text) 65%,var(--card));margin:26px 0 10px;font-weight:700}
+.pk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.prose .pk-card{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid var(--border);border-radius:14px;background:var(--card);color:var(--text);text-decoration:none;transition:transform .2s,border-color .2s}
+.prose .pk-card:hover{transform:translateY(-2px);border-color:var(--primary)}
+.pk-card b{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:16px;line-height:1.3}
+.pk-card i{font-style:normal;flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:999px;background:var(--primary);color:var(--on-primary);font-size:14px}
+.pk-card span{font-size:14px;line-height:1.45;color:color-mix(in srgb,var(--text) 70%,var(--card))}
+.pk-card em{font-style:normal;font-size:12px;font-weight:600;color:color-mix(in srgb,var(--text) 60%,var(--card))}
+@media(prefers-reduced-motion:reduce){.prose .pk-card{transition:none}.prose .pk-card:hover{transform:none}}
+
+/* Code blocks: dark in both themes, with the VS Code Dark+ colours the old training portfolio used */
+.prose pre code{background:none;border:0;padding:0;color:inherit}
+.tk-com{color:#6a9955;font-style:italic}.tk-str{color:#ce9178}.tk-kw{color:#c586c0}.tk-fn{color:#dcdcaa}.tk-flag{color:#9cdcfe}.tk-mute{color:#858585}
+.lesson{background:#1e1e1e;border-color:#333;color:#d4d4d4}
+.lesson-bar{background:#252526;border-bottom-color:#333;color:#9d9d9d}
+.prose .lesson-ask{background:#2b2d31;border:1px solid #3a3d41;color:#e6e6e6}
+.lesson-ask b{color:#9cdcfe}
+.lesson .done{color:#4ec9b0}
+.lesson-controls .tool{background:#2b2d31;border-color:#3a3d41;color:#e6e6e6}
+.copybox{background:#1e1e1e;border-color:#333}
+.copybar{background:#252526;border-bottom-color:#333;color:#9d9d9d}
+.copybox .tool{background:#2b2d31;border-color:#3a3d41;color:#e6e6e6}
+
+/* The folder explorer: dark like the editor it imitates, in both themes */
+.tw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border:1px solid #333;border-radius:10px;overflow:hidden;background:#252526;color:#ccc;margin:16px 0}
+.tw .ex{border-right:1px solid #333}
+.tw .tw-hd{padding:8px 14px;font-size:11px;letter-spacing:.08em;color:#bbb;border-bottom:1px solid #333}
+.tw .rows{padding:6px 0 10px}
+.tw button.tr{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#ccc;font:inherit;font-size:13.5px;line-height:1.7;padding:2px 14px 2px calc(11px + var(--d,0) * 18px);cursor:pointer;min-height:32px}
+.tw button.tr:hover{background:#2a2d2e}
+.tw button.tr.on{background:#37373d;border-left-color:#d97757;color:#fff}
+.tw .c{color:#a0a0a0;width:10px;font-size:10px}
+.tw .f{width:16px;height:12px;border-radius:2px;background:#dcb67a;position:relative;flex:none}
+.tw .f::before{content:'';position:absolute;top:-3px;left:0;width:7px;height:4px;background:#dcb67a;border-radius:2px 2px 0 0}
+.tw .ic{font-size:8px;font-weight:700;padding:2px 3px;border-radius:3px;color:#fff;flex:none;min-width:16px;text-align:center}
+.tw .ic.ts{background:#3178c6}.tw .ic.yml{background:#cb171e}
+.tw .info{--kc:#e8946f;background:#1e1e1e;padding:18px 22px;display:flex;flex-direction:column;gap:10px;border-top:3px solid var(--kc)}
+.tw .info.k-yml{--kc:#ff8a8a}.tw .info.k-ts{--kc:#7db7f5}
+.tw .info .kind{font-size:11px;letter-spacing:.08em;color:var(--kc);font-weight:600}
+.tw .info .what{font-size:12.5px;color:#a8a8a8;margin-top:-6px}
+.tw .info .path{font-family:var(--mono);font-size:12px;color:#a0a0a0;overflow-wrap:anywhere}
+.tw .info .ttitle{font-size:19px;color:#fff;font-weight:600;line-height:1.3}
+.prose .tw .info p{margin:0;color:#d4d4d4;font-size:14.5px;line-height:1.6;max-width:none}
+.prose .tw .info p.like{color:var(--kc)}
+.tw .info .inside{font-size:13px;color:#a8a8a8}
+.tw .info .nav{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#a0a0a0}
+.tw .info .nav button{border:1px solid #555;border-radius:8px;background:transparent;color:#ccc;font:inherit;font-size:12px;padding:5px 12px;cursor:pointer;min-height:36px}
+.tw .info .nav button:hover{border-color:#d97757;color:#fff}
+.tree-text{margin:0 0 14px}.tree-text summary{cursor:pointer;font-size:14px;color:var(--text-2)}
+@media(max-width:700px){.tw{grid-template-columns:1fr}.tw .ex{border-right:0;border-bottom:1px solid #333}.tw button.tr{min-height:40px}}
+@media(prefers-reduced-motion:reduce){.tw *{transition:none}}
+.prose pre,.prose pre code,.lesson,.tw{font-variant-ligatures:none}

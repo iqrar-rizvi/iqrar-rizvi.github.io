@@ -9,14 +9,14 @@ IC.penwave='<g class="ic-pen"><path d="M16.5 2.8l4.2 4.2L10.3 17.4l-4.6 1 1-4.6z
 IC.roadmap='<circle cx="4" cy="4.5" r="3"/><path d="M3 3.2l2.4 1.3L3 5.8z" fill="currentColor"/><path class="ic-path" pathLength="1" d="M7 4.5h3M14 4.5h3.5a3.75 3.75 0 010 7.5H14M10 12H6.5a3.75 3.75 0 000 7.5H16"/><circle cx="12" cy="4.5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19.5" cy="19.5" r="3.5"/><circle cx="19.5" cy="19.5" r="1" fill="currentColor"/>';
 IC.apps='<rect x="2.5" y="2.5" width="19" height="19" rx="4"/><rect class="ic-tile" x="6.5" y="6.5" width="4" height="4" rx="1.2"/><rect class="ic-tile" x="13.5" y="6.5" width="4" height="4" rx="1.2"/><rect class="ic-tile" x="6.5" y="13.5" width="4" height="4" rx="1.2"/><rect class="ic-tile" x="13.5" y="13.5" width="4" height="4" rx="1.2"/>';
 var SECTIONS=[
- {id:'enablement',icon:'gearhand',rail:'Enablement',chip:'Enablement',title:'Enablement and Operations',intro:'How I help customer teams learn the product.',color:'#0f766e'},
- {id:'training',icon:'booklight',rail:'Training',chip:'Training',title:'Training',intro:'How I design and teach courses, with lessons and quizzes.',color:'#7c3aed'},
- {id:'test-automation',icon:'robot',rail:'Test Automation',chip:'Test Automation',title:'Test Automation',intro:'Check software automatically before each release.',color:'#1d4ed8'},
- {id:'product',icon:'boxdb',rail:'Product',chip:'Product',title:'Product Management',intro:'How I work through a problem and decide what to do.',color:'#b45309'},
+ {id:'enablement',icon:'gearhand',rail:'Enablement',chip:'Enablement',title:'Enablement and Operations',intro:'Guides, workflows, and practice for customer teams.',color:'#0f766e'},
+ {id:'training',icon:'booklight',rail:'Training',chip:'Training',title:'Training',intro:'Hands-on courses, lesson plans, and quizzes.',color:'#7c3aed'},
+ {id:'test-automation',icon:'robot',rail:'Test Automation',chip:'Test Automation',title:'Test Automation',intro:'Automated checks, CI pipelines, and release gates.',color:'#1d4ed8'},
+ {id:'product',icon:'boxdb',rail:'Product',chip:'Product',title:'Product Management',intro:'Prioritization, risk, and triage decisions.',color:'#b45309'},
  {id:'apps',icon:'apps',rail:'Apps',chip:'Apps',title:'Apps',intro:'A home for small apps I build or direct.',color:'#0369a1'},
- {id:'writing',icon:'penwave',rail:'Writing',chip:'Writing',title:'Writing',intro:'Write for the person who needs it.',color:'#be185d'},
- {id:'art',icon:'palette',rail:'Art',chip:'Art',title:'Art',intro:'I direct the ideas; Claude writes the code and sound.',color:'#4d7c0f'},
- {id:'roadmap',icon:'roadmap',rail:'Roadmap',chip:'Roadmap',title:'Roadmap',intro:'What I plan to build.',color:'#475569'}
+ {id:'writing',icon:'penwave',rail:'Writing',chip:'Writing',title:'Writing',intro:'Audience-tailored technical and product copy.',color:'#be185d'},
+ {id:'art',icon:'palette',rail:'Art',chip:'Art',title:'Art',intro:'Interactive pieces: my concept and direction, built with Claude.',color:'#4d7c0f'},
+ {id:'roadmap',icon:'roadmap',rail:'Roadmap',chip:'Roadmap',title:'Roadmap',intro:'Upcoming tools and courses.',color:'#475569'}
 ];
 var P=[
  {s:'enablement',t:'Success Enablement Playbook',tags:[['Invented Product','b']],b:'Onboarding, release notes and troubleshooting guides, each with an owner and a review date.',shows:'Guides kept in Git',tools:'Markdown, GitHub Actions',a:'Open Playbook',u:'/enablement/playbook/'},
@@ -109,6 +109,8 @@ var THUMBS={
  'Lost Tones':['phones',{file:'lost-tones'}],
  'Windows Hum':['skyline',{file:'hum-of-windows',t:'Toronto at night'}]
 };
-function thumb(title){var d=THUMBS[title];return d?'<div class="thumb">'+TH[d[0]](d[1])+'</div>':''}
+// The four case studies show their large illustration on the card, the same one as on their pages.
+var LARGE={'Organizing Ideas':'01-prioritizing','Testing Decisions':'02-testing','Triaging Tickets':'03-rejected-ticket-triage','Changes to Release Notes':'08-release-notes-to-a-change-brief'};
+function thumb(title){if(LARGE[title])return '<div class="thumb big"><img src="/assets/product-management/'+LARGE[title]+'.svg" alt="" width="1200" height="630" loading="lazy"></div>';var d=THUMBS[title];return d?'<div class="thumb">'+TH[d[0]](d[1])+'</div>':''}
 
 var ONE={"Success Enablement Playbook":"Keep team guides current, each with an owner and a review date.","Release-to-Knowledge-Base Workflow":"Give the guide owner a task when the product changes.","Triage Simulator":"Practise common problems before helping real customers.","QA Automation Onboarding":"Go from no code to a first running test in ten days.","Git for New Testers":"Save, share and fix your work with eight commands.","Jira for New Testers":"Write bug tickets that someone else can reproduce.","Automation Platform":"Run 38 sets of tests, then make one release decision.","Live CI Dashboard":"See which tests pass and which ones fail at random.","CI/CD Pipeline":"Run the same release checks on three platforms.","Program Management Pages":"Catch mistakes planted in project documents.","Organizing Ideas":"Sort a long list of ideas into a build order.","Testing Decisions":"Choose what to test first when time is short.","Triaging Tickets":"Decide who fixes a rejected ticket.","Changes to Release Notes":"Tell customers what to do after an update.","One Change, Three Readers":"Explain one product change to three different readers.","Lost Tones":"Tap old phones awake until they play as an orchestra.","Windows Hum":"Watch a Toronto day pass, then hear its windows hum."};

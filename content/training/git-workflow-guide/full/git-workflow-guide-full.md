@@ -1,4 +1,5 @@
 # Git for New Testers: Full Version
+<!-- site:blurb: Who it is for, the choices behind it, the four sessions and how learning was checked. -->
 
 The longer version of the course page: who it is for, the choices behind it, the four sessions and how learning was checked. All names, files and numbers in the practice project are made up.
 
