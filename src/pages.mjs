@@ -1,6 +1,7 @@
 // Builds one short page and one full page per case study from content/<section>/*.md.
 import fs from 'node:fs';
 import { HEROES, withHero } from './heroes.mjs';
+import { withChanges } from './design.mjs';
 import { Marked } from 'marked';
 import { gfmHeadingId } from 'marked-gfm-heading-id';
 
@@ -94,6 +95,7 @@ export function buildPages({ rail, favicon, art }) {
         const url = kind === 'short' ? base : `${base}full/`;
         const noteHtml = `<p class="note">${esc(NOTE)}</p>`;
         let article = body.replace(m[0], () => `${crumb}${m[0]}${noteHtml}`);
+        if (kind === 'short' && sec.dir === 'product-management') article = withChanges(article, url);
         // With a top panel, the still illustration moves down under At a Glance.
         article = HEROES[url]
           ? withHero(article, url, NOTE, art).replace(/<table>[\s\S]*?<\/table><\/div>/, (t) => t + img)

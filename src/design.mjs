@@ -108,3 +108,13 @@ export function withTrainer(html, md, url) {
   if (paras.length !== 3) throw new Error(`${url}: could not find the three trainer notes in the page`);
   return paras.reduce((h, p, i) => h.replace(p, i === 0 ? () => boxes : () => ''), html);
 }
+
+// Case studies: the "What I Would Change" list sits in a closed drawer, with the count on the summary.
+// The link to the full version stays outside it.
+export function withChanges(html, url) {
+  const re = /(<h2 id="what-i-would-change">[^<]*<\/h2>\s*)(<ul>[\s\S]*?<\/ul>)/;
+  const m = html.match(re);
+  if (!m) throw new Error(`${url}: no "What I Would Change" list to put in a drawer`);
+  const n = (m[2].match(/<li>/g) || []).length;
+  return html.replace(re, () => `${m[1]}<div class="ds-folds"><details class="ds-fold"><summary><b>Show the changes</b><span>${n} change${n === 1 ? '' : 's'}</span></summary><div class="ds-in">${m[2]}</div></details></div>`);
+}

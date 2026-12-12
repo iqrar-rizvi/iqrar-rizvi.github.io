@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { decisionsFrom, checksFrom, trainerBoxes, designBlock } from '../src/design.mjs';
+import { decisionsFrom, checksFrom, trainerBoxes, designBlock, withChanges } from '../src/design.mjs';
 
 const COURSES = [
   { id: 'qa-automation-onboarding', choices: 7, checks: 5, later: /a week later/i },
@@ -122,4 +122,33 @@ test('the design block names how many choices and checks it holds', () => {
   const html = designBlock(table, 'x');
   expect(html).toContain('1 choice<');
   expect(html).toContain('2 checks, the last one later');
+});
+
+const STUDIES = ['organizing-ideas', 'testing-decisions', 'triaging-tickets', 'changes-to-release-notes'];
+
+for (const s of STUDIES) {
+  test(`${s}: what I would change sits in a closed drawer, and the full-version link stays outside it`, async ({ page }) => {
+    await page.goto(`/product-management/${s}/`);
+    const drawer = page.locator('.ds-fold');
+    await expect(drawer).toHaveCount(1);
+    await expect(drawer).not.toHaveAttribute('open', '');
+    const items = await drawer.locator('li').count();
+    expect(items).toBeGreaterThan(0);
+    await expect(drawer.locator('summary span')).toHaveText(items + (items === 1 ? ' change' : ' changes'));
+    await expect(page.getByRole('link', { name: 'Read the full version' })).toBeVisible();
+    await expect(drawer.getByRole('link', { name: 'Read the full version' })).toHaveCount(0);
+    await drawer.locator('summary').click();
+    await expect(drawer.locator('li').first()).toBeVisible();
+    // The full version keeps its own layout.
+    await page.goto(`/product-management/${s}/full/`);
+    await expect(page.locator('.ds-fold')).toHaveCount(0);
+  });
+}
+
+test('the drawer for what I would change counts its items and refuses a page without the list', () => {
+  const html = '<h2 id="what-i-would-change">What I Would Change</h2>\n<ul>\n<li>One</li>\n<li>Two</li>\n</ul>\n<p><a href="/x/">Read the full version</a></p>';
+  const out = withChanges(html, 'x');
+  expect(out).toContain('2 changes');
+  expect(out.indexOf('</details>')).toBeLessThan(out.indexOf('Read the full version'));
+  expect(() => withChanges('<p>nothing</p>', 'x')).toThrow(/What I Would Change/);
 });
