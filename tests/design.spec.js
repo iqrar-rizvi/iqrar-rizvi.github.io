@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { decisionsFrom, checksFrom, trainerBoxes, designBlock, withChanges } from '../src/design.mjs';
+import { decisionsFrom, checksFrom, trainerBoxes, designBlock, withChanges, withVersions } from '../src/design.mjs';
 
 const COURSES = [
   { id: 'qa-automation-onboarding', choices: 7, checks: 5, later: /a week later/i },
@@ -151,4 +151,24 @@ test('the drawer for what I would change counts its items and refuses a page wit
   expect(out).toContain('2 changes');
   expect(out.indexOf('</details>')).toBeLessThan(out.indexOf('Read the full version'));
   expect(() => withChanges('<p>nothing</p>', 'x')).toThrow(/What I Would Change/);
+});
+
+test('writing sample: what changed between versions sits in a closed drawer, the three versions stay open', async ({ page }) => {
+  await page.goto('/writing/reminder-snooze/');
+  const drawer = page.locator('.ds-fold');
+  await expect(drawer).toHaveCount(1);
+  await expect(drawer).not.toHaveAttribute('open', '');
+  await expect(drawer.locator('summary span')).toHaveText('3 versions');
+  for (const h of ['For the Customer: Help Article', 'For the Support Agent: Quick Reference', 'For the Manager: Summary']) {
+    await expect(page.getByRole('heading', { name: h })).toBeVisible();
+  }
+  await drawer.locator('summary').click();
+  await expect(drawer.getByText('The facts stay the same.')).toBeVisible();
+});
+
+test('the versions drawer counts the reader sections and refuses a page without them', () => {
+  const html = '<h2 id="for-the-a">A</h2><h2 id="for-the-b">B</h2><h2 id="what-changed-between-versions">What Changed Between Versions</h2>\n<p>Same facts.</p>';
+  expect(withVersions(html, 'x')).toContain('2 versions');
+  expect(() => withVersions('<p>nothing</p>', 'x')).toThrow(/What Changed Between Versions/);
+  expect(() => withVersions('<h2 id="what-changed-between-versions">W</h2><p>x</p>', 'x')).toThrow(/For the/);
 });

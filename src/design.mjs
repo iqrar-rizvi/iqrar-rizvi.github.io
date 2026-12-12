@@ -111,6 +111,17 @@ export function withTrainer(html, md, url) {
 
 // Case studies: the "What I Would Change" list sits in a closed drawer, with the count on the summary.
 // The link to the full version stays outside it.
+// The writing sample: the "What Changed Between Versions" paragraph sits in a closed drawer, with the
+// number of reader versions (the "For the ..." sections) on the summary.
+export function withVersions(html, url) {
+  const re = /(<h2 id="what-changed-between-versions">[^<]*<\/h2>\s*)(<p>[\s\S]*?<\/p>)/;
+  const m = html.match(re);
+  if (!m) throw new Error(`${url}: no "What Changed Between Versions" paragraph to put in a drawer`);
+  const n = (html.match(/<h2 id="for-the-/g) || []).length;
+  if (!n) throw new Error(`${url}: no "For the ..." sections to count`);
+  return html.replace(re, () => `${m[1]}<div class="ds-folds"><details class="ds-fold"><summary><b>Show what changed</b><span>${n} versions</span></summary><div class="ds-in">${m[2]}</div></details></div>`);
+}
+
 export function withChanges(html, url) {
   const re = /(<h2 id="what-i-would-change">[^<]*<\/h2>\s*)(<ul>[\s\S]*?<\/ul>)/;
   const m = html.match(re);

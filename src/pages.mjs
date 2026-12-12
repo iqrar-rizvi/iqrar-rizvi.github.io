@@ -1,7 +1,7 @@
 // Builds one short page and one full page per case study from content/<section>/*.md.
 import fs from 'node:fs';
 import { HEROES, withHero } from './heroes.mjs';
-import { withChanges } from './design.mjs';
+import { withChanges, withVersions } from './design.mjs';
 import { Marked } from 'marked';
 import { gfmHeadingId } from 'marked-gfm-heading-id';
 
@@ -119,7 +119,7 @@ export function buildWriting({ rail, favicon, art }) {
   return SAMPLES.map((slug) => {
     const md = read(`content/writing/${slug}.md`);
     const title = md.match(/^# (.+)$/m)[1];
-    const body = render(md);
+    const body = withVersions(render(md), `/writing/${slug}/`);
     const [h1] = body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
     const crumb = '<p class="crumb"><a href="/#writing">&larr; Writing</a></p>';
     const url = `/writing/${slug}/`;
