@@ -266,14 +266,18 @@ button.btn{font:inherit;font-weight:500;cursor:pointer}
 .grp{margin:22px 0 10px;font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-3)}
 
 /* case-study pages */
-.prose{max-width:760px}
+.prose{max-width:none}
 .prose h1{font-size:clamp(28px,4vw,38px);line-height:1.15;margin:8px 0 6px}
 .prose h2{font-size:22px;margin:34px 0 10px}
 .prose h3{font-size:18px;margin:24px 0 8px}
 .prose p,.prose li{line-height:1.65;color:var(--text-2)}
 .prose a{color:var(--accent)}
 .prose strong{color:var(--text)}
-.prose .crumb{font-size:14px;margin:0 0 6px}
+.prose .crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;margin:0 0 14px}
+.prose .crumb a:first-child{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 18px;border-radius:999px;background:var(--primary);color:var(--on-primary);text-decoration:none;font-weight:600;font-size:15px;transition:transform .2s}
+.prose .crumb a:first-child:hover{color:var(--on-primary);transform:translateY(-1px)}
+.prose .hero .crumb{margin:0 0 16px}
+@media(prefers-reduced-motion:reduce){.prose .crumb a:first-child{transition:none}}
 .prose .note{font-size:14px;color:var(--text-3);margin:0 0 18px}
 .prose .hero-img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--border);margin:0 0 26px}
 .prose table{border-collapse:collapse;margin:14px 0}
@@ -328,9 +332,6 @@ button.btn{font:inherit;font-weight:500;cursor:pointer}
 @keyframes ic-flap{40%,65%{transform:scaleY(-.8)}}
 
 /* Top panel on a project page */
-.prose:has(.hero){max-width:1160px}
-.prose:has(.hero)>*{max-width:760px}
-.prose:has(.hero)>.hero,.prose:has(.hero)>.hero+.tablewrap{max-width:none}
 .hero+.tablewrap table{width:100%}
 .prose:has(.hero)>.hero-img{margin:30px auto 26px}
 .prose .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px;align-items:center;margin:6px 0 26px}

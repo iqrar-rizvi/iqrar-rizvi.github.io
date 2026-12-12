@@ -95,11 +95,13 @@ export function withHero(html, url, note, art) {
   if (!hero) return html;
   const h1 = html.match(/<h1[^>]*>[\s\S]*?<\/h1>/)[0];
   const noteHtml = `<p class="note">${esc(note)}</p>`;
-  if (!html.includes(h1 + noteHtml)) throw new Error(`${url}: no heading and note to build the top panel from`);
-  const text = `<div class="hero-text">${h1}<p class="lead">${esc(hero.line)}</p><ul class="facts">${hero.facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>${noteHtml}</div>`;
+  // The back link moves into the panel, right above the title.
+  const crumb = (html.match(new RegExp('<p class="crumb">(?:(?!</p>)[\\s\\S])*</p>(?=' + h1.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')')) || [''])[0];
+  if (!html.includes(crumb + h1 + noteHtml)) throw new Error(`${url}: no heading and note to build the top panel from`);
+  const text = `<div class="hero-text">${crumb}${h1}<p class="lead">${esc(hero.line)}</p><ul class="facts">${hero.facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>${noteHtml}</div>`;
   const show = `<figure class="hero-art" style="--sc:${hero.color}"><div class="thumb run" role="img" aria-label="${esc(hero.alt)}">${art(hero.art)}</div><figcaption>${esc(hero.caption)} <button type="button" class="replay">Replay</button></figcaption></figure>`;
   // "At a Glance" heads both columns instead of sitting beside an empty heading.
   return html
     .replace(/<th>At a Glance<\/th>\s*<th><\/th>/, '<th colspan="2">At a Glance</th>')
-    .replace(h1 + noteHtml, () => `<div class="hero">${text}${show}</div>`);
+    .replace(crumb + h1 + noteHtml, () => `<div class="hero">${text}${show}</div>`);
 }
