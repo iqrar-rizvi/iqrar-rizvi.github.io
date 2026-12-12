@@ -64,7 +64,7 @@ export function buildEnablement({ rail, favicon, art }) {
     return html.replace(m[0], () => `<p class="crumb">${crumb}</p>${m[0]}${extra}<p class="note">${esc(NOTE)}</p>`);
   };
   const sectionCrumb = `<a href="/#${SEC.anchor}">&larr; ${SEC.label}</a>`;
-  const playbookCrumb = `<a href="${PLAYBOOK}">&larr; Playbook</a> · <a href="/#${SEC.anchor}">${SEC.label}</a>`;
+  const playbookCrumb = `<a href="${PLAYBOOK}">&larr; Playbook</a><a href="/#${SEC.anchor}">${SEC.label}</a>`;
 
   // Guides, in group order.
   const guides = [];

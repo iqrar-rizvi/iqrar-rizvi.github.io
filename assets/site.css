@@ -277,7 +277,7 @@ button.btn{font:inherit;font-weight:500;cursor:pointer}
 .prose p,.prose li{line-height:1.65;color:var(--text-2)}
 .prose a{color:var(--accent)}
 .prose strong{color:var(--text)}
-.prose .crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;margin:0 0 14px}
+.prose .crumb{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;margin:0 0 14px}
 main[data-sec]{--sc:var(--primary)}
 main[data-sec=enablement]{--sc:#0f766e}
 main[data-sec=training]{--sc:#7c3aed}
@@ -285,10 +285,12 @@ main[data-sec=product]{--sc:#b45309}
 main[data-sec=writing]{--sc:#be185d}
 .inner:has(>.prose){padding-top:32px}
 @media(max-width:700px){.inner:has(>.prose){padding-top:20px}}
-.prose .crumb a:first-child{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 18px;border-radius:999px;background:var(--sc,var(--primary));color:#fff;text-decoration:none;font-weight:700;font-size:15px;transition:transform .2s,filter .2s}
-.prose .crumb a:first-child:hover{color:#fff;transform:translateY(-1px);filter:brightness(1.15)}
+.prose .crumb a:first-child,.prose .crumb a:last-child{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 18px;border-radius:999px;box-sizing:border-box;border:1px solid transparent;background:var(--sc,var(--primary));color:#fff;text-decoration:none;font-weight:700;font-size:15px;transition:transform .2s,filter .2s}
+.prose .crumb a:first-child:not(:last-child){background:#fff;color:#1a1a1a;border-color:#b8bec8}
+.prose .crumb a:hover{transform:translateY(-1px);filter:brightness(1.15);color:#fff}
+.prose .crumb a:first-child:not(:last-child):hover{color:#1a1a1a;filter:none;background:#f1f3f6}
+@media(prefers-reduced-motion:reduce){.prose .crumb a{transition:none}}
 .prose .hero .crumb{margin:0 0 16px}
-@media(prefers-reduced-motion:reduce){.prose .crumb a:first-child{transition:none}}
 .prose .note{font-size:14px;color:var(--text-3);margin:0 0 18px}
 .prose .hero-img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--border);margin:0 0 26px}
 .prose table{border-collapse:separate;border-spacing:0;margin:14px 0;border:1px solid var(--border);border-radius:14px;overflow:hidden}

@@ -61,13 +61,27 @@ for (const scheme of ['light', 'dark']) {
     for (const [url, sec, rgb] of SECTION_PAGES) {
       await page.goto(url);
       await expect(page.locator('main'), url).toHaveAttribute('data-sec', sec);
-      const s = await page.locator('article.prose .crumb a').first().evaluate((e) => { const c = getComputedStyle(e); return [c.backgroundColor, c.color, c.fontWeight]; });
+      const s = await page.locator('article.prose .crumb a').last().evaluate((e) => { const c = getComputedStyle(e); return [c.backgroundColor, c.color, c.fontWeight]; });
       expect(s[0], `${url} background`).toBe(rgb);
       expect(s[1], `${url} text`).toBe('rgb(255, 255, 255)');
       expect(Number(s[2]), `${url} bold`).toBeGreaterThanOrEqual(600);
     }
   });
 }
+
+test('with two links the nearer page is a white pill and the section is the coloured one', async ({ page }) => {
+  for (const scheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto('/training/qa-automation-onboarding/quiz/');
+    const links = page.locator('article.prose .crumb a');
+    await expect(links).toHaveCount(2);
+    const [w, c] = await links.evaluateAll((els) => els.map((e) => { const s = getComputedStyle(e); return [s.backgroundColor, s.color, e.getBoundingClientRect().height]; }));
+    expect(w.slice(0, 2), scheme).toEqual(['rgb(255, 255, 255)', 'rgb(26, 26, 26)']);
+    expect(c.slice(0, 2), scheme).toEqual(['rgb(124, 58, 237)', 'rgb(255, 255, 255)']);
+    expect(Math.round(w[2])).toBe(38);
+    expect(Math.round(c[2])).toBe(38);
+  }
+});
 
 test('the page content has room above it, not tight to the top edge', async ({ page }) => {
   for (const width of [1280, 390]) {

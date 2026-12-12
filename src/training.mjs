@@ -144,7 +144,7 @@ export async function buildTraining({ rail, favicon, art }) {
   for (const course of COURSES) {
     const dir = `content/training/${course}`;
     const courseTitle = read(`${dir}/README.md`).match(/^# (.+)$/m)[1];
-    const courseCrumb = `<a href="/training/${course}/">&larr; ${esc(courseTitle)}</a> · <a href="/#${SEC.anchor}">${SEC.label}</a>`;
+    const courseCrumb = `<a href="/training/${course}/">&larr; ${esc(courseTitle)}</a><a href="/#${SEC.anchor}">${SEC.label}</a>`;
     const files = ['README.md', `full/${course}-full.md`, ...Object.keys(PAGES).filter((f) => f !== 'README.md')];
     for (const file of files) {
       if (!fs.existsSync(new URL(`${dir}/${file}`, root))) continue;
