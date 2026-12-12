@@ -23,19 +23,22 @@ for (const scheme of ['light', 'dark']) {
       await page.setViewportSize({ width, height: 800 });
       for (const url of PAGES) {
         await page.goto(url);
+        // CI's Linux fonts are wider than a developer machine's, so the link row can wrap there: test with the widest case.
+        await page.addStyleTag({ content: '.prose, .prose * { font-family: "Courier New", monospace !important }' });
         const pill = page.locator('article.prose .crumb a').first();
         await expect(pill, url).toContainText('←');
         const m = await page.evaluate(() => {
-          const a = document.querySelector('article.prose .crumb a');
+          const row = document.querySelector('article.prose .crumb');
+          const a = row.querySelector('a');
           const h1 = document.querySelector('article.prose h1');
           const r = a.getBoundingClientRect(), t = h1.getBoundingClientRect(), s = getComputedStyle(a);
           const root = getComputedStyle(document.documentElement);
-          return { height: Math.round(r.height), radius: parseFloat(s.borderTopLeftRadius), bg: s.backgroundColor, fg: s.color, gap: Math.round(t.top - r.bottom), above: r.bottom <= t.top, underline: s.textDecorationLine, primary: root.getPropertyValue('--primary').trim() };
+          return { height: Math.round(r.height), radius: parseFloat(s.borderTopLeftRadius), bg: s.backgroundColor, fg: s.color, gap: Math.round(t.top - row.getBoundingClientRect().bottom), above: r.bottom <= t.top, underline: s.textDecorationLine, primary: root.getPropertyValue('--primary').trim() };
         });
         expect(m.height, `${url} height`).toBe(38);
         expect(m.radius, `${url} round`).toBeGreaterThanOrEqual(19);
         expect(m.above, `${url} is above the title`).toBe(true);
-        expect(m.gap, `${url} sits close to the title, not at the top of the page`).toBeLessThanOrEqual(24);
+        expect(m.gap, `${url} link row sits right above the title, not at the top of the page`).toBeLessThanOrEqual(24);
         expect(m.underline, `${url} no underline`).toBe('none');
         expect(m.bg, `${url} same colour as the Start Tour pill`).not.toBe('rgba(0, 0, 0, 0)');
         expect(m.bg).not.toBe(m.fg);
@@ -52,8 +55,10 @@ test('the pill carries the same colours as Start Tour on the home page', async (
   expect(pill).toEqual(tour);
 });
 
-test('on a page with a top panel the pill sits inside the panel, above the title', async ({ page }) => {
-  await page.goto('/training/qa-automation-onboarding/');
-  const inside = page.locator('.hero .hero-text > .crumb + h1');
-  await expect(inside).toHaveCount(1);
+test('on every page with a top panel the pill sits inside the panel, above the title', async ({ page }) => {
+  for (const url of ['/training/qa-automation-onboarding/', '/training/git-workflow-guide/', '/training/jira-workflow-guide/', '/enablement/playbook/', '/product-management/organizing-ideas/', '/writing/reminder-snooze/']) {
+    await page.goto(url);
+    await expect(page.locator('.hero .hero-text > .crumb + h1'), url).toHaveCount(1);
+    await expect(page.locator('article.prose > .crumb'), url).toHaveCount(0);
+  }
 });
