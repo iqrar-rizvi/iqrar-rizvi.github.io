@@ -278,8 +278,15 @@ button.btn{font:inherit;font-weight:500;cursor:pointer}
 .prose a{color:var(--accent)}
 .prose strong{color:var(--text)}
 .prose .crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;margin:0 0 14px}
-.prose .crumb a:first-child{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 18px;border-radius:999px;background:var(--primary);color:var(--on-primary);text-decoration:none;font-weight:600;font-size:15px;transition:transform .2s}
-.prose .crumb a:first-child:hover{color:var(--on-primary);transform:translateY(-1px)}
+main[data-sec]{--sc:var(--primary)}
+main[data-sec=enablement]{--sc:#0f766e}
+main[data-sec=training]{--sc:#7c3aed}
+main[data-sec=product]{--sc:#b45309}
+main[data-sec=writing]{--sc:#be185d}
+.inner:has(>.prose){padding-top:32px}
+@media(max-width:700px){.inner:has(>.prose){padding-top:20px}}
+.prose .crumb a:first-child{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 18px;border-radius:999px;background:var(--sc,var(--primary));color:#fff;text-decoration:none;font-weight:700;font-size:15px;transition:transform .2s,filter .2s}
+.prose .crumb a:first-child:hover{color:#fff;transform:translateY(-1px);filter:brightness(1.15)}
 .prose .hero .crumb{margin:0 0 16px}
 @media(prefers-reduced-motion:reduce){.prose .crumb a:first-child{transition:none}}
 .prose .note{font-size:14px;color:var(--text-3);margin:0 0 18px}

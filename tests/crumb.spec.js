@@ -47,12 +47,37 @@ for (const scheme of ['light', 'dark']) {
   });
 }
 
-test('the pill carries the same colours as Start Tour on the home page', async ({ page }) => {
-  await page.goto('/');
-  const tour = await page.locator('.titlebtn').first().evaluate((e) => { const s = getComputedStyle(e); return [s.backgroundColor, s.color]; });
-  await page.goto('/training/git-workflow-guide/');
-  const pill = await page.locator('article.prose .crumb a').first().evaluate((e) => { const s = getComputedStyle(e); return [s.backgroundColor, s.color]; });
-  expect(pill).toEqual(tour);
+// The pill takes its section's colour, the same as that section's pill on the intro screen.
+const SECTION_PAGES = [
+  ['/training/git-workflow-guide/', 'training', 'rgb(124, 58, 237)'],
+  ['/training/qa-automation-onboarding/quiz/', 'training', 'rgb(124, 58, 237)'],
+  ['/enablement/playbook/', 'enablement', 'rgb(15, 118, 110)'],
+  ['/product-management/organizing-ideas/', 'product', 'rgb(180, 83, 9)'],
+  ['/writing/reminder-snooze/', 'writing', 'rgb(190, 24, 93)'],
+];
+for (const scheme of ['light', 'dark']) {
+  test(`the back pill wears its section colour with white text (${scheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+    for (const [url, sec, rgb] of SECTION_PAGES) {
+      await page.goto(url);
+      await expect(page.locator('main'), url).toHaveAttribute('data-sec', sec);
+      const s = await page.locator('article.prose .crumb a').first().evaluate((e) => { const c = getComputedStyle(e); return [c.backgroundColor, c.color, c.fontWeight]; });
+      expect(s[0], `${url} background`).toBe(rgb);
+      expect(s[1], `${url} text`).toBe('rgb(255, 255, 255)');
+      expect(Number(s[2]), `${url} bold`).toBeGreaterThanOrEqual(600);
+    }
+  });
+}
+
+test('the page content has room above it, not tight to the top edge', async ({ page }) => {
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const url of PAGES) {
+      await page.goto(url);
+      const top = await page.evaluate(() => document.querySelector('article.prose .crumb a, article.prose .crumb').getBoundingClientRect().top + window.scrollY);
+      expect(top, `${url} at ${width}`).toBeGreaterThanOrEqual(width > 700 ? 32 : 20);
+    }
+  }
 });
 
 test('on every page with a top panel the pill sits inside the panel, above the title', async ({ page }) => {

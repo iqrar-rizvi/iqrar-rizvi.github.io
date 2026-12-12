@@ -147,7 +147,7 @@ export function pageShell({ title, rail, favicon, article, sec }) {
 <body>
 <a class="skip" href="#main">Skip to Content</a>
 <nav class="rail" id="rail" aria-label="Sections">${rail}</nav>
-<main id="main"><div class="inner"><article class="prose">
+<main id="main" data-sec="${esc(sec.anchor)}"><div class="inner"><article class="prose">
 ${article}
 </article></div></main>
 <footer><span>Built with help from Claude Code, using plain HTML, CSS and a little JavaScript.</span> <span>© 2026 Iqrar Rizvi. All rights reserved.</span></footer>
