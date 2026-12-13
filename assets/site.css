@@ -283,6 +283,7 @@ main[data-sec=enablement]{--sc:#0f766e}
 main[data-sec=training]{--sc:#7c3aed}
 main[data-sec=product]{--sc:#b45309}
 main[data-sec=writing]{--sc:#be185d}
+main[data-sec=apps]{--sc:#0369a1}
 .inner:has(>.prose){padding-top:32px}
 @media(max-width:700px){.inner:has(>.prose){padding-top:20px}}
 .prose .crumb a:first-child,.prose .crumb a:last-child{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 18px;border-radius:999px;box-sizing:border-box;border:1px solid transparent;background:var(--sc,var(--primary));color:#fff;text-decoration:none;font-weight:700;font-size:15px;transition:transform .2s,filter .2s}
@@ -478,6 +479,8 @@ a.card-link:hover{border-color:var(--accent)}
 @container (max-width:260px){.topicpill span{display:none}}
 /* A seventh topic needs a fourth row. */
 .topics:has(li:nth-child(7)){gap:12px}.topics:has(li:nth-child(7)) ul{row-gap:8px}.topics:has(li:nth-child(7)) .topicpill{height:44px}
+/* On a phone the gap must not change when the greeting leaves, or the pills jump. */
+@container (max-width:780px){.topics:has(li:nth-child(7)){gap:16px}}
 .ds-folds{display:grid;gap:10px;margin:14px 0}
 .ds-fold{background:var(--card);border:1px solid var(--border);border-radius:12px}
 .ds-fold>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:baseline;gap:6px 10px;flex-wrap:wrap}
@@ -566,3 +569,13 @@ a.card-link:hover{border-color:var(--accent)}
 @media(max-width:700px){.tw{grid-template-columns:1fr}.tw .ex{border-right:0;border-bottom:1px solid #333}.tw button.tr{min-height:40px}}
 @media(prefers-reduced-motion:reduce){.tw *{transition:none}}
 .prose pre,.prose pre code,.lesson,.tw{font-variant-ligatures:none}
+
+/* small apps: the open button on each detail page */
+.prose .ap-open{margin:18px 0 8px}
+.prose .ap-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid transparent;background:var(--sc,var(--primary));color:#fff;font-weight:700;font-size:16px;text-decoration:none;transition:filter .2s,transform .2s}
+.prose .ap-btn:hover{color:#fff;filter:brightness(1.15);transform:translateY(-1px)}
+@media(prefers-reduced-motion:reduce){.prose .ap-btn{transition:none}.prose .ap-btn:hover{transform:none}}
+.prose .ap-try{display:grid;gap:2px;margin:32px 0 0;padding:14px 18px;border:1px solid var(--border);border-left:6px solid #0369a1;border-radius:12px;background:var(--card)}
+.prose .ap-try b{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--text-3)}
+.prose .ap-try a{font-weight:700;font-size:17px}
+.prose .ap-try span{color:var(--text-2);font-size:15px}

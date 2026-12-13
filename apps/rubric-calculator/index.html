@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 10 Rubric Calculator | Iqrar Rizvi</title>
+<meta name="description" content="Day 10 Rubric Calculator, from the Apps section of Iqrar Rizvi's portfolio.">
+<meta property="og:title" content="Day 10 Rubric Calculator | Iqrar Rizvi">
+<meta name="theme-color" content="#0f1115">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%230f766e%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22Arial%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EIR%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to Content</a>
+<nav class="rail" id="rail" aria-label="Sections"><div class="top"><a class="brand" href="/">Iqrar Rizvi</a><button class="icon-btn" id="theme" aria-label="Switch to Dark Mode" title="Switch to Dark Mode"></button></div><a class="item" href="/#home"><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path class="ic-door" d="M10 20v-6h4v6"/></svg></span>Home</a><a class="item" href="/#enablement"><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g class="ic-gear"><path d="M18.46 6.13L20.36 6.61L20.36 9.39L18.46 9.87L18.33 10.19L18.33 10.19L19.33 11.87L17.37 13.83L15.69 12.83L15.37 12.96L15.37 12.96L14.89 14.86L12.11 14.86L11.63 12.96L11.31 12.83L11.31 12.83L9.63 13.83L7.67 11.87L8.67 10.19L8.54 9.87L8.54 9.87L6.64 9.39L6.64 6.61L8.54 6.13L8.67 5.81L8.67 5.81L7.67 4.13L9.63 2.17L11.31 3.17L11.63 3.04L11.63 3.04L12.11 1.14L14.89 1.14L15.37 3.04L15.69 3.17L15.69 3.17L17.37 2.17L19.33 4.13L18.33 5.81L18.46 6.13Z"/><path d="M15.51 6.89L16.58 7.12L16.58 8.88L15.51 9.11L15.47 9.19L15.47 9.19L15.80 10.22L14.27 11.11L13.55 10.30L13.46 10.30L13.45 10.30L12.73 11.11L11.20 10.22L11.53 9.19L11.49 9.11L11.49 9.11L10.42 8.88L10.42 7.12L11.49 6.89L11.53 6.81L11.53 6.81L11.20 5.78L12.73 4.89L13.45 5.70L13.54 5.70L13.55 5.70L14.27 4.89L15.80 5.78L15.47 6.81L15.51 6.89Z"/></g><rect x="1.5" y="15.5" width="3.5" height="6.5" rx=".8"/><path d="M5 17.2h5.2c1.2 0 2 .8 2 1.6s-.8 1.5-2 1.5H8.5"/><path d="M5 20.3l4 .8 4.5-1.4 3.2-2.1c.9-.6 1.9.4 1.2 1.2-1.6 2-3.9 3.2-6.4 3.7L5 22.4"/></svg></span>Enablement</a><a class="item" href="/#training"><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="ic-lamp" cx="12" cy="6.2" r="3.8"/><path d="M10.4 10.4v1.6h3.2v-1.6"/><path d="M2.5 14.8c3.5-.8 6.5-.3 9.5 1.5 3-1.8 6-2.3 9.5-1.5V22c-3.5-.8-6.5-.3-9.5 1.5C9 21.7 6 21.2 2.5 22z"/><path d="M12 16.3v7"/></svg></span>Training</a><a class="item" href="/#test-automation"><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="8" width="14" height="11" rx="3.5"/><circle class="ic-eye" cx="9.5" cy="13" r="1.2" fill="currentColor"/><circle class="ic-eye" cx="14.5" cy="13" r="1.2" fill="currentColor"/><path d="M10 16.5h4"/><g class="ic-antenna"><path d="M12 8V5"/><circle cx="12" cy="3.8" r="1.2"/></g><path d="M3 12v3M21 12v3"/></svg></span>Test Automation</a><a class="item" href="/#product"><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g class="ic-box"><path d="M1.5 6L7 3l5.5 3v6L7 15l-5.5-3z"/><path d="M1.5 6L7 9l5.5-3M7 9v6"/></g><ellipse cx="17.5" cy="13.5" rx="4" ry="1.7"/><path d="M13.5 13.5v6c0 1 1.8 1.7 4 1.7s4-.7 4-1.7v-6"/><path d="M13.5 17.5c0 1 1.8 1.7 4 1.7s4-.7 4-1.7"/></svg></span>Product</a><a class="item" aria-current="true" href="/#apps"><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="4"/><rect class="ic-tile" x="6.5" y="6.5" width="4" height="4" rx="1.2"/><rect class="ic-tile" x="13.5" y="6.5" width="4" height="4" rx="1.2"/><rect class="ic-tile" x="6.5" y="13.5" width="4" height="4" rx="1.2"/><rect class="ic-tile" x="13.5" y="13.5" width="4" height="4" rx="1.2"/></svg></span>Apps</a><a class="item" href="/#writing"><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g class="ic-pen"><path d="M16.5 2.8l4.2 4.2L10.3 17.4l-4.6 1 1-4.6z"/><path d="M14 5.3l4.2 4.2"/></g><path d="M3 22c1.5-2 3 2 4.5 0s3 2 4.5 0 3 2 4.5 0 3 2 4.5 0"/></svg></span>Writing</a><a class="item" href="/#art"><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 100 18c1.5 0 2-1 1.5-2.2-.5-1.2.3-2.3 1.7-2.3H17a4 4 0 004-4c0-5-4-9.5-9-9.5z"/><circle class="ic-dab" cx="7.5" cy="11" r="1"/><circle class="ic-dab" cx="10" cy="7" r="1"/><circle class="ic-dab" cx="15" cy="7" r="1"/></svg></span>Art</a><a class="item" href="/#roadmap"><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="4" cy="4.5" r="3"/><path d="M3 3.2l2.4 1.3L3 5.8z" fill="currentColor"/><path class="ic-path" pathLength="1" d="M7 4.5h3M14 4.5h3.5a3.75 3.75 0 010 7.5H14M10 12H6.5a3.75 3.75 0 000 7.5H16"/><circle cx="12" cy="4.5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19.5" cy="19.5" r="3.5"/><circle cx="19.5" cy="19.5" r="1" fill="currentColor"/></svg></span>Roadmap</a><a class="item" href="/#about"><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle class="ic-head" cx="12" cy="10" r="3"/><path d="M6.5 18.5c1.5-2.5 3.2-3.5 5.5-3.5s4 1 5.5 3.5"/></svg></span>About</a><a class="item" href="/#contact"><span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path class="ic-flap" d="M3 7l9 6 9-6"/></svg></span>Contact</a></nav>
+<main id="main" data-sec="apps"><div class="inner"><article class="prose">
+<div class="hero"><div class="hero-text"><p class="crumb"><a href="/#apps">&larr; Apps</a></p><h1 id="day-10-rubric-calculator">Day 10 Rubric Calculator</h1><p class="lead">Score the five Day 10 criteria and see the total, the level, the next step and the lowest criterion.</p><ul class="facts"><li>For: a trainer scoring a learner</li><li>Rules: the Day 10 scoring guide, out of 20</li><li>Built with: React and Vite, installable</li></ul><p class="note">Built with Claude and reviewed by me. Every example is invented.</p></div><figure class="hero-art" style="--sc:#0369a1"><img class="hero-big" src="/assets/apps/rubric-calculator.svg" alt="An illustration of the app: five criteria each scored from 1 Beginning to 4 Strong, with the total of 18 out of 20, the level Strong, the next step and the lowest criterion, A real check." width="1200" height="630"><figcaption>An illustration of the app. <button type="button" class="replay">Replay</button></figcaption></figure></div><p class="ap-open"><a class="ap-btn" href="https://iqrar-rizvi.github.io/small-apps/#/rubric-calculator" target="_blank" rel="noopener">Open the App <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
+<h2 id="the-problem">The Problem</h2>
+<p>The Day 10 practical round is scored on five criteria, each from 1 to 4. Adding them up by hand and then looking up what the total means is slow, and it is easy to miss which criterion was lowest, which is the one the trainer most wants to see.</p>
+<h2 id="who-it-is-for">Who It Is For</h2>
+<p>A trainer scoring a learner at the end of the QA Automation Onboarding course, with the learner still in the room.</p>
+<h2 id="how-it-decides">How It Decides</h2>
+<p>The calculator uses the same rubric as the <a href="/training/qa-automation-onboarding/scoring-guide/">Day 10 scoring guide</a>. The app walks through the five criteria one at a time. Pick a level for each (or press 1 to 4 on the keyboard) and the total, the level and the next step appear once all five are scored.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table>
+<thead>
+<tr>
+<th>Total</th>
+<th>Level</th>
+<th>Next step</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>17 to 20</td>
+<td>Strong</td>
+<td>Pair on a real test next week</td>
+</tr>
+<tr>
+<td>13 to 16</td>
+<td>Proficient</td>
+<td>Repeat the practice with a second flow</td>
+</tr>
+<tr>
+<td>9 to 12</td>
+<td>Developing</td>
+<td>Repeat the practice with a trainer beside them, focusing on the lowest criteria</td>
+</tr>
+<tr>
+<td>5 to 8</td>
+<td>Beginning</td>
+<td>Redo Days 7 to 9 with a trainer</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Choosing a level shows the exact wording for that level, so the score matches what the learner did.</li>
+<li>It names the lowest criterion, or criteria if they tie.</li>
+<li>If &quot;A real check&quot; is the lowest, it repeats the trainer note from the guide: add a short exercise to Day 8 where the app is broken on purpose to see whether the test notices.</li>
+<li>&quot;The learner did not attempt the task&quot; gives no score and says to offer another try, as the guide does.</li>
+<li>The total is drawn as a ring out of 20, with the level beside it.</li>
+<li><strong>Saved learners</strong> build a group view: the average, and which criterion is most often the lowest. If that is &quot;A real check&quot;, it gives the trainer note from the guide, which is about the group.</li>
+</ul>
+<h2 id="how-it-was-checked">How It Was Checked</h2>
+<ul>
+<li>The rules sit in one small module with no page code, so tests call it directly. Every total from the edge of each band (5, 8, 9, 12, 13, 16, 17 and 20) is checked against its level.</li>
+<li>Tests cover the partly scored state, an out-of-range score, a tie for lowest, and the Day 8 note appearing only for &quot;A real check&quot;. The group view is tested for its counts, its average, an unfinished learner being left out, and an empty group.</li>
+<li>Browser tests step through all five criteria with the mouse and the keyboard, switch the not-attempted option on and off, save two learners, reload and still see them, and remove them, in Chromium and Firefox.</li>
+<li>Accessibility checks (axe) find no serious problems in Light or Dark, empty or filled in. The page has no sideways scroll at 390px wide, and sends no request off the page.</li>
+<li><strong>Deliberate breaks:</strong> moving the Proficient band&#39;s lower edge from 13 to 12 made the band test fail, and making the group view count every criterion as lowest made the group test fail. Putting each back made it pass again.</li>
+</ul>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Saved learners stay in the browser on that device only. Nothing is sent anywhere, and they are not shared between devices or people.</li>
+<li>It scores one learner at a time. The group view only covers learners saved on that device.</li>
+<li>The rubric wording is copied from the guide. If the guide changes, the calculator has to be changed by hand.</li>
+</ul>
+
+</article></div></main>
+<footer><span>Built with help from Claude Code, using plain HTML, CSS and a little JavaScript.</span> <span>© 2026 Iqrar Rizvi. All rights reserved.</span></footer>
+<script src="/assets/page.js"></script>
+</body>
+</html>
