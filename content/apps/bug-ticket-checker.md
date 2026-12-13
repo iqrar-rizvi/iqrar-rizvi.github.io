@@ -21,7 +21,7 @@ Paste a ticket. The checker looks for six parts and reports each one in words, w
 | Severity | A "Severity" or "Priority" label names a level: critical, blocker, high, medium, low, minor, major, trivial, S1 to S4 or P1 to P4 |
 | Evidence | An "Evidence" or "Screenshot" label has text, or the ticket mentions a screenshot, video, attachment or log |
 
-A label with nothing after it is reported as "Label found, nothing written". A severity without a level is reported as "Found, but no level given". A score ring shows how many of the six are found, and an Add button beside each missing part puts its label into the ticket and moves the cursor there. Two examples are built in, a good one and a poor one.
+A label with nothing after it is reported as "Label found, nothing written". A severity without a level is reported as "Found, but no level given". A score ring shows how many of the six are found, and an Add button beside each missing part puts its label into the ticket and moves the cursor there. Two examples are built in, a good one and a poor one, so the checker can be tried in one click.
 
 ## How It Was Checked
 

@@ -23,13 +23,16 @@ The calculator uses the same rubric as the [Day 10 scoring guide](/training/qa-a
 - It names the lowest criterion, or criteria if they tie.
 - If "A real check" is the lowest, it repeats the trainer note from the guide: add a short exercise to Day 8 where the app is broken on purpose to see whether the test notices.
 - "The learner did not attempt the task" gives no score and says to offer another try, as the guide does.
-- The total is drawn as a ring out of 20, with the level beside it.
+- The total is drawn as a ring out of 20 that fills as each criterion is scored, with the criteria list beside it.
+- **Where to focus next:** for each lowest criterion it quotes the rubric's own wording for the level above, so the trainer can say what moving up looks like. No advice is added beyond the rubric.
+- **Copy Trainer Summary** builds a Markdown note with the score, level, next step, every criterion, the focus items and optional trainer notes, ready to paste into a tracker or message.
+- **Load a Sample** fills in an example learner in one click.
 - **Saved learners** build a group view: the average, and which criterion is most often the lowest. If that is "A real check", it gives the trainer note from the guide, which is about the group.
 
 ## How It Was Checked
 
 - The rules sit in one small module with no page code, so tests call it directly. Every total from the edge of each band (5, 8, 9, 12, 13, 16, 17 and 20) is checked against its level.
-- Tests cover the partly scored state, an out-of-range score, a tie for lowest, and the Day 8 note appearing only for "A real check". The group view is tested for its counts, its average, an unfinished learner being left out, and an empty group.
+- Tests cover the partly scored state, an out-of-range score, a tie for lowest, and the Day 8 note appearing only for "A real check". The group view is tested for its counts, its average, an unfinished learner being left out, and an empty group. The focus items and the trainer summary are tested for their wording and for returning nothing until all five are scored.
 - Browser tests step through all five criteria with the mouse and the keyboard, switch the not-attempted option on and off, save two learners, reload and still see them, and remove them, in Chromium and Firefox.
 - Accessibility checks (axe) find no serious problems in Light or Dark, empty or filled in. The page has no sideways scroll at 390px wide, and sends no request off the page.
 - **Deliberate breaks:** moving the Proficient band's lower edge from 13 to 12 made the band test fail, and making the group view count every criterion as lowest made the group test fail. Putting each back made it pass again.

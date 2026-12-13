@@ -10,7 +10,7 @@ An author deciding what to write in a pull request, and an enablement owner who 
 
 ## How It Decides
 
-Type the pull request title and number and the three answers. The preview updates as you type, in the same layout as the example issue on the workflow page. A Markdown tab shows the same issue as text.
+Type the pull request title and number and the three answers. The preview updates as you type, in the same layout as the example issue on the workflow page. A Markdown tab shows the same issue as text, and Fill In an Example loads the saved-filters example from the workflow page.
 
 - **Title:** "Enablement review: " plus the pull request title and its number.
 - **Three sections:** What Changed, Why It Matters and What To Tell Customers, each trimmed of extra spaces.
