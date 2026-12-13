@@ -47,24 +47,32 @@ for (const scheme of ['light', 'dark']) {
   });
 }
 
-// The pill takes its section's colour, the same as that section's pill on the intro screen.
-const SECTION_PAGES = [
-  ['/training/git-workflow-guide/', 'training', 'rgb(124, 58, 237)'],
-  ['/training/qa-automation-onboarding/quiz/', 'training', 'rgb(124, 58, 237)'],
-  ['/enablement/playbook/', 'enablement', 'rgb(15, 118, 110)'],
-  ['/product-management/organizing-ideas/', 'product', 'rgb(180, 83, 9)'],
-  ['/writing/reminder-snooze/', 'writing', 'rgb(190, 24, 93)'],
+// A page one level down has one white pill. On a page two levels down the course link is white and the section link wears the section colour.
+const ONE_LINK = ['/training/git-workflow-guide/', '/training/qa-automation-onboarding/', '/enablement/playbook/', '/enablement/release-to-kb/', '/product-management/organizing-ideas/', '/writing/reminder-snooze/', '/apps/rubric-calculator/'];
+const TWO_LINKS = [
+  ['/training/qa-automation-onboarding/quiz/', 'rgb(124, 58, 237)'],
+  ['/product-management/organizing-ideas/full/', 'rgb(180, 83, 9)'],
 ];
 for (const scheme of ['light', 'dark']) {
-  test(`the back pill wears its section colour with white text (${scheme})`, async ({ page }) => {
+  test(`a page one level down has one white pill (${scheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
-    for (const [url, sec, rgb] of SECTION_PAGES) {
+    for (const url of ONE_LINK) {
       await page.goto(url);
-      await expect(page.locator('main'), url).toHaveAttribute('data-sec', sec);
-      const s = await page.locator('article.prose .crumb a').last().evaluate((e) => { const c = getComputedStyle(e); return [c.backgroundColor, c.color, c.fontWeight]; });
-      expect(s[0], `${url} background`).toBe(rgb);
-      expect(s[1], `${url} text`).toBe('rgb(255, 255, 255)');
-      expect(Number(s[2]), `${url} bold`).toBeGreaterThanOrEqual(600);
+      const links = page.locator('article.prose .crumb a');
+      await expect(links, url).toHaveCount(1);
+      const s = await links.evaluate((e) => { const c = getComputedStyle(e); return [c.backgroundColor, c.color]; });
+      expect(s, url).toEqual(['rgb(255, 255, 255)', 'rgb(26, 26, 26)']);
+    }
+  });
+  test(`on a page two levels down the parent is white and the section wears its colour (${scheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+    for (const [url, rgb] of TWO_LINKS) {
+      await page.goto(url);
+      const links = page.locator('article.prose .crumb a');
+      await expect(links, url).toHaveCount(2);
+      const [w, c] = await links.evaluateAll((els) => els.map((e) => { const s = getComputedStyle(e); return [s.backgroundColor, s.color, Math.round(e.getBoundingClientRect().height)]; }));
+      expect(w, url).toEqual(['rgb(255, 255, 255)', 'rgb(26, 26, 26)', 38]);
+      expect(c, url).toEqual([rgb, 'rgb(255, 255, 255)', 38]);
     }
   });
 }
