@@ -104,6 +104,18 @@
       <div class="ctl"><button class="icon-btn" id="prev" aria-label="Previous">‹</button><button class="icon-btn" id="next" aria-label="Next">›</button><button class="icon-btn" id="pp" aria-label="Pause slideshow" title="Pause">❚❚</button><span class="dots" id="dots"></span></div>
     </div>
   </section>
+  <aside class="strip" id="checks" aria-labelledby="checks-h">
+    <h2 id="checks-h">How This Site Is Checked</h2>
+    <ul>
+      <li><b>Accessibility</b><span>axe on every page, in Light and Dark</span></li>
+      <li><b>Links</b><span>every internal and external link is followed</span></li>
+      <li><b>Browsers</b><span>Chromium and Firefox, with no retries</span></li>
+      <li><b>Flaky tests</b><span>one that passes only on a retry fails the build</span></li>
+      <li><b>Built files</b><span>must match the source, or the build fails</span></li>
+      <li><b>Dependencies</b><span>pinned to exact versions</span></li>
+    </ul>
+    <p><a href="https://github.com/iqrar-rizvi/iqrar-rizvi.github.io/actions/workflows/ci.yml">Latest run on GitHub</a> <span aria-hidden="true">·</span> <a href="https://rizvihiqrar.github.io/qa-automation-platform/">Live CI dashboard</a> for 38 test packages</p>
+  </aside>
   <div id="sections">{{SECTIONS}}</div>
   
   <section id="about">
