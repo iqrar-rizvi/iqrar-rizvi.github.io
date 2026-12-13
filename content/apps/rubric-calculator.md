@@ -10,7 +10,7 @@ A trainer scoring a learner at the end of the QA Automation Onboarding course, w
 
 ## How It Decides
 
-The calculator uses the same rubric as the [Day 10 scoring guide](/training/qa-automation-onboarding/scoring-guide/). The app walks through the five criteria one at a time. Pick a level for each (or press 1 to 4 on the keyboard) and the total, the level and the next step appear once all five are scored.
+The calculator uses the same rubric as the [Day 10 scoring guide](/training/qa-automation-onboarding/scoring-guide/). All five criteria are on one screen, with the four levels in a row for each. Pick a level for each row (or press 1 to 4 to score the marked row) and the total, the level and the next step appear once all five are scored.
 
 | Total | Level | Next step |
 |---|---|---|
@@ -22,8 +22,8 @@ The calculator uses the same rubric as the [Day 10 scoring guide](/training/qa-a
 - Choosing a level shows the exact wording for that level, so the score matches what the learner did.
 - It names the lowest criterion, or criteria if they tie.
 - If "A real check" is the lowest, it repeats the trainer note from the guide: add a short exercise to Day 8 where the app is broken on purpose to see whether the test notices.
-- "The learner did not attempt the task" gives no score and says to offer another try, as the guide does.
-- The total is drawn as a ring out of 20 that fills as each criterion is scored, with the criteria list beside it.
+- "Not attempted" gives no score and says to offer another try, as the guide does.
+- The score is shown as a number out of 20 with a slim bar that fills as each criterion is scored.
 - **Where to focus next:** for each lowest criterion it quotes the rubric's own wording for the level above, so the trainer can say what moving up looks like. No advice is added beyond the rubric.
 - **Copy Trainer Summary** builds a Markdown note with the score, level, next step, every criterion, the focus items and optional trainer notes, ready to paste into a tracker or message.
 - **Load a Sample** fills in an example learner in one click.
