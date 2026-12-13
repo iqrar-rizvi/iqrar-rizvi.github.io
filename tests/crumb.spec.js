@@ -58,7 +58,7 @@ for (const scheme of ['light', 'dark']) {
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
     for (const url of ONE_LINK) {
       await page.goto(url);
-      const links = page.locator('article.prose .crumb a');
+      const links = page.locator('article.prose .crumb a:not(.ap-btn)');
       await expect(links, url).toHaveCount(1);
       const s = await links.evaluate((e) => { const c = getComputedStyle(e); return [c.backgroundColor, c.color]; });
       expect(s, url).toEqual(['rgb(255, 255, 255)', 'rgb(26, 26, 26)']);

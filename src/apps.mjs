@@ -29,12 +29,11 @@ export function buildApps({ rail, favicon, art }) {
     const title = md.match(/^# (.+)$/m)[1];
     const body = render(md);
     const h1 = body.match(/<h1[^>]*>[\s\S]*?<\/h1>/)[0];
-    const crumb = `<p class="crumb"><a href="/#${SEC.anchor}">&larr; ${SEC.label}</a></p>`;
-    const open = `<p class="ap-open"><a class="ap-btn" href="${APP_HOST}${slug}" target="_blank" rel="noopener">Open the App <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>`;
+    const open = `<a class="ap-btn" href="${APP_HOST}${slug}" target="_blank" rel="noopener">Open the App <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>`;
+    const crumb = `<p class="crumb"><a href="/#${SEC.anchor}">&larr; ${SEC.label}</a>${open}</p>`;
     let article = body.replace(h1, () => `${crumb}${h1}<p class="note">${esc(NOTE_APP)}</p>`);
     article = withHero(article, url, NOTE_APP, art);
-    // The button sits right under the top panel.
-    article = article.replace(/(<div class="hero">[\s\S]*?<\/figure><\/div>)/, (m) => m + open);
+    // The Open the App button sits in the crumb row, next to the back pill.
     write(`.${url}index.html`, pageShell({ title, rail: pageRail, favicon, article, sec: SEC }));
     made.push({ url, title, section: 'apps' });
   }

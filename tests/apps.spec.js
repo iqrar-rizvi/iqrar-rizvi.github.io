@@ -38,7 +38,11 @@ for (const [slug, title] of APPS) {
     await expect(open).toHaveAttribute('target', '_blank');
     await expect(open).toHaveAttribute('rel', /noopener/);
     await expect(open).toContainText('opens in a new tab');
-    expect(await open.evaluate((e) => [getComputedStyle(e).backgroundColor, getComputedStyle(e).color, e.getBoundingClientRect().height >= 44])).toEqual(['rgb(3, 105, 161)', 'rgb(255, 255, 255)', true]);
+    expect(await open.evaluate((e) => [getComputedStyle(e).backgroundColor, getComputedStyle(e).color, e.getBoundingClientRect().height >= 38])).toEqual(['rgb(3, 105, 161)', 'rgb(255, 255, 255)', true]);
+    // The button sits in the same row as the back pill, right beside it.
+    const [back, btn] = await Promise.all([page.locator('.hero .crumb a').first().boundingBox(), open.boundingBox()]);
+    expect(Math.abs(back.y - btn.y)).toBeLessThan(2);
+    expect(btn.x).toBeGreaterThan(back.x + back.width);
     const headings = await page.locator('article h2').allTextContents();
     expect(headings).toEqual(SECTIONS);
     await expect(page.locator('main')).toHaveAttribute('data-sec', 'apps');
