@@ -81,3 +81,18 @@ for (const scheme of ['light', 'dark']) {
     expect(r.violations.flatMap((v) => v.nodes.map((x) => `${v.id}: ${x.html.slice(0, 80)}`))).toEqual([]);
   });
 }
+
+test('the checks strip is a 3 by 2 grid on a wide screen and one column, name left of rule, on a phone, with hairlines and no side bars', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  const pos = () => page.locator('#checks li').evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y)]; }));
+  const wide = await pos();
+  expect(new Set(wide.map((p) => p[0])).size).toBe(3);
+  expect(new Set(wide.map((p) => p[1])).size).toBe(2);
+  const look = await page.locator('#checks li').first().evaluate((e) => { const c = getComputedStyle(e); return [c.borderLeftWidth, c.borderTopWidth]; });
+  expect(look).toEqual(['0px', '1px']);
+  await page.setViewportSize({ width: 390, height: 900 });
+  expect(new Set((await pos()).map((p) => p[0])).size).toBe(1);
+  const [b, s] = await page.locator('#checks li').first().evaluate((e) => [e.querySelector('b').getBoundingClientRect(), e.querySelector('span').getBoundingClientRect()].map((r) => ({ x: r.x, y: r.y, w: r.width })));
+  expect(s.x).toBeGreaterThan(b.x + b.w - 1);
+});

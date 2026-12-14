@@ -581,11 +581,14 @@ a.card-link:hover{border-color:var(--accent)}
 .prose .ap-try a{font-weight:700;font-size:17px}
 .prose .ap-try span{color:var(--text-2);font-size:15px}
 .card .res{font-size:14px;font-weight:600;color:var(--text);padding-left:10px;border-left:3px solid var(--sc,var(--primary));margin-top:4px}
-.strip{margin:48px 0 0;padding:20px 24px;border:1px solid var(--border);border-radius:16px;background:var(--card)}
-.strip h2{font-size:20px;margin:0 0 12px}
-.strip ul{list-style:none;margin:0;padding:0;display:grid;gap:10px 24px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-.strip li{display:grid;gap:2px;padding-left:12px;border-left:3px solid var(--border)}
+.strip{margin:48px 0 0;padding:20px 24px;border:1px solid var(--border);border-radius:16px;background:var(--card);container-type:inline-size}
+.strip h2{font-size:20px;margin:0 0 8px}
+/* Six checks in a 3 by 2 grid when there is room; name over rule, split by hairlines instead of bars. In one column the name sits left and the rule right. */
+.strip ul{list-style:none;margin:0;padding:0;display:grid;gap:0 32px;grid-template-columns:1fr}
+.strip li{display:grid;align-content:start;grid-template-columns:7.5rem 1fr;gap:12px;align-items:baseline;padding:11px 0;border-top:1px solid var(--border)}
 .strip li b{font-size:15px}
 .strip li span{font-size:14px;color:var(--text-2)}
-.strip p{margin:14px 0 0;font-size:15px;color:var(--text-2)}
-.strip a{color:var(--accent)}
+@container (min-width:760px){.strip ul{grid-template-columns:repeat(3,1fr)}.strip li{grid-template-columns:1fr;gap:2px;padding:14px 0}}
+.strip p{margin:6px 0 0;padding-top:14px;border-top:1px solid var(--border);font-size:14px;color:var(--text-2)}
+.strip a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.strip a:hover{color:var(--accent)}
