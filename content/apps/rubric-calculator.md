@@ -26,7 +26,7 @@ The calculator uses the same rubric as the [Day 10 scoring guide](/training/qa-a
 - The score is shown as a number out of 20 with a slim bar that fills as each criterion is scored.
 - **Where to focus next:** for each lowest criterion it quotes the rubric's own wording for the level above, so the trainer can say what moving up looks like. No advice is added beyond the rubric.
 - **Copy Trainer Summary** builds a Markdown note with the score, level, next step, every criterion, the focus items and optional trainer notes, ready to paste into a tracker or message.
-- **Load a Sample** fills in an example learner in one click.
+- **Load a Sample** fills in an example learner in one click, and **Set All to 3** scores every row Proficient so a trainer can change only what differs.
 - **Saved learners** build a group view: the average, and which criterion is most often the lowest. If that is "A real check", it gives the trainer note from the guide, which is about the group.
 
 ## How It Was Checked
