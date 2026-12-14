@@ -6,30 +6,8 @@ const TRAINING = '#7c3aed';
 const ENABLEMENT = '#0f766e';
 const PRODUCT = '#b45309';
 const WRITING = '#be185d';
-const APPS = '#0369a1';
 
 export const HEROES = {
-  '/apps/rubric-calculator/': {
-    color: APPS,
-    image: '/assets/apps/rubric-calculator.svg',
-    line: 'Score the five Day 10 criteria and see the total, the level, the next step and the lowest criterion.',
-    facts: ['For: a trainer scoring a learner', 'Rules: the Day 10 scoring guide, out of 20', 'Built with: React and Vite, installable'],
-    caption: 'An illustration of the app.',
-  },
-  '/apps/release-issue-previewer/': {
-    color: APPS,
-    image: '/assets/apps/release-issue-previewer.svg',
-    line: 'Fill in the three answers a pull request asks for and preview the review issue the workflow opens.',
-    facts: ['For: a pull request author and a guide owner', 'Shows: what the workflow drafts, and what it will not guess', 'Built with: React and Vite, installable'],
-    caption: 'An illustration of the app.',
-  },
-  '/apps/bug-ticket-checker/': {
-    color: APPS,
-    image: '/assets/apps/bug-ticket-checker.svg',
-    line: 'Paste a draft bug ticket and see which of the six parts are there and which are missing.',
-    facts: ['For: a learner or reviewer checking a ticket', 'Checks: summary, steps, expected, actual, severity and evidence', 'Built with: React and Vite, installable'],
-    caption: 'An illustration of the app.',
-  },
   '/training/qa-automation-onboarding/': {
     color: TRAINING,
     line: 'Ten one-hour days take a tester who has never written code to a running Playwright test.',

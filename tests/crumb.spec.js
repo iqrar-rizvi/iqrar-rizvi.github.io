@@ -48,7 +48,7 @@ for (const scheme of ['light', 'dark']) {
 }
 
 // A page one level down has one white pill. On a page two levels down the course link is white and the section link wears the section colour.
-const ONE_LINK = ['/training/git-workflow-guide/', '/training/qa-automation-onboarding/', '/enablement/playbook/', '/enablement/release-to-kb/', '/product-management/organizing-ideas/', '/writing/reminder-snooze/', '/apps/rubric-calculator/'];
+const ONE_LINK = ['/training/git-workflow-guide/', '/training/qa-automation-onboarding/', '/enablement/playbook/', '/enablement/release-to-kb/', '/product-management/organizing-ideas/', '/writing/reminder-snooze/'];
 const TWO_LINKS = [
   ['/training/qa-automation-onboarding/quiz/', 'rgb(124, 58, 237)'],
   ['/product-management/organizing-ideas/full/', 'rgb(180, 83, 9)'],

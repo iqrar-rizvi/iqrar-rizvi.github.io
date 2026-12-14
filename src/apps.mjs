@@ -9,14 +9,13 @@ export const APP_HOST = 'https://iqrar-rizvi.github.io/small-apps/#/';
 export const NOTE_APP = 'Built with Claude and reviewed by me. Every example is invented.';
 const SEC = { label: 'Apps', anchor: 'apps' };
 
-export const APPS = [{ slug: 'rubric-calculator' }, { slug: 'release-issue-previewer' }, { slug: 'bug-ticket-checker' }];
+// The three apps are parked: their pages, cards and pictures are kept in archive/apps, so this list is empty and
+// the Apps section stays off the page until it has a card again. To bring one back, move its page to content/apps,
+// its picture to assets/apps, its card and hero entry back, and list it here and in TRY.
+export const APPS = [];
 
 // The page each app is based on points back to it. These pages are built before the apps, so they are patched here.
-const TRY = [
-  ['/training/qa-automation-onboarding/scoring-guide/', 'rubric-calculator', 'Day 10 Rubric Calculator', 'Score a learner on the five criteria and see the total and the next step.'],
-  ['/enablement/release-to-kb/', 'release-issue-previewer', 'Release-to-KB Issue Previewer', 'Fill in three answers and preview the review issue the workflow opens.'],
-  ['/training/jira-workflow-guide/', 'bug-ticket-checker', 'Bug Ticket Completeness Checker', 'Paste a draft ticket and see which of the six parts are missing.'],
-];
+const TRY = [];
 
 export function buildApps({ rail, favicon, art }) {
   const pageRail = rail

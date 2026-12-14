@@ -1,0 +1,5 @@
+The three Apps cards from src/data.js. Paste them back into P (and the three entries into LARGE) to restore.
+
+ {s:'apps',t:'Day 10 Rubric Calculator',r:'5 criteria, scored out of 20',tags:[['App','g']],b:'Score the five Day 10 criteria and see the level and next step.',shows:'A scoring guide that adds itself up',tools:'React, Vite',a:'Open App',u:'/apps/rubric-calculator/'},
+ {s:'apps',t:'Release-to-KB Issue Previewer',r:'3 answers in, 1 review issue out',tags:[['App','g']],b:'Fill in three answers and preview the review issue the workflow opens.',shows:'What the workflow drafts, and what it will not guess',tools:'React, Vite',a:'Open App',u:'/apps/release-issue-previewer/'},
+ {s:'apps',t:'Bug Ticket Completeness Checker',r:'6 parts checked',tags:[['App','g']],b:'Paste a bug ticket and see which of the six parts are missing.',shows:'The missing expected result, found in a second',tools:'React, Vite',a:'Open App',u:'/apps/bug-ticket-checker/'},
