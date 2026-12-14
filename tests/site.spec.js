@@ -23,9 +23,9 @@ test('home page content is in the page without JavaScript', async ({ browser }) 
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const page = await ctx.newPage();
   await page.goto('http://127.0.0.1:4173/');
-  await expect(page.locator('#rail a.item')).toHaveCount(10);
-  await expect(page.locator('section[data-sec]')).toHaveCount(7);
-  await expect(page.locator('.card')).toHaveCount(17);
+  await expect(page.locator('#rail a.item')).toHaveCount(11);
+  await expect(page.locator('section[data-sec]')).toHaveCount(8);
+  await expect(page.locator('.card')).toHaveCount(18);
   await expect(page.locator('#stitle')).toHaveText('Start Tour');
   await ctx.close();
 });
@@ -133,8 +133,8 @@ test('the slideshow opens on a welcome that says what the site is, with a pill f
   await page.goto('/');
   await expect(page.locator('#stitle')).toHaveText('Start Tour');
   await expect(page.locator('#sline')).toHaveText('Welcome to Iqrar’s Portfolio');
-  await expect(page.locator('.topic .topicpill')).toHaveText(['Enablement →', 'Training →', 'Tests →', 'Product →', 'Writing →', 'Art →']);
-  await expect(page.locator('.topic .tg')).toHaveText(['Guides', 'Courses', 'Automation', 'Impact', 'Samples', 'Interactive']);
+  await expect(page.locator('.topic .topicpill')).toHaveText(['Enablement →', 'Training →', 'Tests →', 'Product →', 'Apps →', 'Writing →', 'Art →']);
+  await expect(page.locator('.topic .tg')).toHaveText(['Guides', 'Courses', 'Automation', 'Impact', 'Small apps', 'Samples', 'Interactive']);
 });
 
 for (const [how, press] of [['a click', (b) => b.click()], ['Enter', (b) => b.press('Enter')], ['Space', (b) => b.press(' ')]]) {
@@ -194,7 +194,7 @@ test('the pause button stops the robot arm too', async ({ page }) => {
 test('every card has one short sentence', async ({ page }) => {
   await page.goto('/');
   const cards = await page.locator('.card').evaluateAll((c) => c.map((x) => [x.querySelector('h3').textContent, [...x.querySelectorAll('.body p')].map((p) => p.textContent)]));
-  expect(cards.length).toBe(17);
+  expect(cards.length).toBe(18);
   for (const [title, lines] of cards) {
     expect(lines.length, title).toBe(1);
     expect(lines[0].split(/\s+/).length, title).toBeLessThanOrEqual(14);
@@ -205,11 +205,11 @@ test('every card has one short sentence', async ({ page }) => {
 test('every section with cards is in the page, the menu and the slideshow, in order', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await expect(page.locator('#apps, #rail a[href="#apps"]')).toHaveCount(0);
-  await expect(page.locator('#dots i')).toHaveCount(7);
+  await expect(page.locator('#apps, #rail a[href="#apps"]')).toHaveCount(2);
+  await expect(page.locator('#dots i')).toHaveCount(8);
   // Each scene still goes with its own title and section.
-  const titles = ['Start Tour', 'Enablement', 'Training', 'Test Automation', 'Product Management', 'Writing', 'Art'];
-  const targets = ['enablement', 'enablement', 'training', 'test-automation', 'product', 'writing', 'art'];
+  const titles = ['Start Tour', 'Enablement', 'Training', 'Test Automation', 'Product Management', 'Apps', 'Writing', 'Art'];
+  const targets = ['enablement', 'enablement', 'training', 'test-automation', 'product', 'apps', 'writing', 'art'];
   for (let k = 0; k < titles.length; k++) {
     await page.locator('#dots i').nth(k).click();
     await expect(page.locator('#stitle')).toHaveText(titles[k]);
@@ -251,7 +251,7 @@ for (const width of [320, 390, 900, 1100, 1280, 1600]) {
     const area = await page.locator('.topics').boundingBox();
     const boxes = [];
     for (const l of await page.locator('.topic').all()) boxes.push(await l.boundingBox());
-    expect(boxes).toHaveLength(6);
+    expect(boxes).toHaveLength(7);
     for (const [k, a] of boxes.entries()) {
       expect(a.x).toBeGreaterThanOrEqual(area.x - 0.5);
       expect(a.x + a.width).toBeLessThanOrEqual(area.x + area.width + 0.5);

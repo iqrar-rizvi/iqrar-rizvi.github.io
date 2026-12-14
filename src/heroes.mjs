@@ -6,8 +6,16 @@ const TRAINING = '#7c3aed';
 const ENABLEMENT = '#0f766e';
 const PRODUCT = '#b45309';
 const WRITING = '#be185d';
+const APPS = '#0369a1';
 
 export const HEROES = {
+  '/apps/release-triage/': {
+    color: APPS,
+    image: '/assets/apps/release-triage.svg',
+    line: 'Paste a release summary, tick who is affected, and see the release note, KB update, support macro and training note it needs.',
+    facts: ['For: an enablement owner after a release', 'Decides: which writing is needed, and for whom', 'Built with: React and Vite, installable'],
+    caption: 'An illustration of the app.',
+  },
   '/training/qa-automation-onboarding/': {
     color: TRAINING,
     line: 'Ten one-hour days take a tester who has never written code to a running Playwright test.',

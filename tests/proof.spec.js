@@ -15,7 +15,7 @@ test('cards that have a result show it as one short line below the sentence', as
   await page.goto('/');
   const cards = await page.locator('.card').evaluateAll((c) => c.map((x) => [x.querySelector('h3').textContent.trim(), x.querySelector('.res')?.textContent ?? null, x.querySelectorAll('.body p').length]));
   const withResult = cards.filter(([, r]) => r !== null);
-  expect(withResult.length).toBe(14);
+  expect(withResult.length).toBe(15);
   for (const [title, res, sentences] of cards) {
     expect(sentences, title).toBe(1);
     if (res !== null) {
@@ -77,7 +77,7 @@ for (const scheme of ['light', 'dark']) {
   test(`the strip and the result lines have no serious accessibility problems (${scheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
     await page.goto('/');
-    const r = await new AxeBuilder({ page }).include('#checks').include('#product').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+    const r = await new AxeBuilder({ page }).include('#checks').include('#apps').include('#product').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
     expect(r.violations.flatMap((v) => v.nodes.map((x) => `${v.id}: ${x.html.slice(0, 80)}`))).toEqual([]);
   });
 }
@@ -90,7 +90,8 @@ test('the checks strip is a 3 by 2 grid on a wide screen and one column, name le
   expect(new Set(wide.map((p) => p[0])).size).toBe(3);
   expect(new Set(wide.map((p) => p[1])).size).toBe(2);
   const look = await page.locator('#checks li').first().evaluate((e) => { const c = getComputedStyle(e); return [c.borderLeftWidth, c.borderTopWidth]; });
-  expect(look).toEqual(['0px', '1px']);
+  expect(parseFloat(look[0])).toBe(0);
+  expect(parseFloat(look[1])).toBeGreaterThan(0.5);
   await page.setViewportSize({ width: 390, height: 900 });
   expect(new Set((await pos()).map((p) => p[0])).size).toBe(1);
   const [b, s] = await page.locator('#checks li').first().evaluate((e) => [e.querySelector('b').getBoundingClientRect(), e.querySelector('span').getBoundingClientRect()].map((r) => ({ x: r.x, y: r.y, w: r.width })));

@@ -48,7 +48,7 @@ for (const scheme of ['light', 'dark']) {
 }
 
 // A page one level down has one white pill. On a page two levels down the course link is white and the section link wears the section colour.
-const ONE_LINK = ['/training/git-workflow-guide/', '/training/qa-automation-onboarding/', '/enablement/playbook/', '/enablement/release-to-kb/', '/product-management/organizing-ideas/', '/writing/reminder-snooze/'];
+const ONE_LINK = ['/training/git-workflow-guide/', '/training/qa-automation-onboarding/', '/enablement/playbook/', '/enablement/release-to-kb/', '/product-management/organizing-ideas/', '/writing/reminder-snooze/', '/apps/release-triage/'];
 const TWO_LINKS = [
   ['/training/qa-automation-onboarding/quiz/', 'rgb(124, 58, 237)'],
   ['/product-management/organizing-ideas/full/', 'rgb(180, 83, 9)'],
@@ -103,7 +103,7 @@ test('the page content has room above it, not tight to the top edge', async ({ p
 });
 
 test('on every page with a top panel the pill sits inside the panel, above the title', async ({ page }) => {
-  for (const url of ['/training/qa-automation-onboarding/', '/training/git-workflow-guide/', '/training/jira-workflow-guide/', '/enablement/playbook/', '/product-management/organizing-ideas/', '/writing/reminder-snooze/']) {
+  for (const url of ['/training/qa-automation-onboarding/', '/training/git-workflow-guide/', '/training/jira-workflow-guide/', '/enablement/playbook/', '/product-management/organizing-ideas/', '/writing/reminder-snooze/', '/apps/release-triage/']) {
     await page.goto(url);
     await expect(page.locator('.hero .hero-text > .crumb + h1'), url).toHaveCount(1);
     await expect(page.locator('article.prose > .crumb'), url).toHaveCount(0);

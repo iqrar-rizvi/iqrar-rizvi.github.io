@@ -9,13 +9,14 @@ export const APP_HOST = 'https://iqrar-rizvi.github.io/small-apps/#/';
 export const NOTE_APP = 'Built with Claude and reviewed by me. Every example is invented.';
 const SEC = { label: 'Apps', anchor: 'apps' };
 
-// The three apps are parked: their pages, cards and pictures are kept in archive/apps, so this list is empty and
-// the Apps section stays off the page until it has a card again. To bring one back, move its page to content/apps,
-// its picture to assets/apps, its card and hero entry back, and list it here and in TRY.
-export const APPS = [];
+// The first three apps are parked in archive/apps. To bring one back, move its page to content/apps, its picture to assets/apps,
+// its card and hero entry back, and list it here and in TRY.
+export const APPS = [{ slug: 'release-triage' }];
 
 // The page each app is based on points back to it. These pages are built before the apps, so they are patched here.
-const TRY = [];
+const TRY = [
+  ['/enablement/release-to-kb/', 'release-triage', 'Release-to-KB Triage Checklist', 'Paste a release summary and see which notes, guides and macros it needs.'],
+];
 
 export function buildApps({ rail, favicon, art }) {
   const pageRail = rail
