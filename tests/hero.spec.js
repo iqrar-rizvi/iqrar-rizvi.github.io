@@ -4,7 +4,7 @@ import { HEROES } from '../src/heroes.mjs';
 // Named here so that losing a panel fails, not just loses its tests.
 test('these pages have a top panel', () => {
   expect(Object.keys(HEROES)).toEqual([
-    '/apps/release-triage/',
+    '/apps/release-triage/', '/apps/release-gate/',
     '/training/qa-automation-onboarding/',
     '/training/git-workflow-guide/',
     '/training/jira-workflow-guide/',
@@ -45,7 +45,7 @@ for (const [url, hero] of Object.entries(HEROES)) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   });
 
-  test(`${url} plays its animation, and Replay starts it again`, async ({ page }) => {
+  test(`${url} plays its animation, and Replay starts it again (a recording of an app has no buttons)`, async ({ page }) => {
     await page.goto(url);
     // A large illustration is a picture file: Replay loads it again, which starts it over.
     // A recording of a real app is a silent video: Replay starts it over, Pause stops it, and the still picture is its poster.
@@ -53,11 +53,9 @@ for (const [url, hero] of Object.entries(HEROES)) {
       const v = page.locator('.hero-art video.hero-big');
       await expect(v).toHaveAttribute('poster', hero.poster);
       await expect(v.locator('source')).toHaveAttribute('src', hero.video);
-      await page.getByRole('button', { name: 'Replay' }).click();
-      await expect.poll(() => v.evaluate((e) => !e.paused)).toBe(true);
-      await page.getByRole('button', { name: 'Pause', exact: true }).click();
-      expect(await v.evaluate((e) => e.paused)).toBe(true);
-      await expect(page.getByRole('button', { name: 'Play', exact: true })).toHaveAttribute('aria-pressed', 'true');
+      // A recording plays once by itself and has no Replay or Pause buttons.
+      await expect(page.locator('.hero-art').getByRole('button')).toHaveCount(0);
+      await expect.poll(() => v.evaluate((e) => e.currentTime > 0.5 || e.ended), { timeout: 15000 }).toBe(true);
       return;
     }
     if (hero.image) {

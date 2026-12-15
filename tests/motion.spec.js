@@ -16,12 +16,12 @@ test('every section title has one accent word in the section colour, and no unde
 });
 
 for (const scheme of ['light', 'dark']) {
-  test(`titles with an accent, the chips and the live panel have no accessibility problems (${scheme})`, async ({ page }) => {
+  test(`titles with an accent, the chips, the badges and the live panel have no accessibility problems (${scheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
     await page.route(API, (r) => r.fulfill(runs('success')));
     await page.goto('/');
     await page.locator('#checks').scrollIntoViewIfNeeded();
-    await expect(page.locator('#ci-chip')).toBeVisible();
+    await expect(page.locator('#ci-badge')).toBeVisible();
     const r = await new AxeBuilder({ page }).include('#sections').include('.live').include('#checks').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
     expect(r.violations.flatMap((v) => v.nodes.map((x) => `${v.id}: ${x.html.slice(0, 80)}`))).toEqual([]);
   });
@@ -31,36 +31,36 @@ test('the checks strip shows All passing only when the latest run on main passed
   await page.route(API, (r) => r.fulfill(runs('success')));
   await page.goto('/');
   await page.locator('#checks').scrollIntoViewIfNeeded();
-  const chip = page.locator('#ci-chip');
+  const chip = page.locator('#ci-badge');
   await expect(chip).toHaveText('All passing');
-  await expect(chip).toHaveClass(/ok/);
+  await expect(chip).toHaveClass(/ ok/);
   await expect(chip).toHaveAttribute('title', /success, 2026-12-15/);
   await expect(chip).toHaveAttribute('href', 'https://github.com/iqrar-rizvi/iqrar-rizvi.github.io/actions/workflows/ci.yml');
   const failing = await page.context().newPage();
   await failing.route(API, (r) => r.fulfill(runs('failure')));
   await failing.goto('/');
   await failing.locator('#checks').scrollIntoViewIfNeeded();
-  await expect(failing.locator('#ci-chip')).toHaveText('Latest run failed');
-  await expect(failing.locator('#ci-chip')).toHaveClass(/bad/);
+  await expect(failing.locator('#ci-badge')).toHaveText('Latest run failed');
+  await expect(failing.locator('#ci-badge')).toHaveClass(/bad/);
 });
 
-test('if GitHub cannot be reached, or sends nothing, no status chip is shown', async ({ page }) => {
+test('if GitHub cannot be reached, or sends nothing, no status badge is shown', async ({ page }) => {
   await page.route(API, (r) => r.abort());
   await page.goto('/');
   await page.locator('#checks').scrollIntoViewIfNeeded();
   await page.waitForTimeout(600);
-  await expect(page.locator('#ci-chip')).toBeHidden();
+  await expect(page.locator('#ci-badge')).toBeHidden();
   const empty = await page.context().newPage();
   await empty.route(API, (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ workflow_runs: [] }) }));
   await empty.goto('/');
   await empty.locator('#checks').scrollIntoViewIfNeeded();
   await empty.waitForTimeout(600);
-  await expect(empty.locator('#ci-chip')).toBeHidden();
+  await expect(empty.locator('#ci-badge')).toBeHidden();
 });
 
-test('the Release Triage card has a Live app chip, and the live panel plays the real app with steps that follow it', async ({ page }) => {
+test('the Release Triage card has a Live chip, and the live panel plays the real app with steps that follow it', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#apps a.card h3 .chip')).toHaveText('Live app');
+  await expect(page.locator('#apps a.card h3 .chip')).toHaveText(['Live', 'Live']);
   const panel = page.locator('.live');
   await panel.scrollIntoViewIfNeeded();
   await expect(panel.getByRole('heading', { name: 'See a release triaged' })).toBeVisible();
@@ -71,10 +71,9 @@ test('the Release Triage card has a Live app chip, and the live panel plays the 
   await expect(v).toHaveAttribute('aria-label', /real Release Triage app/);
   await expect.poll(() => v.evaluate((e) => e.currentTime), { timeout: 10000 }).toBeGreaterThan(1.5);
   await expect.poll(() => panel.locator('.live-steps li.on').count(), { timeout: 10000 }).toBeGreaterThanOrEqual(2);
-  await panel.getByRole('button', { name: 'Pause', exact: true }).click();
-  expect(await v.evaluate((e) => e.paused)).toBe(true);
-  await panel.getByRole('button', { name: 'Replay' }).click();
-  await expect.poll(() => v.evaluate((e) => !e.paused)).toBe(true);
+  // No Replay or Pause here: the link opens the real app, and the arrow points up and to the right like the Open the App button.
+  await expect(panel.getByRole('button')).toHaveCount(0);
+  await expect(panel.locator('.live-open span[aria-hidden]')).toHaveText('↗');
 });
 
 test('cards below the first screen slide in as you reach them, and the first screen is left alone', async ({ page }) => {
@@ -99,7 +98,7 @@ test('with reduced motion nothing is hidden or moved, and the steps show as done
 });
 
 for (const [name, size] of [['wide', { width: 1280, height: 900 }], ['phone', { width: 390, height: 700 }]]) {
-  test(`the page does not change height when the status chip arrives (${name})`, async ({ page }) => {
+  test(`the page does not change height when the status badge arrives (${name})`, async ({ page }) => {
     await page.setViewportSize(size);
     let release;
     const gate = new Promise((r) => { release = r; });
@@ -108,9 +107,9 @@ for (const [name, size] of [['wide', { width: 1280, height: 900 }], ['phone', { 
     await page.locator('#checks').scrollIntoViewIfNeeded();
     const height = () => page.evaluate(() => document.documentElement.scrollHeight);
     const before = await height();
-    await expect(page.locator('#ci-chip')).toBeHidden();
+    await expect(page.locator('#ci-badge')).toBeHidden();
     release();
-    await expect(page.locator('#ci-chip')).toBeVisible();
+    await expect(page.locator('#ci-badge')).toBeVisible();
     expect(await height()).toBe(before);
   });
 }

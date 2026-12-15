@@ -25,7 +25,7 @@ test('home page content is in the page without JavaScript', async ({ browser }) 
   await page.goto('http://127.0.0.1:4173/');
   await expect(page.locator('#rail a.item')).toHaveCount(11);
   await expect(page.locator('section[data-sec]')).toHaveCount(8);
-  await expect(page.locator('.card')).toHaveCount(18);
+  await expect(page.locator('.card')).toHaveCount(19);
   await expect(page.locator('#stitle')).toHaveText('Start Tour');
   await ctx.close();
 });
@@ -194,7 +194,7 @@ test('the pause button stops the robot arm too', async ({ page }) => {
 test('every card has one short sentence', async ({ page }) => {
   await page.goto('/');
   const cards = await page.locator('.card').evaluateAll((c) => c.map((x) => [x.querySelector('h3').textContent, [...x.querySelectorAll('.body p')].map((p) => p.textContent)]));
-  expect(cards.length).toBe(18);
+  expect(cards.length).toBe(19);
   for (const [title, lines] of cards) {
     expect(lines.length, title).toBe(1);
     expect(lines[0].split(/\s+/).length, title).toBeLessThanOrEqual(14);

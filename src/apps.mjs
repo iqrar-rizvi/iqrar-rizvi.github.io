@@ -11,7 +11,7 @@ const SEC = { label: 'Apps', anchor: 'apps' };
 
 // The first three apps are parked in archive/apps. To bring one back, move its page to content/apps, its picture to assets/apps,
 // its card and hero entry back, and list it here and in TRY.
-export const APPS = [{ slug: 'release-triage' }];
+export const APPS = [{ slug: 'release-triage' }, { slug: 'release-gate' }];
 
 // The page each app is based on points back to it. These pages are built before the apps, so they are patched here.
 const TRY = [

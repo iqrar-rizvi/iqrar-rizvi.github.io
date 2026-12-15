@@ -19,6 +19,16 @@ export const HEROES = {
     facts: ['For: an enablement or support lead after a release', 'Decides: which writing is needed, and for whom', 'Stack: React and Vite, installable', 'Privacy: runs in your browser, nothing is sent'],
     caption: 'The real app: a release is typed in, two groups are ticked, and the checklist fills in.',
   },
+  '/apps/release-gate/': {
+    color: APPS,
+    video: '/assets/apps/release-gate.webm',
+    poster: '/assets/apps/release-gate.png',
+    start: 0.1,
+    alt: 'A recording of the real app. The results of the smoke tests, the API contract check and the performance run are entered, and the verdict changes to Go or No-Go with a reason for each check.',
+    line: 'Enter the check results and see whether a release can ship, and why not if it cannot.',
+    facts: ['For: a QA or release lead before a release', 'Decides: go or no-go, with the reasons', 'Stack: React and Vite, installable', 'Privacy: runs in your browser, nothing is sent'],
+    caption: 'The real app: results are entered and the verdict says Go or No-Go.',
+  },
   '/training/qa-automation-onboarding/': {
     color: TRAINING,
     line: 'Ten one-hour days take a tester who has never written code to a running Playwright test.',
@@ -113,7 +123,7 @@ export function withHero(html, url, note, art) {
     : hero.image
     ? `<img class="hero-big" src="${hero.image}" alt="${esc((fs.readFileSync(new URL('..' + hero.image, import.meta.url), 'utf8').match(/<desc[^>]*>([^<]+)<\/desc>/) || [, hero.alt])[1])}" width="1200" height="630">`
     : `<div class="thumb run" role="img" aria-label="${esc(hero.alt)}">${art(hero.art)}</div>`;
-  const show = `<figure class="hero-art" style="--sc:${hero.color}">${picture}<figcaption>${esc(hero.caption)} <span class="vbtns"><button type="button" class="replay">Replay</button>${hero.video ? '<button type="button" class="vpause" aria-pressed="false">Pause</button>' : ''}</span></figcaption></figure>`;
+  const show = `<figure class="hero-art" style="--sc:${hero.color}">${picture}<figcaption>${esc(hero.caption)}${hero.video ? '' : ' <span class="vbtns"><button type="button" class="replay">Replay</button></span>'}</figcaption></figure>`;
   // "At a Glance" heads both columns instead of sitting beside an empty heading.
   return html
     .replace(/<th>At a Glance<\/th>\s*<th><\/th>/, '<th colspan="2">At a Glance</th>')

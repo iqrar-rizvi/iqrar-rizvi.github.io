@@ -30,7 +30,7 @@ const rail =
 const sections = run(`SECTIONS.map(function(s){
   function card(p){
     var one=ONE[p.t]||p.b,ext=p.u&&/^https?:/.test(p.u);
-    var inner=thumb(p.t)+'<div class="body"><h3>'+esc(p.t)+(ext?' <span class="ext" aria-hidden="true">\\u2197</span>':'')+(p.chip?' <span class="chip blue"><i></i>'+esc(p.chip)+'</span>':'')+'</h3><p class="blurb2">'+esc(one)+'</p>'+(p.r?'<div class="res">'+esc(p.r)+'</div>':'')+'</div>';
+    var inner=thumb(p.t)+'<div class="body"><h3>'+esc(p.t)+(ext?' <span class="ext" aria-hidden="true">\\u2197</span>':'')+(p.chip?' <span class="chip"><i></i>'+esc(p.chip)+'</span>':'')+'</h3><p class="blurb2">'+esc(one)+'</p>'+(p.r?'<div class="res">'+esc(p.r)+'</div>':'')+'</div>';
     if(p.soon||!p.u)return '<div class="card soon" style="--sc:'+s.color+'">'+inner+'</div>';
     return '<a class="card" href="'+p.u+'"'+(ext?' target="_blank" rel="noopener"':'')+' style="--sc:'+s.color+'" aria-label="'+esc(p.t+': '+one+(p.r?' '+p.r+'.':''))+'">'+inner+'</a>';
   }

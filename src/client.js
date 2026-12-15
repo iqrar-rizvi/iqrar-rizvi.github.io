@@ -119,14 +119,14 @@ spy();
 
 // The checks strip shows the result of the latest CI run on main, read from GitHub. If GitHub cannot be reached, nothing is shown.
 (function () {
-  var chip = document.getElementById('ci-chip');
+  var chip = document.getElementById('ci-badge');
   if (!chip) return;
   var KEY = 'ci-status', url = 'https://api.github.com/repos/iqrar-rizvi/iqrar-rizvi.github.io/actions/workflows/ci.yml/runs?branch=main&status=completed&per_page=1';
   function show(run) {
     if (!run) return;
     var ok = run.conclusion === 'success';
-    chip.className = 'chip ' + (ok ? 'ok' : 'bad');
-    chip.querySelector('span').textContent = ok ? 'All passing' : 'Latest run failed';
+    chip.className = 'bdg ci ' + (ok ? 'ok' : 'bad');
+    chip.querySelector('.r').textContent = ok ? 'All passing' : 'Latest run failed';
     chip.title = 'Latest run on main: ' + run.conclusion + ', ' + String(run.updated_at || '').slice(0, 10);
   }
   function load() {
