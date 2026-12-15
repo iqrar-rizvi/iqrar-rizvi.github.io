@@ -139,7 +139,8 @@ document.querySelectorAll('.copy').forEach(function (b) {
 // Replay an animation on a project page: putting the drawing back in the page starts it again.
 document.querySelectorAll('.replay').forEach(function (b) {
   b.addEventListener('click', function () {
-    var fig = b.closest('figure'), pic = fig.querySelector('img'), svg = fig.querySelector('svg');
+    var fig = b.closest('figure'), vid = fig.querySelector('video'), pic = fig.querySelector('img'), svg = fig.querySelector('svg');
+    if (vid) { vid.currentTime = +vid.dataset.start || 0; vid.play(); var p = fig.querySelector('.vpause'); if (p) { p.setAttribute('aria-pressed', 'false'); p.textContent = 'Pause'; } return; }
     if (pic) { var next = pic.getAttribute('src').split('?')[0] + '?r=' + Date.now(), pre = new Image(); pre.onload = function () { pic.src = next; }; pre.src = next; }
     else svg.replaceWith(svg.cloneNode(true));
   });
@@ -199,6 +200,33 @@ document.querySelectorAll('[data-tree]').forEach(function (root) {
   });
   var first = root.querySelector('[data-next]'); if (first) first.hidden = false;
 });
+
+// Recordings of the real apps: a card or top panel plays its recording once when it comes into view, and again when it is
+// pointed at or focused. With reduced motion it stays on its still picture. The top panel also has Replay and Pause buttons.
+(function () {
+  var vids = document.querySelectorAll('video.appvid');
+  if (!vids.length) return;
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function play(v) { v.currentTime = +v.dataset.start || 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  vids.forEach(function (v) {
+    v.addEventListener('loadedmetadata', function () { if (v.currentTime === 0 && +v.dataset.start) v.currentTime = +v.dataset.start; });
+    var card = v.closest('a.card');
+    if (card && !calm) { card.addEventListener('mouseenter', function () { play(v); }); card.addEventListener('focus', function () { play(v); }); }
+  });
+  var pauses = document.querySelectorAll('.vpause');
+  pauses.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.closest('figure').querySelector('video'), pause = !v.paused;
+      if (pause) v.pause(); else v.play();
+      b.setAttribute('aria-pressed', String(pause)); b.textContent = pause ? 'Play' : 'Pause';
+    });
+  });
+  if (calm || !('IntersectionObserver' in window)) return;
+  var seen = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { seen.unobserve(e.target); play(e.target); } });
+  }, { threshold: 0.6 });
+  vids.forEach(function (v) { seen.observe(v); });
+})();
 var rail=document.getElementById('rail');
 var items=[].slice.call(rail.querySelectorAll('a.item'));
 function spy(){var y=scrollY+120,cur=0;items.forEach(function(a,i){var el=document.querySelector(a.getAttribute('href'));if(el&&el.offsetParent!==null&&el.getBoundingClientRect().top+scrollY<=y)cur=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-6)cur=items.length-1;items.forEach(function(a,i){a.setAttribute('aria-current',i===cur)})}

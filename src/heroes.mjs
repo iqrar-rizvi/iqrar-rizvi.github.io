@@ -11,10 +11,13 @@ const APPS = '#0369a1';
 export const HEROES = {
   '/apps/release-triage/': {
     color: APPS,
-    image: '/assets/apps/release-triage.svg',
+    video: '/assets/apps/release-triage.webm',
+    poster: '/assets/apps/release-triage.png',
+    start: 0.3,
+    alt: 'A recording of the real app. A release summary is typed in, the Customers and Support boxes are ticked, and a checklist fills in with the release note, the knowledge base update, the support macro and the training note, each with a reason and a first step.',
     line: 'Paste a release summary, tick who is affected, and see the release note, KB update, support macro and training note it needs.',
     facts: ['For: an enablement or support lead after a release', 'Decides: which writing is needed, and for whom', 'Stack: React and Vite, installable', 'Privacy: runs in your browser, nothing is sent'],
-    caption: 'A summary becomes a checklist, one piece at a time.',
+    caption: 'The real app: a release is typed in, two groups are ticked, and the checklist fills in.',
   },
   '/training/qa-automation-onboarding/': {
     color: TRAINING,
@@ -105,10 +108,12 @@ export function withHero(html, url, note, art) {
   if (!html.includes(crumb + h1 + noteHtml)) throw new Error(`${url}: no heading and note to build the top panel from`);
   const text = `<div class="hero-text">${crumb}${h1}<p class="lead">${esc(hero.line)}</p><ul class="facts">${hero.facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>${noteHtml}</div>`;
   // A page with a large illustration shows that one; the others show the small animation.
-  const picture = hero.image
+  const picture = hero.video
+    ? `<video class="hero-big appvid" muted playsinline preload="metadata" poster="${hero.poster}" data-start="${hero.start || 0}" aria-label="${esc(hero.alt)}" width="1200" height="630"><source src="${hero.video}" type="video/webm"></video>`
+    : hero.image
     ? `<img class="hero-big" src="${hero.image}" alt="${esc((fs.readFileSync(new URL('..' + hero.image, import.meta.url), 'utf8').match(/<desc[^>]*>([^<]+)<\/desc>/) || [, hero.alt])[1])}" width="1200" height="630">`
     : `<div class="thumb run" role="img" aria-label="${esc(hero.alt)}">${art(hero.art)}</div>`;
-  const show = `<figure class="hero-art" style="--sc:${hero.color}">${picture}<figcaption>${esc(hero.caption)} <button type="button" class="replay">Replay</button></figcaption></figure>`;
+  const show = `<figure class="hero-art" style="--sc:${hero.color}">${picture}<figcaption>${esc(hero.caption)} <span class="vbtns"><button type="button" class="replay">Replay</button>${hero.video ? '<button type="button" class="vpause" aria-pressed="false">Pause</button>' : ''}</span></figcaption></figure>`;
   // "At a Glance" heads both columns instead of sitting beside an empty heading.
   return html
     .replace(/<th>At a Glance<\/th>\s*<th><\/th>/, '<th colspan="2">At a Glance</th>')

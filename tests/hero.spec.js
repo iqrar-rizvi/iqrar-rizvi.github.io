@@ -48,6 +48,18 @@ for (const [url, hero] of Object.entries(HEROES)) {
   test(`${url} plays its animation, and Replay starts it again`, async ({ page }) => {
     await page.goto(url);
     // A large illustration is a picture file: Replay loads it again, which starts it over.
+    // A recording of a real app is a silent video: Replay starts it over, Pause stops it, and the still picture is its poster.
+    if (hero.video) {
+      const v = page.locator('.hero-art video.hero-big');
+      await expect(v).toHaveAttribute('poster', hero.poster);
+      await expect(v.locator('source')).toHaveAttribute('src', hero.video);
+      await page.getByRole('button', { name: 'Replay' }).click();
+      await expect.poll(() => v.evaluate((e) => !e.paused)).toBe(true);
+      await page.getByRole('button', { name: 'Pause', exact: true }).click();
+      expect(await v.evaluate((e) => e.paused)).toBe(true);
+      await expect(page.getByRole('button', { name: 'Play', exact: true })).toHaveAttribute('aria-pressed', 'true');
+      return;
+    }
     if (hero.image) {
       const img = page.locator('.hero-art img.hero-big');
       await expect(img).toHaveAttribute('src', hero.image);

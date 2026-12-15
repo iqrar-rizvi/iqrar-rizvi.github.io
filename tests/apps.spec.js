@@ -13,7 +13,8 @@ test('the Apps section lists the app with a large picture, and each card opens i
   for (const [slug, title] of APPS) {
     const card = page.locator(`#apps a.card[href="/apps/${slug}/"]`);
     await expect(card).toHaveCount(1);
-    await expect(card.locator('.thumb.big img')).toHaveAttribute('src', `/assets/apps/${slug}.svg`);
+    await expect(card.locator('.thumb.big video')).toHaveAttribute('poster', `/assets/apps/${slug}.png`);
+    await expect(card.locator('.thumb.big video source')).toHaveAttribute('src', `/assets/apps/${slug}.webm`);
     await expect(card.locator('h3')).toHaveText(title);
   }
   await page.locator('#apps a.card').first().click();
@@ -29,7 +30,7 @@ for (const [slug, title] of APPS) {
     await expect(page.locator('h1')).toHaveText(title);
     await expect(page.locator('.note')).toHaveText('Built with Claude and reviewed by me. Every example is invented.');
     await expect(page.locator('.hero .hero-text > .crumb + h1')).toHaveCount(1);
-    await expect(page.locator('.hero-art img.hero-big')).toHaveAttribute('alt', /.{40,}/);
+    await expect(page.locator('.hero-art video.hero-big')).toHaveAttribute('aria-label', /.{40,}/);
     await expect(page.locator('.hero .facts li')).toHaveText([/^For: /, /^Decides: /, /^Stack: /, /^Privacy: /]);
     const open = page.getByRole('link', { name: /Open the App/ });
     await expect(open).toHaveAttribute('href', `https://iqrar-rizvi.github.io/small-apps/#/${slug}`);
@@ -88,7 +89,7 @@ for (const scheme of ['light', 'dark']) {
   });
 }
 
-test('Release Triage: the four pieces are a table, the drawing is drawn in steps, and Replay starts it again', async ({ page, request }) => {
+test('Release Triage: the four pieces are a table, the top panel plays a recording of the real app, and Replay and Pause work', async ({ page, request }) => {
   await page.goto('/apps/release-triage/');
   const table = page.locator('article table').first();
   await expect(table.locator('th')).toHaveText(['Piece', 'Needed when', 'What to do', 'Skipped when']);
@@ -97,14 +98,40 @@ test('Release Triage: the four pieces are a table, the drawing is drawn in steps
   // The same statement is not made twice: the privacy line is in the top panel only.
   const text = await page.locator('main').innerText();
   expect((text.match(/nothing is sent/gi) ?? []).length).toBe(1);
-  const svg = await (await request.get('/assets/apps/release-triage.svg')).text();
-  expect(svg).toContain('@keyframes');
-  expect(svg).toMatch(/prefers-reduced-motion:reduce\)\{[^}]*animation:none/);
-  const img = page.locator('.hero-art img.hero-big');
-  const before = await img.getAttribute('src');
-  expect(before).not.toContain('?r=');
+  // The recording and its still picture are real files of a sensible size.
+  const vid = await request.get('/assets/apps/release-triage.webm');
+  expect(vid.status()).toBe(200);
+  expect((await vid.body()).length).toBeGreaterThan(50_000);
+  expect((await vid.body()).length).toBeLessThan(1_500_000);
+  const still = await request.get('/assets/apps/release-triage.png');
+  expect(still.status()).toBe(200);
+  const v = page.locator('.hero-art video.hero-big');
+  await expect(v).toHaveAttribute('muted', '');
+  await expect(v).toHaveAttribute('poster', '/assets/apps/release-triage.png');
+  await expect(page.locator('.hero-art figcaption')).toContainText('The real app:');
   await page.getByRole('button', { name: 'Replay' }).click();
-  await expect(img).toHaveAttribute('src', /\?r=\d+$/);
-  expect(await img.evaluate((e) => e.complete && e.naturalWidth > 0)).toBe(true);
-  await expect(page.locator('.hero-art figcaption')).toContainText('A summary becomes a checklist, one piece at a time.');
+  await expect.poll(() => v.evaluate((e) => !e.paused || e.ended || e.currentTime > 0.5), { timeout: 8000 }).toBe(true);
+  await page.getByRole('button', { name: 'Pause', exact: true }).click();
+  expect(await v.evaluate((e) => e.paused)).toBe(true);
+});
+
+test('Release Triage: with reduced motion the recording does not start by itself, and the home card shows the same recording', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/apps/release-triage/');
+  await page.waitForTimeout(800);
+  expect(await page.locator('.hero-art video.hero-big').evaluate((e) => e.paused && e.currentTime < 0.5)).toBe(true);
+  await expect(page.getByRole('button', { name: 'Pause', exact: true })).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Replay' })).toBeHidden();
+  await page.goto('/');
+  const card = page.locator('#apps a.card video');
+  await expect(card).toHaveCount(1);
+  await expect(card).toHaveAttribute('aria-hidden', 'true');
+  expect(await card.evaluate((e) => e.paused && e.currentTime < 0.5)).toBe(true);
+});
+
+test('Release Triage: on the home page the card plays once when it comes into view', async ({ page }) => {
+  await page.goto('/');
+  const card = page.locator('#apps a.card video');
+  await card.scrollIntoViewIfNeeded();
+  await expect.poll(() => card.evaluate((e) => e.currentTime > 0.5 || e.ended), { timeout: 10000 }).toBe(true);
 });
