@@ -10,7 +10,7 @@ An enablement owner or support lead who has just heard about a release and needs
 
 ## How It Decides
 
-Paste a short release summary and tick who is affected: Customers, Support, Internal operations. The checklist on the right updates as you type, and the page opens on a worked example, with Try Another Example and Clear in the bar at the top. One Copy Markdown button copies the whole checklist.
+Paste a short release summary and tick who is affected: Customers, Support, Internal operations. The checklist on the right updates as you type, and the page opens on a worked example, with Try Another Example and Clear in the bar at the top. One Copy Markdown button copies the whole checklist. A second button, Copy Gemini Prompt, copies a ready-made request that you can paste into Gemini to draft the pieces yourself; the app never calls Gemini or any other service.
 
 - **Release note:** needed when customers are affected.
 - **KB article update:** needed when customers or support are affected.
