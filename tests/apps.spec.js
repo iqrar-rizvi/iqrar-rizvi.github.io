@@ -15,7 +15,7 @@ test('the Apps section lists the app with a large picture, and each card opens i
     await expect(card).toHaveCount(1);
     await expect(card.locator('.thumb.big video')).toHaveAttribute('poster', `/assets/apps/${slug}.png`);
     await expect(card.locator('.thumb.big video source')).toHaveAttribute('src', `/assets/apps/${slug}.webm`);
-    await expect(card.locator('h3')).toHaveText(title);
+    await expect(card.locator('h3')).toContainText(title);
   }
   await page.locator('#apps a.card').first().click();
   await expect(page).toHaveURL(/\/apps\/release-triage\/$/);

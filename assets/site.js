@@ -139,7 +139,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
 // Replay an animation on a project page: putting the drawing back in the page starts it again.
 document.querySelectorAll('.replay').forEach(function (b) {
   b.addEventListener('click', function () {
-    var fig = b.closest('figure'), vid = fig.querySelector('video'), pic = fig.querySelector('img'), svg = fig.querySelector('svg');
+    var fig = b.closest('figure, .live'), vid = fig.querySelector('video'), pic = fig.querySelector('img'), svg = fig.querySelector('svg');
     if (vid) { vid.currentTime = +vid.dataset.start || 0; vid.play(); var p = fig.querySelector('.vpause'); if (p) { p.setAttribute('aria-pressed', 'false'); p.textContent = 'Pause'; } return; }
     if (pic) { var next = pic.getAttribute('src').split('?')[0] + '?r=' + Date.now(), pre = new Image(); pre.onload = function () { pic.src = next; }; pre.src = next; }
     else svg.replaceWith(svg.cloneNode(true));
@@ -216,7 +216,7 @@ document.querySelectorAll('[data-tree]').forEach(function (root) {
   var pauses = document.querySelectorAll('.vpause');
   pauses.forEach(function (b) {
     b.addEventListener('click', function () {
-      var v = b.closest('figure').querySelector('video'), pause = !v.paused;
+      var v = b.closest('figure, .live').querySelector('video'), pause = !v.paused;
       if (pause) v.pause(); else v.play();
       b.setAttribute('aria-pressed', String(pause)); b.textContent = pause ? 'Play' : 'Pause';
     });
@@ -311,4 +311,64 @@ spy();
       show(pinned);
     });
   });
+})();
+
+// Reveals: headings, intros and cards below the first screen slide up and fade in as they arrive. Nothing is hidden if the
+// script fails, because the class is only added here, and nothing moves for people who ask for less motion.
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  var items = [];
+  document.querySelectorAll('#sections section').forEach(function (s) {
+    var head = s.querySelector('.head'), intro = s.querySelector('.intro');
+    [head, intro].forEach(function (e) { if (e) items.push(e); });
+    s.querySelectorAll('.card').forEach(function (c, i) { c.style.setProperty('--d', (i % 3) * 0.08 + 's'); items.push(c); });
+  });
+  ['.live', '#checks'].forEach(function (q) { var e = document.querySelector(q); if (e) items.push(e); });
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.12 });
+  items.forEach(function (e) {
+    if (e.getBoundingClientRect().top < innerHeight) return;   // already on the first screen: leave it where it is
+    e.classList.add('appear'); io.observe(e);
+  });
+})();
+
+// The live look at one app: the steps beside the recording light up as the recording reaches them.
+(function () {
+  var v = document.querySelector('.livevid'), list = document.querySelector('.live-steps');
+  if (!v || !list) return;
+  var steps = list.querySelectorAll('li'), marks = [0.4, 1.3, 4.3, 5.3];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { steps.forEach(function (s) { s.classList.add('on'); }); list.style.setProperty('--p', '100%'); return; }
+  function sync() {
+    var t = v.currentTime, n = 0;
+    marks.forEach(function (m, i) { if (t >= m) n = i + 1; });
+    steps.forEach(function (s, i) { s.classList.toggle('on', i < n); });
+    list.style.setProperty('--p', Math.max(0, (n - 1) / (steps.length - 1) * 100) + '%');
+  }
+  v.addEventListener('timeupdate', sync); v.addEventListener('seeked', sync);
+})();
+
+// The checks strip shows the result of the latest CI run on main, read from GitHub. If GitHub cannot be reached, nothing is shown.
+(function () {
+  var chip = document.getElementById('ci-chip');
+  if (!chip) return;
+  var KEY = 'ci-status', url = 'https://api.github.com/repos/iqrar-rizvi/iqrar-rizvi.github.io/actions/workflows/ci.yml/runs?branch=main&status=completed&per_page=1';
+  function show(run) {
+    if (!run) return;
+    var ok = run.conclusion === 'success';
+    chip.className = 'chip ' + (ok ? 'ok' : 'bad');
+    chip.querySelector('span').textContent = ok ? 'All passing' : 'Latest run failed';
+    chip.title = 'Latest run on main: ' + run.conclusion + ', ' + String(run.updated_at || '').slice(0, 10);
+  }
+  function load() {
+    try { var c = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (c && Date.now() - c.at < 600000) return show(c.run); } catch (e) {}
+    fetch(url, { headers: { Accept: 'application/vnd.github+json' } }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      var r = j && j.workflow_runs && j.workflow_runs[0];
+      if (!r) return;
+      var run = { conclusion: r.conclusion, updated_at: r.updated_at };
+      try { sessionStorage.setItem(KEY, JSON.stringify({ at: Date.now(), run: run })); } catch (e) {}
+      show(run);
+    }).catch(function () {});
+  }
+  var strip = document.getElementById('checks');
+  if (!('IntersectionObserver' in window)) return load();
+  new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { o.disconnect(); load(); } }); }, { rootMargin: '300px' }).observe(strip);
 })();

@@ -30,7 +30,7 @@ const rail =
 const sections = run(`SECTIONS.map(function(s){
   function card(p){
     var one=ONE[p.t]||p.b,ext=p.u&&/^https?:/.test(p.u);
-    var inner=thumb(p.t)+'<div class="body"><h3>'+esc(p.t)+(ext?' <span class="ext" aria-hidden="true">\\u2197</span>':'')+'</h3><p class="blurb2">'+esc(one)+'</p>'+(p.r?'<div class="res">'+esc(p.r)+'</div>':'')+'</div>';
+    var inner=thumb(p.t)+'<div class="body"><h3>'+esc(p.t)+(ext?' <span class="ext" aria-hidden="true">\\u2197</span>':'')+(p.chip?' <span class="chip blue"><i></i>'+esc(p.chip)+'</span>':'')+'</h3><p class="blurb2">'+esc(one)+'</p>'+(p.r?'<div class="res">'+esc(p.r)+'</div>':'')+'</div>';
     if(p.soon||!p.u)return '<div class="card soon" style="--sc:'+s.color+'">'+inner+'</div>';
     return '<a class="card" href="'+p.u+'"'+(ext?' target="_blank" rel="noopener"':'')+' style="--sc:'+s.color+'" aria-label="'+esc(p.t+': '+one+(p.r?' '+p.r+'.':''))+'">'+inner+'</a>';
   }
@@ -38,7 +38,7 @@ const sections = run(`SECTIONS.map(function(s){
     return (g!=='Next'||P.some(function(p){return p.s===s.id&&p.g!==g})?'<p class="grp">'+g+'</p>':'')+'<ul class="plan">'+P.filter(function(p){return p.s===s.id&&p.g===g}).map(function(p){return '<li><b>'+(p.u?'<a href="'+p.u+'">'+esc(p.t)+'</a>':esc(p.t))+'</b><span>'+esc(p.b)+'</span><em>'+esc(p.tags[0][0])+'</em></li>'}).join('')+'</ul>';
   }
   var cards=s.id==='roadmap'?['Now','Next'].filter(function(g){return P.some(function(p){return p.s===s.id&&p.g===g})}).map(rows).join(''):'<div class="grid">'+P.filter(function(p){return p.s===s.id}).map(card).join('')+'</div>';
-  return '<section id="'+s.id+'" data-sec="'+s.id+'"><div class="head"><h2>'+s.title+'</h2></div><p class="intro">'+s.intro+'</p>'+cards+'</section>';
+  return '<section id="'+s.id+'" data-sec="'+s.id+'"><div class="head"><h2 style="--sc:'+s.color+'">'+(s.acc?s.title.replace(s.acc,'<span class="acc">'+s.acc+'</span>'):s.title)+'</h2></div><p class="intro">'+s.intro+'</p>'+cards+'</section>';
 }).join('')`);
 
 // The welcome scene offers one pill per topic, so it follows the menu. The pills are HTML, so they

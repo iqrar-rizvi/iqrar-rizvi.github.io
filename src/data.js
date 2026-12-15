@@ -9,14 +9,14 @@ IC.penwave='<g class="ic-pen"><path d="M16.5 2.8l4.2 4.2L10.3 17.4l-4.6 1 1-4.6z
 IC.roadmap='<circle cx="4" cy="4.5" r="3"/><path d="M3 3.2l2.4 1.3L3 5.8z" fill="currentColor"/><path class="ic-path" pathLength="1" d="M7 4.5h3M14 4.5h3.5a3.75 3.75 0 010 7.5H14M10 12H6.5a3.75 3.75 0 000 7.5H16"/><circle cx="12" cy="4.5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19.5" cy="19.5" r="3.5"/><circle cx="19.5" cy="19.5" r="1" fill="currentColor"/>';
 IC.apps='<rect x="2.5" y="2.5" width="19" height="19" rx="4"/><rect class="ic-tile" x="6.5" y="6.5" width="4" height="4" rx="1.2"/><rect class="ic-tile" x="13.5" y="6.5" width="4" height="4" rx="1.2"/><rect class="ic-tile" x="6.5" y="13.5" width="4" height="4" rx="1.2"/><rect class="ic-tile" x="13.5" y="13.5" width="4" height="4" rx="1.2"/>';
 var SECTIONS=[
- {id:'enablement',icon:'gearhand',rail:'Enablement',chip:'Enablement',title:'Enablement and Operations',intro:'Guides, workflows, and practice for customer teams.',color:'#0f766e'},
- {id:'training',icon:'booklight',rail:'Training',chip:'Training',title:'Training',intro:'Hands-on courses, lesson plans, and quizzes.',color:'#7c3aed'},
- {id:'test-automation',icon:'robot',rail:'Test Automation',chip:'Test Automation',title:'Test Automation',intro:'Automated checks, CI pipelines, and release gates.',color:'#1d4ed8'},
- {id:'product',icon:'boxdb',rail:'Product',chip:'Product',title:'Product Management',intro:'Prioritization, risk, and triage decisions.',color:'#b45309'},
- {id:'apps',icon:'apps',rail:'Apps',chip:'Apps',title:'Small Tools for Training and Support',intro:'Each one runs in your browser. Your work stays on this device.',color:'#0369a1'},
- {id:'writing',icon:'penwave',rail:'Writing',chip:'Writing',title:'Writing',intro:'Audience-tailored technical and product copy.',color:'#be185d'},
- {id:'art',icon:'palette',rail:'Art',chip:'Art',title:'Art',intro:'Interactive pieces: my concept and direction, built with Claude.',color:'#4d7c0f'},
- {id:'roadmap',icon:'roadmap',rail:'Roadmap',chip:'Roadmap',title:'Roadmap',intro:'Upcoming tools and courses.',color:'#475569'}
+ {id:'enablement',icon:'gearhand',rail:'Enablement',chip:'Enablement',title:'Enablement and Operations',intro:'Guides, workflows, and practice for customer teams.',acc:'Enablement',color:'#0f766e'},
+ {id:'training',icon:'booklight',rail:'Training',chip:'Training',title:'Training',intro:'Hands-on courses, lesson plans, and quizzes.',acc:'Training',color:'#7c3aed'},
+ {id:'test-automation',icon:'robot',rail:'Test Automation',chip:'Test Automation',title:'Test Automation',intro:'Automated checks, CI pipelines, and release gates.',acc:'Automation',color:'#1d4ed8'},
+ {id:'product',icon:'boxdb',rail:'Product',chip:'Product',title:'Product Management',intro:'Prioritization, risk, and triage decisions.',acc:'Product',color:'#b45309'},
+ {id:'apps',icon:'apps',rail:'Apps',chip:'Apps',title:'Apps',intro:'Each one runs in your browser. Your work stays on this device.',acc:'Apps',color:'#0369a1'},
+ {id:'writing',icon:'penwave',rail:'Writing',chip:'Writing',title:'Writing',intro:'Audience-tailored technical and product copy.',acc:'Writing',color:'#be185d'},
+ {id:'art',icon:'palette',rail:'Art',chip:'Art',title:'Art',intro:'Interactive pieces: my concept and direction, built with Claude.',acc:'Art',color:'#4d7c0f'},
+ {id:'roadmap',icon:'roadmap',rail:'Roadmap',chip:'Roadmap',title:'Roadmap',intro:'Upcoming tools and courses.',acc:'Roadmap',color:'#475569'}
 ];
 var P=[
  {s:'enablement',t:'Success Enablement Playbook',r:'6 guides, each with an owner and a review date',tags:[['Invented Product','b']],b:'Onboarding, release notes and troubleshooting guides, each with an owner and a review date.',shows:'Guides kept in Git',tools:'Markdown, GitHub Actions',a:'Open Playbook',u:'/enablement/playbook/'},
@@ -36,7 +36,7 @@ var P=[
  {s:'product',t:'Triaging Tickets',r:'1 question, 2 labels',tags:[['Case Study','g']],b:'One question that sorts rejected tickets into two causes.',shows:'One question picks the owner',tools:'Prompt, acceptance criteria',a:'Open Case Study',u:'/product-management/triaging-tickets/'},
  {s:'product',t:'Changes to Release Notes',tags:[['Case Study','g']],b:'Which changes in a release does a customer need to hear about, and how?',shows:'One question decides',tools:'Brief template',a:'Open Case Study',u:'/product-management/changes-to-release-notes/'},
  {s:'roadmap',g:'Next',t:'Coordinator Tools',tags:[['Coming Soon']],b:'Coordinate projects with small tools.',shows:'Coordination made lighter',tools:'To be decided',soon:1},
- {s:'apps',t:'Release Triage',r:'4 pieces of writing, picked by who is affected',tags:[['App','g']],b:'Paste a release and see what to write.',shows:'What a release hands to enablement, decided in a second',tools:'React, Vite',a:'Open App',u:'/apps/release-triage/'},
+ {s:'apps',t:'Release Triage',r:'4 pieces of writing, picked by who is affected',tags:[['App','g']],chip:'Live app',b:'Paste a release and see what to write.',shows:'What a release hands to enablement, decided in a second',tools:'React, Vite',a:'Open App',u:'/apps/release-triage/'},
  {s:'writing',t:'One Change, Three Readers',r:'1 change, 3 readers',tags:[['Sample','g']],b:'One product change written for a customer, a support agent and a manager.',shows:'The same facts, shaped for each reader',tools:'Markdown',a:'Read Sample',u:'/writing/reminder-snooze/'},
  {s:'art',t:'Lost Tones',r:'84 made-up phones, each with its own ringtone',tags:[['Interactive']],b:'84 made-up phones from a 1983 brick to a folding phone. Tap one and it rings its own ringtone.',shows:'A quiet gallery wall',tools:'HTML, sound from plain waves',a:'Open Lost Tones',u:'https://rizvihiqrar.github.io/iqrar-ai-art/lost-tones/'},
  {s:'art',t:'Windows Hum',tags:[['Interactive']],b:'A paper-cut Toronto skyline that lives through a day. At night each lit window hums one note of a lullaby.',shows:'A skyline that sings',tools:'HTML, sound from plain waves',a:'Open Windows Hum',u:'https://rizvihiqrar.github.io/iqrar-ai-art/hum-of-windows/'}

@@ -104,6 +104,15 @@
       <div class="ctl"><button class="icon-btn" id="prev" aria-label="Previous">‹</button><button class="icon-btn" id="next" aria-label="Next">›</button><button class="icon-btn" id="pp" aria-label="Pause slideshow" title="Pause">❚❚</button><span class="dots" id="dots"></span></div>
     </div>
   </section>
+  <section class="live" aria-labelledby="live-h">
+    <div class="live-win"><div class="live-bar" aria-hidden="true"><i></i><i></i><i></i><span>Release Triage, the real app</span></div><video class="appvid livevid" muted playsinline preload="metadata" poster="/assets/apps/release-triage.png" data-start="0.3" aria-label="A recording of the real Release Triage app. A release summary is typed in, the Customers and Support boxes are ticked, and a checklist fills in with the writing the release needs."><source src="/assets/apps/release-triage.webm" type="video/webm"></video></div>
+    <div class="live-side">
+      <h2 id="live-h">See a <span class="acc">release</span> triaged</h2>
+      <p>Paste a release, say who is affected, and the app lists the writing it needs.</p>
+      <ol class="live-steps"><li>Start with a clear page</li><li>Paste the release</li><li>Tick who is affected</li><li>Get the writing it needs</li></ol>
+      <p class="live-btns"><a class="live-open" href="https://iqrar-rizvi.github.io/small-apps/#/release-triage" target="_blank" rel="noopener">Open the app <span aria-hidden="true">→</span><span class="sr-only"> (opens in a new tab)</span></a><button type="button" class="replay">Replay</button><button type="button" class="vpause" aria-pressed="false">Pause</button></p>
+    </div>
+  </section>
   <div id="sections">{{SECTIONS}}</div>
   
   <section id="about">
@@ -126,7 +135,7 @@
     </div>
   </section>
   <aside class="strip" id="checks" aria-labelledby="checks-h">
-    <h2 id="checks-h">How This Site Is Checked</h2>
+    <div class="strip-h"><h2 id="checks-h">How This Site Is Checked</h2><a class="chip ok pending" id="ci-chip" target="_blank" rel="noopener" href="https://github.com/iqrar-rizvi/iqrar-rizvi.github.io/actions/workflows/ci.yml"><i></i><span>All passing</span></a></div>
     <ul>
       <li><button type="button" class="chk" data-i="0" aria-pressed="false" aria-describedby="chk-n0"><b>Accessibility</b><span>axe on every page, in Light and Dark</span></button></li>
       <li><button type="button" class="chk" data-i="1" aria-pressed="false" aria-describedby="chk-n1"><b>Links</b><span>every internal and external link is followed</span></button></li>

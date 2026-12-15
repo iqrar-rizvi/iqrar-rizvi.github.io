@@ -139,7 +139,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
 // Replay an animation on a project page: putting the drawing back in the page starts it again.
 document.querySelectorAll('.replay').forEach(function (b) {
   b.addEventListener('click', function () {
-    var fig = b.closest('figure'), vid = fig.querySelector('video'), pic = fig.querySelector('img'), svg = fig.querySelector('svg');
+    var fig = b.closest('figure, .live'), vid = fig.querySelector('video'), pic = fig.querySelector('img'), svg = fig.querySelector('svg');
     if (vid) { vid.currentTime = +vid.dataset.start || 0; vid.play(); var p = fig.querySelector('.vpause'); if (p) { p.setAttribute('aria-pressed', 'false'); p.textContent = 'Pause'; } return; }
     if (pic) { var next = pic.getAttribute('src').split('?')[0] + '?r=' + Date.now(), pre = new Image(); pre.onload = function () { pic.src = next; }; pre.src = next; }
     else svg.replaceWith(svg.cloneNode(true));
@@ -216,7 +216,7 @@ document.querySelectorAll('[data-tree]').forEach(function (root) {
   var pauses = document.querySelectorAll('.vpause');
   pauses.forEach(function (b) {
     b.addEventListener('click', function () {
-      var v = b.closest('figure').querySelector('video'), pause = !v.paused;
+      var v = b.closest('figure, .live').querySelector('video'), pause = !v.paused;
       if (pause) v.pause(); else v.play();
       b.setAttribute('aria-pressed', String(pause)); b.textContent = pause ? 'Play' : 'Pause';
     });
