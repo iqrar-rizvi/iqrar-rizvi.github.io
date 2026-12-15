@@ -61,3 +61,25 @@ view.addEventListener('pointercancel',function(){vx=null});
 })();
 setText();wave();sts[0].classList.add('on');[].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===0)});setP(playing);
 spy();
+
+// The checks strip: hover, focus or a click on a check shows how it is enforced, in one line under the grid.
+(function () {
+  var strip = document.getElementById('checks');
+  if (!strip) return;
+  var btns = strip.querySelectorAll('.chk'), notes = strip.querySelectorAll('.chk-notes p'), pinned = -1;
+  function show(i) {
+    notes.forEach(function (p, k) { p.classList.toggle('on', k === i + 1); });
+    btns.forEach(function (b, k) { b.parentNode.classList.toggle('cur', k === i); });
+  }
+  btns.forEach(function (b, i) {
+    b.addEventListener('mouseenter', function () { show(i); });
+    b.addEventListener('focus', function () { show(i); });
+    b.addEventListener('mouseleave', function () { show(pinned); });
+    b.addEventListener('blur', function () { show(pinned); });
+    b.addEventListener('click', function () {
+      pinned = pinned === i ? -1 : i;
+      btns.forEach(function (x, k) { x.setAttribute('aria-pressed', String(k === pinned)); });
+      show(pinned);
+    });
+  });
+})();

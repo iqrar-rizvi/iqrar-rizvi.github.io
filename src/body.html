@@ -104,18 +104,6 @@
       <div class="ctl"><button class="icon-btn" id="prev" aria-label="Previous">‹</button><button class="icon-btn" id="next" aria-label="Next">›</button><button class="icon-btn" id="pp" aria-label="Pause slideshow" title="Pause">❚❚</button><span class="dots" id="dots"></span></div>
     </div>
   </section>
-  <aside class="strip" id="checks" aria-labelledby="checks-h">
-    <h2 id="checks-h">How This Site Is Checked</h2>
-    <ul>
-      <li><b>Accessibility</b><span>axe on every page, in Light and Dark</span></li>
-      <li><b>Links</b><span>every internal and external link is followed</span></li>
-      <li><b>Browsers</b><span>Chromium and Firefox, with no retries</span></li>
-      <li><b>Flaky tests</b><span>one that passes only on a retry fails the build</span></li>
-      <li><b>Built files</b><span>must match the source, or the build fails</span></li>
-      <li><b>Dependencies</b><span>pinned to exact versions</span></li>
-    </ul>
-    <p><a href="https://github.com/iqrar-rizvi/iqrar-rizvi.github.io/actions/workflows/ci.yml">Latest run on GitHub</a> <span aria-hidden="true">·</span> <a href="https://rizvihiqrar.github.io/qa-automation-platform/">Live CI dashboard</a> for 38 test packages</p>
-  </aside>
   <div id="sections">{{SECTIONS}}</div>
   
   <section id="about">
@@ -137,6 +125,27 @@
       <div class="reveal" id="reveal" hidden><span class="addr" id="addr"></span><button class="btn small" id="copy" type="button">Copy</button></div>
     </div>
   </section>
+  <aside class="strip" id="checks" aria-labelledby="checks-h">
+    <h2 id="checks-h">How This Site Is Checked</h2>
+    <ul>
+      <li><button type="button" class="chk" data-i="0" aria-pressed="false" aria-describedby="chk-n0"><b>Accessibility</b><span>axe on every page, in Light and Dark</span></button></li>
+      <li><button type="button" class="chk" data-i="1" aria-pressed="false" aria-describedby="chk-n1"><b>Links</b><span>every internal and external link is followed</span></button></li>
+      <li><button type="button" class="chk" data-i="2" aria-pressed="false" aria-describedby="chk-n2"><b>Browsers</b><span>Chromium and Firefox, with no retries</span></button></li>
+      <li><button type="button" class="chk" data-i="3" aria-pressed="false" aria-describedby="chk-n3"><b>Flaky tests</b><span>one that passes only on a retry fails the build</span></button></li>
+      <li><button type="button" class="chk" data-i="4" aria-pressed="false" aria-describedby="chk-n4"><b>Built files</b><span>must match the source, or the build fails</span></button></li>
+      <li><button type="button" class="chk" data-i="5" aria-pressed="false" aria-describedby="chk-n5"><b>Dependencies</b><span>pinned to exact versions</span></button></li>
+    </ul>
+    <div class="chk-notes">
+      <p id="chk-n" class="on">Hover or select any check to see how it is enforced in CI.</p>
+      <p id="chk-n0">The browser tests scan the pages with axe against the WCAG A and AA rules, in Light and Dark, and any violation fails the test.</p>
+      <p id="chk-n1">A script follows every internal link, file and anchor and every external link in the built pages, and a broken one fails the build.</p>
+      <p id="chk-n2">Every test runs in Chromium and Firefox with retries set to zero, so a test that fails once fails the run.</p>
+      <p id="chk-n3">Playwright is set to fail on flaky tests, so a test that passes only on a retry is reported as a failure.</p>
+      <p id="chk-n4">CI rebuilds the site from its source and fails if any built file differs from what is committed.</p>
+      <p id="chk-n5">A script fails the build if any dependency is a version range instead of an exact version.</p>
+    </div>
+    <p><a href="https://github.com/iqrar-rizvi/iqrar-rizvi.github.io/actions/workflows/ci.yml">Latest run on GitHub <span class="ar" aria-hidden="true">→</span></a> <span aria-hidden="true">·</span> <a href="https://rizvihiqrar.github.io/qa-automation-platform/">Live CI dashboard <span class="ar" aria-hidden="true">→</span></a> for 38 test packages</p>
+  </aside>
 </div></main>
 <footer><span>Built with help from Claude Code, using plain HTML, CSS and a little JavaScript.</span> <span>© 2026 Iqrar Rizvi. All rights reserved.</span></footer>
 <div class="toast" id="toast" role="status"></div>

@@ -97,3 +97,80 @@ test('the checks strip is a 3 by 2 grid on a wide screen and one column, name le
   const [b, s] = await page.locator('#checks li').first().evaluate((e) => [e.querySelector('b').getBoundingClientRect(), e.querySelector('span').getBoundingClientRect()].map((r) => ({ x: r.x, y: r.y, w: r.width })));
   expect(s.x).toBeGreaterThan(b.x + b.w - 1);
 });
+
+// ---- the checks strip: one shared line under the grid ----
+test('the checks strip sits right above the footer, after Contact', async ({ page }) => {
+  await page.goto('/');
+  const [contact, strip, footer] = await Promise.all(['#contact', '#checks', 'footer'].map((s) => page.locator(s).evaluate((e) => { const r = e.getBoundingClientRect(); return { top: r.top + scrollY, bottom: r.bottom + scrollY }; })));
+  expect(strip.top).toBeGreaterThan(contact.bottom - 1);
+  expect(strip.bottom).toBeLessThanOrEqual(footer.top);
+  expect(footer.top - strip.bottom).toBeLessThan(120);
+  expect(await page.locator('main > :last-child, main > div > :last-child').evaluateAll((els) => els.some((e) => e.id === 'checks'))).toBe(true);
+});
+
+test('hover, focus and click show one line about how a check is enforced, and nothing moves', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  const strip = page.locator('#checks');
+  await strip.scrollIntoViewIfNeeded();
+  const shown = () => strip.locator('.chk-notes p.on').evaluateAll((p) => p.map((e) => e.textContent));
+  expect(await shown()).toEqual(['Hover or select any check to see how it is enforced in CI.']);
+  const size = () => strip.evaluate((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; });
+  const before = await size();
+  const items = strip.locator('.chk');
+  await items.nth(2).hover();
+  expect(await shown()).toEqual(['Every test runs in Chromium and Firefox with retries set to zero, so a test that fails once fails the run.']);
+  expect(await size()).toEqual(before);
+  await items.nth(5).hover();
+  expect((await shown())[0]).toMatch(/^A script fails the build if any dependency is a version range/);
+  expect(await size()).toEqual(before);
+  await page.mouse.move(5, 5);
+  expect(await shown()).toEqual(['Hover or select any check to see how it is enforced in CI.']);
+  // A click pins a check: it stays when the pointer leaves, and a second click lets it go.
+  await items.nth(1).click();
+  await expect(items.nth(1)).toHaveAttribute('aria-pressed', 'true');
+  await page.mouse.move(5, 5);
+  expect((await shown())[0]).toMatch(/^A script follows every internal link/);
+  await items.nth(1).click();
+  await page.mouse.move(5, 5);
+  await expect(items.nth(1)).toHaveAttribute('aria-pressed', 'false');
+  expect((await shown())[0]).toMatch(/^Hover or select/);
+  // The keyboard reaches every check and shows the same line.
+  await items.nth(0).focus();
+  expect((await shown())[0]).toMatch(/^The browser tests scan the pages with axe/);
+  await page.keyboard.press('Tab');
+  expect((await shown())[0]).toMatch(/^A script follows every internal link/);
+  expect(await size()).toEqual(before);
+});
+
+test('the active check gets a stronger top line and text, and each button is described by its own line', async ({ page }) => {
+  await page.goto('/');
+  const strip = page.locator('#checks');
+  await strip.scrollIntoViewIfNeeded();
+  const li = strip.locator('li').nth(3);
+  const look = () => li.evaluate((e) => [getComputedStyle(e).borderTopColor, getComputedStyle(e.querySelector('span')).color]);
+  const idle = await look();
+  await li.locator('.chk').hover();
+  await expect.poll(look).not.toEqual(idle);
+  for (let i = 0; i < 6; i++) {
+    const id = await strip.locator('.chk').nth(i).getAttribute('aria-describedby');
+    expect(await strip.locator(`#${id}`).textContent()).toMatch(/\.$/);
+  }
+  // Lines that are not showing are hidden from screen readers too.
+  expect(await strip.locator('.chk-notes p:not(.on)').evaluateAll((p) => p.every((e) => getComputedStyle(e).visibility === 'hidden'))).toBe(true);
+});
+
+test('with reduced motion the strip changes at once, and the links move an arrow on hover', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const strip = page.locator('#checks');
+  await strip.scrollIntoViewIfNeeded();
+  expect(await strip.locator('.chk-notes p').first().evaluate((e) => getComputedStyle(e).transitionDuration)).toBe('0s');
+  expect(await strip.locator('li').first().evaluate((e) => getComputedStyle(e).transitionDuration)).toBe('0s');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const link = strip.getByRole('link', { name: 'Latest run on GitHub' });
+  expect(await link.locator('.ar').evaluate((e) => getComputedStyle(e).transform)).toBe('none');
+  await link.hover();
+  await expect.poll(() => link.locator('.ar').evaluate((e) => getComputedStyle(e).transform)).not.toBe('none');
+  expect(await link.locator('.ar').getAttribute('aria-hidden')).toBe('true');
+});
