@@ -13,7 +13,7 @@ var SECTIONS=[
  {id:'training',icon:'booklight',rail:'Training',chip:'Training',title:'Training',intro:'Hands-on courses, lesson plans, and quizzes.',color:'#7c3aed'},
  {id:'test-automation',icon:'robot',rail:'Test Automation',chip:'Test Automation',title:'Test Automation',intro:'Automated checks, CI pipelines, and release gates.',color:'#1d4ed8'},
  {id:'product',icon:'boxdb',rail:'Product',chip:'Product',title:'Product Management',intro:'Prioritization, risk, and triage decisions.',color:'#b45309'},
- {id:'apps',icon:'apps',rail:'Apps',chip:'Apps',title:'Apps',intro:'A home for small apps I build or direct.',color:'#0369a1'},
+ {id:'apps',icon:'apps',rail:'Apps',chip:'Apps',title:'Small Tools for Training and Support',intro:'Each one runs in your browser. Your work stays on this device.',color:'#0369a1'},
  {id:'writing',icon:'penwave',rail:'Writing',chip:'Writing',title:'Writing',intro:'Audience-tailored technical and product copy.',color:'#be185d'},
  {id:'art',icon:'palette',rail:'Art',chip:'Art',title:'Art',intro:'Interactive pieces: my concept and direction, built with Claude.',color:'#4d7c0f'},
  {id:'roadmap',icon:'roadmap',rail:'Roadmap',chip:'Roadmap',title:'Roadmap',intro:'Upcoming tools and courses.',color:'#475569'}
@@ -36,7 +36,7 @@ var P=[
  {s:'product',t:'Triaging Tickets',r:'1 question, 2 labels',tags:[['Case Study','g']],b:'One question that sorts rejected tickets into two causes.',shows:'One question picks the owner',tools:'Prompt, acceptance criteria',a:'Open Case Study',u:'/product-management/triaging-tickets/'},
  {s:'product',t:'Changes to Release Notes',tags:[['Case Study','g']],b:'Which changes in a release does a customer need to hear about, and how?',shows:'One question decides',tools:'Brief template',a:'Open Case Study',u:'/product-management/changes-to-release-notes/'},
  {s:'roadmap',g:'Next',t:'Coordinator Tools',tags:[['Coming Soon']],b:'Coordinate projects with small tools.',shows:'Coordination made lighter',tools:'To be decided',soon:1},
- {s:'apps',t:'Release Triage',r:'4 pieces of writing, picked by who is affected',tags:[['App','g']],b:'Paste a release summary and see which notes, guides and macros it needs.',shows:'What a release hands to enablement, decided in a second',tools:'React, Vite',a:'Open App',u:'/apps/release-triage/'},
+ {s:'apps',t:'Release Triage',r:'4 pieces of writing, picked by who is affected',tags:[['App','g']],b:'Paste a release and see what to write.',shows:'What a release hands to enablement, decided in a second',tools:'React, Vite',a:'Open App',u:'/apps/release-triage/'},
  {s:'writing',t:'One Change, Three Readers',r:'1 change, 3 readers',tags:[['Sample','g']],b:'One product change written for a customer, a support agent and a manager.',shows:'The same facts, shaped for each reader',tools:'Markdown',a:'Read Sample',u:'/writing/reminder-snooze/'},
  {s:'art',t:'Lost Tones',r:'84 made-up phones, each with its own ringtone',tags:[['Interactive']],b:'84 made-up phones from a 1983 brick to a folding phone. Tap one and it rings its own ringtone.',shows:'A quiet gallery wall',tools:'HTML, sound from plain waves',a:'Open Lost Tones',u:'https://rizvihiqrar.github.io/iqrar-ai-art/lost-tones/'},
  {s:'art',t:'Windows Hum',tags:[['Interactive']],b:'A paper-cut Toronto skyline that lives through a day. At night each lit window hums one note of a lullaby.',shows:'A skyline that sings',tools:'HTML, sound from plain waves',a:'Open Windows Hum',u:'https://rizvihiqrar.github.io/iqrar-ai-art/hum-of-windows/'}
