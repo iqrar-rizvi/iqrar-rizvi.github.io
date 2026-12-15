@@ -164,7 +164,8 @@ test('the active check row gets a tinted background, an accent name and stronger
     expect(await strip.locator(`#${id}`).textContent()).toMatch(/\.$/);
   }
   // Lines that are not showing are hidden from screen readers too.
-  expect(await strip.locator('.chk-notes p:not(.on)').evaluateAll((p) => p.every((e) => getComputedStyle(e).visibility === 'hidden'))).toBe(true);
+  // The hide is delayed by the fade, so wait for it to finish.
+  await expect.poll(() => strip.locator('.chk-notes p:not(.on)').evaluateAll((p) => p.every((e) => getComputedStyle(e).visibility === 'hidden'))).toBe(true);
 });
 
 test('with reduced motion the strip changes at once, and the badges lift on hover', async ({ page }) => {
