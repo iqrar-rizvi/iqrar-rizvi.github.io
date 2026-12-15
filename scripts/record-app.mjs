@@ -10,13 +10,14 @@ import { chromium } from '@playwright/test';
 const base = (process.argv[2] || '').replace(/\/$/, '');
 const out = process.argv[3] || 'assets/apps';
 const slug = process.argv[4] || 'release-triage';
+const scheme = process.argv[5] || 'light';   // the files are named slug-light and slug-dark, so the card can match the site's theme
 if (!base) { console.error('Give the address of the running app'); process.exit(1); }
 const tmp = fs.mkdtempSync(path.join(process.env.TEMP || '.', 'rec-'));
 const W = 1200, H = 630;                  // the size of the video
 const VW = 1440, VH = 756;                // the size of the browser window, so the whole checklist fits (same shape)
 
 const browser = await chromium.launch();
-const ctx = await browser.newContext({ viewport: { width: VW, height: VH }, colorScheme: 'light', recordVideo: { dir: tmp, size: { width: W, height: H } } });
+const ctx = await browser.newContext({ viewport: { width: VW, height: VH }, colorScheme: scheme, recordVideo: { dir: tmp, size: { width: W, height: H } } });
 await ctx.addInitScript(() => {
   addEventListener('DOMContentLoaded', () => {
     const c = document.createElement('div');
@@ -83,10 +84,10 @@ let ready = 0;
 if (!SCENES[slug]) { console.error('Unknown app: ' + slug); process.exit(1); }
 await SCENES[slug]();
 fs.mkdirSync(out, { recursive: true });
-await page.screenshot({ path: path.join(out, `${slug}.png`) });
+await page.screenshot({ path: path.join(out, `${slug}-${scheme}.png`) });
 const video = page.video();
 await ctx.close();
 await browser.close();
 fs.copyFileSync(await video.path(), path.join(tmp, 'raw.webm'));
-fs.copyFileSync(path.join(tmp, 'raw.webm'), path.join(out, `${slug}.webm`));
+fs.copyFileSync(path.join(tmp, 'raw.webm'), path.join(out, `${slug}-${scheme}.webm`));
 console.log(`wrote ${out}/${slug}.webm and ${slug}.png; the app is ready ${ready.toFixed(2)} seconds in, so start the video at about ${Math.max(0, ready - 0.3).toFixed(1)}`);

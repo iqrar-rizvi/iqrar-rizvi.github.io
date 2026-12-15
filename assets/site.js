@@ -333,17 +333,19 @@ spy();
 
 // The live look at one app: the steps beside the recording light up as the recording reaches them.
 (function () {
-  var v = document.querySelector('.livevid'), list = document.querySelector('.live-steps');
-  if (!v || !list) return;
-  var steps = list.querySelectorAll('li'), marks = [0.4, 1.3, 4.3, 5.3];
+  var vs = document.querySelectorAll('.livevid'), list = document.querySelector('.live-steps');
+  if (!vs.length || !list) return;
+  var steps = list.querySelectorAll('li'), marks = [0.1, 1.0, 4.0, 5.0];   // seconds after the recording's own start
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { steps.forEach(function (s) { s.classList.add('on'); }); list.style.setProperty('--p', '100%'); return; }
-  function sync() {
-    var t = v.currentTime, n = 0;
+  function sync(e) {
+    var v = e && e.target || vs[0];
+    if (v.offsetParent === null) return;   // the recording for the other theme is hidden
+    var t = v.currentTime - (+v.dataset.start || 0), n = 0;
     marks.forEach(function (m, i) { if (t >= m) n = i + 1; });
     steps.forEach(function (s, i) { s.classList.toggle('on', i < n); });
     list.style.setProperty('--p', Math.max(0, (n - 1) / (steps.length - 1) * 100) + '%');
   }
-  v.addEventListener('timeupdate', sync); v.addEventListener('seeked', sync);
+  vs.forEach(function (v) { v.addEventListener('timeupdate', sync); v.addEventListener('seeked', sync); });
 })();
 
 // The checks strip shows the result of the latest CI run on main, read from GitHub. If GitHub cannot be reached, nothing is shown.

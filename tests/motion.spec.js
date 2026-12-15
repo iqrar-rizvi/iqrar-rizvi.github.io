@@ -67,7 +67,7 @@ test('the Release Triage card has a Live chip, and the live panel plays the real
   await expect(panel.locator('.live-steps li')).toHaveText(['Start with a clear page', 'Paste the release', 'Tick who is affected', 'Get the writing it needs']);
   await expect(panel.getByRole('link', { name: /Open the app/ })).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/small-apps/#/release-triage');
   await expect(panel.getByRole('link', { name: /Open the app/ })).toHaveAttribute('target', '_blank');
-  const v = panel.locator('video');
+  const v = panel.locator('video:visible');
   await expect(v).toHaveAttribute('aria-label', /real Release Triage app/);
   await expect.poll(() => v.evaluate((e) => e.currentTime), { timeout: 10000 }).toBeGreaterThan(1.5);
   await expect.poll(() => panel.locator('.live-steps li.on').count(), { timeout: 10000 }).toBeGreaterThanOrEqual(2);
@@ -93,7 +93,7 @@ test('with reduced motion nothing is hidden or moved, and the steps show as done
   await page.goto('/');
   expect(await page.locator('.appear').count()).toBe(0);
   expect(await page.locator('.live-steps li.on').count()).toBe(4);
-  expect(await page.locator('.live video').evaluate((e) => e.paused && e.currentTime < 0.5)).toBe(true);
+  expect(await page.locator('.live video:visible').evaluate((e) => e.paused && e.currentTime <= (+e.dataset.start || 0) + 0.3)).toBe(true);
   expect(await page.locator('#art a.card').first().evaluate((e) => getComputedStyle(e).opacity)).toBe('1');
 });
 
@@ -113,3 +113,24 @@ for (const [name, size] of [['wide', { width: 1280, height: 900 }], ['phone', { 
     expect(await height()).toBe(before);
   });
 }
+
+test('each recording comes in a light and a dark file, and the one that matches the theme is the one shown', async ({ page, request }) => {
+  // The theme can come from the system or from the Light and Dark button; both show the matching file.
+  const shown = () => page.evaluate(() => [...document.querySelectorAll('video.appvid')].filter((v) => v.offsetParent !== null).map((v) => v.getAttribute('poster')));
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/');
+  const light = await shown();
+  expect(light.length).toBeGreaterThan(15);
+  expect(light.filter((p) => p.endsWith('-light.png')).length).toBeGreaterThan(15);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+  const dark = await shown();
+  expect(dark.length).toBe(light.length);
+  expect(dark.some((p) => p.endsWith('-light.png'))).toBe(false);
+  // The two files are different recordings, not the same one twice.
+  const [a, b] = await Promise.all(['/assets/real/playbook-light.webm', '/assets/real/playbook-dark.webm'].map((u) => request.get(u).then((r) => r.body())));
+  expect(a.equals(b)).toBe(false);
+  // The button wins over the system: dark system, light chosen.
+  await page.evaluate(() => { document.documentElement.dataset.theme = 'light'; });
+  expect((await shown()).some((p) => p.endsWith('-dark.png') && !p.includes('lost-tones') && !p.includes('hum-of-windows'))).toBe(false);
+});

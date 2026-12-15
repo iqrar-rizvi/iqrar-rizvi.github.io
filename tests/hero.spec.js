@@ -49,10 +49,10 @@ for (const [url, hero] of Object.entries(HEROES)) {
     await page.goto(url);
     // A large illustration is a picture file: Replay loads it again, which starts it over.
     // A recording of a real app is a silent video: Replay starts it over, Pause stops it, and the still picture is its poster.
-    if (hero.video) {
-      const v = page.locator('.hero-art video.hero-big');
-      await expect(v).toHaveAttribute('poster', hero.poster);
-      await expect(v.locator('source')).toHaveAttribute('src', hero.video);
+    if (hero.vid) {
+      const v = page.locator('.hero-art video.hero-big:visible');
+      await expect(v).toHaveAttribute('poster', hero.vid + '-light.png');
+      await expect(v.locator('source')).toHaveAttribute('src', hero.vid + '-light.webm');
       // A recording plays once by itself and has no Replay or Pause buttons.
       await expect(page.locator('.hero-art').getByRole('button')).toHaveCount(0);
       await expect.poll(() => v.evaluate((e) => e.currentTime > 0.5 || e.ended), { timeout: 15000 }).toBe(true);
@@ -103,11 +103,6 @@ for (const url of Object.keys(HEROES).filter((u) => u.startsWith('/product-manag
   });
 }
 
-test('the travelling dot is gone once the flow has finished', async ({ page }) => {
-  await page.goto('/enablement/release-to-kb/');
-  await expect(page.locator('.hero-art .dot')).toHaveCSS('opacity', '0', { timeout: 10000 });
-});
-
 for (const width of [1440, 1920]) {
   test(`the home slideshow fills the page width at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
@@ -125,16 +120,21 @@ test('the home page and the top panels do not share styles', async ({ page }) =>
   await expect(page.locator('#home')).toHaveCSS('padding-top', '36px');
 });
 
-test('the code card on the home page keeps its indentation', async ({ page }) => {
+test('every card that opens something shows a recording of the real thing, and each file is there', async ({ page, request }) => {
   await page.goto('/');
-  // Collapsed spaces are not drawn as characters, so every character must be one the drawing counts.
-  const lines = await page.locator('a.card', { hasText: 'Automation Platform' }).locator('text.mono').evaluateAll((t) => t.map((n) => [n.textContent, n.getNumberOfChars()]));
-  expect(lines.some(([text]) => text.startsWith('  '))).toBe(true);
-  for (const [text, drawn] of lines) expect(drawn, text).toBe(text.length);
-});
-
-test('the workflow drawing has no stray dot when motion is reduced', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/enablement/release-to-kb/');
-  await expect(page.locator('.hero-art .dot')).toBeHidden();
+  const cards = page.locator('a.card');
+  const n = await cards.count();
+  expect(n).toBeGreaterThanOrEqual(19);
+  const sources = [];
+  for (let i = 0; i < n; i++) {
+    const v = cards.nth(i).locator('.thumb.big video:visible');
+    await expect(v, await cards.nth(i).locator('h3').innerText()).toHaveCount(1);
+    sources.push(await v.locator('source').getAttribute('src'), await v.getAttribute('poster'));
+  }
+  expect(new Set(sources).size).toBe(sources.length);
+  for (const src of sources) {
+    const r = await request.get(src);
+    expect(r.status(), src).toBe(200);
+    expect((await r.body()).length, src).toBeGreaterThan(20_000);
+  }
 });

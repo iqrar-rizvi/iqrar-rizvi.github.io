@@ -660,3 +660,9 @@ a.card-link:hover{border-color:var(--accent)}
 @media(prefers-reduced-motion:reduce){.bdg{transition:none}.bdg:hover,.bdg:focus-visible{transform:none}}
 .bdg .lamp{display:block;width:8px;height:8px;border-radius:50%;background:#4ade80}
 .bdg.bad .lamp{background:#f87171}
+
+html video.appvid.vd{display:none}
+:root[data-theme=dark] video.appvid.vl{display:none}
+:root[data-theme=dark] video.appvid.vd{display:block}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) video.appvid.vl{display:none}:root:not([data-theme=light]) video.appvid.vd{display:block}}
+.thumb.big video,.hero-art .hero-big,.live-win video{background:var(--page)}

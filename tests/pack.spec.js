@@ -53,20 +53,21 @@ test('a page without a blurb comment stops the build', () => {
   expect(() => blurbOf('# T\n', 'x')).toThrow(/site:blurb/);
 });
 
-const STUDIES = { 'organizing-ideas': '01-prioritizing', 'testing-decisions': '02-testing', 'triaging-tickets': '03-rejected-ticket-triage', 'changes-to-release-notes': '08-release-notes-to-a-change-brief' };
+const STUDIES = { 'organizing-ideas': ['01-prioritizing', 'organizing-ideas'], 'testing-decisions': ['02-testing', 'testing-decisions'], 'triaging-tickets': ['03-rejected-ticket-triage', 'triaging-tickets'], 'changes-to-release-notes': ['08-release-notes-to-a-change-brief', 'release-notes-brief'] };
 
-for (const [slug, svg] of Object.entries(STUDIES)) {
-  test(`${slug}: the large illustration sits in the top panel, once, and on the main page card`, async ({ page }) => {
+for (const [slug, [svg, real]] of Object.entries(STUDIES)) {
+  test(`${slug}: the top panel plays the real page, once, and the main page card plays the real page`, async ({ page }) => {
     await page.goto(`/product-management/${slug}/`);
-    await expect(page.locator(`.hero .hero-art img.hero-big[src="/assets/product-management/${svg}.svg"]`)).toBeVisible();
-    await expect(page.locator('.hero-art .thumb')).toHaveCount(0);
+    // The top panel plays a recording of the real page (in the theme's own light or dark file), not the old illustration.
+    await expect(page.locator(`.hero .hero-art video.hero-big:visible`)).toHaveAttribute('poster', `/assets/real/${real}-light.png`);
+    await expect(page.locator('.hero-art .thumb, .hero-art img')).toHaveCount(0);
     await expect(page.locator('img.hero-img')).toHaveCount(0);
-    await expect(page.locator('.hero-art img')).toHaveAttribute('alt', /.{20,}/);
+    await expect(page.locator('.hero-art video.hero-big:visible')).toHaveAttribute('aria-label', /.{40,}/);
     // The full version keeps its own copy of the picture.
     await page.goto(`/product-management/${slug}/full/`);
     await expect(page.locator('img.hero-img')).toHaveCount(1);
     await page.goto('/');
-    await expect(page.locator(`#product a.card[href="/product-management/${slug}/"] .thumb.big img[src="/assets/product-management/${svg}.svg"]`)).toHaveCount(1);
+    await expect(page.locator(`#product a.card[href="/product-management/${slug}/"] .thumb.big video[poster="/assets/real/${real}-light.png"]`)).toHaveCount(1);
   });
 }
 

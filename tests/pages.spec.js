@@ -5,13 +5,14 @@ const STUDIES = ['organizing-ideas', 'testing-decisions', 'triaging-tickets', 'c
 const PAGES = STUDIES.flatMap((s) => [`/product-management/${s}/`, `/product-management/${s}/full/`]);
 
 for (const url of PAGES) {
-  test(`${url} has a title, the AI note, an illustration and no sideways scroll at 390px`, async ({ page }) => {
+  test(`${url} has a title, the AI note, a picture or recording and no sideways scroll at 390px`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 800 });
     await page.goto(url);
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('.note')).toHaveText('Drafted with Claude from my own project data, and reviewed by me.');
-    const img = page.locator(url.endsWith('/full/') ? 'img.hero-img' : '.hero-art img.hero-big');
-    await expect(img).toHaveAttribute('alt', /.{20,}/);
+    // The full version keeps its illustration; the short version's top panel plays a recording of the page, described in its label.
+    if (url.endsWith('/full/')) await expect(page.locator('img.hero-img')).toHaveAttribute('alt', /.{20,}/);
+    else await expect(page.locator('.hero-art video.hero-big:visible')).toHaveAttribute('aria-label', /.{40,}/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
     await expect(page.locator('a.brand')).toHaveAttribute('href', '/');
   });
