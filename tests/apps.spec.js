@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 
 // The apps themselves live in the small-apps repository. Here each one has a detail page and a card.
 const APPS = [
-  ['release-triage', 'Release-to-KB Triage Checklist'],
+  ['release-triage', 'Release Triage'],
 ];
 const SECTIONS = ['The Problem', 'Who It Is For', 'How It Decides', 'How It Was Checked', 'Limits'];
 

@@ -1,4 +1,4 @@
-# Release-to-KB Triage Checklist
+# Release Triage
 
 ## The Problem
 

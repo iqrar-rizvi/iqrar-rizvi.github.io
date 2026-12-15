@@ -15,7 +15,7 @@ export const APPS = [{ slug: 'release-triage' }];
 
 // The page each app is based on points back to it. These pages are built before the apps, so they are patched here.
 const TRY = [
-  ['/enablement/release-to-kb/', 'release-triage', 'Release-to-KB Triage Checklist', 'Paste a release summary and see which notes, guides and macros it needs.'],
+  ['/enablement/release-to-kb/', 'release-triage', 'Release Triage', 'Paste a release summary and see which notes, guides and macros it needs.'],
 ];
 
 export function buildApps({ rail, favicon, art }) {
