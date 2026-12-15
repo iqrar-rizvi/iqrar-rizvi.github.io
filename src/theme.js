@@ -140,7 +140,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
 document.querySelectorAll('.replay').forEach(function (b) {
   b.addEventListener('click', function () {
     var fig = b.closest('figure'), pic = fig.querySelector('img'), svg = fig.querySelector('svg');
-    if (pic) pic.src = pic.getAttribute('src').split('?')[0] + '?r=' + Date.now();
+    if (pic) { var next = pic.getAttribute('src').split('?')[0] + '?r=' + Date.now(), pre = new Image(); pre.onload = function () { pic.src = next; }; pre.src = next; }
     else svg.replaceWith(svg.cloneNode(true));
   });
 });

@@ -30,7 +30,7 @@ for (const [slug, title] of APPS) {
     await expect(page.locator('.note')).toHaveText('Built with Claude and reviewed by me. Every example is invented.');
     await expect(page.locator('.hero .hero-text > .crumb + h1')).toHaveCount(1);
     await expect(page.locator('.hero-art img.hero-big')).toHaveAttribute('alt', /.{40,}/);
-    await expect(page.locator('.hero .facts li')).toHaveCount(3);
+    await expect(page.locator('.hero .facts li')).toHaveText([/^For: /, /^Decides: /, /^Stack: /, /^Privacy: /]);
     const open = page.getByRole('link', { name: /Open the App/ });
     await expect(open).toHaveAttribute('href', `https://iqrar-rizvi.github.io/small-apps/#/${slug}`);
     await expect(open).toHaveAttribute('target', '_blank');
@@ -87,3 +87,24 @@ for (const scheme of ['light', 'dark']) {
     expect(r.violations.flatMap((v) => v.nodes.map((x) => `${v.id}: ${x.html.slice(0, 80)}`))).toEqual([]);
   });
 }
+
+test('Release Triage: the four pieces are a table, the drawing is drawn in steps, and Replay starts it again', async ({ page, request }) => {
+  await page.goto('/apps/release-triage/');
+  const table = page.locator('article table').first();
+  await expect(table.locator('th')).toHaveText(['Piece', 'Needed when', 'What to do', 'Skipped when']);
+  await expect(table.locator('tbody tr')).toHaveCount(4);
+  await expect(table.locator('tbody tr td:first-child')).toHaveText(['Release note', 'KB article update', 'Support macro', 'Training note']);
+  // The same statement is not made twice: the privacy line is in the top panel only.
+  const text = await page.locator('main').innerText();
+  expect((text.match(/nothing is sent/gi) ?? []).length).toBe(1);
+  const svg = await (await request.get('/assets/apps/release-triage.svg')).text();
+  expect(svg).toContain('@keyframes');
+  expect(svg).toMatch(/prefers-reduced-motion:reduce\)\{[^}]*animation:none/);
+  const img = page.locator('.hero-art img.hero-big');
+  const before = await img.getAttribute('src');
+  expect(before).not.toContain('?r=');
+  await page.getByRole('button', { name: 'Replay' }).click();
+  await expect(img).toHaveAttribute('src', /\?r=\d+$/);
+  expect(await img.evaluate((e) => e.complete && e.naturalWidth > 0)).toBe(true);
+  await expect(page.locator('.hero-art figcaption')).toContainText('A summary becomes a checklist, one piece at a time.');
+});

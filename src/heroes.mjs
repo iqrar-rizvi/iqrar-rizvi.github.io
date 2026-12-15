@@ -13,8 +13,8 @@ export const HEROES = {
     color: APPS,
     image: '/assets/apps/release-triage.svg',
     line: 'Paste a release summary, tick who is affected, and see the release note, KB update, support macro and training note it needs.',
-    facts: ['For: an enablement owner after a release', 'Decides: which writing is needed, and for whom', 'Built with: React and Vite, installable'],
-    caption: 'An illustration of the app.',
+    facts: ['For: an enablement or support lead after a release', 'Decides: which writing is needed, and for whom', 'Stack: React and Vite, installable', 'Privacy: runs in your browser, nothing is sent'],
+    caption: 'A summary becomes a checklist, one piece at a time.',
   },
   '/training/qa-automation-onboarding/': {
     color: TRAINING,
