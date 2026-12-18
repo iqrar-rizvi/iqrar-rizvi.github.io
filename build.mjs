@@ -5,6 +5,9 @@ import { buildPages, buildWriting } from './src/pages.mjs';
 import { buildEnablement } from './src/enablement.mjs';
 import { buildTraining } from './src/training.mjs';
 import { buildApps } from './src/apps.mjs';
+import { LOGOS } from './src/logos.mjs';
+import { buildHome } from './src/home.mjs';
+import { header, rail as railLinks } from './src/chrome.mjs';
 
 const read = (p) => fs.readFileSync(new URL(p, import.meta.url), 'utf8');
 const write = (p, s) => {
@@ -18,39 +21,16 @@ const ctx = vm.createContext({ Math, String });
 vm.runInContext(read('./src/data.js'), ctx);
 const run = (code) => vm.runInContext(code, ctx);
 
-// A section with nothing in it yet is left off the page and the menu until it has a card.
-run('SECTIONS=SECTIONS.filter(function(s){return P.some(function(p){return p.s===s.id})})');
+const rail = railLinks();
+// A drawing for each card: the same ones that animate elsewhere, here as the finished picture. They are held still by the stylesheet.
+const thumbFor = (title) => run(`(function(t){var T=THUMBS[t];return T?TH[T[0]](T[1]):''})(${JSON.stringify(title)})`);
+const { tryIt, sections } = buildHome(run('P'), thumbFor);
 
-const rail =
-  '<div class="top"><a class="brand" href="/">Iqrar Rizvi</a><button class="icon-btn" id="theme" aria-label="Switch to Dark Mode" title="Switch to Dark Mode"></button></div>' +
-  run(
-    `'<a class="item" href="#home"><span>'+svg('home')+'</span>Home</a>'+SECTIONS.map(function(s){return '<a class="item" href="#'+s.id+'"><span>'+svg(s.icon)+'</span>'+s.rail+'</a>'}).join('')+'<a class="item" href="#about"><span>'+svg('user')+'</span>About</a><a class="item" href="#contact"><span>'+svg('mail')+'</span>Contact</a>'`
-  );
-
-const sections = run(`SECTIONS.map(function(s){
-  function card(p){
-    var one=ONE[p.t]||p.b,ext=p.u&&/^https?:/.test(p.u);
-    var inner=thumb(p.t)+'<div class="body"><h3>'+esc(p.t)+(ext?' <span class="ext" aria-hidden="true">\\u2197</span>':'')+(p.chip?' <span class="chip"><i></i>'+esc(p.chip)+'</span>':'')+'</h3><p class="blurb2">'+esc(one)+'</p>'+(p.r?'<div class="res">'+esc(p.r)+'</div>':'')+'</div>';
-    if(p.soon||!p.u)return '<div class="card soon" style="--sc:'+s.color+'">'+inner+'</div>';
-    return '<a class="card" href="'+p.u+'"'+(ext?' target="_blank" rel="noopener"':'')+' style="--sc:'+s.color+'" aria-label="'+esc(p.t+': '+one+(p.r?' '+p.r+'.':''))+'">'+inner+'</a>';
-  }
-  function rows(g){
-    return (g!=='Next'||P.some(function(p){return p.s===s.id&&p.g!==g})?'<p class="grp">'+g+'</p>':'')+'<ul class="plan">'+P.filter(function(p){return p.s===s.id&&p.g===g}).map(function(p){return '<li><b>'+(p.u?'<a href="'+p.u+'">'+esc(p.t)+'</a>':esc(p.t))+'</b><span>'+esc(p.b)+'</span><em>'+esc(p.tags[0][0])+'</em></li>'}).join('')+'</ul>';
-  }
-  var cards=s.id==='roadmap'?['Now','Next'].filter(function(g){return P.some(function(p){return p.s===s.id&&p.g===g})}).map(rows).join(''):'<div class="grid">'+P.filter(function(p){return p.s===s.id}).map(card).join('')+'</div>';
-  return '<section id="'+s.id+'" data-sec="'+s.id+'"><div class="head"><h2 style="--sc:'+s.color+'">'+(s.acc?s.title.replace(s.acc,'<span class="acc">'+s.acc+'</span>'):s.title)+'</h2></div><p class="intro">'+s.intro+'</p>'+cards+'</section>';
-}).join('')`);
-
-// The welcome scene offers one pill per topic, so it follows the menu. The pills are HTML, so they
-// stay the size of Start Tour however small the drawing gets; the drawing gets small copies for phones.
-const welcome = run(`(function(){var about={enablement:'Guides',training:'Courses','test-automation':['Automation','Tests'],product:'Impact',apps:'Small apps',writing:'Samples',art:'Interactive'};
-  var l=SECTIONS.filter(function(s){return s.id!=='roadmap'}),rows=Math.ceil(l.length/2);
-  var links=l.map(function(s){var a=about[s.id];if(!a)throw new Error('No welcome pill text for '+s.id);var tag=[].concat(a)[0],name=[].concat(a)[1]||s.rail;
-    return '        <li><a class="topic" href="#'+s.id+'"><span class="topicpill" style="--c:'+s.color+'">'+esc(name)+' <span aria-hidden="true">\\u2192</span></span><span class="tg">'+esc(tag)+'</span></a></li>'}).join('\\n');
-  var mini=l.map(function(s,k){return '          <rect class="mini" x="'+(300+Math.floor(k/rows)*250)+'" y="'+(52+(k%rows)*Math.min(56,Math.floor(168/rows)))+'" width="210" height="34" rx="17" fill="'+s.color+'"/>'}).join('\\n');
-  return {mini:mini,list:'      <div class="topics"><p>Welcome to Iqrar’s Portfolio</p><ul style="--rows:'+rows+'">\\n'+links+'\\n      </ul></div>'}})()`);
-
-const body = read('./src/body.html').replace('{{MINI}}', () => welcome.mini).replace('{{TOPICS}}', () => welcome.list).replace('{{RAIL}}', () => rail).replace('{{SECTIONS}}', () => sections);
+const chip = ([n, d]) => '<li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" fill-rule="evenodd"><path d="' + d + '"/></svg>' + n + '</li>';
+// Two rows: the code and test tools, then the tools around them.
+const toolList = Object.entries(LOGOS);
+const tools = '<div class="tools-wrap"><ul class="tools">' + toolList.slice(0, 8).map(chip).join('') + '</ul><ul class="tools">' + toolList.slice(8).map(chip).join('') + '</ul></div>';
+const body = read('./src/body.html').replace('{{HEADER}}', () => header({ home: true })).replace('{{RAIL}}', () => rail).replace('{{TRY}}', () => tryIt).replace('{{TOOLS}}', () => tools).replace('{{SECTIONS}}', () => sections);
 
 const favicon =
   'data:image/svg+xml,' +

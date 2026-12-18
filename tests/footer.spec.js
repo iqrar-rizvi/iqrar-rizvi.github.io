@@ -11,26 +11,24 @@ function pages(dir = '.', url = '/') {
   });
 }
 
-test('every page has the two footer lines', async ({ request }) => {
+test('every page has the one footer line', async ({ request }) => {
   const all = pages();
   expect(all.length).toBeGreaterThan(30);
   for (const url of all) {
     const html = await (await request.get(url)).text();
-    expect(html, url).toContain('<footer><span>Built with help from Claude Code, using plain HTML, CSS and a little JavaScript.</span> <span>© 2026 Iqrar Rizvi. All rights reserved.</span></footer>');
+    expect(html, url).toContain('<footer><span>© 2026 Iqrar Rizvi. All rights reserved.</span></footer>');
   }
 });
 
 for (const url of ['/', '/writing/reminder-snooze/']) {
-  test(`the footer lines sit left and right on a wide screen and stack on a phone: ${url}`, async ({ page }) => {
-    const boxes = async () => Promise.all([0, 1].map((i) => page.locator('footer span').nth(i).boundingBox()));
+  test(`the footer has one line, at the right on a wide screen and with no sideways scroll on a phone: ${url}`, async ({ page }) => {
     await page.setViewportSize({ width: 1400, height: 800 });
     await page.goto(url);
-    let [a, b] = await boxes();
-    expect(b.x).toBeGreaterThan(a.x + a.width);
-    expect(Math.abs(b.y - a.y)).toBeLessThan(4);
+    await expect(page.locator('footer span')).toHaveCount(1);
+    const f = await page.locator('footer').boundingBox();
+    const s = await page.locator('footer span').boundingBox();
+    expect(s.x + s.width).toBeGreaterThan(f.x + f.width - 40);
     await page.setViewportSize({ width: 390, height: 800 });
-    [a, b] = await boxes();
-    expect(b.y).toBeGreaterThan(a.y);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   });
 }

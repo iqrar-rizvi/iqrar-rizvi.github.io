@@ -4,7 +4,7 @@ import { render, pageShell, read, write, esc, NOTE_GUIDES as NOTE } from './page
 import { withHero } from './heroes.mjs';
 
 const root = new URL('../', import.meta.url);
-const SEC = { dir: 'enablement', label: 'Enablement and Operations', anchor: 'enablement' };
+const SEC = { dir: 'enablement', label: 'Enablement', anchor: 'enablement' };
 const REPO = 'https://github.com/rizvihiqrar/success-enablement-playbook';
 const GROUPS = [
   ['onboarding', 'Onboarding'],
@@ -61,10 +61,11 @@ export function buildEnablement({ rail, favicon, art }) {
   };
   const withHead = (html, crumb, extra = '') => {
     const m = html.match(/<h1[^>]*>[\s\S]*?<\/h1>/);
-    return html.replace(m[0], () => `<p class="crumb">${crumb}</p>${m[0]}${extra}<p class="note">${esc(NOTE)}</p>`);
+    return html.replace(m[0], () => `${crumb ? `<p class="crumb">${crumb}</p>` : ''}${m[0]}${extra}<p class="note">${esc(NOTE)}</p>`);
   };
-  const sectionCrumb = `<a href="/#${SEC.anchor}">&larr; ${SEC.label}</a>`;
-  const playbookCrumb = `<a href="${PLAYBOOK}">&larr; Playbook</a><a href="/#${SEC.anchor}">${SEC.label}</a>`;
+  // A page one level down has no back link: the left list already shows its section. A page two levels down links to its parent.
+  const sectionCrumb = '';
+  const playbookCrumb = `<a href="${PLAYBOOK}">&larr; Playbook</a>`;
 
   // Guides, in group order.
   const guides = [];

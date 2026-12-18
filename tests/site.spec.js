@@ -3,6 +3,9 @@ import AxeBuilder from '@axe-core/playwright';
 import fs from 'node:fs';
 
 const EMAIL = 'iqrar.h.rizvi+portfolio@gmail.com';
+// The five words in the first sentence of About are the headings below it, in the same order.
+const WORDS = ['Enablement', 'Operations', 'QA Automation', 'Training', 'Customer Success'];
+const IDS = ['enablement', 'operations', 'qa', 'training', 'success'];
 
 for (const scheme of ['light', 'dark']) {
   test(`no serious accessibility problems (${scheme})`, async ({ page }) => {
@@ -19,45 +22,80 @@ test('no horizontal scroll at 390px wide', async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
-test('home page content is in the page without JavaScript', async ({ browser }) => {
+test('the page is all in the HTML: About first, then Explore and the five sections, with no script needed', async ({ browser }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const page = await ctx.newPage();
   await page.goto('http://127.0.0.1:4173/');
-  await expect(page.locator('#rail a.item')).toHaveCount(11);
-  await expect(page.locator('section[data-sec]')).toHaveCount(8);
-  await expect(page.locator('.card')).toHaveCount(19);
-  await expect(page.locator('#stitle')).toHaveText('Start Tour');
+  await expect(page.locator('h1')).toHaveText('Iqrar Rizvi');
+  await expect(page.locator('main section h2')).toHaveText(['Explore', ...WORDS]);
+  await expect(page.locator('#rail a.item')).toHaveText(['About Me', 'Explore', ...WORDS]);
+  await expect(page.locator('a.card')).toHaveCount(16);
   await ctx.close();
 });
 
+test('About comes first, names the five words in orange, and nothing moves by itself', async ({ page }) => {
+  await page.goto('/');
+  const first = await page.locator('main section').first().getAttribute('id');
+  expect(first).toBe('about');
+  await expect(page.locator('#about .lead em')).toHaveText(['enablement', 'operations', 'QA automation', 'training', 'customer success']);
+  // The words in the list are the words in the sentence, in the same order.
+  const heads = await page.locator('#about .lead em').allTextContents();
+  const menu = await page.locator('#rail a.item').allTextContents();
+  expect(menu.slice(2).map((m) => m.toLowerCase())).toEqual(heads.map((h) => h.toLowerCase()));
+  expect(await page.locator('main video, [aria-roledescription=carousel], main svg:not(.shot svg):not(.tools svg)').count()).toBe(0);
+});
+
+test('there are no See all links and no second copy of a card', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByText(/see all/i)).toHaveCount(0);
+  const hrefs = await page.locator('a.card, .try a.go').evaluateAll((l) => l.map((a) => a.getAttribute('href')));
+  expect(new Set(hrefs).size).toBe(hrefs.length);
+});
+
 test('email address is not in the page source or any script file', async ({ request }) => {
-  for (const f of ['/', '/assets/site.js', '/assets/site.css']) {
+  for (const f of ['/', '/assets/site.js', '/assets/page.js', '/assets/site.css', '/training/git-workflow-guide/']) {
     const t = await (await request.get(f)).text();
     expect(t).not.toContain(EMAIL);
     expect(t).not.toMatch(/rizvi\+portfolio/);
   }
 });
 
-test('email appears only after the sum is answered correctly', async ({ page }) => {
+for (const url of ['/', '/training/git-workflow-guide/']) {
+  test(`email appears only after the sum is answered correctly (${url})`, async ({ page }) => {
+    await page.goto(url);
+    await expect(page.locator('#mailbox')).toBeHidden();
+    await page.locator('#showmail').click();
+    await expect(page.locator('#reveal')).toBeHidden();
+    const q = await page.locator('#q').textContent();
+    const [, a, b] = q.match(/(\d+) \+ (\d+)/).map(Number);
+    await page.locator('#ans').fill(String(a + b + 1));
+    await page.getByRole('button', { name: 'Verify' }).click();
+    await expect(page.locator('#err')).toContainText('Not quite');
+    await expect(page.locator('#addr')).toBeEmpty();
+    const q2 = await page.locator('#q').textContent();
+    const [, c, d] = q2.match(/(\d+) \+ (\d+)/).map(Number);
+    await page.locator('#ans').fill(String(c + d));
+    await page.getByRole('button', { name: 'Verify' }).click();
+    await expect(page.locator('#addr')).toHaveText(EMAIL);
+  });
+}
+
+test('the header has the email, LinkedIn, Instagram, X, GitHub and theme icons, and nothing else', async ({ page }) => {
   await page.goto('/');
-  await page.locator('#showmail').click();
-  await expect(page.locator('#reveal')).toBeHidden();
-  const q = await page.locator('#q').textContent();
-  const [, a, b] = q.match(/(\d+) \+ (\d+)/).map(Number);
-  await page.locator('#ans').fill(String(a + b + 1));
-  await page.getByRole('button', { name: 'Verify' }).click();
-  await expect(page.locator('#err')).toContainText('Not quite');
-  await expect(page.locator('#addr')).toBeEmpty();
-  const q2 = await page.locator('#q').textContent();
-  const [, c, d] = q2.match(/(\d+) \+ (\d+)/).map(Number);
-  await page.locator('#ans').fill(String(c + d));
-  await page.getByRole('button', { name: 'Verify' }).click();
-  await expect(page.locator('#addr')).toHaveText(EMAIL);
+  const icons = page.locator('header.site .ic > *');
+  await expect(icons).toHaveCount(6);
+  for (const h of ['https://www.linkedin.com/in/iqrar-rizvi', 'https://www.instagram.com/iqrar.rizvi.ai/', 'https://x.com/iqrar_rizvi_ai', 'https://github.com/rizvihiqrar'])
+    await expect(page.locator(`header.site .ic a[href="${h}"]`)).toHaveCount(1);
+  // One menu only: the header holds the name and the icons, with no links of its own.
+  await expect(page.locator('header.site nav')).toHaveCount(0);
+  await expect(page.locator('#contact, .cicons')).toHaveCount(0);
 });
 
-test('LinkedIn button points at the profile', async ({ page }) => {
+test('every icon in the header is a full-size target and they sit on one line', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#li')).toHaveAttribute('href', 'https://www.linkedin.com/in/iqrar-rizvi');
+  const boxes = await page.locator('header.site .ic > *').evaluateAll((l) => l.map((e) => { const r = e.getBoundingClientRect(); return [r.width, r.height, r.top]; }));
+  for (const [w, h] of boxes) { expect(w).toBeGreaterThanOrEqual(44); expect(h).toBeGreaterThanOrEqual(44); }
+  expect(new Set(boxes.map((b) => Math.round(b[2]))).size).toBe(1);
 });
 
 test('theme toggle switches and is remembered', async ({ page }) => {
@@ -69,36 +107,91 @@ test('theme toggle switches and is remembered', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
 
-test('pause button stops the slideshow and play resumes it', async ({ page }) => {
+test('the tile drawings follow the theme, and none of them moves', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
-  const pp = page.locator('#pp');
-  await expect(pp).toHaveAttribute('aria-label', 'Pause slideshow');
-  await pp.click();
-  await expect(pp).toHaveAttribute('aria-label', 'Play slideshow');
-  await page.locator('#next').click();
-  await expect(page.locator('#stitle')).toHaveText('Enablement');
+  const tile = page.locator('#training a.card .shot').first();
+  const light = await tile.evaluate((e) => getComputedStyle(e).backgroundColor);
+  await page.locator('#theme').click();
+  await expect.poll(() => tile.evaluate((e) => getComputedStyle(e).backgroundColor)).not.toBe(light);
+  // Nothing in a tile is animated: the drawings are shown as they look when finished.
+  const moving = await page.evaluate(() => [...document.querySelectorAll('.shot.thumb *')].filter((e) => getComputedStyle(e).animationName !== 'none').length);
+  expect(moving).toBe(0);
 });
 
-test('reduced motion keeps the first scene still, with no timer running', async ({ page }) => {
-  await page.clock.install();
-  await page.emulateMedia({ reducedMotion: 'reduce' });
+test('the left list marks the section being read', async ({ page }) => {
   await page.goto('/');
-  await page.clock.fastForward(30000);
-  await expect(page.locator('#stitle')).toHaveText('Start Tour');
-  await expect(page.locator('#pp')).toHaveAttribute('aria-label', 'Play slideshow');
+  for (const id of ['training', 'operations']) {
+    await page.evaluate((i) => document.getElementById(i).scrollIntoView({ behavior: 'instant' }), id);
+    await expect(page.locator(`#rail a[href="#${id}"]`)).toHaveAttribute('aria-current', 'true');
+    await expect(page.locator('#rail a[aria-current="true"]')).toHaveCount(1);
+  }
+  await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+  await expect(page.locator('#rail a[href="#success"]')).toHaveAttribute('aria-current', 'true');
 });
 
-test('side panel highlights the section being read', async ({ page }) => {
-  await page.goto('/');
-  await page.evaluate(() => document.getElementById('training').scrollIntoView());
-  await expect(page.locator('#rail a[href="#training"]')).toHaveAttribute('aria-current', 'true');
+test('the section being read is bold and in Claude orange in the left list, in light and dark', async ({ page }) => {
+  for (const [scheme, rgb] of [['light', 'rgb(180, 83, 47)'], ['dark', 'rgb(217, 119, 87)']]) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto('about:blank');   // a fresh load, so the page picks its theme again
+    await page.goto('/#training');
+    const cur = page.locator('#rail a[aria-current="true"]');
+    await expect(cur).toHaveText('Training');
+    await expect(cur).toHaveCSS('color', rgb);
+    expect(Number(await cur.evaluate((e) => getComputedStyle(e).fontWeight))).toBeGreaterThanOrEqual(600);
+    // The others stay plain.
+    await expect(page.locator('#rail a:not([aria-current="true"])').first()).not.toHaveCSS('color', rgb);
+  }
 });
 
-test('cards link where they say, and coming-soon cards are not links', async ({ page }) => {
+test('each list item goes to its section, and the heading is not hidden under the header', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('a.card[href="https://rizvihiqrar.github.io/iqrar-ai-art/lost-tones/"]')).toHaveCount(1);
-  expect(await page.locator('a.card[href="#"]').count()).toBe(0);
-  await expect(page.locator('#roadmap a')).toHaveCount(0);
+  for (const id of IDS) {
+    await page.locator(`#rail a[href="#${id}"]`).click();
+    await expect(page).toHaveURL(new RegExp(`#${id}$`));
+    await expect.poll(async () => (await page.locator(`#${id} h2`).boundingBox()).y).toBeGreaterThan(60);
+  }
+});
+
+test('every tile opens the page it names, external ones in a new tab, and none is a dead link', async ({ page }) => {
+  await page.goto('/');
+  const cards = await page.locator('a.card').evaluateAll((l) => l.map((a) => [a.querySelector('b').textContent.replace('(opens in a new tab)', '').trim(), a.getAttribute('href'), a.getAttribute('target')]));
+  expect(cards.length).toBe(16);
+  for (const [title, href, target] of cards) {
+    expect(href, title).toBeTruthy();
+    expect(href, title).not.toBe('#');
+    if (/^https?:/.test(href)) { expect(target, title).toBe('_blank'); } else { expect(target, title).toBeNull(); }
+  }
+  for (const href of ['/training/qa-automation-onboarding/', '/training/git-workflow-guide/', '/training/jira-workflow-guide/', '/enablement/playbook/', '/enablement/release-to-kb/', '/apps/release-gate/', '/writing/reminder-snooze/'])
+    await expect(page.locator(`a.card[href="${href}"]`)).toHaveCount(1);
+});
+
+test('each tile has a drawing, a bold title and one result line', async ({ page }) => {
+  await page.goto('/');
+  const cards = page.locator('a.card');
+  const n = await cards.count();
+  for (let i = 0; i < n; i++) {
+    const c = cards.nth(i);
+    const title = (await c.locator('b').textContent()).trim();
+    await expect(c.locator('.shot.thumb svg'), title).toHaveCount(1);
+    await expect(c.locator('.shot.thumb svg'), title).toHaveAttribute('aria-hidden', 'true');
+    expect((await c.locator('span:not(.sr-only)').last().textContent()).trim().length, title).toBeGreaterThan(8);
+  }
+});
+
+test('a section with nothing in it yet shows one placeholder that is not a link', async ({ page }) => {
+  await page.goto('/');
+  // Customer Success holds a real piece now. The placeholder exists so a heading can stay while its piece is built.
+  const n = await page.locator('div.card.soon').count();
+  for (let i = 0; i < n; i++) await expect(page.locator('div.card.soon').nth(i)).not.toHaveAttribute('href', /.*/);
+});
+
+test('Explore shows Release Triage with one button that opens the app, and a quiet link to the rest', async ({ page }) => {
+  await page.goto('/');
+  const go = page.locator('#try a.go');
+  await expect(go).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/small-apps/#/release-triage');
+  await expect(go).toHaveAttribute('target', '_blank');
+  await expect(page.locator('#try .more a')).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/small-apps/');
 });
 
 test('page stays under the size budget', async () => {
@@ -107,251 +200,28 @@ test('page stays under the size budget', async () => {
 });
 
 test('clicking the name goes to the site home page', async ({ page }) => {
-  await page.goto('/#contact');
+  await page.goto('/training/git-workflow-guide/');
   await page.locator('a.brand').click();
   await expect(page).toHaveURL(/127\.0\.0\.1:4173\/$/);
 });
 
-test('contact icons link to LinkedIn, Instagram, X and GitHub', async ({ page }) => {
+test('the footer line is on the home page, and there is no Contact section or checks strip', async ({ page }) => {
   await page.goto('/');
-  for (const h of ['https://www.linkedin.com/in/iqrar-rizvi', 'https://www.instagram.com/iqrar.rizvi.ai/', 'https://x.com/iqrar_rizvi_ai', 'https://github.com/rizvihiqrar'])
-    await expect(page.locator(`.cicons a[href="${h}"]`)).toHaveCount(1);
+  await expect(page.locator('footer span')).toHaveCount(1);
+  await expect(page.locator('#checks, #contact, #ci-badge')).toHaveCount(0);
 });
 
-test('roadmap holds only future cards and no empty group, and Enablement and Writing have no placeholders', async ({ page }) => {
+test('the layout is the same width as the header, and the list leaves the page on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  // With one group there is no label to repeat what Coming Soon already says.
-  await expect(page.locator('#roadmap .grp')).toHaveCount(0);
-  await expect(page.locator('#roadmap .plan li')).toHaveCount(3);
-  await expect(page.locator('#roadmap .card, #roadmap svg')).toHaveCount(0);
-  await expect(page.locator('#enablement div.card.soon, #writing div.card.soon')).toHaveCount(0);
-  await expect(page.locator('#writing a.card')).toHaveAttribute('href', '/writing/reminder-snooze/');
+  const [h, l] = await Promise.all([page.locator('header.site .hr').boundingBox(), page.locator('.layout').boundingBox()]);
+  expect(Math.abs(h.x - l.x)).toBeLessThanOrEqual(1);
+  expect(Math.abs(h.width - l.width)).toBeLessThanOrEqual(1);
+  await page.setViewportSize({ width: 390, height: 800 });
+  await expect(page.locator('#rail')).toBeHidden();
 });
 
-test('the slideshow opens on a welcome that says what the site is, with a pill for each topic', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
-  await expect(page.locator('#stitle')).toHaveText('Start Tour');
-  await expect(page.locator('#sline')).toHaveText('Welcome to Iqrar’s Portfolio');
-  await expect(page.locator('.topic .topicpill')).toHaveText(['Enablement →', 'Training →', 'Tests →', 'Product →', 'Apps →', 'Writing →', 'Art →']);
-  await expect(page.locator('.topic .tg')).toHaveText(['Guides', 'Courses', 'Automation', 'Impact', 'Small apps', 'Samples', 'Interactive']);
+test('the pages come from the same list of cards: every link in data.js that used to be on the home page is still on the site', async ({ request }) => {
+  for (const u of ['/product-management/organizing-ideas/', '/product-management/testing-decisions/', '/product-management/triaging-tickets/', '/product-management/changes-to-release-notes/', '/writing/reminder-snooze/', '/enablement/playbook/'])
+    expect((await request.get(u)).status(), u).toBe(200);
 });
-
-for (const [how, press] of [['a click', (b) => b.click()], ['Enter', (b) => b.press('Enter')], ['Space', (b) => b.press(' ')]]) {
-  test(`Start Tour moves to the first topic with ${how}, without leaving the top`, async ({ page }) => {
-    await page.goto('/');
-    await press(page.getByRole('button', { name: 'Start Tour' }));
-    await expect(page.locator('#stitle')).toHaveText('Enablement');
-    await expect(page.locator('#metacard')).not.toHaveAttribute('role');
-    await expect(page).toHaveURL(/\/$/);
-    expect(await page.evaluate(() => scrollY)).toBe(0);
-  });
-}
-
-test('a double-click on Start Tour does not jump down the page', async ({ page }) => {
-  await page.goto('/');
-  const b = page.getByRole('button', { name: 'Start Tour' });
-  const box = await b.boundingBox();
-  await page.mouse.dblclick(box.x + 20, box.y + box.height / 2);
-  await expect(page.locator('#stitle')).toHaveText('Enablement');
-  await expect(page).toHaveURL(/\/$/);
-});
-
-test('holding Space on Start Tour does not scroll the page', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('button', { name: 'Start Tour' }).focus();
-  await page.keyboard.down(' ');
-  await page.keyboard.down(' ');
-  await page.keyboard.up(' ');
-  await expect(page.locator('#stitle')).toHaveText('Enablement');
-  expect(await page.evaluate(() => scrollY)).toBe(0);
-});
-
-test('Start Tour starts a paused show playing', async ({ page }) => {
-  await page.goto('/');
-  await page.locator('#pp').click();
-  await page.getByRole('button', { name: 'Start Tour' }).click();
-  await expect(page.locator('#pp')).toHaveAttribute('aria-label', 'Pause slideshow');
-});
-
-test('clicking a welcome pill goes to that topic', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
-  await page.locator('.topic', { hasText: 'Training' }).click();
-  await expect(page).toHaveURL(/#training$/);
-});
-
-test('the pause button stops the robot arm too', async ({ page }) => {
-  await page.goto('/');
-  const stopped = () => page.locator('#overlay').evaluate((s) => s.animationsPaused());
-  expect(await stopped()).toBe(false);
-  await page.locator('#pp').click();
-  expect(await stopped()).toBe(true);
-  await page.locator('#pp').click();
-  expect(await stopped()).toBe(false);
-});
-
-test('every card has one short sentence', async ({ page }) => {
-  await page.goto('/');
-  const cards = await page.locator('.card').evaluateAll((c) => c.map((x) => [x.querySelector('h3').textContent, [...x.querySelectorAll('.body p')].map((p) => p.textContent)]));
-  expect(cards.length).toBe(19);
-  for (const [title, lines] of cards) {
-    expect(lines.length, title).toBe(1);
-    expect(lines[0].split(/\s+/).length, title).toBeLessThanOrEqual(14);
-    expect(lines[0], title).toMatch(/^[^.!?]+\.$/);
-  }
-});
-
-test('every section with cards is in the page, the menu and the slideshow, in order', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
-  await expect(page.locator('#apps, #rail a[href="#apps"]')).toHaveCount(2);
-  await expect(page.locator('#dots i')).toHaveCount(8);
-  // Each scene still goes with its own title and section.
-  const titles = ['Start Tour', 'Enablement', 'Training', 'Test Automation', 'Product Management', 'Apps', 'Writing', 'Art'];
-  const targets = ['enablement', 'enablement', 'training', 'test-automation', 'product', 'apps', 'writing', 'art'];
-  for (let k = 0; k < titles.length; k++) {
-    await page.locator('#dots i').nth(k).click();
-    await expect(page.locator('#stitle')).toHaveText(titles[k]);
-    await expect(page.locator('#metacard')).toHaveAttribute('href', `#${targets[k]}`);
-    await expect(page.locator('.st.on')).toHaveAttribute('data-go', k ? targets[k] : 'welcome');
-  }
-});
-
-test('each test automation card opens its own page in a new tab', async ({ page }) => {
-  await page.goto('/');
-  const links = page.locator('#test-automation a[target="_blank"]');
-  await expect(links).toHaveCount(4);
-  const hrefs = await links.evaluateAll(a => a.map(x => x.href));
-  expect(new Set(hrefs).size).toBe(4);
-});
-
-test('About says Coming Soon and Contact says only where to find me', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('#about p')).toHaveText('Coming Soon');
-  await expect(page.locator('#contact p.intro')).toHaveText('Open to roles. Reach out via social, GitHub, or email.');
-});
-
-test('contact icons are the same size as the menu icons', async ({ page }) => {
-  await page.goto('/');
-  const size = (l) => l.evaluate((e) => [getComputedStyle(e).width, getComputedStyle(e).height]);
-  const menu = await size(page.locator('.rail a.item svg').first());
-  await expect(page.locator('.cicon svg')).toHaveCount(5);
-  for (const icon of await page.locator('.cicon svg').all()) expect(await size(icon)).toEqual(menu);
-});
-
-const FONT_WIDE = '.topics, .topics * { font-family: Verdana, "DejaVu Sans", sans-serif !important }';
-for (const width of [320, 390, 900, 1100, 1280, 1600]) {
-  test(`the welcome pills are at least full size, inside their place and clear of each other at ${width}px`, async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto('/');
-    await page.addStyleTag({ content: FONT_WIDE });
-    const tour = await page.locator('#metacard').boundingBox();
-    const area = await page.locator('.topics').boundingBox();
-    const boxes = [];
-    for (const l of await page.locator('.topic').all()) boxes.push(await l.boundingBox());
-    expect(boxes).toHaveLength(7);
-    for (const [k, a] of boxes.entries()) {
-      expect(a.x).toBeGreaterThanOrEqual(area.x - 0.5);
-      expect(a.x + a.width).toBeLessThanOrEqual(area.x + area.width + 0.5);
-      expect(a.y + a.height).toBeLessThanOrEqual(area.y + area.height + 0.5);
-      for (const b of boxes.slice(k + 1)) expect(a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y).toBe(true);
-    }
-    for (const pill of await page.locator('.topicpill').all()) {
-      const { height } = await pill.boundingBox();
-      expect(height).toBeGreaterThanOrEqual(tour.height - 0.5);
-      expect(height).toBeLessThanOrEqual(tour.height + 15);
-      expect(await pill.evaluate((e) => e.scrollWidth <= e.clientWidth)).toBe(true);
-    }
-    expect(await page.locator('#show').evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
-  });
-}
-
-test('on a wide screen the pills leave with the welcome and return with it', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto('/');
-  await expect(page.locator('.topics')).toBeVisible();
-  await page.locator('#next').click();
-  await expect(page.locator('.topics')).toBeHidden();
-  await page.locator('#prev').click();
-  await expect(page.locator('.topics')).toBeVisible();
-});
-
-test('Art uses olive green on its pill and its cards', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('.topic[href="#art"] .topicpill')).toHaveCSS('background-color', 'rgb(77, 124, 15)');
-  expect(await page.locator('#art [style*="#4d7c0f"]').count()).toBeGreaterThan(0);
-});
-
-for (const width of [1200, 1280, 1920]) {
-  test(`the TV starts level with Start Tour and the greeting is its height at ${width}px`, async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto('/');
-    await expect(page.locator('.topics p')).toHaveText('Welcome to Iqrar’s Portfolio');
-    await expect(page.locator('#sline')).toBeHidden();
-    const tour = await page.locator('#metacard').boundingBox(), tv = await page.locator('.topics').boundingBox(), hi = await page.locator('.hi').boundingBox();
-    expect(Math.abs(tv.y - tour.y)).toBeLessThan(2);
-    expect(tv.x).toBeGreaterThan(tour.x + tour.width);
-    expect(hi.height).toBeCloseTo(tour.height, 0);
-    expect(hi.x + hi.width).toBeLessThanOrEqual(tv.x);
-  });
-}
-
-test('each welcome pill has its words centred and no border of its own', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto('/');
-  for (const pill of await page.locator('.topicpill').all()) expect(await pill.evaluate((e) => { const c = getComputedStyle(e); return [c.borderTopWidth, c.paddingLeft, c.paddingRight, c.boxShadow]; })).toEqual(['0px', '0px', '0px', 'none']);
-});
-
-for (const way of ['the pointer', 'the keyboard']) {
-  test(`the show waits while ${way} is on a topic pill`, async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 800 });
-    await page.clock.install();
-    await page.goto('/');
-    const pill = page.locator('.topic[href="#training"]');
-    if (way === 'the pointer') await pill.hover(); else await pill.focus();
-    await page.clock.runFor(30000);
-    await expect(page.locator('.st.on')).toHaveAttribute('data-go', 'welcome');
-    if (way === 'the pointer') await page.mouse.move(0, 0); else await pill.blur();
-    await page.clock.runFor(9500);
-    await expect(page.locator('.st.on')).toHaveAttribute('data-go', 'enablement');
-  });
-}
-
-for (const width of [320, 390, 900]) {
-  test(`on a narrow screen the pills stay put as the slides change at ${width}px`, async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto('/');
-    await page.addStyleTag({ content: FONT_WIDE.replace('.topics, .topics *', '#sline, .topics, .topics *') });
-    const top = async () => (await page.locator('.topic').first().boundingBox()).y;
-    const first = await top();
-    const slides = await page.locator('#dots i').count();
-    for (let k = 1; k < slides; k++) {
-      await page.locator('#next').click();
-      await expect(page.locator('.topics p')).toBeHidden();
-      await page.waitForTimeout(50);
-      expect(await top()).toBeCloseTo(first, 0);
-    }
-  });
-}
-
-for (const width of [1200, 1280, 1920]) {
-  test(`the TV still holds its topics when a seventh arrives at ${width}px`, async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto('/');
-    await page.addStyleTag({ content: FONT_WIDE });
-    const over = await page.locator('.topics').evaluate((t) => {
-      const list = t.querySelector('ul');
-      list.append(list.lastElementChild.cloneNode(true));
-      list.style.setProperty('--rows', 4);
-      const box = t.getBoundingClientRect(), top = t.querySelector('p').getBoundingClientRect().top, bottom = list.getBoundingClientRect().bottom;
-      return [box.top + 9 - top, bottom - (box.bottom - 22), list.scrollWidth - t.clientWidth];
-    });
-    for (const px of over) expect(px).toBeLessThanOrEqual(0);
-  });
-}

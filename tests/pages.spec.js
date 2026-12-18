@@ -10,9 +10,9 @@ for (const url of PAGES) {
     await page.goto(url);
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('.note')).toHaveText('Drafted with Claude from my own project data, and reviewed by me.');
-    // The full version keeps its illustration; the short version's top panel plays a recording of the page, described in its label.
+    // The full version keeps its illustration; the short version's top is text only.
     if (url.endsWith('/full/')) await expect(page.locator('img.hero-img')).toHaveAttribute('alt', /.{20,}/);
-    else await expect(page.locator('.hero-art video.hero-big:visible')).toHaveAttribute('aria-label', /.{40,}/);
+    else await expect(page.locator('.hero-art')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
     await expect(page.locator('a.brand')).toHaveAttribute('href', '/');
   });
@@ -28,20 +28,20 @@ for (const url of PAGES) {
   }
 }
 
-test('each Product Management card opens its short page, which links to the full page and back', async ({ page }) => {
+test('each case-study tile in Operations opens its short page, which links to the full page and back', async ({ page }) => {
   await page.goto('/');
   for (const s of STUDIES) {
-    const card = page.locator(`#product a.card[href="/product-management/${s}/"]`);
+    const card = page.locator(`#operations a.card[href="/product-management/${s}/"]`);
     await expect(card).toHaveCount(1);
   }
-  await page.locator('#product a.card').first().click();
+  await page.locator('#operations a.card[href="/product-management/organizing-ideas/"]').click();
   await expect(page).toHaveURL(/\/product-management\/organizing-ideas\/$/);
   await page.getByRole('link', { name: 'Read the full version' }).click();
   await expect(page).toHaveURL(/\/organizing-ideas\/full\/$/);
   await page.getByRole('link', { name: 'Short version' }).click();
   await expect(page).toHaveURL(/\/organizing-ideas\/$/);
-  await page.getByRole('link', { name: /Product Management/ }).click();
-  await expect(page).toHaveURL(/\/#product$/);
+  await page.locator('#rail a[href="/#operations"]').click();
+  await expect(page).toHaveURL(/\/#operations$/);
 });
 
 test('diagrams are drawn in the page and also given as text, with no diagram script', async ({ browser, request }) => {
@@ -59,7 +59,7 @@ test('diagrams are drawn in the page and also given as text, with no diagram scr
 test('the page title tells the short and full versions apart, and the current section is marked in the side panel', async ({ page }) => {
   await page.goto('/product-management/organizing-ideas/');
   await expect(page).toHaveTitle('Organizing Ideas | Iqrar Rizvi');
-  await expect(page.locator('#rail a[aria-current="true"]')).toHaveAttribute('href', '/#product');
+  await expect(page.locator('#rail a[aria-current="true"]')).toHaveAttribute('href', '/#operations');
   await page.goto('/product-management/organizing-ideas/full/');
   await expect(page).toHaveTitle('Organizing Ideas: Full Version | Iqrar Rizvi');
 });

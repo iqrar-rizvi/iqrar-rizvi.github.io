@@ -137,14 +137,15 @@ export async function buildTraining({ rail, favicon, art }) {
   };
   const withHead = (html, crumb) => {
     const m = html.match(/<h1[^>]*>[\s\S]*?<\/h1>/);
-    return html.replace(m[0], () => `<p class="crumb">${crumb}</p>${m[0]}<p class="note">${esc(NOTE_COURSE)}</p>`);
+    return html.replace(m[0], () => `${crumb ? `<p class="crumb">${crumb}</p>` : ''}${m[0]}<p class="note">${esc(NOTE_COURSE)}</p>`);
   };
-  const sectionCrumb = `<a href="/#${SEC.anchor}">&larr; ${SEC.label}</a>`;
+  // A page one level down has no back link: the left list already shows its section. A page two levels down links to its parent.
+    const sectionCrumb = '';
 
   for (const course of COURSES) {
     const dir = `content/training/${course}`;
     const courseTitle = read(`${dir}/README.md`).match(/^# (.+)$/m)[1];
-    const courseCrumb = `<a href="/training/${course}/">&larr; ${esc(courseTitle)}</a><a href="/#${SEC.anchor}">${SEC.label}</a>`;
+    const courseCrumb = `<a href="/training/${course}/">&larr; ${esc(courseTitle)}</a>`;
     const files = ['README.md', `full/${course}-full.md`, ...Object.keys(PAGES).filter((f) => f !== 'README.md')];
     for (const file of files) {
       if (!fs.existsSync(new URL(`${dir}/${file}`, root))) continue;

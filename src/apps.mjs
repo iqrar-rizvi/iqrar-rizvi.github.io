@@ -7,7 +7,8 @@ import { withHero } from './heroes.mjs';
 
 export const APP_HOST = 'https://iqrar-rizvi.github.io/small-apps/#/';
 export const NOTE_APP = 'Built with Claude and reviewed by me. Every example is invented.';
-const SEC = { label: 'Apps', anchor: 'apps' };
+// Release Triage is the Explore panel on the home page; Release Gate is a tile under Operations.
+const SECS = { 'release-triage': { label: 'Explore', anchor: 'try', key: 'apps' }, 'release-gate': { label: 'Operations', anchor: 'operations', key: 'apps' } };
 
 // The first three apps are parked in archive/apps. To bring one back, move its page to content/apps, its picture to assets/apps,
 // its card and hero entry back, and list it here and in TRY.
@@ -19,21 +20,22 @@ const TRY = [
 ];
 
 export function buildApps({ rail, favicon, art }) {
-  const pageRail = rail
-    .replace(/href="#/g, 'href="/#')
-    .replace(`<a class="item" href="/#${SEC.anchor}"`, `<a class="item" aria-current="true" href="/#${SEC.anchor}"`);
   const made = [];
   for (const { slug } of APPS) {
+    const SEC = SECS[slug];
+    const pageRail = rail
+      .replace(/href="#/g, 'href="/#')
+      .replace(`<a class="item" href="/#${SEC.anchor}"`, `<a class="item" aria-current="true" href="/#${SEC.anchor}"`);
     const url = `/apps/${slug}/`;
     const md = read(`content/apps/${slug}.md`);
     const title = md.match(/^# (.+)$/m)[1];
     const body = render(md);
     const h1 = body.match(/<h1[^>]*>[\s\S]*?<\/h1>/)[0];
     const open = `<a class="ap-btn" href="${APP_HOST}${slug}" target="_blank" rel="noopener">Open the App <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>`;
-    const crumb = `<p class="crumb"><a href="/#${SEC.anchor}">&larr; ${SEC.label}</a>${open}</p>`;
+    const crumb = `<p class="crumb">${open}</p>`;
     let article = body.replace(h1, () => `${crumb}${h1}<p class="note">${esc(NOTE_APP)}</p>`);
     article = withHero(article, url, NOTE_APP, art);
-    // The Open the App button sits in the crumb row, next to the back pill.
+    // The Open the App button sits in the crumb row, above the title. The left list already says where the page sits.
     write(`.${url}index.html`, pageShell({ title, rail: pageRail, favicon, article, sec: SEC }));
     made.push({ url, title, section: 'apps' });
   }

@@ -1,4 +1,11 @@
 var SUN='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOON='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg>';
+/* email: shown only after a sum is answered, so the address is not in the page */
+(function(){var sm=document.getElementById('showmail');if(!sm)return;var box=document.getElementById('mailbox'),f=document.getElementById('check'),q=document.getElementById('q'),ans=document.getElementById('ans'),err=document.getElementById('err'),rev=document.getElementById('reveal'),addr=document.getElementById('addr'),cp=document.getElementById('copy'),tt=document.getElementById('toast'),x=0,y=0,ok=false;
+ function newQ(){x=2+Math.floor(Math.random()*7);y=2+Math.floor(Math.random()*7);q.textContent='What is '+x+' + '+y+'?';ans.value=''}
+ sm.onclick=function(){var open=box.hidden;box.hidden=!open;sm.setAttribute('aria-expanded',open);if(open&&!ok){newQ();ans.focus()}};
+ f.onsubmit=function(e){e.preventDefault();if(parseInt(ans.value,10)===x+y){ok=true;err.textContent='';f.hidden=true;addr.textContent=atob("aXFyYXIuaC5yaXp2aStwb3J0Zm9saW9AZ21haWwuY29t");rev.hidden=false;cp.focus()}else{err.textContent='Not quite. Try again.';newQ();ans.focus()}};
+ cp.onclick=function(){var t=addr.textContent;function say(m){tt.textContent=m;tt.classList.add('on');setTimeout(function(){tt.classList.remove('on')},2500)}try{navigator.clipboard.writeText(t).then(function(){say('Email copied')},function(){say('Copy blocked. Select the address and press Ctrl+C.')})}catch(e){say('Copy blocked. Select the address and press Ctrl+C.')}};
+})();
 /* theme */
 (function(){var r=document.documentElement,b=document.getElementById('theme');
  function set(t){r.setAttribute('data-theme',t);var d=t==='dark';b.innerHTML=d?SUN:MOON;var l=d?'Switch to Light Mode':'Switch to Dark Mode';b.setAttribute('aria-label',l);b.title=l}
@@ -146,10 +153,10 @@ document.querySelectorAll('.replay').forEach(function (b) {
   });
 });
 
-// A small button back to the top, shown only once the bottom of the page is reached.
+// A small button back to the top, shown only once the bottom of the page is reached. Its right edge lines up with the last icon in the header.
 (function () {
-  var footer = document.querySelector('footer'), main = document.getElementById('main');
-  if (!footer || !main) return;
+  var footer = document.querySelector('footer'), main = document.getElementById('main'), last = document.getElementById('theme');
+  if (!footer || !main || !last) return;
   var b = document.createElement('button');
   b.type = 'button';
   b.className = 'totop';
@@ -160,7 +167,8 @@ document.querySelectorAll('.replay').forEach(function (b) {
     var page = document.documentElement;
     var on = scrollY > 0 && innerHeight + scrollY >= page.scrollHeight - 6;
     // Above the footer, so it never covers the footer text, however many lines that takes.
-    if (on) b.style.bottom = footer.offsetHeight + 12 + 'px';
+    b.style.bottom = footer.offsetHeight - parseFloat(getComputedStyle(footer).paddingTop) + 8 + 'px';
+    b.style.right = page.clientWidth - last.getBoundingClientRect().right + 'px';
     b.classList.toggle('on', on);
   }
   b.addEventListener('click', function () {

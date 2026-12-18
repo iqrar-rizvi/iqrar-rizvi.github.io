@@ -8,7 +8,7 @@ const PAGES = ['/', '/training/git-workflow-guide/', '/enablement/playbook/'];
 
 for (const url of PAGES) {
   for (const [name, size] of [['wide', { width: 1440, height: 800 }], ['phone', { width: 390, height: 700 }]]) {
-    test(`${url} shows the top button only at the bottom, above the footer (${name})`, async ({ page }) => {
+    test(`${url} shows the top button only at the bottom, above the footer and level with the sun icon (${name})`, async ({ page }) => {
       await page.setViewportSize(size);
       await page.goto(url);
       await expect(button(page)).toBeHidden();
@@ -20,12 +20,14 @@ for (const url of PAGES) {
       await expect(button(page)).toHaveCSS('opacity', '1');
       const b = await button(page).boundingBox();
       const f = await page.locator('footer').boundingBox();
-      expect(b.y + b.height).toBeLessThanOrEqual(f.y);
+      const textTop = f.y + parseFloat(await page.locator('footer').evaluate((e) => getComputedStyle(e).paddingTop));
+      // Just above the copyright line: clear of the text, and close to it.
+      expect(b.y + b.height).toBeLessThanOrEqual(textTop);
+      expect(textTop - (b.y + b.height)).toBeLessThanOrEqual(16);
       expect(b.x + b.width).toBeLessThanOrEqual(size.width);
-      const last = await page.locator('footer span').last().boundingBox();
-      const edge = await page.locator('footer').evaluate((n) => n.getBoundingClientRect().right - parseFloat(getComputedStyle(n).paddingRight));
-      expect(Math.abs(b.x + b.width - edge)).toBeLessThanOrEqual(1);
-      if (name === 'wide') expect(Math.abs(b.x + b.width - (last.x + last.width))).toBeLessThanOrEqual(1);
+      // Its right edge lines up with the last icon in the header (the Light and Dark button), at any width.
+      const sun = await page.locator('#theme').boundingBox();
+      expect(Math.abs(b.x + b.width - (sun.x + sun.width))).toBeLessThanOrEqual(1);
       await button(page).click();
       await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
       await expect(button(page)).toBeHidden();
@@ -47,7 +49,7 @@ test('the top button leaves when the page grows under it', async ({ page }) => {
   await page.goto('/');
   await toBottom(page);
   await expect(button(page)).toBeVisible();
-  await page.evaluate(() => document.getElementById('contact').insertAdjacentHTML('beforeend', '<div style="height:300px"></div>'));
+  await page.evaluate(() => document.getElementById('main').insertAdjacentHTML('beforeend', '<div style="height:300px"></div>'));
   await expect(button(page)).toBeHidden();
 });
 

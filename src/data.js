@@ -94,6 +94,7 @@ var TH=(function(){
 })();
 var THUMBS={
  'Success Enablement Playbook':['docs',{file:'playbook/',t:['Onboarding','Release notes','Troubleshooting'],done:'All reviewed'}],
+ 'Release Gate':['flow',{file:'release-gate',n:['Smoke tests','API contract','Accessibility'],done:'GO'}],
  'Triage Simulator':['quiz',{file:'triage practice',title:'Next step?',done:'Reason shown'}],
  'Release-to-Knowledge-Base Workflow':['flow',{file:'release-to-kb.yml',n:['Labelled PR','Merged','Review issue'],done:'Owner notified'}],
  'QA Automation Onboarding':['outline',{file:'course outline'}],

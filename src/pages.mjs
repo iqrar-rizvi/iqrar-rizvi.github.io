@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import { HEROES, withHero } from './heroes.mjs';
 import { withChanges, withVersions } from './design.mjs';
 import { highlight } from './highlight.mjs';
+import { header } from './chrome.mjs';
 import { Marked } from 'marked';
 import { gfmHeadingId } from 'marked-gfm-heading-id';
 
@@ -23,8 +24,8 @@ export const NOTE_GUIDES = 'Drafted with Claude and reviewed by me. Tasklane is 
 const SECTIONS = [
   {
     dir: 'product-management',
-    label: 'Product Management',
-    anchor: 'product',
+    label: 'Operations',
+    anchor: 'operations',
     files: [
       { md: '01-prioritizing-the-ideas-plan', svg: '01-prioritizing', slug: 'organizing-ideas' },
       { md: '02-deciding-what-to-test-when-time-is-short', svg: '02-testing', slug: 'testing-decisions' },
@@ -91,8 +92,8 @@ export function buildPages({ rail, favicon, art }) {
         const title = kind === 'short' ? h1 : `${h1}: Full Version`;
         const crumb =
           kind === 'short'
-            ? `<p class="crumb"><a href="/#${sec.anchor}">&larr; ${sec.label}</a></p>`
-            : `<p class="crumb"><a href="${base}">&larr; Short version</a><a href="/#${sec.anchor}">${sec.label}</a></p>`;
+            ? ''
+            : `<p class="crumb"><a href="${base}">&larr; Short version</a></p>`;
         const url = kind === 'short' ? base : `${base}full/`;
         const noteHtml = `<p class="note">${esc(NOTE)}</p>`;
         let article = body.replace(m[0], () => `${crumb}${m[0]}${noteHtml}`);
@@ -113,16 +114,16 @@ export function buildPages({ rail, favicon, art }) {
 const SAMPLES = ['reminder-snooze'];
 
 export function buildWriting({ rail, favicon, art }) {
-  const sec = { label: 'Writing', anchor: 'writing' };
+  const sec = { label: 'Customer Success', anchor: 'success' };
   const pageRail = rail
     .replace(/href="#/g, 'href="/#')
-    .replace('<a class="item" href="/#writing"', '<a class="item" aria-current="true" href="/#writing"');
+    .replace('<a class="item" href="/#success"', '<a class="item" aria-current="true" href="/#success"');
   return SAMPLES.map((slug) => {
     const md = read(`content/writing/${slug}.md`);
     const title = md.match(/^# (.+)$/m)[1];
     const body = withVersions(render(md), `/writing/${slug}/`);
     const [h1] = body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
-    const crumb = '<p class="crumb"><a href="/#writing">&larr; Writing</a></p>';
+    const crumb = '';
     const url = `/writing/${slug}/`;
     const article = withHero(body.replace(h1, () => `${crumb}${h1}<p class="note">${esc(NOTE_GUIDES)}</p>`), url, NOTE_GUIDES, art);
     write(`.${url}index.html`, pageShell({ title, rail: pageRail, favicon, article, sec }));
@@ -146,11 +147,15 @@ export function pageShell({ title, rail, favicon, article, sec }) {
 </head>
 <body>
 <a class="skip" href="#main">Skip to Content</a>
+${header()}
+<div class="layout">
 <nav class="rail" id="rail" aria-label="Sections">${rail}</nav>
-<main id="main" data-sec="${esc(sec.anchor)}"><div class="inner"><article class="prose">
+<main id="main" data-sec="${esc(sec.key || sec.anchor)}"><div class="inner"><article class="prose">
 ${article}
 </article></div></main>
-<footer><span>Built with help from Claude Code, using plain HTML, CSS and a little JavaScript.</span> <span>© 2026 Iqrar Rizvi. All rights reserved.</span></footer>
+</div>
+<footer><span>© 2026 Iqrar Rizvi. All rights reserved.</span></footer>
+<div class="toast" id="toast" role="status"></div>
 <script src="/assets/page.js"></script>
 </body>
 </html>

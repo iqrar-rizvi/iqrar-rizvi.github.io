@@ -141,5 +141,5 @@ export function withHero(html, url, note, art) {
   // "At a Glance" heads both columns instead of sitting beside an empty heading.
   return html
     .replace(/<th>At a Glance<\/th>\s*<th><\/th>/, '<th colspan="2">At a Glance</th>')
-    .replace(crumb + h1 + noteHtml, () => `<div class="hero">${text}${show}</div>`);
+    .replace(crumb + h1 + noteHtml, () => `<div class="hero">${text}</div>`);
 }

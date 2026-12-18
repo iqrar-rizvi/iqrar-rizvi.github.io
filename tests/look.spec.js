@@ -53,14 +53,14 @@ test('the explorer stacks on a phone and does not push the page sideways', async
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test('the text uses Poppins and the code uses JetBrains Mono, from this site and nowhere else', async ({ page }) => {
+test('the text uses Roboto and the code uses JetBrains Mono, from this site and nowhere else', async ({ page }) => {
   const fonts = [];
   page.on('request', (r) => { if (r.resourceType() === 'font') fonts.push(new URL(r.url()).host); });
   await page.goto('/training/qa-automation-onboarding/');
   await page.evaluate(() => document.fonts.ready);
-  expect(await page.evaluate(() => document.fonts.check('16px Poppins') && document.fonts.check('16px "JetBrains Mono"'))).toBe(true);
+  expect(await page.evaluate(() => document.fonts.check('16px Roboto') && document.fonts.check('16px "JetBrains Mono"'))).toBe(true);
   const loaded = await page.evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, '')));
-  expect(loaded).toContain('Poppins');
+  expect(loaded).toContain('Roboto');
   expect(loaded).toContain('JetBrains Mono');
   expect(fonts.length).toBeGreaterThan(1);
   expect([...new Set(fonts)]).toEqual([new URL(page.url()).host]);
