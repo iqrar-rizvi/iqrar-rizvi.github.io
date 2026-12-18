@@ -30,6 +30,10 @@ const ROWS = [
   { id: 'success', title: 'Customer Success', color: '#be185d', cards: [
     ['One Change, Three Readers', null, 'One note, three tailored views'],
   ] },
+  { id: 'art', title: 'Art', color: '#4d7c0f', cards: [
+    ['Lost Tones', null, 'A chorus of 84 forgotten ringtones'],
+    ['Windows Hum', null, 'A skyline that sings a lullaby at night'],
+  ] },
 ];
 
 // A section with no piece yet (an empty cards list) keeps its heading and one placeholder, so it can be filled later.

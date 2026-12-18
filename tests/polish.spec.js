@@ -20,7 +20,7 @@ test('in dark mode the stat cards, the Explore box and every tile frame share on
   await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
   const paint = (sel) => page.locator(sel).evaluateAll((l) => l.map((e) => { const s = getComputedStyle(e); return [s.backgroundColor, s.borderTopColor, s.borderTopWidth]; }));
   const all = [...(await paint('.proof li')), ...(await paint('.try')), ...(await paint('.win')), ...(await paint('.shot.thumb'))];
-  expect(all.length).toBe(3 + 1 + 16 + 16);
+  expect(all.length).toBe(3 + 1 + 18 + 18);
   for (const [bg, border, width] of all.filter((p) => p[2] !== '0px')) {
     expect(border).toBe('rgba(255, 255, 255, 0.08)');
     expect(parseFloat(width)).toBeGreaterThan(0.9);
@@ -87,7 +87,7 @@ test('every section is the same distance from the one above it', async ({ page }
       return Math.round(sec.querySelector('h2, h3').getBoundingClientRect().top - last.getBoundingClientRect().bottom);
     });
   });
-  expect(gaps.length).toBe(6);
+  expect(gaps.length).toBe(7);
   expect(Math.max(...gaps) - Math.min(...gaps), `gaps: ${gaps}`).toBeLessThanOrEqual(2);
 });
 

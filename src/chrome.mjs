@@ -27,7 +27,7 @@ ${link('https://github.com/rizvihiqrar', 'GitHub', 'github')}
 
 export const TOAST = '<div class="toast" id="toast" role="status"></div>';
 
-// The words in the list are the five in the first sentence of About, in the same order.
+// The first five words are the five in the first sentence of About, in the same order. Art comes last.
 export const MENU = [
   ['about', 'About Me'],
   ['try', 'Explore'],
@@ -36,5 +36,6 @@ export const MENU = [
   ['qa', 'QA Automation'],
   ['training', 'Training'],
   ['success', 'Customer Success'],
+  ['art', 'Art'],
 ];
 export const rail = () => MENU.map(([id, name]) => `<a class="item" href="#${id}">${name}</a>`).join('');

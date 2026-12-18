@@ -3,9 +3,9 @@ import AxeBuilder from '@axe-core/playwright';
 import fs from 'node:fs';
 
 const EMAIL = 'iqrar.h.rizvi+portfolio@gmail.com';
-// The five words in the first sentence of About are the headings below it, in the same order.
-const WORDS = ['Enablement', 'Operations', 'QA Automation', 'Training', 'Customer Success'];
-const IDS = ['enablement', 'operations', 'qa', 'training', 'success'];
+// The five words in the first sentence of About are the headings below it, in the same order. Art is a sixth heading after them.
+const WORDS = ['Enablement', 'Operations', 'QA Automation', 'Training', 'Customer Success', 'Art'];
+const IDS = ['enablement', 'operations', 'qa', 'training', 'success', 'art'];
 
 for (const scheme of ['light', 'dark']) {
   test(`no serious accessibility problems (${scheme})`, async ({ page }) => {
@@ -22,14 +22,14 @@ test('no horizontal scroll at 390px wide', async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
-test('the page is all in the HTML: About first, then Explore and the five sections, with no script needed', async ({ browser }) => {
+test('the page is all in the HTML: About first, then Explore and the six sections, with no script needed', async ({ browser }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const page = await ctx.newPage();
   await page.goto('http://127.0.0.1:4173/');
   await expect(page.locator('h1')).toHaveText('Iqrar Rizvi');
   await expect(page.locator('main section h2')).toHaveText(['Explore', ...WORDS]);
   await expect(page.locator('#rail a.item')).toHaveText(['About Me', 'Explore', ...WORDS]);
-  await expect(page.locator('a.card')).toHaveCount(16);
+  await expect(page.locator('a.card')).toHaveCount(18);
   await ctx.close();
 });
 
@@ -41,7 +41,7 @@ test('About comes first, names the five words in orange, and nothing moves by it
   // The words in the list are the words in the sentence, in the same order.
   const heads = await page.locator('#about .lead em').allTextContents();
   const menu = await page.locator('#rail a.item').allTextContents();
-  expect(menu.slice(2).map((m) => m.toLowerCase())).toEqual(heads.map((h) => h.toLowerCase()));
+  expect(menu.slice(2, 7).map((m) => m.toLowerCase())).toEqual(heads.map((h) => h.toLowerCase()));
   expect(await page.locator('main video, [aria-roledescription=carousel], main svg:not(.shot svg):not(.tools svg)').count()).toBe(0);
 });
 
@@ -127,7 +127,7 @@ test('the left list marks the section being read', async ({ page }) => {
     await expect(page.locator('#rail a[aria-current="true"]')).toHaveCount(1);
   }
   await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
-  await expect(page.locator('#rail a[href="#success"]')).toHaveAttribute('aria-current', 'true');
+  await expect(page.locator('#rail a[href="#art"]')).toHaveAttribute('aria-current', 'true');
 });
 
 test('the section being read is bold and in Claude orange in the left list, in light and dark', async ({ page }) => {
@@ -156,7 +156,7 @@ test('each list item goes to its section, and the heading is not hidden under th
 test('every tile opens the page it names, external ones in a new tab, and none is a dead link', async ({ page }) => {
   await page.goto('/');
   const cards = await page.locator('a.card').evaluateAll((l) => l.map((a) => [a.querySelector('b').textContent.replace('(opens in a new tab)', '').trim(), a.getAttribute('href'), a.getAttribute('target')]));
-  expect(cards.length).toBe(16);
+  expect(cards.length).toBe(18);
   for (const [title, href, target] of cards) {
     expect(href, title).toBeTruthy();
     expect(href, title).not.toBe('#');
@@ -176,6 +176,20 @@ test('each tile has a drawing, a bold title and one result line', async ({ page 
     await expect(c.locator('.shot.thumb svg'), title).toHaveCount(1);
     await expect(c.locator('.shot.thumb svg'), title).toHaveAttribute('aria-hidden', 'true');
     expect((await c.locator('span:not(.sr-only)').last().textContent()).trim().length, title).toBeGreaterThan(8);
+  }
+});
+
+test('Art shows Lost Tones and Windows Hum as new-tab links, each result on one line', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  const cards = page.locator('#art a.card');
+  await expect(cards).toHaveCount(2);
+  await expect(cards.locator('b')).toHaveText([/^Lost Tones/, /^Windows Hum/]);
+  for (let i = 0; i < 2; i++) {
+    await expect(cards.nth(i)).toHaveAttribute('target', '_blank');
+    await expect(cards.nth(i)).toHaveAttribute('href', /iqrar-ai-art/);
+    const lines = await cards.nth(i).locator('span:not(.sr-only)').last().evaluate((el) => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight)));
+    expect(lines).toBe(1);
   }
 });
 
