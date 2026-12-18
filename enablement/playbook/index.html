@@ -32,7 +32,7 @@
 <div class="hero"><div class="hero-text"><h1 id="success-enablement-playbook">Success Enablement Playbook</h1><p class="lead">Guides kept in Git, a review task for each product change, and practice before real cases.</p><ul class="facts"><li>For: a team that talks to customers</li><li>Parts: written guides, a workflow and a simulator</li><li>Product: Tasklane</li></ul><p class="note">Drafted with Claude and reviewed by me. Tasklane is an imaginary product.</p></div></div>
 <p>A small, working example of how I would run product enablement for a team that talks to customers. The written guides live in Git, a change to the product opens a review task for the enablement owner, and new hires practise on a short simulator before they take real cases.</p>
 <p>The guides are for <strong>Tasklane</strong>, a team to-do app with reminders and saved filters.</p>
-<h2 id="the-three-parts">The Three Parts</h2>
+<section class="card-sec" aria-labelledby="the-three-parts"><h2 id="the-three-parts">The Three Parts</h2>
 <div class="tablewrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table>
 <thead>
 <tr>
@@ -53,16 +53,19 @@
 <td>A three-scenario practice page: pick the right next step and read why</td>
 </tr>
 </tbody></table></div>
-<h2 id="how-the-parts-work-together">How the Parts Work Together</h2>
+</section>
+<section class="card-sec" aria-labelledby="how-the-parts-work-together"><h2 id="how-the-parts-work-together">How the Parts Work Together</h2>
 <ol>
 <li>A product change is described in a pull request, using a template with three questions: what changed, why it matters, and what to tell customers.</li>
 <li>When the pull request is merged with the <code>customer-facing</code> label, the workflow turns those three answers into a review issue assigned to the enablement owner. A person checks the draft, updates the guides, and closes the issue.</li>
 <li>The guide changes go through their own pull request. A check fails the build if a guide has no owner, review date or version, if a link between guides is broken, or if a release note is missing from the <a href="/enablement/playbook/changelog/">changelog</a>.</li>
 <li>New hires practise the common problems in the simulator before their first cases.</li>
 </ol>
-<h2 id="what-a-person-still-does">What a Person Still Does</h2>
+</section>
+<section class="card-sec" aria-labelledby="what-a-person-still-does"><h2 id="what-a-person-still-does">What a Person Still Does</h2>
 <p>Nothing publishes by itself. The workflow drafts and assigns, and the enablement owner reads, corrects and approves. An AI assistant can write a first draft of a guide from rough notes, which is then corrected by hand. The AI step is not part of the automation, because every draft needs a person to check it first.</p>
-<h2 id="the-guides">The Guides</h2>
+</section>
+<section class="card-sec" aria-labelledby="the-guides"><h2 id="the-guides">The Guides</h2>
 <h3 id="onboarding">Onboarding</h3>
 <div class="tablewrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table>
 <thead>
@@ -134,6 +137,7 @@
 </tbody></table></div>
 <p>Every release note is listed in the <a href="/enablement/playbook/changelog/">changelog</a>.</p>
 <p>The full source, tests and workflows are in the <a href="https://github.com/rizvihiqrar/success-enablement-playbook" target="_blank" rel="noopener">success-enablement-playbook repository</a>.</p>
+</section>
 
 </article></div></main>
 </div>

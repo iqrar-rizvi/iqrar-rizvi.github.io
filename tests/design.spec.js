@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { decisionsFrom, checksFrom, trainerBoxes, designBlock, withChanges, withVersions } from '../src/design.mjs';
+import { decisionsFrom, checksFrom, trainerBoxes, designBlock, withChanges, withSections } from '../src/design.mjs';
 
 const COURSES = [
   { id: 'qa-automation-onboarding', choices: 7, checks: 5, later: /a week later/i },
@@ -153,22 +153,38 @@ test('the drawer for what I would change counts its items and refuses a page wit
   expect(() => withChanges('<p>nothing</p>', 'x')).toThrow(/What I Would Change/);
 });
 
-test('writing sample: what changed between versions sits in a closed drawer, the three versions stay open', async ({ page }) => {
+test('writing sample: three reader cards with tags, a source block for the raw note, and the takeaway in plain view', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('/writing/reminder-snooze/');
-  const drawer = page.locator('.ds-fold');
-  await expect(drawer).toHaveCount(1);
-  await expect(drawer).not.toHaveAttribute('open', '');
-  await expect(drawer.locator('summary span')).toHaveText('3 versions');
-  for (const h of ['For the Customer: Help Article', 'For the Support Agent: Quick Reference', 'For the Manager: Summary']) {
-    await expect(page.getByRole('heading', { name: h })).toBeVisible();
+  await expect(page.locator('.ds-fold')).toHaveCount(0);
+  await expect(page.getByText('The same product change, written for')).toHaveCount(0);
+  const cards = page.locator('section.card-sec.reader');
+  await expect(cards).toHaveCount(3);
+  await expect(cards.locator('h2 .tag')).toHaveText(['Help Article', 'Quick Reference', 'Summary']);
+  for (const c of await cards.all()) {
+    const s = await c.evaluate((e) => { const x = getComputedStyle(e); return [x.backgroundColor, x.borderTopWidth, x.borderTopLeftRadius]; });
+    expect(s[0]).toBe('rgb(21, 24, 29)');
+    expect(parseFloat(s[1])).toBeGreaterThan(0.9);
   }
-  await drawer.locator('summary').click();
-  await expect(drawer.getByText('The facts stay the same.')).toBeVisible();
+  const raw = page.locator('blockquote.raw');
+  await expect(raw).toHaveCount(1);
+  const r = await raw.evaluate((e) => { const x = getComputedStyle(e); return [x.borderLeftColor, x.borderLeftWidth, x.fontFamily, x.backgroundColor]; });
+  expect(r[0]).toBe('rgb(217, 119, 87)');
+  expect(parseFloat(r[1])).toBeGreaterThanOrEqual(2.5);
+  expect(r[2]).toContain('JetBrains Mono');
+  expect(r[3]).toBe('rgb(21, 24, 29)');
+  await expect(page.getByText('The facts stay the same.')).toBeVisible();
+  await expect(page.locator('section.card-sec:has(#what-changed-between-versions)')).toHaveCount(1);
+  await expect(page.locator('section.card-sec h2')).toHaveCount(4);
+  await expect(page.getByRole('link', { name: 'Reminders Not Arriving' })).toBeVisible();
 });
 
-test('the versions drawer counts the reader sections and refuses a page without them', () => {
-  const html = '<h2 id="for-the-a">A</h2><h2 id="for-the-b">B</h2><h2 id="what-changed-between-versions">What Changed Between Versions</h2>\n<p>Same facts.</p>';
-  expect(withVersions(html, 'x')).toContain('2 versions');
-  expect(() => withVersions('<p>nothing</p>', 'x')).toThrow(/What Changed Between Versions/);
-  expect(() => withVersions('<h2 id="what-changed-between-versions">W</h2><p>x</p>', 'x')).toThrow(/For the/);
+test('sections: every heading of a sub page sits in a card, reader headings split into a name and a tag, and a page without headings or a heading without an id is left alone', () => {
+  const html = '<p>x</p><h2 id="for-the-a">For the A: Tag One</h2><p>a</p><h2 id="the-raw-note">The Raw Note</h2><blockquote>q</blockquote><h2 id="plain-one">Plain One</h2><p>b</p>';
+  const out = withSections(html);
+  expect(out).toContain('<section class="card-sec reader" aria-labelledby="for-the-a"><h2 id="for-the-a">For the A <span class="tag">Tag One</span></h2><p>a</p></section>');
+  expect(out).toContain('<section class="card-sec" aria-labelledby="plain-one">');
+  expect(out).not.toContain('aria-labelledby="the-raw-note"');
+  expect(withSections('<p>nothing</p>')).toBe('<p>nothing</p>');
+  expect(withSections('<p>x</p><h2>no id</h2><p>y</p>')).toBe('<p>x</p><h2>no id</h2><p>y</p>');
 });

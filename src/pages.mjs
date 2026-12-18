@@ -1,7 +1,7 @@
 // Builds one short page and one full page per case study from content/<section>/*.md.
 import fs from 'node:fs';
 import { HEROES, withHero } from './heroes.mjs';
-import { withChanges, withVersions } from './design.mjs';
+import { withChanges, withSections } from './design.mjs';
 import { highlight } from './highlight.mjs';
 import { header } from './chrome.mjs';
 import { Marked } from 'marked';
@@ -121,11 +121,11 @@ export function buildWriting({ rail, favicon, art }) {
   return SAMPLES.map((slug) => {
     const md = read(`content/writing/${slug}.md`);
     const title = md.match(/^# (.+)$/m)[1];
-    const body = withVersions(render(md), `/writing/${slug}/`);
+    const body = render(md).replace('<blockquote>', '<blockquote class="raw">');
     const [h1] = body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
     const crumb = '';
     const url = `/writing/${slug}/`;
-    const article = withHero(body.replace(h1, () => `${crumb}${h1}<p class="note">${esc(NOTE_GUIDES)}</p>`), url, NOTE_GUIDES, art);
+    const article = withHero(body.replace(h1, () => `${crumb}${h1}<p class="note">${esc(NOTE_GUIDES)}</p>`), url, NOTE_GUIDES, art) + '<p class="fine">Tasklane is an imaginary product.</p>';
     write(`.${url}index.html`, pageShell({ title, rail: pageRail, favicon, article, sec }));
     return { url, title };
   });
@@ -151,7 +151,7 @@ ${header()}
 <div class="layout">
 <nav class="rail" id="rail" aria-label="Sections">${rail}</nav>
 <main id="main" data-sec="${esc(sec.key || sec.anchor)}"><div class="inner"><article class="prose">
-${article}
+${withSections(article)}
 </article></div></main>
 </div>
 <footer><span>© 2026 Iqrar Rizvi. All rights reserved.</span></footer>

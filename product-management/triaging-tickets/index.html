@@ -53,9 +53,10 @@
 <td>About 2 minutes</td>
 </tr>
 </tbody></table></div>
-<h2 id="the-problem">The Problem</h2>
+<section class="card-sec" aria-labelledby="the-problem"><h2 id="the-problem">The Problem</h2>
 <p>Rejected tickets can bounce between the tester, the developer and the owner. The developer says it was never in the ticket, the tester says it is obvious. The time goes on the argument, while the real cause, if there is one, is a missing line in the requirement.</p>
-<h2 id="what-i-did">What I Did</h2>
+</section>
+<section class="card-sec" aria-labelledby="what-i-did"><h2 id="what-i-did">What I Did</h2>
 <ul>
 <li><strong>Reduced the argument to one question:</strong> does a written acceptance criterion already say what was expected?</li>
 <li><strong>Gave each answer a label and an owner.</strong> Yes is an implementation gap: back to the developer, with the criterion that fails. No is a spec gap: to the requirement owner, with the missing criterion written out.</li>
@@ -64,7 +65,8 @@
 <pre tabindex="0"><code class="language-prompt">Here is a rejected ticket and its acceptance criteria.
 1. Quote the criterion the build breaks. If there is none, say &quot;no criterion&quot;.
 2. If a criterion is broken, label it an implementation gap and say what to fix.
-3. If none is, label it a spec gap and write the missing criterion.</code></pre><h2 id="the-result">The Result</h2>
+3. If none is, label it a spec gap and write the missing criterion.</code></pre></section>
+<section class="card-sec" aria-labelledby="the-result"><h2 id="the-result">The Result</h2>
 <p>This is a rule, not a measured result: I have no data on how it changed a team, and the tickets below are made up. Pick one of six sample tickets to see where it goes. Three go back to the developer and three go to the owner. The question never asks who is at fault, only where the sentence is missing.</p>
 <div class="tablewrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table>
 <thead>
@@ -105,13 +107,15 @@
 <td>Implementation gap</td>
 </tr>
 </tbody></table></div>
-<h2 id="what-i-would-change">What I Would Change</h2>
+</section>
+<section class="card-sec" aria-labelledby="what-i-would-change"><h2 id="what-i-would-change">What I Would Change</h2>
 <div class="ds-folds"><details class="ds-fold"><summary><b>Show the changes</b><span>3 changes</span></summary><div class="ds-in"><ul>
 <li>Counting each label for a few releases will show whether the same spec gaps repeat, and which kind of requirement needs a template.</li>
 <li>Asking the owner to add every missing criterion to the ticket, not only answer it, makes the fix last.</li>
 <li>Trying the prompt on ten real rejected tickets will show where its labels disagree with a person.</li>
 </ul></div></details></div>
 <p><a href="/product-management/triaging-tickets/full/">Read the full version</a></p>
+</section>
 
 </article></div></main>
 </div>

@@ -13,6 +13,13 @@ const GROUPS = [
 ];
 
 const PLAYBOOK = '/enablement/playbook/';
+// Guides that belong to a story told on another page: the page before and the page after.
+const PAIRS = {
+  'reminders-not-arriving': {
+    prev: { href: '/writing/reminder-snooze/', title: 'One Change, Three Readers' },
+    next: { href: '/enablement/release-to-kb/', title: 'Release to Knowledge Base' },
+  },
+};
 
 function frontMatter(md) {
   const m = md.match(/^---\n([\s\S]*?)\n---\n/);
@@ -59,13 +66,20 @@ export function buildEnablement({ rail, favicon, art }) {
     write(`.${url}index.html`, page({ title, article, rail: pageRail, favicon }));
     made.push({ url, title, section: SEC.dir });
   };
+  // A link to another site opens in a new tab, says so to a screen reader, and shows the arrow.
+  const external = (href, text) => `<a class="ext" href="${href}" target="_blank" rel="noopener noreferrer">${text} <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>`;
   const withHead = (html, crumb, extra = '') => {
     const m = html.match(/<h1[^>]*>[\s\S]*?<\/h1>/);
-    return html.replace(m[0], () => `${crumb ? `<p class="crumb">${crumb}</p>` : ''}${m[0]}${extra}<p class="note">${esc(NOTE)}</p>`);
+    // A guide opens like the writing sample: the title, its first sentence in bold, then one line of facts. A page with a top panel keeps its order.
+    let intro = '';
+    if (extra) html = html.replace(/(<\/h1>)\s*<p>([\s\S]*?)<\/p>/, (_, h, p) => { intro = `<p class="lead">${p}</p>`; return h; });
+    // The line that Tasklane is imaginary moves to the foot of a guide, so the opening line stays short.
+    const note = extra ? NOTE.replace(' Tasklane is an imaginary product.', '') : NOTE;
+    return html.replace(m[0], () => `${crumb ? `<p class="crumb">${crumb}</p>` : ''}${m[0]}${intro}${extra}<p class="note">${esc(note)}</p>`);
   };
   // A page one level down has no back link: the left list already shows its section. A page two levels down links to its parent.
   const sectionCrumb = '';
-  const playbookCrumb = `<a href="${PLAYBOOK}">&larr; Playbook</a>`;
+  const playbookCrumb = `<a href="/#enablement">Enablement</a> / <a href="${PLAYBOOK}">Playbook</a>`;
 
   // Guides, in group order.
   const guides = [];
@@ -79,11 +93,20 @@ export function buildEnablement({ rail, favicon, art }) {
       if (!meta.summary) throw new Error(`${dir}/${file} has no summary line`);
       guides.push({ dir, label, slug, title, url, meta });
       const html = render(body, '', '', rewriter(dir));
-      const metaLine = `<p class="meta">Owner: ${esc(meta.owner)} · Last reviewed: ${esc(meta.last_reviewed)} · Applies to: ${esc(meta.applies_to)}</p>`;
-      const source = `<p class="source"><a href="${REPO}/blob/main/playbook/${dir}/${file}" target="_blank" rel="noopener">View this guide's source on GitHub</a></p>`;
-      emit(url, title, withHead(html, playbookCrumb, metaLine) + source);
+      const src = `${REPO}/blob/main/playbook/${dir}/${file}`;
+      const metaLine = `<p class="meta">Owner: ${esc(meta.owner)} · Last reviewed: ${esc(meta.last_reviewed)} · Applies to: ${esc(meta.applies_to)} · ${external(src, 'View source')}</p>`;
+      guides[guides.length - 1].page = { html, metaLine, src };
     }
   }
+  // A guide ends with a strip to the guide before and after it, in playbook order, and the source on GitHub.
+  // Where a guide belongs to a story told on another page, that page is the neighbour (PAIRS).
+  guides.forEach((g, i) => {
+    const pair = PAIRS[g.slug] || {};
+    const prev = pair.prev || (guides[i - 1] && { href: guides[i - 1].url, title: guides[i - 1].title });
+    const next = pair.next || (guides[i + 1] && { href: guides[i + 1].url, title: guides[i + 1].title });
+    const pager = `<nav class="pager" aria-label="Next and previous guide">${prev ? `<a class="prev" href="${prev.href}">&larr; Previous: ${esc(prev.title)}</a>` : '<span></span>'}${external(g.page.src, 'Source: GitHub Markdown')}${next ? `<a class="next" href="${next.href}">Next: ${esc(next.title)} &rarr;</a>` : '<span></span>'}</nav><p class="fine">Tasklane is an imaginary product.</p>`;
+    emit(g.url, g.title, withHead(g.page.html, playbookCrumb, g.page.metaLine) + pager);
+  });
 
   // Changelog.
   {

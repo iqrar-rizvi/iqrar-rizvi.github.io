@@ -111,15 +111,25 @@ export function withTrainer(html, md, url) {
 
 // Case studies: the "What I Would Change" list sits in a closed drawer, with the count on the summary.
 // The link to the full version stays outside it.
-// The writing sample: the "What Changed Between Versions" paragraph sits in a closed drawer, with the
-// number of reader versions (the "For the ..." sections) on the summary.
-export function withVersions(html, url) {
-  const re = /(<h2 id="what-changed-between-versions">[^<]*<\/h2>\s*)(<p>[\s\S]*?<\/p>)/;
-  const m = html.match(re);
-  if (!m) throw new Error(`${url}: no "What Changed Between Versions" paragraph to put in a drawer`);
-  const n = (html.match(/<h2 id="for-the-/g) || []).length;
-  if (!n) throw new Error(`${url}: no "For the ..." sections to count`);
-  return html.replace(re, () => `${m[1]}<div class="ds-folds"><details class="ds-fold"><summary><b>Show what changed</b><span>${n} versions</span></summary><div class="ds-in">${m[2]}</div></details></div>`);
+// Every "##" section of a sub page sits in a card of its own, so the parts of a page read as separate pieces.
+// The reader sections of the writing sample ("For the Customer: Help Article") split their heading into a name and a small tag.
+// "The Raw Note" stays open on the page, with its source block, not boxed.
+const PLAIN = new Set(['the-raw-note']);
+export function withSections(html) {
+  const parts = html.split(/(?=<h2[ >])/);
+  if (parts.length < 2) return html;
+  return parts[0] + parts.slice(1).map((p) => {
+    const m = p.match(/^<h2 id="([^"]+)">([\s\S]*?)<\/h2>/);
+    // A heading with no id (the handout documents) is left as it is.
+    if (!m || PLAIN.has(m[1])) return p;
+    const [, id, text] = m;
+    const r = id.startsWith('for-the-') && text.match(/^(For the [^:]+): (.+)$/);
+    const h2 = r ? `<h2 id="${id}">${r[1]} <span class="tag">${r[2]}</span></h2>` : m[0];
+    // A strip of links at the very end of the page sits under the last card, not inside it.
+    const [body, ...rest] = p.slice(m[0].length).split(/(?=<nav class="pager"|<p class="fine")/);
+    const tail = rest.join('');
+    return `<section class="card-sec${r ? ' reader' : ''}" aria-labelledby="${id}">${h2}${body}</section>\n${tail}`;
+  }).join('');
 }
 
 export function withChanges(html, url) {

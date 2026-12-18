@@ -16,7 +16,10 @@ for (const url of PAGES) {
     await page.setViewportSize({ width: 390, height: 800 });
     await page.goto(url);
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('.note')).toHaveText('Drafted with Claude and reviewed by me. Tasklane is an imaginary product.');
+    if (GUIDES.includes(url)) {
+      await expect(page.locator('.note')).toHaveText('Drafted with Claude and reviewed by me.');
+      await expect(page.locator('.fine')).toHaveText('Tasklane is an imaginary product.');
+    } else await expect(page.locator('.note')).toHaveText('Drafted with Claude and reviewed by me. Tasklane is an imaginary product.');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
     await expect(page.locator('#rail a[aria-current="true"]')).toHaveAttribute('href', '/#enablement');
   });
@@ -49,7 +52,7 @@ test('guide pages show their details, link to other guides on this site, and lin
   await expect(page.locator('.meta')).toContainText('Owner: Iqrar Rizvi');
   await expect(page.locator('.meta')).toContainText('Applies to: Tasklane 4.2');
   await expect(page.locator('main a[href="/enablement/playbook/troubleshooting/reminders-not-arriving/"]').first()).toBeVisible();
-  await expect(page.locator('.source a')).toHaveAttribute('href', /github\.com\/rizvihiqrar\/success-enablement-playbook\/blob\/main\/playbook\/onboarding\/30-day-ramp\.md$/);
+  await expect(page.locator('.meta a.ext')).toHaveAttribute('href', /github\.com\/rizvihiqrar\/success-enablement-playbook\/blob\/main\/playbook\/onboarding\/30-day-ramp\.md$/);
   expect(await page.locator('input[type="checkbox"]').count()).toBe(0);
   await page.locator('main a[href="/enablement/playbook/troubleshooting/reminders-not-arriving/"]').first().click();
   await expect(page).toHaveURL(/reminders-not-arriving\/$/);
@@ -75,4 +78,29 @@ test('each guide has a few words under its link, and the three parts say where t
   for (const name of ['Jump to the guides', 'See the workflow', 'Open the simulator']) {
     await expect(page.getByRole('link', { name })).toHaveCount(1);
   }
+});
+
+test('a guide has a breadcrumb, opens its source in a new tab from the top line, and ends with a previous and next strip', async ({ page }) => {
+  await page.goto('/enablement/playbook/troubleshooting/reminders-not-arriving/');
+  await expect(page.locator('.crumb a')).toHaveText(['Enablement', 'Playbook']);
+  const top = page.locator('.meta a.ext');
+  await expect(top).toHaveAttribute('target', '_blank');
+  await expect(top).toHaveAttribute('rel', /noopener/);
+  await expect(top).toContainText('View source');
+  await expect(page.locator('.source')).toHaveCount(0);
+  const strip = page.locator('.pager a');
+  await expect(strip).toHaveText([/Previous: One Change, Three Readers/, /Source: GitHub Markdown/, /Next: Release to Knowledge Base/]);
+  await expect(strip.nth(1)).toHaveAttribute('target', '_blank');
+  await expect(strip.nth(1)).toHaveAttribute('rel', /noopener/);
+  await strip.first().click();
+  await expect(page).toHaveURL(/\/writing\/reminder-snooze\/$/);
+});
+
+test('the guides step through in playbook order, and the first and last have one neighbour', async ({ page }) => {
+  await page.goto('/enablement/playbook/onboarding/30-day-ramp/');
+  const first = await page.locator('.pager a').allTextContents();
+  expect(first.some((t) => /Previous/.test(t))).toBe(false);
+  expect(first.some((t) => /Next: /.test(t))).toBe(true);
+  await page.locator('.pager .next').click();
+  await expect(page.locator('.pager .prev')).toContainText('30-Day Ramp');
 });

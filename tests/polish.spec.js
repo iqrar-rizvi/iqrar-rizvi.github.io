@@ -54,15 +54,15 @@ test('hover and focus cues are quick, and stand still for people who ask for red
 
 test('the Tools row lists fifteen tools under the About text', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#about .tools li')).toHaveText(['Playwright', 'TypeScript', 'JavaScript', 'Python', 'pytest', 'SQL', 'k6', 'axe', 'Postman', 'Jira', 'TestRail', 'Git', 'GitHub Actions', 'Docker', 'Claude Code']);
+  await expect(page.locator('#about .tools li')).toHaveText(['Playwright', 'TypeScript', 'JavaScript', 'Python', 'pytest', 'SQL', 'GraphQL', 'Cucumber', 'Pact', 'Postman', 'k6', 'axe', 'Testcontainers', 'Checkly', 'Jira', 'TestRail', 'Git', 'GitHub Actions', 'GitLab CI', 'Docker', 'Claude Code']);
 });
 
-test('the Tools row is two tidy rows on a desktop, 8 then 7, and the About text has one short closing sentence', async ({ page }) => {
+test('the Tools row is three tidy rows on a desktop, 7 each, and the About text has one short closing sentence', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/');
   const tops = await page.locator('#about .tools li').evaluateAll((l) => l.map((e) => Math.round(e.getBoundingClientRect().top)));
-  expect(new Set(tops).size).toBe(2);
-  expect(tops.filter((t) => t === tops[0]).length).toBe(8);
+  expect(new Set(tops).size).toBe(3);
+  for (const t of new Set(tops)) expect(tops.filter((x) => x === t).length).toBe(7);
   await expect(page.locator('#about > .lead, #about p.lead').last()).toHaveText('Across 7+ years, I’ve turned recurring friction into repeatable systems, clear guides, and reliable checks.');
   expect(await page.locator('#about p.lead').count()).toBe(2);
 });

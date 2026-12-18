@@ -30,11 +30,13 @@
 <nav class="rail" id="rail" aria-label="Sections"><a class="item" href="/#about">About Me</a><a class="item" href="/#try">Explore</a><a class="item" href="/#enablement">Enablement</a><a class="item" aria-current="true" href="/#operations">Operations</a><a class="item" href="/#qa">QA Automation</a><a class="item" href="/#training">Training</a><a class="item" href="/#success">Customer Success</a></nav>
 <main id="main" data-sec="apps"><div class="inner"><article class="prose">
 <div class="hero"><div class="hero-text"><p class="crumb"><a class="ap-btn" href="https://iqrar-rizvi.github.io/small-apps/#/release-gate" target="_blank" rel="noopener">Open the App <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p><h1 id="release-gate">Release Gate</h1><p class="lead">Enter the check results and see whether a release can ship, and why not if it cannot.</p><ul class="facts"><li>For: a QA or release lead before a release</li><li>Decides: go or no-go, with the reasons</li><li>Stack: React and Vite, installable</li><li>Privacy: runs in your browser, nothing is sent</li></ul><p class="note">Built with Claude and reviewed by me. Every example is invented.</p></div></div>
-<h2 id="the-problem">The Problem</h2>
+<section class="card-sec" aria-labelledby="the-problem"><h2 id="the-problem">The Problem</h2>
 <p>Before a release goes out, someone has to look at the smoke tests, the API contract check and the performance run, and say yes or no. Done by eye, the answer shifts from person to person: one lead lets a flaky test through, another does not, and a check that never ran can look like a check that passed. The <a href="https://github.com/rizvihiqrar/qa-automation-platform/tree/main/packages/release-gate" target="_blank" rel="noopener">release-gate package</a> of the QA automation platform makes that decision with fixed rules. This app lets anyone try those rules without any code.</p>
-<h2 id="who-it-is-for">Who It Is For</h2>
+</section>
+<section class="card-sec" aria-labelledby="who-it-is-for"><h2 id="who-it-is-for">Who It Is For</h2>
 <p>A QA lead, release manager or support lead who needs a clear go or no-go before a release, and a reason that can be shown to someone else.</p>
-<h2 id="how-it-decides">How It Decides</h2>
+</section>
+<section class="card-sec" aria-labelledby="how-it-decides"><h2 id="how-it-decides">How It Decides</h2>
 <p>Type the results and the verdict updates as you type. The page opens on a worked example, with Try Another Example and Clear in the bar. Copy Markdown copies the verdict as a short report that can be pasted into a ticket or a chat.</p>
 <div class="tablewrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table>
 <thead>
@@ -57,19 +59,22 @@
 </tr>
 </tbody></table></div>
 <p>The policy has two limits, with a default of no failed tests and one test that passed only on retry. A team that allows one known failure can say so. A check that did not run is never read as a pass. Every reason that blocks the release is listed under Blocking, so a No-Go says what to fix. Failed and flaky tests together cannot be more than the tests run, and a result that is not a whole number is refused with a message.</p>
-<h2 id="how-it-was-checked">How It Was Checked</h2>
+</section>
+<section class="card-sec" aria-labelledby="how-it-was-checked"><h2 id="how-it-was-checked">How It Was Checked</h2>
 <ul>
 <li><strong>The rules:</strong> tested apart from the page, for each check passing, failing and not running, for the limits being exactly met and exceeded, and for a run with zero tests.</li>
 <li><strong>The screen:</strong> browser tests in Chromium and Firefox fill in the results, cycle the five examples, clear the form, press Copy Markdown and reload to find the draft kept.</li>
 <li><strong>Access and privacy:</strong> axe finds no serious problems in Light or Dark, there is no sideways scroll at 390px wide, and no request leaves the page.</li>
 <li><strong>A deliberate break:</strong> changing the flaky-test limit from more than the policy allows to at least the policy allows made three tests fail, and putting it back made them pass again.</li>
 </ul>
-<h2 id="limits">Limits</h2>
+</section>
+<section class="card-sec" aria-labelledby="limits"><h2 id="limits">Limits</h2>
 <ul>
 <li>It judges only the three checks listed. It does not run any tests, and it does not read a CI system.</li>
 <li>The examples are invented, and so is the product in them.</li>
 <li>The results stay in the browser on that device. Copy Markdown needs the browser to allow clipboard access, and says so if it does not.</li>
 </ul>
+</section>
 
 </article></div></main>
 </div>

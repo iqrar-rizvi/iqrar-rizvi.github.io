@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 // The left list already shows which section a page belongs to, so a page one level down has no back pill.
-// A page two levels down has one white pill that goes to the page above it. The apps keep only their Open the App button.
+// A page two levels down has one plain text link to the page above it. The apps keep only their Open the App button.
 const ONE_LEVEL = [
   '/training/qa-automation-onboarding/',
   '/training/git-workflow-guide/',
@@ -17,7 +17,7 @@ const TWO_LEVELS = [
   ['/training/qa-automation-onboarding/quiz/', '← '],
   ['/training/qa-automation-onboarding/materials/qa-automation-2-week-schedule/', '← '],
   ['/product-management/organizing-ideas/full/', '← Short version'],
-  ['/enablement/playbook/changelog/', '← Playbook'],
+  ['/enablement/playbook/changelog/', 'Playbook'],
 ];
 
 test('a page one level down has no back pill above its title', async ({ page }) => {
@@ -29,7 +29,7 @@ test('a page one level down has no back pill above its title', async ({ page }) 
 });
 
 for (const scheme of ['light', 'dark']) {
-  test(`a page two levels down has one white pill to the page above it (${scheme})`, async ({ page }) => {
+  test(`a page two levels down has one plain text link to the page above it (${scheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
     for (const width of [1280, 390]) {
       await page.setViewportSize({ width, height: 800 });
@@ -37,21 +37,20 @@ for (const scheme of ['light', 'dark']) {
         await page.goto(url);
         await page.addStyleTag({ content: '.prose, .prose * { font-family: "Courier New", monospace !important }' });
         const links = page.locator('article.prose .crumb a');
-        await expect(links, url).toHaveCount(1);
-        await expect(links, url).toContainText(text.trim());
-        const m = await links.evaluate((a) => {
+        await expect(links, url).toHaveCount(url.includes('/playbook/') ? 2 : 1);
+        await expect(links.last(), url).toContainText(text.trim());
+        const m = await links.last().evaluate((a) => {
           const h1 = document.querySelector('article.prose h1');
           const row = a.closest('.crumb');
           const r = a.getBoundingClientRect(), s = getComputedStyle(a);
           return { height: Math.round(r.height), radius: parseFloat(s.borderTopLeftRadius), bg: s.backgroundColor, fg: s.color, above: r.bottom <= h1.getBoundingClientRect().top, gap: Math.round(h1.getBoundingClientRect().top - row.getBoundingClientRect().bottom), underline: s.textDecorationLine };
         });
-        expect(m.height, `${url} height`).toBe(38);
-        expect(m.radius, `${url} round`).toBeGreaterThanOrEqual(19);
+        expect(m.height, `${url} is a line of text, not a pill`).toBeLessThan(30);
+        expect(m.radius, `${url} has no round shape`).toBe(0);
         expect(m.above, `${url} is above the title`).toBe(true);
         expect(m.gap, `${url} sits right above the title`).toBeLessThanOrEqual(24);
         expect(m.underline, `${url} no underline`).toBe('none');
-        expect(m.bg, url).toBe(scheme === 'light' ? 'rgb(255, 255, 255)' : m.bg);
-        expect(m.bg).not.toBe(m.fg);
+        expect(m.bg, url).toBe('rgba(0, 0, 0, 0)');
       }
     }
   });

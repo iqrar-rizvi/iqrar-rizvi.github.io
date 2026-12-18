@@ -27,9 +27,9 @@ const thumbFor = (title) => run(`(function(t){var T=THUMBS[t];return T?TH[T[0]](
 const { tryIt, sections } = buildHome(run('P'), thumbFor);
 
 const chip = ([n, d]) => '<li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" fill-rule="evenodd"><path d="' + d + '"/></svg>' + n + '</li>';
-// Two rows: the code and test tools, then the tools around them.
+// Three rows of seven, in the order of the logos file.
 const toolList = Object.entries(LOGOS);
-const tools = '<div class="tools-wrap"><ul class="tools">' + toolList.slice(0, 8).map(chip).join('') + '</ul><ul class="tools">' + toolList.slice(8).map(chip).join('') + '</ul></div>';
+const tools = '<div class="tools-wrap">' + [0, 7, 14].map((i) => '<ul class="tools">' + toolList.slice(i, i + 7).map(chip).join('') + '</ul>').join('') + '</div>';
 const body = read('./src/body.html').replace('{{HEADER}}', () => header({ home: true })).replace('{{RAIL}}', () => rail).replace('{{TRY}}', () => tryIt).replace('{{TOOLS}}', () => tools).replace('{{SECTIONS}}', () => sections);
 
 const favicon =

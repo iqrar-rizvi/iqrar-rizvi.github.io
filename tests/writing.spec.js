@@ -8,8 +8,9 @@ test('the writing sample shows the three readers, the note and no sideways scrol
   await page.goto(URL);
   await page.addStyleTag({ content: '.prose, .prose * { font-family: "Courier New", monospace !important }' });
   await expect(page.locator('h1')).toHaveCount(1);
-  await expect(page.locator('.note')).toHaveText('Drafted with Claude and reviewed by me. Tasklane is an imaginary product.');
-  await expect(page.locator('h2')).toHaveText(['The Raw Note', 'For the Customer: Help Article', 'For the Support Agent: Quick Reference', 'For the Manager: Summary', 'What Changed Between Versions']);
+  await expect(page.locator('.hero .meta')).toHaveText('Tasklane · Reminder Snooze · Release 4.1 · Drafted with Claude, reviewed by me.');
+  await expect(page.locator('.fine')).toHaveText('Tasklane is an imaginary product.');
+  await expect(page.locator('h2')).toHaveText(['The Raw Note', 'For the Customer Help Article', 'For the Support Agent Quick Reference', 'For the Manager Summary', 'What Changed Between Versions']);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 

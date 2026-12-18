@@ -28,7 +28,7 @@ for (const width of [1280, 1920]) {
         // The content area the article sits in, not the article itself: a narrow article would pass any test of its own width.
         const box = art.parentElement, cs = getComputedStyle(box);
         const full = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-        const kinds = ':scope > p:not(.crumb):not(.note), :scope > ul, :scope > ol, :scope > .tablewrap, :scope > table, :scope > .ds-folds, :scope > .lesson, :scope > .ds-trainer, :scope > pre';
+        const kinds = ':scope > p:not(.crumb):not(.note), :scope > ul, :scope > ol, :scope > .tablewrap, :scope > table, :scope > .ds-folds, :scope > .card-sec, :scope > .lesson, :scope > .ds-trainer, :scope > pre';
         return { full, narrow: [...art.querySelectorAll(kinds)].map((e) => [e.tagName + '.' + e.className, Math.round(e.getBoundingClientRect().width)]).filter(([, w]) => w < full - 2), count: art.querySelectorAll(kinds).length };
       });
       expect(found.count, `${url} has content to measure`).toBeGreaterThan(0);

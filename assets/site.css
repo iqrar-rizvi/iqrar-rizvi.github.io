@@ -478,3 +478,37 @@ a.card{position:relative}
 .ic a,.ic button{box-sizing:border-box;border:1px solid transparent;transition:border-color .15s,background-color .15s}
 .ic a:hover,.ic button:hover,.ic a:focus-visible,.ic button:focus-visible{border-color:var(--accent);background:var(--card);color:var(--text)}
 @media(prefers-reduced-motion:reduce){.ic a,.ic button{transition:none}}
+
+/* v36: each section of a sub page is a card; the raw note is a source block; the writing sample has one line of facts */
+.card-sec{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 22px;margin:0 0 16px}
+.card-sec>h2{margin:0 0 8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.card-sec>:last-child{margin-bottom:0}
+.card-sec>h3:first-of-type{margin-top:14px}
+.card-sec th{background:var(--page)}
+.card-sec .ds-fold{background:var(--page)}
+.tag{font-size:12px;font-weight:500;line-height:1.6;background:var(--page);color:var(--accent);border:1px solid var(--border);border-radius:999px;padding:1px 10px}
+.prose blockquote{margin:10px 0 18px;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:14px 16px;font-family:var(--mono);font-size:14px;line-height:1.6}
+.prose blockquote p{color:var(--text);margin:0}
+.prose .hero .meta{font-size:14px;color:var(--text-3);margin:0}
+@media(max-width:600px){.card-sec{padding:16px}}
+.card-sec .tablewrap table{width:100%}
+
+/* v37: every sub page opens the same way: the title, one bold line, then the facts and the note as one muted line */
+.prose>.lead{font-size:19px;font-weight:600;color:var(--text);line-height:1.5;margin:0 0 6px}
+.prose>.meta,.prose>.meta+.note,.prose .hero .facts,.prose .hero .facts li,.prose .hero .facts+.note{display:inline;font-size:14px;color:var(--text-3);margin:0;padding:0}
+.prose>.meta+.note::before,.prose .hero .facts+.note::before,.prose .hero .facts li+li::before{content:" · "}
+.prose>.meta+.note+*{display:block;margin-top:20px}
+.prose .hero .facts+.note{margin:0}
+
+/* v38: the link to the page above is plain text, not a pill, so every page opens the same way */
+.prose .crumb{margin:0 0 8px}
+.prose .crumb a:not(.ap-btn),.prose .crumb a:not(.ap-btn):hover{height:auto!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;color:var(--accent)!important;font-size:14px!important;font-weight:500!important;transform:none!important;filter:none!important;text-decoration:none}
+.prose .crumb a:not(.ap-btn):hover{text-decoration:underline}
+
+/* v39: the breadcrumb, the link to the source in the facts line, and the strip at the end of a guide */
+.prose .crumb{color:var(--text-3)}
+.prose>.meta .ext{white-space:nowrap}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap;margin:20px 0 0;padding-top:14px;border-top:1px solid var(--border);font-size:14px}
+.pager a{color:var(--accent);text-decoration:none}
+.pager a:hover,.pager a:focus-visible{text-decoration:underline}
+.prose .fine{font-size:13px;color:var(--text-3);margin:14px 0 0}

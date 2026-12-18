@@ -1,7 +1,5 @@
 # One Change, Three Readers
 
-The same product change, written for the person using it, the person supporting it and the person who needs the short version. The change is Reminder Snooze in Tasklane.
-
 ## The Raw Note
 
 > Snooze added to reminders (email and in-app). 15 min, 1 hr, tomorrow AM. Max 3. Tomorrow AM follows profile time zone. Ships 4.1.
@@ -40,7 +38,7 @@ If a reminder never arrived and these don't explain it, follow the [Reminders No
 - **Problem:** customers said badly timed reminders were dismissed and then forgotten.
 - **Change:** they can delay a reminder without opening the app.
 - **Limit:** three snoozes per reminder.
-- **Support risk:** a wrong time zone could make "Tomorrow morning" look broken. The support guide now includes that check.
+- **Support risk:** a wrong time zone could make "Tomorrow morning" look broken. Covered in the support guide.
 
 ## What Changed Between Versions
 
