@@ -50,6 +50,7 @@ var TH=(function(){
  function rv(d,inner){return '<g class="rv" style="--t:'+d+'s">'+inner+'</g>'}
  function pop(d,inner){return '<g class="a pop" style="--t:'+d+'s">'+inner+'</g>'}
  function chk(cx,cy,r,d){return pop(d,'<circle class="gr" cx="'+cx+'" cy="'+cy+'" r="'+r+'"/><path class="ck" d="M'+(cx-r*.5)+' '+cy+' l'+(r*.4)+' '+(r*.45)+' l'+(r*.75)+' '+(-r*.85)+'"/>')}
+ function boxes(cx,y){var s='',k;for(k=-1;k<2;k++)s+='<rect class="cbx" x="'+(cx+k*22-7)+'" y="'+y+'" width="14" height="14" rx="3"/>';return s}
  function chip(cx,y,w,txt,d){return pop(d,'<rect class="chip-ok" x="'+(cx-w/2)+'" y="'+y+'" width="'+w+'" height="26" rx="13"/>'+t(cx,y+17,txt,'okt',12,'text-anchor="middle" font-weight="600"'))}
 
  var F={
@@ -68,7 +69,7 @@ var TH=(function(){
   docs:function(o){var s='',i;if(o.cues)return F.fan(o);for(i=0;i<3;i++){var x=40+i*180;s+='<g class="a drop" style="--t:'+(.3+i*.5)+'s"><rect class="panel2" x="'+x+'" y="66" width="164" height="170" rx="10"/>'+t(x+14,94,o.t[i],'ink',12.5,'font-weight="600"')+'<rect class="ln" x="'+(x+14)+'" y="110" width="120" height="6" rx="3"/><rect class="ln" x="'+(x+14)+'" y="126" width="96" height="6" rx="3"/><rect class="ln" x="'+(x+14)+'" y="142" width="110" height="6" rx="3"/></g>'+chk(x+142,214,12,1.9+i*.4)}
    s+=chip(300,250,130,o.done,3.4);return win(o.file,s)},
   fan:function(o){var s=pop(.1,'<rect class="node" x="225" y="48" width="150" height="24" rx="6"/>'+t(300,64,o.note,'acct mono',12,'text-anchor="middle" font-weight="600"')+'<path class="arw" d="M300 72V82M122 82H478M122 82V92M300 82V92M478 82V92"/><path class="arw" d="M118 88l4 5 4-5M296 88l4 5 4-5M474 88l4 5 4-5"/>'),i;
-   for(i=0;i<3;i++){var x=40+i*180;s+='<g class="a drop" style="--t:'+(.3+i*.5)+'s"><rect class="panel2" x="'+x+'" y="100" width="164" height="132" rx="10"/>'+t(x+14,124,o.t[i],'ink',12.5,'font-weight="600"')+t(x+82,172,o.cues[i][0],'acct',18,'text-anchor="middle" font-weight="700"')+t(x+82,194,o.cues[i][1],'dimt mono',11,'text-anchor="middle"')+'</g>'+chk(x+138,206,11,1.9+i*.4)}
+   for(i=0;i<3;i++){var x=40+i*180;s+='<g class="a drop" style="--t:'+(.3+i*.5)+'s"><rect class="panel2" x="'+x+'" y="100" width="164" height="132" rx="10"/>'+t(x+14,124,o.t[i],'ink',12.5,'font-weight="600"')+t(x+82,172,o.cues[i][0],'acct',18,'text-anchor="middle" font-weight="700"')+(o.cues[i][1].charAt(0)==='□'?boxes(x+82,184):t(x+82,194,o.cues[i][1],'dimt mono',11,'text-anchor="middle"'))+'</g>'+chk(x+138,206,11,1.9+i*.4)}
    s+=chip(300,250,130,o.done,3.4);return win(o.file,s)},
   flow:function(o){var s='',i,xs=[44,226,408];for(i=0;i<3;i++){s+='<rect class="cell" style="animation:ok .4s '+(.4+i*1.1)+'s both" x="'+xs[i]+'" y="116" width="148" height="64" rx="10"/>'+rv(.4+i*1.1,t(xs[i]+74,152,o.n[i],'cardt',12,'text-anchor="middle" font-weight="600"'));if(i)s+='<path class="ln2" d="M'+(xs[i]-34)+' 148H'+(xs[i]-6)+'"/>'}
    s+='<circle class="dot" cx="48" cy="204" r="6"/>'+chip(300,234,170,o.done,3.6);return win(o.file,s)},
