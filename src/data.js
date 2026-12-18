@@ -65,7 +65,10 @@ var TH=(function(){
     if(i)s+='<path class="ln2" d="M'+(x-g)+' 150H'+x+'"/>';
     s+='<rect class="cell" style="animation:ok .4s '+(.4+i*.7)+'s both" x="'+x+'" y="122" width="'+w+'" height="56" rx="10"/>'+rv(.4+i*.7,t(x+w/2,155,o.st[i],'cardt',12,'text-anchor="middle" font-weight="600"'))}
    s+=chip(300,222,160,o.done,.4+n*.7+.2);return win(o.file,s)},
-  docs:function(o){var s='',i;for(i=0;i<3;i++){var x=40+i*180;s+='<g class="a drop" style="--t:'+(.3+i*.5)+'s"><rect class="panel2" x="'+x+'" y="66" width="164" height="170" rx="10"/>'+t(x+14,94,o.t[i],'ink',12.5,'font-weight="600"')+'<rect class="ln" x="'+(x+14)+'" y="110" width="120" height="6" rx="3"/><rect class="ln" x="'+(x+14)+'" y="126" width="96" height="6" rx="3"/><rect class="ln" x="'+(x+14)+'" y="142" width="110" height="6" rx="3"/></g>'+chk(x+142,214,12,1.9+i*.4)}
+  docs:function(o){var s='',i;if(o.cues)return F.fan(o);for(i=0;i<3;i++){var x=40+i*180;s+='<g class="a drop" style="--t:'+(.3+i*.5)+'s"><rect class="panel2" x="'+x+'" y="66" width="164" height="170" rx="10"/>'+t(x+14,94,o.t[i],'ink',12.5,'font-weight="600"')+'<rect class="ln" x="'+(x+14)+'" y="110" width="120" height="6" rx="3"/><rect class="ln" x="'+(x+14)+'" y="126" width="96" height="6" rx="3"/><rect class="ln" x="'+(x+14)+'" y="142" width="110" height="6" rx="3"/></g>'+chk(x+142,214,12,1.9+i*.4)}
+   s+=chip(300,250,130,o.done,3.4);return win(o.file,s)},
+  fan:function(o){var s=pop(.1,'<rect class="node" x="225" y="48" width="150" height="24" rx="6"/>'+t(300,64,o.note,'acct mono',12,'text-anchor="middle" font-weight="600"')+'<path class="arw" d="M300 72V82M122 82H478M122 82V92M300 82V92M478 82V92"/><path class="arw" d="M118 88l4 5 4-5M296 88l4 5 4-5M474 88l4 5 4-5"/>'),i;
+   for(i=0;i<3;i++){var x=40+i*180;s+='<g class="a drop" style="--t:'+(.3+i*.5)+'s"><rect class="panel2" x="'+x+'" y="100" width="164" height="132" rx="10"/>'+t(x+14,124,o.t[i],'ink',12.5,'font-weight="600"')+t(x+82,172,o.cues[i][0],'acct',18,'text-anchor="middle" font-weight="700"')+t(x+82,194,o.cues[i][1],'dimt mono',11,'text-anchor="middle"')+'</g>'+chk(x+138,206,11,1.9+i*.4)}
    s+=chip(300,250,130,o.done,3.4);return win(o.file,s)},
   flow:function(o){var s='',i,xs=[44,226,408];for(i=0;i<3;i++){s+='<rect class="cell" style="animation:ok .4s '+(.4+i*1.1)+'s both" x="'+xs[i]+'" y="116" width="148" height="64" rx="10"/>'+rv(.4+i*1.1,t(xs[i]+74,152,o.n[i],'cardt',12,'text-anchor="middle" font-weight="600"'));if(i)s+='<path class="ln2" d="M'+(xs[i]-34)+' 148H'+(xs[i]-6)+'"/>'}
    s+='<circle class="dot" cx="48" cy="204" r="6"/>'+chip(300,234,170,o.done,3.6);return win(o.file,s)},
@@ -108,7 +111,7 @@ var THUMBS={
  'Testing Decisions':['split',{file:'test time',rows:[['Critical',60],['Medium',30],['Low',10]],done:'Critical first'}],
  'Changes to Release Notes':['flow',{file:'change-brief',n:['Release notes','Customer acts?','Brief'],done:'Actions first'}],
  'Triaging Tickets':['bins',{file:'ticket triage',cols:['Spec gap','Implementation gap']}],
- 'One Change, Three Readers':['docs',{file:'reminder-snooze.md',t:['Customer','Support agent','Manager'],done:'Same facts'}],
+ 'One Change, Three Readers':['docs',{file:'reminder-snooze.md',note:'1 raw note',t:['Customer','Support agent','Manager'],cues:[['Steps','1  2  3'],['Checks','□  □  □'],['Summary','Risk · Limit']],done:'Same facts'}],
  'Lost Tones':['phones',{file:'lost-tones'}],
  'Windows Hum':['skyline',{file:'hum-of-windows',t:'Toronto at night'}]
 };

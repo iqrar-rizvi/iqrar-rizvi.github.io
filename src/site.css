@@ -512,3 +512,6 @@ a.card{position:relative}
 .pager a{color:var(--accent);text-decoration:none}
 .pager a:hover,.pager a:focus-visible{text-decoration:underline}
 .prose .fine{font-size:13px;color:var(--text-3);margin:14px 0 0}
+
+/* v40: Customer Success tile, raw note fans out to three readers */
+.thumb .node{fill:var(--page);stroke:var(--accent);stroke-width:1.5}.acct{fill:var(--accent)}.arw{stroke:var(--accent);stroke-width:1.6;fill:none;opacity:.85;stroke-linecap:round;stroke-linejoin:round}

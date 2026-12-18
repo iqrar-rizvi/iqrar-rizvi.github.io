@@ -28,7 +28,7 @@ const ROWS = [
     ['Jira for New Testers', null, '3 sessions · 30 minutes each'],
   ] },
   { id: 'success', title: 'Customer Success', color: '#be185d', cards: [
-    ['One Change, Three Readers', null, 'Same facts for customer, support and manager'],
+    ['One Change, Three Readers', null, 'One note, three tailored views'],
   ] },
 ];
 
