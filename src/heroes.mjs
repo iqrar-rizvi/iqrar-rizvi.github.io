@@ -30,7 +30,7 @@ export const HEROES = {
   '/training/qa-automation-onboarding/': {
     color: TRAINING,
     line: 'Ten one-hour days take a tester who has never written code to a running Playwright test.',
-    facts: ['Audience: all-level testers', 'Tools: VS Code, Copilot, Playwright', 'Length: 10 days, 1 hour a day'],
+    facts: ['Links checked 12 November', 'Owner: Iqrar Rizvi'],
     vid: '/assets/real/qa-onboarding',
     start: [2.1, 2.1],
     alt: 'A recording of the real course page. The units and the two-week schedule are shown, a day is picked, and the quiz is opened.',

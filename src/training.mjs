@@ -22,7 +22,7 @@ const HANDOUTS = {
   'qa-automation-2-week-schedule': 'Two-Week Schedule',
   'qa-automation-10-day-cheat-sheet': 'Ten-Day Cheat Sheet',
   'testing-types-cheat-sheet': 'Testing Types Cheat Sheet',
-  'test-strategy-and-automation-test-plan-template': 'Test Strategy and Automation Test Plan Template',
+  'test-strategy-and-automation-test-plan-template': 'Test Strategy Template',
 };
 
 // File inside the course folder -> address under the course.

@@ -11,10 +11,11 @@
 
 ## Getting Started
 
-Install these two free tools before Day 1:
+Set up these three tools before you need them:
 
 - [VS Code](https://code.visualstudio.com/Download), where you will write and run everything
 - [Node.js](https://nodejs.org/en/download), which Playwright needs from Day 7
+- GitHub Copilot, signed in to VS Code, which you need from Day 3
 
 ## The Problem
 

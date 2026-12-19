@@ -52,6 +52,21 @@ test('the onboarding course page reaches its lesson plan, quiz, scoring guide, s
   await expect(page).toHaveURL(/qa-automation-onboarding\/$/);
 });
 
+test('the onboarding page says each spec once, lists Copilot to set up, and keeps the handout card title short', async ({ page }) => {
+  await page.goto(O);
+  // The specs live in the At a Glance table, so the line under the title does not say them again.
+  const hero = await page.locator('.hero').innerText();
+  for (const spec of ['Audience:', 'Tools:', 'Length:']) expect(hero, spec).not.toContain(spec);
+  await expect(page.locator('.hero')).toContainText('Links checked 12 November');
+  const start = page.locator('#getting-started').locator('xpath=..');
+  await expect(start.locator('li')).toHaveCount(3);
+  await expect(start).toContainText('GitHub Copilot');
+  await expect(start).toContainText('Day 3');
+  const card = page.locator('a', { hasText: 'Test Strategy Template' }).first();
+  await expect(card).toBeVisible();
+  expect((await card.innerText()).length).toBeLessThan(45);
+});
+
 test('handout pages show the document and offer no download', async ({ page, request }) => {
   await page.goto(`${O}materials/qa-automation-2-week-schedule/`);
   await expect(page.locator('.handout table')).toContainText('VS Code');
