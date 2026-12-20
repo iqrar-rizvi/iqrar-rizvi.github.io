@@ -137,7 +137,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     timer = setTimeout(function () { b.textContent = 'Copy'; }, 2000);
   }
   b.addEventListener('click', function () {
-    var text = b.closest('.copybox').querySelector('code').textContent.replace(/\n$/, '');
+    var text = b.closest('.copybox, .lesson-ask').querySelector('code, .ask-text').textContent.replace(/\n$/, '');
     if (!navigator.clipboard) return say('Copy failed');
     navigator.clipboard.writeText(text).then(function () { say('Copied'); }, function () { say('Copy failed'); });
   });

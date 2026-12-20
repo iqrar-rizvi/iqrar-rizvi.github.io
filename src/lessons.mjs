@@ -27,7 +27,7 @@ const colour = (lang, l) => (lang === 'ts' ? tsLine(l) : lang === 'bash' && /^\$
 function figure(url, { prompt, lang, lines }) {
   const { tab } = LESSONS[url];
   const answer = lines.map((l, i) => `<span class="l${kind(l)}" style="--t:${(0.9 + i * STEP).toFixed(2)}s">${colour(lang, l)}</span>`).join('');
-  return `<figure class="lesson"><div class="lesson-bar"><span class="lesson-tab">${esc(tab)}</span><span>Example</span></div><div class="lesson-body" tabindex="0" role="region" aria-label="Worked example: the prompt and its answer"><p class="lesson-ask l" style="--t:0s"><b>Prompt</b>${esc(prompt)}</p><pre><code>${answer}</code></pre></div><div class="lesson-controls" hidden><button type="button" class="tool lesson-play">Pause</button><button type="button" class="tool lesson-again">Start over</button></div></figure>`;
+  return `<figure class="lesson"><div class="lesson-bar"><span class="lesson-tab">${esc(tab)}</span><span>Example</span></div><div class="lesson-body" tabindex="0" role="region" aria-label="Worked example: the prompt and its answer"><p class="lesson-ask l" style="--t:0s"><b>Prompt</b><button type="button" class="tool copy" hidden>Copy</button><span class="ask-text">${esc(prompt)}</span></p><pre><code>${answer}</code></pre></div><div class="lesson-controls" hidden><button type="button" class="tool lesson-play">Pause</button><button type="button" class="tool lesson-again">Start over</button></div></figure>`;
 }
 
 const LABELS = { prompt: 'Prompt', bash: 'Terminal' };
@@ -43,9 +43,13 @@ export function markLesson(md, url) {
   return LESSONS[url] ? md.replace(exampleFrom(md, url).block, () => MARK) : md;
 }
 
-// After rendering: boxes first, so the lesson's own code is not wrapped.
+// After rendering: the README's own prompt box goes (the example shows the same prompt, with its own Copy button),
+// then the other boxes are wrapped, so the lesson's own code is not.
+const OWN_PROMPT = /<pre tabindex="0"><code class="language-prompt">[\s\S]*?<\/code><\/pre>\s*/;
 export function withLesson(html, md, url) {
   if (!LESSONS[url]) return html;
   if (!html.includes(MARK)) throw new Error(`${url}: the lesson mark was lost`);
-  return copyBoxes(html).replace(MARK, () => figure(url, exampleFrom(md, url)));
+  if (!OWN_PROMPT.test(html)) throw new Error(`${url}: the README prompt box was not found`);
+  // The README says "above" because on GitHub the prompt box is above; here the prompt is in the example.
+  return copyBoxes(html.replace(OWN_PROMPT, "")).replace(MARK, () => figure(url, exampleFrom(md, url))).replace(/the prompt above/g, "the prompt");
 }

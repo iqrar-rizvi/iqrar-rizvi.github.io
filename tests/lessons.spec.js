@@ -52,15 +52,24 @@ for (const url of Object.keys(LESSONS)) {
     await ctx.close();
   });
 
-  test(`${url} copies the prompt as written`, async ({ page }) => {
+  test(`${url} copies the prompt from the example as written`, async ({ page }) => {
     // Headless browsers do not share a clipboard permission, so record what would be written.
     await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: { writeText: (t) => { window.copied = t; return Promise.resolve(); } } }));
     await page.goto(url);
-    const box = page.locator('.copybox', { hasText: 'Prompt' }).first();
-    await box.getByRole('button', { name: 'Copy' }).click();
-    await expect(box.getByRole('button')).toHaveText('Copied');
-    expect(await page.evaluate(() => window.copied)).toBe(await box.locator('code').textContent().then((t) => t.replace(/\n$/, '')));
-    await expect(box.getByRole('button')).toHaveText('Copy', { timeout: 5000 });
+    const ask = page.locator('.lesson-ask');
+    const button = ask.locator('.copy');
+    await button.click();
+    await expect(button).toHaveText('Copied');
+    expect(await page.evaluate(() => window.copied)).toBe(await ask.locator('.ask-text').textContent());
+    await expect(button).toHaveText('Copy', { timeout: 5000 });
+  });
+
+  test(`${url} shows its prompt once, in the example, and the page does not point back up to it`, async ({ page }) => {
+    await page.goto(url);
+    const prompt = (await page.locator('.lesson-ask .ask-text').textContent()).split('\n')[0];
+    expect(await page.locator('main').innerText().then((s) => s.split(prompt).length - 1), 'the prompt appears once').toBe(1);
+    await expect(page.locator('.copybox', { hasText: prompt }), 'no separate prompt box above the example').toHaveCount(0);
+    await expect(page.locator('main')).not.toContainText('the prompt above');
   });
 
   test(`${url} fits a phone`, async ({ page }) => {

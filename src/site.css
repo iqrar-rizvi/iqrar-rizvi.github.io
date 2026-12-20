@@ -516,3 +516,6 @@ a.card{position:relative}
 /* v40: Customer Success tile, raw note fans out to three readers */
 .thumb .node{fill:var(--page);stroke:var(--accent);stroke-width:1.5}.acct{fill:var(--accent)}.arw{stroke:var(--accent);stroke-width:1.6;fill:none;opacity:.85;stroke-linecap:round;stroke-linejoin:round}
 .thumb .cbx{fill:none;stroke:var(--text-2);stroke-width:1.8}
+/* v41: the example holds the one prompt, with its own Copy button */
+.prose .lesson-ask{position:relative;padding-right:92px}.lesson-ask .copy{position:absolute;top:8px;right:8px}
+@media(max-width:520px){.prose .lesson-ask{padding-right:14px;padding-top:44px}.lesson-ask b{position:absolute;top:14px;left:14px}}
