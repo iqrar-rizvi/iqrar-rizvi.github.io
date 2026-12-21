@@ -79,7 +79,7 @@ The workflow in the practice project. Jira lets a team choose its own, so a real
 | Triaged | Developer | Answer questions in the comments | In Progress |
 | In Progress | Developer | Wait, and do not retest yet | In Test |
 | In Test | Tester | Run the same steps on the build with the fix | Done, or Reopened if it still fails |
-| Done | Nobody | Add the build number you checked | Nothing |
+| Done | Nobody | Add the build number you checked | Complete (reopen only if regression) |
 | Reopened | Developer | Say what still fails, with new evidence | In Progress |
 
 ## Quiz

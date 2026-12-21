@@ -101,12 +101,16 @@ function packItems(course) {
 // The cards; the page being read is left out of its own list.
 function packCards(course, except) {
   const items = packItems(course).filter((i) => i.url !== except);
-  return GROUPS.map((g) => {
+  const used = GROUPS.filter((g) => items.some((i) => i.group === g));
+  // Groups of one card each sit side by side, so no card has an empty row beside it.
+  const pair = used.length > 1 && used.length === items.length;
+  const html = used.map((g) => {
     const mine = items.filter((i) => i.group === g);
-    if (!mine.length) return '';
     const cards = mine.map((i) => `<a class="pk-card" href="${i.url}"><b>${esc(i.title)}<i aria-hidden="true">&rarr;</i></b>${i.text ? `<span>${esc(i.text)}</span>` : ''}${i.tag ? `<em>${i.tag}</em>` : ''}</a>`).join('');
-    return `<h3>${g}</h3><div class="pk-grid">${cards}</div>`;
+    const group = `<h3>${g}</h3><div class="pk-grid">${cards}</div>`;
+    return pair ? `<div>${group}</div>` : group;
   }).join('');
+  return pair ? `<div class="pk-pair">${html}</div>` : html;
 }
 
 const coursePack = (course) => `<h2 id="in-this-course">In This Course</h2><div class="pk">${packCards(course, null)}</div>`;
@@ -146,7 +150,7 @@ export async function buildTraining({ rail, favicon, art }) {
   for (const course of COURSES) {
     const dir = `content/training/${course}`;
     const courseTitle = read(`${dir}/README.md`).match(/^# (.+)$/m)[1];
-    const courseCrumb = `<a href="/training/${course}/">&larr; ${esc(courseTitle)}</a>`;
+    const courseCrumb = `<a href="/#${SEC.anchor}">${SEC.label}</a> / <a href="/training/${course}/">${esc(courseTitle)}</a>`;
     const files = ['README.md', `full/${course}-full.md`, ...Object.keys(PAGES).filter((f) => f !== 'README.md')];
     for (const file of files) {
       if (!fs.existsSync(new URL(`${dir}/${file}`, root))) continue;

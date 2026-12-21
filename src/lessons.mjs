@@ -27,7 +27,7 @@ const colour = (lang, l) => (lang === 'ts' ? tsLine(l) : lang === 'bash' && /^\$
 function figure(url, { prompt, lang, lines }) {
   const { tab } = LESSONS[url];
   const answer = lines.map((l, i) => `<span class="l${kind(l)}" style="--t:${(0.9 + i * STEP).toFixed(2)}s">${colour(lang, l)}</span>`).join('');
-  return `<figure class="lesson"><div class="lesson-bar"><span class="lesson-tab">${esc(tab)}</span><span>Example</span></div><div class="lesson-body" tabindex="0" role="region" aria-label="Worked example: the prompt and its answer"><p class="lesson-ask l" style="--t:0s"><b>Prompt</b><button type="button" class="tool copy" hidden>Copy</button><span class="ask-text">${esc(prompt)}</span></p><pre><code>${answer}</code></pre></div><div class="lesson-controls" hidden><button type="button" class="tool lesson-play">Pause</button><button type="button" class="tool lesson-again">Start over</button></div></figure>`;
+  return `<figure class="lesson"><div class="lesson-bar"><span class="lesson-tab">${esc(tab)}</span><span>Example</span></div><div class="lesson-body" tabindex="0" role="region" aria-label="Worked example: the prompt and its answer"><p class="lesson-ask l" style="--t:0s"><b>Prompt</b><button type="button" class="tool copy" hidden>Copy</button><span class="ask-text">${esc(prompt)}</span></p><pre><code>${answer}</code></pre></div></figure>`;
 }
 
 const LABELS = { prompt: 'Prompt', bash: 'Terminal' };

@@ -38,7 +38,7 @@ test('each case-study tile in Operations opens its short page, which links to th
   await expect(page).toHaveURL(/\/product-management\/organizing-ideas\/$/);
   await page.getByRole('link', { name: 'Read the full version' }).click();
   await expect(page).toHaveURL(/\/organizing-ideas\/full\/$/);
-  await page.getByRole('link', { name: 'Short version' }).click();
+  await page.locator('.crumb').getByRole('link', { name: 'Organizing Ideas' }).click();
   await expect(page).toHaveURL(/\/organizing-ideas\/$/);
   await page.locator('#rail a[href="/#operations"]').click();
   await expect(page).toHaveURL(/\/#operations$/);

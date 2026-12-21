@@ -128,3 +128,17 @@ test('no page promises clicking or one-at-a-time questions that are not there (t
     if (/Click a folder or file/.test(html)) expect(html, url).toContain('data-tree');
   }
 });
+
+for (const [course, facts] of [['git-workflow-guide', 'No prior Git experience needed'], ['jira-workflow-guide', 'Complete (reopen only if regression)']]) {
+  test(`${course} says its specs once, sets its two cards side by side and repeats no section`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(`/training/${course}/`);
+    const hero = await page.locator('.hero').innerText();
+    for (const spec of ['Audience:', 'Tools:', 'Length:']) expect(hero, spec).not.toContain(spec);
+    await expect(page.locator('.hero')).toContainText('Links checked 21 December');
+    await expect(page.locator('main')).toContainText(facts);
+    for (const name of ['The Result', 'What I Would Change', 'How It Was Designed']) await expect(page.getByRole('heading', { level: 2, name, exact: true }), name).toHaveCount(1);
+    const tops = await page.locator('#in-this-course + .pk .pk-card').evaluateAll((a) => a.map((x) => Math.round(x.getBoundingClientRect().top)));
+    expect(new Set(tops).size).toBe(1);
+  });
+}

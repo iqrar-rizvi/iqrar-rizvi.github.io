@@ -194,15 +194,12 @@ main[data-sec=success]{--sc:#be185d}
 .lesson pre .l{display:block;min-height:1.5em}
 .lesson .cmd{font-weight:700}
 .lesson .done{color:var(--accent);font-weight:700}
-.lesson-controls{display:flex;gap:8px;padding:0 16px 14px}
-.lesson-controls .tool{min-width:84px}
 .lesson.wait .l{opacity:0}
 .lesson.run .l{animation:line .35s var(--t) ease-out both}
-.lesson.held .l{animation-play-state:paused}
 @keyframes line{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .copybox{margin:0 0 18px;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--card)}
 .copybox .tool{min-width:96px}
-@media print{.lesson .l{opacity:1!important;animation:none!important}.lesson-controls,.copy{display:none!important}}
+@media print{.lesson .l{opacity:1!important;animation:none!important}.copy{display:none!important}}
 .prose .copybox pre{margin:0;border:0;border-radius:0;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:1000px){.prose .hero{grid-template-columns:minmax(0,1fr);gap:18px}}
 .thumb text.mono{white-space:pre}
@@ -286,6 +283,8 @@ a.card-link:hover{border-color:var(--accent)}
 
 /* Course pages: the pages of a course as cards in groups (Learn, Check, Reference) */
 .pk h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--text) 65%,var(--card));margin:26px 0 10px;font-weight:700}
+.pk-pair{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));column-gap:12px}
+.pk-pair>div{display:flex;flex-direction:column}.pk-pair .pk-grid{flex:1}
 .pk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .prose .pk-card{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid var(--border);border-radius:14px;background:var(--card);color:var(--text);text-decoration:none;transition:transform .2s,border-color .2s}
 .prose .pk-card:hover{transform:translateY(-2px);border-color:var(--primary)}

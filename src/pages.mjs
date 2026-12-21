@@ -93,7 +93,7 @@ export function buildPages({ rail, favicon, art }) {
         const crumb =
           kind === 'short'
             ? ''
-            : `<p class="crumb"><a href="${base}">&larr; Short version</a></p>`;
+            : `<p class="crumb"><a href="/#${sec.anchor}">${sec.label}</a> / <a href="${base}">${esc(h1)}</a></p>`;
         const url = kind === 'short' ? base : `${base}full/`;
         const noteHtml = `<p class="note">${esc(NOTE)}</p>`;
         let article = body.replace(m[0], () => `${crumb}${m[0]}${noteHtml}`);

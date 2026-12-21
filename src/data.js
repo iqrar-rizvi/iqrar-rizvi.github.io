@@ -54,6 +54,16 @@ var TH=(function(){
  function chip(cx,y,w,txt,d){return pop(d,'<rect class="chip-ok" x="'+(cx-w/2)+'" y="'+y+'" width="'+w+'" height="26" rx="13"/>'+t(cx,y+17,txt,'okt',12,'text-anchor="middle" font-weight="600"'))}
 
  var F={
+  gate:function(o){var s='',i,mid='text-anchor="middle" ';for(i=0;i<o.n.length;i++){var y=68+i*76;s+='<rect class="panel2" x="40" y="'+y+'" width="220" height="54" rx="27"/>'+chk(70,y+27,13,.3+i*.4)+t(96,y+34,o.n[i],'ink',19,'font-weight="600"')+'<path class="arw" d="M262 '+(y+27)+'C330 '+(y+27)+' 330 171 396 171"/>'}
+   s+=pop(1.8,'<circle class="gr" cx="470" cy="171" r="72"/>'+t(470,187,o.done,'',46,mid+'font-weight="800" fill="#fff"'));return win(o.file,s)},
+  brief:function(o){var s='<rect class="panel2" x="36" y="60" width="236" height="222" rx="10"/>'+t(52,86,o.from,'dimt',14,'font-weight="600"'),i;for(i=0;i<o.raw.length;i++)s+=t(52,120+i*32,o.raw[i],'dimt mono',14);
+   s+='<path class="arw" d="M282 171H316M308 163l9 8-9 8"/>'+pop(.8,'<rect class="node" x="328" y="60" width="236" height="222" rx="10"/>'+t(346,94,o.title,'acct',18,'font-weight="700"')+t(346,140,o.say[0],'ink',19,'font-weight="600"')+t(346,168,o.say[1],'ink',19,'font-weight="600"'))+chip(446,230,190,o.done,1.6);return win(o.file,s)},
+  choice:function(o){var s=t(40,84,o.title,'ink',22,'font-weight="700"'),i;for(i=0;i<2;i++){var y=104+i*64,on=i===0;s+='<rect class="'+(on?'node':'panel2')+'" x="40" y="'+y+'" width="520" height="50" rx="25"/><circle class="'+(on?'acct':'ring')+'" cx="68" cy="'+(y+25)+'" r="10"'+(on?'':' fill="none"')+'/>'+t(92,y+31,o.opts[i],on?'ink':'dimt',18,'font-weight="600"')}
+   s+=pop(1.2,'<rect class="chip-ok" x="40" y="240" width="520" height="40" rx="10"/>'+t(60,266,o.done,'okt',16,'font-weight="600"'));return win(o.file,s)},
+  kpi:function(o){var s='',i,mid='text-anchor="middle" ';for(i=0;i<o.tiles.length;i++){var x=36+i*180;s+=pop(.3+i*.3,'<rect class="panel2" x="'+x+'" y="58" width="168" height="108" rx="10"/>'+t(x+84,112,o.tiles[i][0],'ink',40,mid+'font-weight="800"')+t(x+84,146,o.tiles[i][1],'dimt',16,mid+'font-weight="600"'))}
+   s+='<path class="arw" style="stroke-width:4" d="M40 262C90 258 110 224 160 232S240 270 300 246S380 196 430 214S510 208 558 190"/><circle class="acct" cx="558" cy="190" r="7"/>';return win(o.file,s)},
+  sizes:function(o){var s='',B=[['S',56,84,66],['M',176,136,118],['L',342,202,178]],i;for(i=0;i<B.length;i++){var b=B[i],y=244-b[3];s+=pop(.3+i*.3,'<rect class="node" x="'+b[1]+'" y="'+y+'" width="'+b[2]+'" height="'+b[3]+'" rx="10"/>'+t(b[1]+b[2]/2,y+b[3]/2+12,b[0],'ink',34,'text-anchor="middle" font-weight="800"'))}
+   s+=chip(300,258,180,o.done,1.6);return win(o.file,s)},
   code:function(o){var i,s='';for(i=0;i<o.lines.length;i++)s+=rv(.3+i*.4,t(40,76+i*24,o.lines[i],'ink mono',11.5));
    var y0=76+o.lines.length*24+8;
    if(!o.cmd)return win(o.file,s);
@@ -99,19 +109,19 @@ var TH=(function(){
 })();
 var THUMBS={
  'Success Enablement Playbook':['docs',{file:'playbook/',t:['Onboarding','Release notes','Troubleshooting'],done:'All reviewed'}],
- 'Release Gate':['flow',{file:'release-gate',n:['Smoke tests','API contract','Accessibility'],done:'GO'}],
- 'Triage Simulator':['quiz',{file:'triage practice',title:'Next step?',done:'Reason shown'}],
+ 'Release Gate':['gate',{file:'release-gate',n:['Smoke','Contract','A11y'],done:'GO'}],
+ 'Triage Simulator':['choice',{file:'triage practice',title:'Next step?',opts:['Ask for the steps','Close the ticket'],done:'✓ Right: now you can reproduce it'}],
  'Release-to-Knowledge-Base Workflow':['flow',{file:'release-to-kb.yml',n:['Labelled PR','Merged','Review issue'],done:'Owner notified'}],
  'QA Automation Onboarding':['outline',{file:'course outline',days:'Day 1–10'}],
  'Git for New Testers':['flow',{file:'git practice',n:['Branch','Commit','Pull request'],done:'Reviewed'}],
  'Jira for New Testers':['flow',{file:'bug ticket',n:['To do','In progress','Done'],done:'Reproducible'}],
  'Automation Platform':['code',{file:'login.spec.ts',lines:["// Test: a user can sign in","test('user can sign in', async ({ page }) => {","  await page.goto('/login');","  await expect(page.getByText('Dashboard')).toBeVisible();","});"],cmd:'npx playwright test',res:'1 passed'}],
- 'Live CI Dashboard':['bars',{file:'ci dashboard',rows:['a11y-aoda-audit','ai-test-generator','banking-api-ui','contract-testing-demo']}],
+ 'Live CI Dashboard':['kpi',{file:'ci dashboard',tiles:[['98%','Pass rate'],['7m','Run time'],['1','Flaky']]}],
  'CI/CD Pipeline':['pipe',{file:'ci-cd.yml',st:['Lint','Unit','Integration','Build','Deploy'],done:'Deployed'}],
  'Program Management Pages':['docs',{file:'docs/program-management',t:['Statement of work','Document review','Feedback themes'],tags:['Scope','Redlines','Themes'],done:'Problems caught'}],
- 'Organizing Ideas':['sort',{file:'ideas plan',done:'Sorted by size'}],
+ 'Organizing Ideas':['sizes',{file:'ideas plan',done:'Sorted by size'}],
  'Testing Decisions':['split',{file:'test time',rows:[['Critical',60],['Medium',30],['Low',10]],done:'Critical first'}],
- 'Changes to Release Notes':['flow',{file:'change-brief',n:['Release notes','Customer acts?','Brief'],done:'Actions first'}],
+ 'Changes to Release Notes':['brief',{file:'change-brief',from:'Changelog',raw:['fix: null check','chore: bump deps','feat: new export','refactor: auth'],title:'Customer action',say:['Re-save your','export templates'],done:'Actions first'}],
  'Triaging Tickets':['bins',{file:'ticket triage',cols:['Spec gap','Implementation gap']}],
  'One Change, Three Readers':['docs',{file:'reminder-snooze.md',note:'1 raw note',t:['Customer','Support agent','Manager'],cues:[['Steps','1  2  3'],['Checks','□  □  □'],['Summary','Risk · Limit']],done:'Same facts'}],
  'Lost Tones':['phones',{file:'lost-tones'}],

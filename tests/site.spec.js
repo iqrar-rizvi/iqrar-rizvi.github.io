@@ -258,3 +258,14 @@ test('the pages come from the same list of cards: every link in data.js that use
   for (const u of ['/product-management/organizing-ideas/', '/product-management/testing-decisions/', '/product-management/triaging-tickets/', '/product-management/changes-to-release-notes/', '/writing/reminder-snooze/', '/enablement/playbook/'])
     expect((await request.get(u)).status(), u).toBe(200);
 });
+
+test('no two tiles in Enablement and Operations share a layout, and only Release to Knowledge Base is a three-box row', async ({ page }) => {
+  await page.goto('/');
+  // The shapes a tile is drawn with, without its words: two tiles with one layout give the same string.
+  const layouts = await page.locator('#enablement a.card, #operations a.card').evaluateAll((cards) => cards.map((c) => [c.getAttribute('href'),
+    [...c.querySelectorAll('.shot.thumb svg :is(rect,circle,path)')].map((e) => [e.tagName, e.getAttribute('class'), e.getAttribute('width'), e.getAttribute('height')].join(':')).join()]));
+  expect(layouts.length).toBe(9);
+  expect(new Set(layouts.map(([, shapes]) => shapes)).size).toBe(layouts.length);
+  const rows = layouts.filter(([, shapes]) => shapes.split(',').filter((s) => s.startsWith('rect:cell:148:64')).length === 3);
+  expect(rows.map(([href]) => href)).toEqual(['/enablement/release-to-kb/']);
+});

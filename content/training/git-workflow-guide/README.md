@@ -3,7 +3,7 @@
 | At a Glance | |
 |---|---|
 | Audience | Testers and analysts who have never used version control |
-| Level | Beginner. No coding needed, and a first look at the VS Code terminal helps. |
+| Level | Beginner. No prior Git experience needed; a first look at the VS Code terminal helps. |
 | Length | 2 hours: 4 sessions of 30 minutes |
 | Format | Self-paced or group. Every session ends with something you do. |
 | Tools | Git, GitHub, VS Code |

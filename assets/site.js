@@ -13,35 +13,18 @@ var SUN='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle c
  set(s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
  b.onclick=function(){var n=r.getAttribute('data-theme')==='dark'?'light':'dark';set(n);try{localStorage.setItem('theme',n)}catch(e){}};})();
 
-// A lesson plays when it scrolls into view. Without this script it is simply all shown.
+// A lesson fades in when it scrolls into view. Without this script it is simply all shown.
 (function () {
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('.lesson').forEach(function (fig) {
     if (still || !window.IntersectionObserver) return;
-    var play = fig.querySelector('.lesson-play'), lines = fig.querySelectorAll('.l'), last = lines[lines.length - 1];
-    function label(paused) { fig.classList.toggle('held', paused); play.textContent = paused ? 'Play' : 'Pause'; }
-    function start() {
-      fig.classList.remove('run', 'over');
-      void fig.offsetWidth;
-      fig.classList.add('run');
-      label(false);
-    }
     fig.classList.add('wait');
-    play.textContent = 'Play';
-    fig.querySelector('.lesson-controls').hidden = false;
     var seen = new IntersectionObserver(function (e) {
       if (!e[0].isIntersecting) return;
       seen.disconnect();
-      start();
+      fig.classList.add('run');
     }, { rootMargin: '0px 0px -25% 0px' });
     seen.observe(fig);
-    last.addEventListener('animationend', function () { fig.classList.add('over'); play.textContent = 'Play'; });
-    play.addEventListener('click', function () {
-      seen.disconnect();
-      if (!fig.classList.contains('run') || fig.classList.contains('over')) start();
-      else label(!fig.classList.contains('held'));
-    });
-    fig.querySelector('.lesson-again').addEventListener('click', function () { seen.disconnect(); start(); });
   });
 })();
 

@@ -11,7 +11,7 @@ const settled = (page) => page.locator('.lesson').evaluate((n) => Promise.all(n.
 const shown = async (page) => (await opacities(page)).filter((o) => o === 1).length;
 
 for (const url of Object.keys(LESSONS)) {
-  test(`${url} waits until the lesson is on screen, then plays it to the end`, async ({ page }) => {
+  test(`${url} waits until the lesson is on screen, then fades it all in`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 700 });
     await page.goto(url);
     expect(await shown(page)).toBe(0);
@@ -19,35 +19,24 @@ for (const url of Object.keys(LESSONS)) {
     const all = await page.locator('.lesson .l').count();
     expect(all).toBeGreaterThan(5);
     await expect.poll(() => shown(page), { timeout: 15000 }).toBe(all);
-    await expect(page.locator('.lesson-play')).toHaveText('Play');
   });
 
-  test(`${url} pauses, carries on and replays`, async ({ page }) => {
+  test(`${url} has no Play, Pause or Start over under the example`, async ({ page }) => {
     await page.goto(url);
     await page.locator('.lesson').scrollIntoViewIfNeeded();
-    await expect.poll(() => shown(page)).toBeGreaterThan(0);
-    await page.getByRole('button', { name: 'Pause' }).click();
-    // A browser applies a pause on its next frame. Reading before then catches a line still moving.
-    await settled(page);
-    const held = await opacities(page);
-    await page.waitForTimeout(1200);
-    expect(await opacities(page)).toEqual(held);
-    await page.locator('.lesson-play').click();
-    await expect.poll(() => shown(page), { timeout: 15000 }).toBe(held.length);
-    await page.locator('.lesson-again').click();
-    expect(await shown(page)).toBeLessThan(held.length);
+    const all = await page.locator('.lesson .l').count();
+    await expect.poll(() => shown(page), { timeout: 15000 }).toBe(all);
+    await expect(page.locator('.lesson').getByRole('button', { name: /^(Play|Pause|Start over)$/ })).toHaveCount(0);
   });
 
-  test(`${url} is all shown, with no controls, for reduced motion and without scripts`, async ({ page, browser }) => {
+  test(`${url} is all shown for reduced motion and without scripts`, async ({ page, browser }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(url);
     expect(await shown(page)).toBe(await page.locator('.lesson .l').count());
-    await expect(page.locator('.lesson-controls')).toBeHidden();
     const ctx = await browser.newContext({ javaScriptEnabled: false });
     const plain = await ctx.newPage();
     await plain.goto(`http://127.0.0.1:4173${url}`);
     await expect(plain.locator('.lesson pre .l').last()).toHaveCSS('opacity', '1');
-    await expect(plain.locator('.lesson-controls')).toBeHidden();
     await expect(plain.locator('.copy').first()).toBeHidden();
     await ctx.close();
   });
@@ -83,24 +72,17 @@ for (const url of Object.keys(LESSONS)) {
 
 const GIT = '/training/git-workflow-guide/';
 
-test('a lesson taller than the screen still plays', async ({ page }) => {
+test('a lesson taller than the screen still fades in', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 200 });
   await page.goto(GIT);
   await page.locator('.lesson').evaluate((n) => n.scrollIntoView());
   await expect.poll(() => shown(page), { timeout: 15000 }).toBeGreaterThan(0);
 });
 
-test('the button says Play until the lesson starts', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 700 });
-  await page.goto(GIT);
-  await expect(page.locator('.lesson-play')).toHaveText('Play');
-});
-
 test('the lesson prints in full before anyone has scrolled to it', async ({ page }) => {
   await page.goto(GIT);
   await page.emulateMedia({ media: 'print' });
   expect(await shown(page)).toBe(await page.locator('.lesson .l').count());
-  await expect(page.locator('.lesson-controls')).toBeHidden();
 });
 
 test('lesson buttons are centred, and the home page buttons keep their shape', async ({ page }) => {

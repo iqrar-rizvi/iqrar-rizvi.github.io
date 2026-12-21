@@ -39,7 +39,7 @@ export const HEROES = {
   '/training/git-workflow-guide/': {
     color: TRAINING,
     line: 'Four 30-minute sessions take a tester from no version control to a first pull request.',
-    facts: ['Audience: testers and analysts new to version control', 'Tools: Git, GitHub, VS Code', 'Length: 4 sessions of 30 minutes'],
+    facts: ['Links checked 21 December', 'Owner: Iqrar Rizvi'],
     vid: '/assets/real/git-guide',
     start: [2.1, 2.2],
     alt: 'A recording of the real course page. The eight commands are shown, then a quiz question is answered wrongly and then rightly.',
@@ -48,7 +48,7 @@ export const HEROES = {
   '/training/jira-workflow-guide/': {
     color: TRAINING,
     line: 'Three 30-minute sessions on writing tickets that someone else can reproduce.',
-    facts: ['Audience: testers and analysts new to Jira', 'Tools: Jira (a free account is enough)', 'Length: 3 sessions of 30 minutes'],
+    facts: ['Links checked 21 December', 'Owner: Iqrar Rizvi'],
     vid: '/assets/real/jira-guide',
     start: [2, 2.6],
     alt: 'A recording of the real course page. The six statuses are shown, then a quiz question is answered wrongly and then rightly.',
