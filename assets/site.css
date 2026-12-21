@@ -457,7 +457,7 @@ a.card:hover .view,a.card:focus-visible .view{opacity:1;transform:none}
 
 /* v32: the top of a sub page is text only; the picture of the real page is gone */
 .prose .hero{grid-template-columns:minmax(0,1fr)}
-.prose .hero-text{max-width:760px}
+.prose .hero-text{max-width:none}
 /* v33: the header is the same on every page; sub page titles start level with the first item in the left list */
 .brand.big{display:block;padding:10px 0}
 .inner:has(>.prose){padding-top:16px}
@@ -521,3 +521,5 @@ a.card{position:relative}
 /* Six sample changes: the wordy columns get the room, so rows stay short. */
 @media (min-width:1100px){[aria-labelledby="six-sample-changes"] :is(th,td){padding-left:12px;padding-right:12px}
 [aria-labelledby="six-sample-changes"] th:first-child{width:27%}[aria-labelledby="six-sample-changes"] th:last-child{width:36%}}
+/* No single word left alone on the last line. */
+main :is(h1,h2,h3,p,li,figcaption,td){text-wrap:pretty}

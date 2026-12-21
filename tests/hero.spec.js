@@ -78,3 +78,14 @@ test('every tile on the home page is a drawing with the same shape, and the Expl
     expect((await r.body()).length, src).toBeGreaterThan(5_000);
   }
 });
+
+// A narrower panel than the page pushed the last word of a short line down on its own.
+test('the top panel is as wide as the page column, so its line does not wrap early', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const url of ['/product-management/changes-to-release-notes/', '/enablement/release-to-kb/']) {
+    await page.goto(url);
+    const panel = await page.locator('.hero-text').boundingBox();
+    const column = await page.locator('main .inner').boundingBox();
+    expect(column.width - panel.width).toBeLessThan(2);
+  }
+});
