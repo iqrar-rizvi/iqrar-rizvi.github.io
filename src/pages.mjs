@@ -1,5 +1,6 @@
 // Builds one short page and one full page per case study from content/<section>/*.md.
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import { HEROES, withHero } from './heroes.mjs';
 import { withChanges, withFlowDrawer, withSections } from './design.mjs';
 import { highlight } from './highlight.mjs';
@@ -85,7 +86,7 @@ export function buildPages({ rail, favicon, art }) {
       const alt = (svg.match(/<desc[^>]*>([^<]+)<\/desc>/) || [, h1])[1];
       const base = `/${sec.dir}/${f.slug}/`;
       const tall = (svg.match(/viewBox="0 0 1200 (\d+)"/) || [, 630])[1];
-      const img = `<img class="hero-img" src="/assets/${sec.dir}/${f.svg}.svg" alt="${alt}" width="1200" height="${tall}">`;
+      const img = `<img class="hero-img" src="/assets/${sec.dir}/${f.svg}.svg?v=${createHash('sha1').update(svg).digest('hex').slice(0, 8)}" alt="${alt}" width="1200" height="${tall}">`;
       for (const kind of ['short', 'full']) {
         const md = kind === 'short' ? shortMd : fullMd;
         const body = render(md, `${base}full/`, `content/${sec.dir}/diagrams/${f.md}`);

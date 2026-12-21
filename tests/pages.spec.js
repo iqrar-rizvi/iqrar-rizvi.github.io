@@ -138,7 +138,7 @@ test('every case-study diagram is dark, fits the page at both widths and is draw
       await page.setViewportSize({ width, height: 900 });
       await page.goto(`/product-management/${slug}/full/`);
       await page.locator('details.ds-fold').evaluateAll((l) => l.forEach((d) => { d.open = true; }));
-      const found = await page.locator('figure.diagram').evaluateAll((l) => l.map((f) => ({ spill: f.scrollWidth - f.clientWidth, back: getComputedStyle(f).backgroundColor, drawn: f.querySelector('svg').viewBox.baseVal.width })));
+      const found = await page.locator('figure.diagram').evaluateAll((l) => l.map((f) => ({ spill: f.scrollWidth - f.clientWidth, back: getComputedStyle(f).backgroundColor, drawn: f.querySelector('svg')?.viewBox.baseVal.width ?? 0 })));
       expect(found).toHaveLength(count);
       for (const d of found) {
         expect(d.spill).toBeLessThanOrEqual(0);
@@ -155,11 +155,14 @@ test('triage pictures: the drawer is a short closed strip, and both pictures col
   const drawer = page.locator('[aria-labelledby="the-flow"] details.ds-fold');
   await expect(drawer).not.toHaveAttribute('open', /.*/);
   await drawer.locator('summary').first().click();
-  await expect(drawer.locator('.fl-n')).toHaveText(['Rejected ticket', 'In AC?', 'Yes → Impl gap (Dev)', 'No → Spec gap (Owner)']);
+  await expect(drawer.locator('.fl-n b')).toHaveText(['Rejected ticket', 'In written AC?', 'Yes → Implementation gap', 'No → Spec gap']);
+  await expect(drawer.locator('.fl-n small')).toHaveText(['EXPORT-42 · Missing totals row', 'Check acceptance criteria', 'Dev · fix against AC', 'Owner · add missing criterion']);
   expect((await drawer.locator('.flow').boundingBox()).height).toBeLessThanOrEqual(180);
-  expect(await drawer.locator('.fl-yes').evaluate((e) => getComputedStyle(e).color)).toBe('rgb(217, 119, 87)');
-  expect(await drawer.locator('.fl-no').evaluate((e) => getComputedStyle(e).color)).toBe('rgb(217, 164, 65)');
-  expect(await drawer.locator('.fl-fork path[stroke]').evaluateAll((l) => l.map((e) => e.getAttribute('stroke')))).toEqual(['#d97757', '#d9a441', '#8a93a0']);
+  const colour = (sel, prop) => drawer.locator(sel).first().evaluate((e, p) => getComputedStyle(e)[p], prop);
+  expect(await colour('.fl-yes', 'borderTopColor')).toBe('rgb(217, 119, 87)');
+  expect(await colour('.fl-no', 'borderTopColor')).toBe('rgb(217, 164, 65)');
+  expect(await colour('.fl-lk-yes i', 'backgroundColor')).toBe('rgb(217, 119, 87)');
+  expect(await colour('.fl-lk-no i', 'backgroundColor')).toBe('rgb(217, 164, 65)');
   await expect(drawer.getByText('Diagram as text')).toBeVisible();
   await expect(page.locator('img.hero-img')).toHaveAttribute('height', '600');
   const svg = await (await page.request.get('/assets/product-management/03-rejected-ticket-triage.svg')).text();
@@ -188,4 +191,11 @@ test('triage picture: both routes are fully lit and every check is drawn when mo
   const moving = await page.evaluate(() => [...document.querySelectorAll('.run')].map((e) => [getComputedStyle(e).animationDuration, getComputedStyle(e).animationName]));
   expect(moving.length).toBe(10);
   for (const [d, n] of moving) { expect(d).toBe('6s'); expect(n).not.toBe('none'); }
+});
+
+test('each illustration address carries a version tag, so a changed picture is never shown from an old saved copy', async ({ page }) => {
+  for (const s of STUDIES) {
+    await page.goto(`/product-management/${s}/full/`);
+    await expect(page.locator('img.hero-img')).toHaveAttribute('src', /\.svg\?v=[0-9a-f]{8}$/);
+  }
 });
