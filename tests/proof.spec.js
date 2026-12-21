@@ -5,7 +5,7 @@ import AxeBuilder from '@axe-core/playwright';
 const FIGURES = [
   ['Organizing Ideas', '/product-management/organizing-ideas/', '29 of 171', '29 of 171'],
   ['Testing Decisions', '/product-management/testing-decisions/', '75% fewer', '75% fewer'],
-  ['Triaging Tickets', '/product-management/triaging-tickets/', 'spec gap', 'spec gap'],
+  ['Triaging Tickets', '/product-management/triaging-tickets/', 'spec gap', 'Spec gap'],
   ['QA Automation Onboarding', '/training/qa-automation-onboarding/', '10 days, 1 hour a day', '10 days'],
   ['Git for New Testers', '/training/git-workflow-guide/', '4 sessions of 30 minutes', '4 sessions'],
   ['Jira for New Testers', '/training/jira-workflow-guide/', '3 sessions of 30 minutes', '3 sessions'],

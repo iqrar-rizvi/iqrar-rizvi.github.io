@@ -14,13 +14,13 @@ const ROWS = [
     ['Live CI Dashboard', null, 'Live pass, fail and flaky counts'],
     ['Organizing Ideas', null, '29 of 171 top ideas built, by size'],
     ['Testing Decisions', null, '75% fewer live-site runs, chosen by risk'],
-    ['Triaging Tickets', null, 'Rejected tickets: spec gap or implementation gap'],
+    ['Triaging Tickets', null, 'Spec gap or implementation gap'],
     ['Changes to Release Notes', null, 'Customer actions first, in a one-page brief'],
   ] },
   { id: 'qa', title: 'QA Automation', color: '#1d4ed8', cards: [
     ['Automation Platform'],
     ['CI/CD Pipeline'],
-    ['Program Management Pages', null, '3 documents, 5 of 5 planted problems caught'],
+    ['Program Management Pages', null, '3 documents, 5 planted problems caught'],
   ] },
   { id: 'training', title: 'Training', color: '#7c3aed', cards: [
     ['QA Automation Onboarding', null, '10 days · 1 hour each'],

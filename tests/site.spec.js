@@ -193,6 +193,16 @@ test('Art shows Lost Tones and Windows Hum as new-tab links, each result on one 
   }
 });
 
+test('Program Management Pages and Triaging Tickets each have their result on one line, so their rows line up', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  for (const title of ['Program Management Pages', 'Triaging Tickets']) {
+    const line = page.locator('a.card', { has: page.locator('b', { hasText: title }) }).locator('span:not(.sr-only)').last();
+    const lines = await line.evaluate((el) => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight)));
+    expect(lines, title).toBe(1);
+  }
+});
+
 test('a section with nothing in it yet shows one placeholder that is not a link', async ({ page }) => {
   await page.goto('/');
   // Customer Success holds a real piece now. The placeholder exists so a heading can stay while its piece is built.
