@@ -533,4 +533,13 @@ main :is(h1,h2,h3,p,li,figcaption,td){text-wrap:pretty}
 
 /* Triaging Tickets: the flow chart sits in a drawer, and each label stays on one line. */
 [aria-labelledby="the-flow"] .diagram{margin:0}
+.flow{display:flex;align-items:center}
+.fl-n{background:#1b1f26;border:1px solid #2a2f37;border-radius:8px;padding:0 16px;height:46px;display:flex;align-items:center;justify-content:center;font-size:15px;white-space:nowrap}
+.fl-gate{border-color:#8a93a0;border-radius:999px;font-weight:600}
+.fl-a{flex:1;min-width:20px;height:1.5px;background:#8a93a0;position:relative;margin-right:8px}
+.fl-a::after{content:"";position:absolute;right:-8px;top:-4.25px;border:5px solid transparent;border-left:8px solid #8a93a0;border-right:0}
+.prose .diagram svg.fl-fork{width:96px;height:102px;flex:none;margin:0}
+.fl-br{display:grid;gap:10px}.fl-yes{border-color:#d97757;color:#d97757}.fl-no{border-color:#d9a441;color:#d9a441}
+/* On a phone the strip stacks: the two answers carry their own colours, so the fork is left out. */
+@media(max-width:620px){.flow{flex-direction:column}.fl-a{flex:none;width:1.5px;min-width:0;height:18px;margin:0 0 8px}.fl-a::after{right:auto;left:-4.25px;top:auto;bottom:-8px;border:5px solid transparent;border-top:8px solid #8a93a0;border-bottom:0}.prose .diagram svg.fl-fork{display:none}.fl-br{width:100%;margin-top:12px}}
 [aria-labelledby="six-sample-tickets"] td:nth-child(4),[aria-labelledby="six-sample-tickets"] td:last-child:nth-child(3){white-space:nowrap}

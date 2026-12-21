@@ -84,7 +84,8 @@ export function buildPages({ rail, favicon, art }) {
       const svg = read(`assets/${sec.dir}/${f.svg}.svg`);
       const alt = (svg.match(/<desc[^>]*>([^<]+)<\/desc>/) || [, h1])[1];
       const base = `/${sec.dir}/${f.slug}/`;
-      const img = `<img class="hero-img" src="/assets/${sec.dir}/${f.svg}.svg" alt="${alt}" width="1200" height="630">`;
+      const tall = (svg.match(/viewBox="0 0 1200 (\d+)"/) || [, 630])[1];
+      const img = `<img class="hero-img" src="/assets/${sec.dir}/${f.svg}.svg" alt="${alt}" width="1200" height="${tall}">`;
       for (const kind of ['short', 'full']) {
         const md = kind === 'short' ? shortMd : fullMd;
         const body = render(md, `${base}full/`, `content/${sec.dir}/diagrams/${f.md}`);

@@ -110,10 +110,12 @@ export function withTrainer(html, md, url) {
 }
 
 // Triaging Tickets, full version: the picture at the top already shows the relay, so the flow chart starts closed.
+const branch = (colour, d, y) => `<path d="${d}" fill="none" stroke="${colour}" stroke-width="1.5"/><polygon points="87,${y - 5} 87,${y + 5} 96,${y}" fill="${colour}"/>`;
+const STRIP = `<div class="flow"><div class="fl-n">Rejected ticket</div><div class="fl-a" aria-hidden="true"></div><div class="fl-n fl-gate">In AC?</div><svg class="fl-fork" viewBox="0 0 96 102" width="96" height="102" aria-hidden="true" focusable="false">${branch('#d97757', 'M32 51 V23 H88', 23)}${branch('#d9a441', 'M32 51 V79 H88', 79)}<path d="M0 51 H32" stroke="#8a93a0" stroke-width="1.5"/></svg><div class="fl-br"><div class="fl-n fl-yes">Yes → Impl gap (Dev)</div><div class="fl-n fl-no">No → Spec gap (Owner)</div></div></div>`;
 export function withFlowDrawer(html, url) {
-  const re = /<figure class="diagram"[^>]*>([\s\S]*?)<\/figure>/;
+  const re = /<figure class="diagram"([^>]*)><svg[\s\S]*?<\/svg>(<details>[\s\S]*?<\/details>)<\/figure>/;
   if (!re.test(html)) throw new Error(`${url}: no diagram to put in a drawer`);
-  return html.replace(re, (_, body) => `<div class="ds-folds"><details class="ds-fold"><summary><b>Diagram</b><span>1 question, 2 answers</span></summary><div class="ds-in"><figure class="diagram">${body}</figure></div></details></div>`);
+  return html.replace(re, (_, attrs, text) => `<div class="ds-folds"><details class="ds-fold"><summary><b>Diagram</b><span>1 question, 2 answers</span></summary><div class="ds-in"><figure class="diagram"${attrs}>${STRIP}${text}</figure></div></details></div>`);
 }
 
 // Case studies: the "What I Would Change" list sits in a closed drawer, with the count on the summary.

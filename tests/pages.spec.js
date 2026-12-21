@@ -148,3 +148,21 @@ test('every case-study diagram is dark, fits the page at both widths and is draw
     }
   }
 });
+
+test('triage pictures: the drawer is a short closed strip, and both pictures colour Yes and No the same way', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/product-management/triaging-tickets/full/');
+  const drawer = page.locator('[aria-labelledby="the-flow"] details.ds-fold');
+  await expect(drawer).not.toHaveAttribute('open', /.*/);
+  await drawer.locator('summary').first().click();
+  await expect(drawer.locator('.fl-n')).toHaveText(['Rejected ticket', 'In AC?', 'Yes → Impl gap (Dev)', 'No → Spec gap (Owner)']);
+  expect((await drawer.locator('.flow').boundingBox()).height).toBeLessThanOrEqual(180);
+  expect(await drawer.locator('.fl-yes').evaluate((e) => getComputedStyle(e).color)).toBe('rgb(217, 119, 87)');
+  expect(await drawer.locator('.fl-no').evaluate((e) => getComputedStyle(e).color)).toBe('rgb(217, 164, 65)');
+  expect(await drawer.locator('.fl-fork path[stroke]').evaluateAll((l) => l.map((e) => e.getAttribute('stroke')))).toEqual(['#d97757', '#d9a441', '#8a93a0']);
+  await expect(drawer.getByText('Diagram as text')).toBeVisible();
+  await expect(page.locator('img.hero-img')).toHaveAttribute('height', '520');
+  const svg = await (await page.request.get('/assets/product-management/03-rejected-ticket-triage.svg')).text();
+  expect(svg).toContain('EXPORT-42');
+  expect(svg).not.toContain('<circle class="tk"');
+});
