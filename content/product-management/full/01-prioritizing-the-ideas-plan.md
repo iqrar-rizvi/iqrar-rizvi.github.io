@@ -13,7 +13,7 @@
 <!-- site:funnel -->
 
 ```mermaid
-flowchart LR
+flowchart TD
   A[843 entries] -->|minus 65 notes and 209 duplicates, plus 1 project kept in the roadmap| C[570 real ideas]
   C --> D[Sorted by fit, size, dependency]
   D --> E[42 built so far]

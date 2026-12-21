@@ -131,3 +131,20 @@ test('prioritizing and testing studies: one copy of the facts, and dark pictures
     expect(svg).not.toMatch(/#f3f4f6|fill="#ffffff" filter/);
   }
 });
+
+test('every case-study diagram is dark, fits the page at both widths and is drawn narrow enough to read', async ({ page }) => {
+  for (const [slug, count] of [['organizing-ideas', 1], ['testing-decisions', 2], ['triaging-tickets', 1]]) {
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`/product-management/${slug}/full/`);
+      await page.locator('details.ds-fold').evaluateAll((l) => l.forEach((d) => { d.open = true; }));
+      const found = await page.locator('figure.diagram').evaluateAll((l) => l.map((f) => ({ spill: f.scrollWidth - f.clientWidth, back: getComputedStyle(f).backgroundColor, drawn: f.querySelector('svg').viewBox.baseVal.width })));
+      expect(found).toHaveLength(count);
+      for (const d of found) {
+        expect(d.spill).toBeLessThanOrEqual(0);
+        expect(d.back).toBe('rgb(21, 24, 29)');
+        expect(d.drawn).toBeLessThan(1000);
+      }
+    }
+  }
+});

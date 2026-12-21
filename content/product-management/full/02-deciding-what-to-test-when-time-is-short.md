@@ -13,7 +13,7 @@
 <!-- site:timebar -->
 
 ```mermaid
-flowchart LR
+flowchart TD
   A[Release ready, time fixed] --> B[Critical flows: about 60% of the time]
   B --> C[Medium: about 30%]
   C --> D[Low: about 10%]

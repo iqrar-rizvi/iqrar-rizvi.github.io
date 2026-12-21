@@ -152,9 +152,16 @@ main[data-sec=success]{--sc:#be185d}
 .prose code{font-family:var(--mono);font-size:.92em}
 .prose :not(pre)>code{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:1px 5px}
 .prose .tablewrap{overflow-x:auto;max-width:100%}.prose .tablewrap table{display:table}
-.prose .diagram{background:#fff;color:#1b1f24;border:1px solid var(--border);border-radius:12px;padding:12px;margin:18px 0;overflow-x:auto}.prose .diagram svg{width:100%;min-width:860px;max-width:none;height:auto;display:block}
-.prose .diagram svg p,.prose .diagram svg span,.prose .diagram svg div{color:#1b1f24}
-.prose .diagram details{margin-top:10px;font-size:14px}.prose .diagram summary{cursor:pointer;color:#1d4ed8}.prose .diagram pre{background:#f6f7f9;color:#1b1f24;margin:8px 0 0}
+/* Diagrams are dark in both themes and fit the page, so none of them scrolls sideways. */
+.prose .diagram{background:#15181d;color:#e6e9ee;border:1px solid #2a2f37;border-radius:12px;padding:12px;margin:18px 0}
+.prose .diagram svg{width:100%;height:auto;display:block;margin:0 auto}
+.prose .diagram svg :is(.node rect,.node polygon){fill:#1b1f26!important;stroke:#4b5563!important}
+.prose .diagram svg :is(p,span,div,text,tspan){color:#e6e9ee!important;fill:#e6e9ee!important}
+.prose .diagram svg :is(.edgeLabel,.edgeLabel p,.labelBkg){background:#15181d!important}
+.prose .diagram svg .edgeLabel rect{fill:#15181d!important}
+.prose .diagram svg .flowchart-link{stroke:#8a93a0!important}
+.prose .diagram svg .marker path{fill:#8a93a0!important;stroke:#8a93a0!important}
+.prose .diagram details{margin-top:10px;font-size:14px}.prose .diagram summary{cursor:pointer;color:#93c5fd}.prose .diagram pre{background:#1b1f26;color:#e6e9ee;margin:8px 0 0;white-space:pre-wrap}
 .prose .meta{font-size:14px;color:var(--text-3);margin:0 0 6px}.prose .source{margin-top:28px;font-size:14px}
 .prose p{margin:0 0 14px}.prose ol,.prose ul{margin:0 0 14px;padding-left:24px}
 .prose a{overflow-wrap:anywhere}
@@ -524,15 +531,6 @@ a.card{position:relative}
 /* No single word left alone on the last line. */
 main :is(h1,h2,h3,p,li,figcaption,td){text-wrap:pretty}
 
-/* Triaging Tickets: the flow chart fits its drawer in dark colours, and each label stays on one line. */
-[aria-labelledby="the-flow"] .diagram{margin:0;background:#15181d;color:#e6e9ee;border-color:#2a2f37;overflow:visible}
-[aria-labelledby="the-flow"] .diagram svg{min-width:0;max-width:586px;margin:0 auto}
-[aria-labelledby="the-flow"] .diagram svg :is(.node rect,.node polygon){fill:#1b1f26!important;stroke:#4b5563!important}
-[aria-labelledby="the-flow"] .diagram svg :is(p,span,div,text,tspan){color:#e6e9ee!important;fill:#e6e9ee!important}
-[aria-labelledby="the-flow"] .diagram svg :is(.edgeLabel,.edgeLabel p,.labelBkg){background:#15181d!important}
-[aria-labelledby="the-flow"] .diagram svg .edgeLabel rect{fill:#15181d!important}
-[aria-labelledby="the-flow"] .diagram svg .flowchart-link{stroke:#8a93a0!important}
-[aria-labelledby="the-flow"] .diagram svg .marker path{fill:#8a93a0!important;stroke:#8a93a0!important}
-[aria-labelledby="the-flow"] .diagram summary{color:#93c5fd}
-[aria-labelledby="the-flow"] .diagram pre{background:#1b1f26;color:#e6e9ee;white-space:pre-wrap}
+/* Triaging Tickets: the flow chart sits in a drawer, and each label stays on one line. */
+[aria-labelledby="the-flow"] .diagram{margin:0}
 [aria-labelledby="six-sample-tickets"] td:nth-child(4),[aria-labelledby="six-sample-tickets"] td:last-child:nth-child(3){white-space:nowrap}

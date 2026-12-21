@@ -46,7 +46,7 @@ export function render(md, fullHref, diagramBase, rewrite = (h) => h) {
           n++;
           if (!diagramBase) throw new Error('A mermaid block needs a diagram folder; render it with npm run diagrams first');
           const svg = read(`${diagramBase}-${n}.svg`).trim();
-          return `<figure class="diagram" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on small screens">${svg}<details><summary>Diagram as text</summary><pre tabindex="0">${esc(text)}</pre></details></figure>`;
+          return `<figure class="diagram" role="group" aria-label="Diagram">${svg}<details><summary>Diagram as text</summary><pre tabindex="0">${esc(text)}</pre></details></figure>`;
         }
         return `<pre tabindex="0"><code${lang ? ` class="language-${esc(lang)}"` : ''}>${(lang && highlight(text, lang)) || esc(text)}</code></pre>`;
       },
