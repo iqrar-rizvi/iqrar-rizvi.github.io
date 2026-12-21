@@ -124,6 +124,7 @@ function fixTable(table) {
   return `<table><thead>${rows[0]}</thead><tbody>${body.join('')}</tbody></table>`;
 }
 
+const FOLD = /<!-- site:fold -->[\s\S]*?<!-- \/site:fold -->\n?/;
 const moved = (md) => Object.entries(MOVED).reduce((s, [a, b]) => s.replaceAll(a, b), md);
 
 export async function buildTraining({ rail, favicon, art }) {
@@ -149,7 +150,9 @@ export async function buildTraining({ rail, favicon, art }) {
     const files = ['README.md', `full/${course}-full.md`, ...Object.keys(PAGES).filter((f) => f !== 'README.md')];
     for (const file of files) {
       if (!fs.existsSync(new URL(`${dir}/${file}`, root))) continue;
-      const md = hideAnswers(moved(read(`${dir}/${file}`)));
+      // The course page's pack leads with a Full version card, so the README's own link to it (a GitHub reader's way in) is left off the site.
+      const text = moved(read(`${dir}/${file}`));
+      const md = hideAnswers(file === 'README.md' ? text.replace(FOLD, '') : text);
       const url = addressOf(course, file);
       const title = md.match(/^# (.+)$/m)[1];
       const rendered = render(markPractice(markLesson(md, url), url), '', '', rewriter(course, file));

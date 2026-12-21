@@ -52,6 +52,22 @@ test('the onboarding course page reaches its lesson plan, quiz, scoring guide, s
   await expect(page).toHaveURL(/qa-automation-onboarding\/$/);
 });
 
+test('each course page leaves out the text link to the full version, since the Full version card is first in the grid, and the template link stays in the same tab', async ({ page }) => {
+  for (const course of ['qa-automation-onboarding', 'git-workflow-guide', 'jira-workflow-guide']) {
+    await page.goto(`/training/${course}/`);
+    await expect(page.getByText('Read the full version'), course).toHaveCount(0);
+    // The one way in is the first card of the Learn row.
+    await expect(page.locator('.pk-grid').first().locator('a').first(), course).toContainText('Full version');
+    await expect(page.locator('main a[href$="/full/"]'), course).toHaveCount(1);
+  }
+  await page.goto(O);
+  const tpl = page.getByRole('link', { name: 'Open the template' });
+  await expect(tpl).toBeVisible();
+  // It goes to a page on this site, so it opens here, with no new-tab arrow.
+  expect(await tpl.getAttribute('target')).toBeNull();
+  expect(await tpl.getAttribute('href')).toContain('/training/qa-automation-onboarding/materials/');
+});
+
 test('the onboarding page says each spec once, lists Copilot to set up, and keeps the handout card title short', async ({ page }) => {
   await page.goto(O);
   // The specs live in the At a Glance table, so the line under the title does not say them again.
