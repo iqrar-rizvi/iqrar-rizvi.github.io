@@ -203,6 +203,15 @@ test('Program Management Pages and Triaging Tickets each have their result on on
   }
 });
 
+test('the Program Management tile names what each box holds, and the onboarding tile says its days run from 1 to 10', async ({ page }) => {
+  await page.goto('/');
+  const art = (title) => page.locator('a.card', { has: page.locator('b', { hasText: title }) }).first().locator('svg');
+  const pm = art('Program Management Pages');
+  for (const word of ['Scope', 'Redlines', 'Themes']) await expect(pm.locator('text', { hasText: new RegExp(`^${word}$`) }), word).toHaveCount(1);
+  await expect(pm.locator('rect.ln'), 'no grey placeholder bars').toHaveCount(0);
+  await expect(art('QA Automation Onboarding').locator('text', { hasText: 'Day 1–10' })).toHaveCount(1);
+});
+
 test('a section with nothing in it yet shows one placeholder that is not a link', async ({ page }) => {
   await page.goto('/');
   // Customer Success holds a real piece now. The placeholder exists so a heading can stay while its piece is built.

@@ -66,7 +66,7 @@ var TH=(function(){
     if(i)s+='<path class="ln2" d="M'+(x-g)+' 150H'+x+'"/>';
     s+='<rect class="cell" style="animation:ok .4s '+(.4+i*.7)+'s both" x="'+x+'" y="122" width="'+w+'" height="56" rx="10"/>'+rv(.4+i*.7,t(x+w/2,155,o.st[i],'cardt',12,'text-anchor="middle" font-weight="600"'))}
    s+=chip(300,222,160,o.done,.4+n*.7+.2);return win(o.file,s)},
-  docs:function(o){var s='',i;if(o.cues)return F.fan(o);for(i=0;i<3;i++){var x=40+i*180;s+='<g class="a drop" style="--t:'+(.3+i*.5)+'s"><rect class="panel2" x="'+x+'" y="66" width="164" height="170" rx="10"/>'+t(x+14,94,o.t[i],'ink',12.5,'font-weight="600"')+'<rect class="ln" x="'+(x+14)+'" y="110" width="120" height="6" rx="3"/><rect class="ln" x="'+(x+14)+'" y="126" width="96" height="6" rx="3"/><rect class="ln" x="'+(x+14)+'" y="142" width="110" height="6" rx="3"/></g>'+chk(x+142,214,12,1.9+i*.4)}
+  docs:function(o){var s='',i;if(o.cues)return F.fan(o);for(i=0;i<3;i++){var x=40+i*180;s+='<g class="a drop" style="--t:'+(.3+i*.5)+'s"><rect class="panel2" x="'+x+'" y="66" width="164" height="170" rx="10"/>'+t(x+14,94,o.t[i],'ink',12.5,'font-weight="600"')+(o.tags?t(x+82,160,o.tags[i],'acct',18,'text-anchor="middle" font-weight="700"'):'<rect class="ln" x="'+(x+14)+'" y="110" width="120" height="6" rx="3"/><rect class="ln" x="'+(x+14)+'" y="126" width="96" height="6" rx="3"/><rect class="ln" x="'+(x+14)+'" y="142" width="110" height="6" rx="3"/>')+'</g>'+chk(x+142,214,12,1.9+i*.4)}
    s+=chip(300,250,130,o.done,3.4);return win(o.file,s)},
   fan:function(o){var s=pop(.1,'<rect class="node" x="225" y="48" width="150" height="24" rx="6"/>'+t(300,64,o.note,'acct mono',12,'text-anchor="middle" font-weight="600"')+'<path class="arw" d="M300 72V82M122 82H478M122 82V92M300 82V92M478 82V92"/><path class="arw" d="M118 88l4 5 4-5M296 88l4 5 4-5M474 88l4 5 4-5"/>'),i;
    for(i=0;i<3;i++){var x=40+i*180;s+='<g class="a drop" style="--t:'+(.3+i*.5)+'s"><rect class="panel2" x="'+x+'" y="100" width="164" height="132" rx="10"/>'+t(x+14,124,o.t[i],'ink',12.5,'font-weight="600"')+t(x+82,172,o.cues[i][0],'acct',18,'text-anchor="middle" font-weight="700"')+(o.cues[i][1].charAt(0)==='□'?boxes(x+82,184):t(x+82,194,o.cues[i][1],'dimt mono',11,'text-anchor="middle"'))+'</g>'+chk(x+138,206,11,1.9+i*.4)}
@@ -76,6 +76,7 @@ var TH=(function(){
   quiz:function(o){var s=t(40,70,o.title,'ink',14,'font-weight="600"'),i;for(i=0;i<3;i++){var y=100+i*50;s+='<rect class="ln" x="40" y="'+y+'" width="'+(300-i*30)+'" height="9" rx="4.5"/><circle class="ring" cx="520" cy="'+(y+5)+'" r="14"/>'+chk(520,y+5,14,.9+i*.7)}
    s+=chip(470,60,150,o.done,3.2);return win(o.file,s)},
   outline:function(o){var s='',i;for(i=0;i<4;i++){var y=70+i*52;s+=rv(.2+i*.5,'<circle class="ring" cx="52" cy="'+(y+8)+'" r="14"/>'+t(52,y+13,String(i+1),'ink',12,'text-anchor="middle" font-weight="600"')+'<rect class="ln" x="84" y="'+y+'" width="'+(260-i*20)+'" height="8" rx="4"/><rect class="ln" x="84" y="'+(y+16)+'" width="'+(180-i*10)+'" height="6" rx="3"/>')+'<rect class="gr fill" style="--t:'+(.6+i*.5)+'s" x="420" y="'+(y+4)+'" width="130" height="10" rx="5"/><rect class="ln" x="420" y="'+(y+4)+'" width="130" height="10" rx="5" style="fill:none;stroke:var(--border)"/>'}
+   if(o.days)s+=rv(2.4,t(84,278,o.days,'acct',14,'font-weight="700"'));
    return win(o.file,s)},
   sort:function(o){var s='',L=['S','M','L'],dx=[124,124,-248],i;for(i=0;i<3;i++){var x=54+i*168;s+='<g class="a slide1" style="--dx:'+(dx[i]*1.35)+'px;--t:1.2s"><rect class="panel2" x="'+x+'" y="76" width="150" height="150" rx="12"/>'+t(x+18,118,L[i],'ink',30,'font-weight="700"')+'<rect class="ln" x="'+(x+18)+'" y="138" width="100" height="7" rx="3.5"/><rect class="ln" x="'+(x+18)+'" y="156" width="'+(70+i*10)+'" height="7" rx="3.5"/></g>'}
    s+=chip(300,250,170,o.done,2.8);return win(o.file,s)},
@@ -101,13 +102,13 @@ var THUMBS={
  'Release Gate':['flow',{file:'release-gate',n:['Smoke tests','API contract','Accessibility'],done:'GO'}],
  'Triage Simulator':['quiz',{file:'triage practice',title:'Next step?',done:'Reason shown'}],
  'Release-to-Knowledge-Base Workflow':['flow',{file:'release-to-kb.yml',n:['Labelled PR','Merged','Review issue'],done:'Owner notified'}],
- 'QA Automation Onboarding':['outline',{file:'course outline'}],
+ 'QA Automation Onboarding':['outline',{file:'course outline',days:'Day 1–10'}],
  'Git for New Testers':['flow',{file:'git practice',n:['Branch','Commit','Pull request'],done:'Reviewed'}],
  'Jira for New Testers':['flow',{file:'bug ticket',n:['To do','In progress','Done'],done:'Reproducible'}],
  'Automation Platform':['code',{file:'login.spec.ts',lines:["// Test: a user can sign in","test('user can sign in', async ({ page }) => {","  await page.goto('/login');","  await expect(page.getByText('Dashboard')).toBeVisible();","});"],cmd:'npx playwright test',res:'1 passed'}],
  'Live CI Dashboard':['bars',{file:'ci dashboard',rows:['a11y-aoda-audit','ai-test-generator','banking-api-ui','contract-testing-demo']}],
  'CI/CD Pipeline':['pipe',{file:'ci-cd.yml',st:['Lint','Unit','Integration','Build','Deploy'],done:'Deployed'}],
- 'Program Management Pages':['docs',{file:'docs/program-management',t:['Statement of work','Document review','Feedback themes'],done:'Problems caught'}],
+ 'Program Management Pages':['docs',{file:'docs/program-management',t:['Statement of work','Document review','Feedback themes'],tags:['Scope','Redlines','Themes'],done:'Problems caught'}],
  'Organizing Ideas':['sort',{file:'ideas plan',done:'Sorted by size'}],
  'Testing Decisions':['split',{file:'test time',rows:[['Critical',60],['Medium',30],['Low',10]],done:'Critical first'}],
  'Changes to Release Notes':['flow',{file:'change-brief',n:['Release notes','Customer acts?','Brief'],done:'Actions first'}],
