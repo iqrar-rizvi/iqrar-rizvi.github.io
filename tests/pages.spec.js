@@ -120,3 +120,14 @@ test('triage study: one copy of the facts, dark pictures, closed drawers, one-li
   expect(svg).toContain('#15181d');
   expect(svg).not.toMatch(/#ffffff|#d3f5e5/);
 });
+
+test('prioritizing and testing studies: one copy of the facts, and dark pictures', async ({ page }) => {
+  for (const [slug, picture] of [['organizing-ideas', '01-prioritizing'], ['testing-decisions', '02-testing']]) {
+    await page.goto(`/product-management/${slug}/`);
+    await expect(page.locator('.hero .facts')).toHaveCount(0);
+    await expect(page.getByRole('cell', { name: 'Read time' })).toHaveCount(1);
+    const svg = await (await page.request.get(`/assets/product-management/${picture}.svg`)).text();
+    expect(svg).toContain('#15181d');
+    expect(svg).not.toMatch(/#f3f4f6|fill="#ffffff" filter/);
+  }
+});

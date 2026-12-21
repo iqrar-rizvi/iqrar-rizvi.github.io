@@ -75,7 +75,7 @@ export const HEROES = {
   '/product-management/organizing-ideas/': {
     color: PRODUCT,
     line: "One person, far more ideas than time: how the list was cleaned, sorted and put in order.",
-    facts: ["Method: Clean the list, sort three ways, bundle the small ones, date milestones","Key number: 29 of 171 first-choice ideas built (17%)","Read time: About 2 minutes"],
+    facts: [],
     vid: '/assets/real/organizing-ideas',
     start: [2.1, 2.2],
     alt: 'A recording of the real case study. The result is shown, the changes drawer is opened, and the full version is read.',
@@ -84,7 +84,7 @@ export const HEROES = {
   '/product-management/testing-decisions/': {
     color: PRODUCT,
     line: "When test time is fixed, critical flows go first and the report says what was not reached.",
-    facts: ["Rule: Critical first, about 60/30/10 of the time, one whole workflow at a time","Output: A four-line release summary","Read time: About 2 minutes"],
+    facts: [],
     vid: '/assets/real/testing-decisions',
     start: [1.9, 2.1],
     alt: 'A recording of the real case study. The result is shown, the changes drawer is opened, and the full version is read.',
