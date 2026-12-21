@@ -93,7 +93,7 @@ export const HEROES = {
   '/product-management/triaging-tickets/': {
     color: PRODUCT,
     line: "A rejected ticket gets one question, and the answer decides who fixes it.",
-    facts: ["Rule: Ask one thing: do the written acceptance criteria already say it?","Output: A label (spec gap or implementation gap) and the next step","Read time: About 2 minutes"],
+    facts: [],
     vid: '/assets/real/triaging-tickets',
     start: [2, 2],
     alt: 'A recording of the real case study. The result is shown, the changes drawer is opened, and the full version is read.',

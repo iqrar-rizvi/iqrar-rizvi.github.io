@@ -9,8 +9,8 @@ for (const url of PAGES) {
     await page.setViewportSize({ width: 390, height: 800 });
     await page.goto(url);
     await expect(page.locator('h1')).toHaveCount(1);
-    // The release notes study uses made-up changes, so its note claims no project data.
-    await expect(page.locator('.note')).toHaveText(url.includes('changes-to-release-notes') ? 'Drafted with Claude and reviewed by me.' : 'Drafted with Claude from my own project data, and reviewed by me.');
+    // These two studies use made-up examples, so their note claims no project data.
+    await expect(page.locator('.note')).toHaveText(/changes-to-release-notes|triaging-tickets/.test(url) ? 'Drafted with Claude and reviewed by me.' : 'Drafted with Claude from my own project data, and reviewed by me.');
     // The full version keeps its illustration; the short version's top is text only.
     if (url.endsWith('/full/')) await expect(page.locator('img.hero-img')).toHaveAttribute('alt', /.{20,}/);
     else await expect(page.locator('.hero-art')).toHaveCount(0);
@@ -91,4 +91,32 @@ test('release notes study: one copy of the facts, the course link stays in the t
   const svg = await (await page.request.get('/assets/product-management/08-release-notes-to-a-change-brief.svg')).text();
   expect(svg).toContain('#15181d');
   expect(svg).not.toContain('#ffffff" filter');
+});
+
+test('triage study: one copy of the facts, dark pictures, closed drawers, one-line labels and a course link that stays in the tab', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/product-management/triaging-tickets/');
+  await expect(page.locator('.hero .facts')).toHaveCount(0);
+  await expect(page.locator('details.ds-fold')).not.toHaveAttribute('open', /.*/);
+  await page.goto('/product-management/triaging-tickets/full/');
+  const course = page.locator('main a', { hasText: 'Git for New Testers' });
+  await expect(course).toHaveAttribute('href', '/training/git-workflow-guide/');
+  await expect(course).not.toHaveAttribute('target', /.*/);
+  const lines = await page.locator('[aria-labelledby="six-sample-tickets"] td:nth-child(4)').evaluateAll((l) => l.map((e) => {
+    const r = document.createRange();
+    r.selectNodeContents(e);
+    return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size;
+  }));
+  expect(lines).toEqual([1, 1, 1, 1, 1, 1]);
+  const drawer = page.locator('[aria-labelledby="the-flow"] details.ds-fold');
+  await expect(drawer).not.toHaveAttribute('open', /.*/);
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    if (!(await drawer.getAttribute('open') !== null)) await drawer.locator('summary').first().click();
+    const spill = await drawer.locator('figure.diagram').evaluate((f) => f.scrollWidth - f.clientWidth);
+    expect(spill).toBeLessThanOrEqual(0);
+  }
+  const svg = await (await page.request.get('/assets/product-management/03-rejected-ticket-triage.svg')).text();
+  expect(svg).toContain('#15181d');
+  expect(svg).not.toMatch(/#ffffff|#d3f5e5/);
 });

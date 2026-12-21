@@ -57,12 +57,14 @@ test('the Tools row lists fifteen tools under the About text', async ({ page }) 
   await expect(page.locator('#about .tools li')).toHaveText(['Playwright', 'TypeScript', 'JavaScript', 'Python', 'pytest', 'SQL', 'GraphQL', 'Cucumber', 'Pact', 'Postman', 'k6', 'axe', 'Testcontainers', 'Checkly', 'Jira', 'TestRail', 'Git', 'GitHub Actions', 'GitLab CI', 'Docker', 'Claude Code']);
 });
 
-test('the Tools row is three tidy rows on a desktop, 7 each, and the About text has one short closing sentence', async ({ page }) => {
+test('the Tools chips flow across the whole width on a desktop, and the About text has one short closing sentence', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/');
-  const tops = await page.locator('#about .tools li').evaluateAll((l) => l.map((e) => Math.round(e.getBoundingClientRect().top)));
-  expect(new Set(tops).size).toBe(3);
-  for (const t of new Set(tops)) expect(tops.filter((x) => x === t).length).toBe(7);
+  const { width, right, chips } = await page.locator('#about ul.tools').evaluate((u) => ({ width: u.getBoundingClientRect().width, right: u.getBoundingClientRect().right, chips: [...u.children].map((e) => ({ top: Math.round(e.getBoundingClientRect().top), right: e.getBoundingClientRect().right })) }));
+  const rows = [...new Set(chips.map((c) => c.top))];
+  expect(rows.length).toBe(3);
+  // Every row but the last reaches the right edge, give or take the chip that did not fit.
+  for (const top of rows.slice(0, -1)) expect(right - Math.max(...chips.filter((c) => c.top === top).map((c) => c.right))).toBeLessThan(width * 0.18);
   await expect(page.locator('#about > .lead, #about p.lead').last()).toHaveText('Across 7+ years, I’ve turned recurring friction into repeatable systems, clear guides, and reliable checks.');
   expect(await page.locator('#about p.lead').count()).toBe(2);
 });

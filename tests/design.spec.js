@@ -139,9 +139,9 @@ for (const s of STUDIES) {
     await expect(drawer.getByRole('link', { name: 'Read the full version' })).toHaveCount(0);
     await drawer.locator('summary').click();
     await expect(drawer.locator('li').first()).toBeVisible();
-    // The full version keeps its own layout.
+    // The full version keeps its own layout; only the triage one folds its flow chart away.
     await page.goto(`/product-management/${s}/full/`);
-    await expect(page.locator('.ds-fold')).toHaveCount(0);
+    await expect(page.locator('.ds-fold')).toHaveCount(s === 'triaging-tickets' ? 1 : 0);
   });
 }
 

@@ -109,6 +109,13 @@ export function withTrainer(html, md, url) {
   return paras.reduce((h, p, i) => h.replace(p, i === 0 ? () => boxes : () => ''), html);
 }
 
+// Triaging Tickets, full version: the picture at the top already shows the relay, so the flow chart starts closed.
+export function withFlowDrawer(html, url) {
+  const re = /<figure class="diagram"[^>]*>([\s\S]*?)<\/figure>/;
+  if (!re.test(html)) throw new Error(`${url}: no diagram to put in a drawer`);
+  return html.replace(re, (_, body) => `<div class="ds-folds"><details class="ds-fold"><summary><b>Diagram</b><span>1 question, 2 answers</span></summary><div class="ds-in"><figure class="diagram">${body}</figure></div></details></div>`);
+}
+
 // Case studies: the "What I Would Change" list sits in a closed drawer, with the count on the summary.
 // The link to the full version stays outside it.
 // Every "##" section of a sub page sits in a card of its own, so the parts of a page read as separate pieces.

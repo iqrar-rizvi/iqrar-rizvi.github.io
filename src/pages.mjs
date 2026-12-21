@@ -1,7 +1,7 @@
 // Builds one short page and one full page per case study from content/<section>/*.md.
 import fs from 'node:fs';
 import { HEROES, withHero } from './heroes.mjs';
-import { withChanges, withSections } from './design.mjs';
+import { withChanges, withFlowDrawer, withSections } from './design.mjs';
 import { highlight } from './highlight.mjs';
 import { header } from './chrome.mjs';
 import { Marked } from 'marked';
@@ -29,7 +29,7 @@ const SECTIONS = [
     files: [
       { md: '01-prioritizing-the-ideas-plan', svg: '01-prioritizing', slug: 'organizing-ideas' },
       { md: '02-deciding-what-to-test-when-time-is-short', svg: '02-testing', slug: 'testing-decisions' },
-      { md: '03-rejected-ticket-triage', svg: '03-rejected-ticket-triage', slug: 'triaging-tickets' },
+      { md: '03-rejected-ticket-triage', svg: '03-rejected-ticket-triage', slug: 'triaging-tickets', note: 'Drafted with Claude and reviewed by me.' },
       { md: '08-release-notes-to-a-change-brief', svg: '08-release-notes-to-a-change-brief', slug: 'changes-to-release-notes', note: 'Drafted with Claude and reviewed by me.' },
     ],
   },
@@ -99,6 +99,7 @@ export function buildPages({ rail, favicon, art }) {
         const noteHtml = `<p class="note">${esc(note)}</p>`;
         let article = body.replace(m[0], () => `${crumb}${m[0]}${noteHtml}`);
         if (kind === 'short' && sec.dir === 'product-management') article = withChanges(article, url);
+        if (url === '/product-management/triaging-tickets/full/') article = withFlowDrawer(article, url);
         // With a top panel, the still illustration moves down under At a Glance.
         article = HEROES[url]
           ? withHero(article, url, note, art)

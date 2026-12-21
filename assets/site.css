@@ -465,7 +465,7 @@ a.card:hover .view,a.card:focus-visible .view{opacity:1;transform:none}
 .tools li{display:inline-flex;align-items:center;gap:7px}
 .tools svg{width:15px;height:15px;flex:none;color:var(--text-2)}
 footer{justify-content:flex-end}
-.tools-wrap{display:grid;gap:6px}
+.tools{gap:8px}.tools li{font-size:14px;padding:5px 12px}
 #about{padding-top:26px}
 /* v34: the hints under cards and under the Explore box float, so a hidden hint never adds space; every section is the same distance from the next */
 a.card{position:relative}
@@ -523,3 +523,16 @@ a.card{position:relative}
 [aria-labelledby="six-sample-changes"] th:first-child{width:27%}[aria-labelledby="six-sample-changes"] th:last-child{width:36%}}
 /* No single word left alone on the last line. */
 main :is(h1,h2,h3,p,li,figcaption,td){text-wrap:pretty}
+
+/* Triaging Tickets: the flow chart fits its drawer in dark colours, and each label stays on one line. */
+[aria-labelledby="the-flow"] .diagram{margin:0;background:#15181d;color:#e6e9ee;border-color:#2a2f37;overflow:visible}
+[aria-labelledby="the-flow"] .diagram svg{min-width:0;max-width:586px;margin:0 auto}
+[aria-labelledby="the-flow"] .diagram svg :is(.node rect,.node polygon){fill:#1b1f26!important;stroke:#4b5563!important}
+[aria-labelledby="the-flow"] .diagram svg :is(p,span,div,text,tspan){color:#e6e9ee!important;fill:#e6e9ee!important}
+[aria-labelledby="the-flow"] .diagram svg :is(.edgeLabel,.edgeLabel p,.labelBkg){background:#15181d!important}
+[aria-labelledby="the-flow"] .diagram svg .edgeLabel rect{fill:#15181d!important}
+[aria-labelledby="the-flow"] .diagram svg .flowchart-link{stroke:#8a93a0!important}
+[aria-labelledby="the-flow"] .diagram svg .marker path{fill:#8a93a0!important;stroke:#8a93a0!important}
+[aria-labelledby="the-flow"] .diagram summary{color:#93c5fd}
+[aria-labelledby="the-flow"] .diagram pre{background:#1b1f26;color:#e6e9ee;white-space:pre-wrap}
+[aria-labelledby="six-sample-tickets"] td:nth-child(4),[aria-labelledby="six-sample-tickets"] td:last-child:nth-child(3){white-space:nowrap}
