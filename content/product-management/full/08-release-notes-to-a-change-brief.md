@@ -76,4 +76,4 @@ The last instruction matters: a person who reads the list of what was left out c
 
 ## Related Piece
 
-In the training portfolio, [Jira for New Testers](https://rizvihiqrar.github.io/training-portfolio/04-technical-enablement/jira-workflow-guide/) teaches how a ticket reaches Done. A fixed ticket is the raw material for a line in the release notes, and this rule decides whether a customer ever reads about it.
+In the training portfolio, [Jira for New Testers](/training/jira-workflow-guide/) teaches how a ticket reaches Done. A fixed ticket is the raw material for a line in the release notes, and this rule decides whether a customer ever reads about it.

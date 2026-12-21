@@ -102,7 +102,7 @@ export const HEROES = {
   '/product-management/changes-to-release-notes/': {
     color: PRODUCT,
     line: "Release notes are written for the builders. This brief starts with what the customer has to do.",
-    facts: ["Rule: Ask one thing: does the customer have to do something?","Output: A one-page change brief, with the actions first","Read time: About 2 minutes"],
+    facts: [],
     vid: '/assets/real/release-notes-brief',
     start: [1.9, 2.1],
     alt: 'A recording of the real case study. The result is shown, the changes drawer is opened, and the full version is read.',
@@ -129,7 +129,7 @@ export function withHero(html, url, note, art) {
   // The back link moves into the panel, right above the title.
   const crumb = (html.match(new RegExp('<p class="crumb">(?:(?!</p>)[\\s\\S])*</p>(?=' + h1.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')')) || [''])[0];
   if (!html.includes(crumb + h1 + noteHtml)) throw new Error(`${url}: no heading and note to build the top panel from`);
-  const text = `<div class="hero-text">${crumb}${h1}<p class="lead">${esc(hero.line)}</p>${hero.meta ? `<p class="meta">${hero.meta.map(esc).join(' · ')}</p>` : `<ul class="facts">${hero.facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>${noteHtml}`}</div>`;
+  const text = `<div class="hero-text">${crumb}${h1}<p class="lead">${esc(hero.line)}</p>${hero.meta ? `<p class="meta">${hero.meta.map(esc).join(' · ')}</p>` : `${hero.facts.length ? `<ul class="facts">${hero.facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}${noteHtml}`}</div>`;
   // A page with a large illustration shows that one; the others show the small animation.
   // A recording comes in two files, one recorded in the light theme and one in the dark theme; the one that matches the theme shows.
   const recording = (f, st, cls) => `<video class="hero-big appvid ${cls}" muted playsinline preload="none" poster="${f}.png" style="background:url(${f}.png) center/cover no-repeat" data-start="${st}" aria-label="${esc(hero.alt)}" width="1200" height="630"><source src="${f}.webm" type="video/webm"></video>`;

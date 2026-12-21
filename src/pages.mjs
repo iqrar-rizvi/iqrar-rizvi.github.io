@@ -30,7 +30,7 @@ const SECTIONS = [
       { md: '01-prioritizing-the-ideas-plan', svg: '01-prioritizing', slug: 'organizing-ideas' },
       { md: '02-deciding-what-to-test-when-time-is-short', svg: '02-testing', slug: 'testing-decisions' },
       { md: '03-rejected-ticket-triage', svg: '03-rejected-ticket-triage', slug: 'triaging-tickets' },
-      { md: '08-release-notes-to-a-change-brief', svg: '08-release-notes-to-a-change-brief', slug: 'changes-to-release-notes' },
+      { md: '08-release-notes-to-a-change-brief', svg: '08-release-notes-to-a-change-brief', slug: 'changes-to-release-notes', note: 'Drafted with Claude and reviewed by me.' },
     ],
   },
 ];
@@ -95,12 +95,13 @@ export function buildPages({ rail, favicon, art }) {
             ? ''
             : `<p class="crumb"><a href="/#${sec.anchor}">${sec.label}</a> / <a href="${base}">${esc(h1)}</a></p>`;
         const url = kind === 'short' ? base : `${base}full/`;
-        const noteHtml = `<p class="note">${esc(NOTE)}</p>`;
+        const note = f.note || NOTE;
+        const noteHtml = `<p class="note">${esc(note)}</p>`;
         let article = body.replace(m[0], () => `${crumb}${m[0]}${noteHtml}`);
         if (kind === 'short' && sec.dir === 'product-management') article = withChanges(article, url);
         // With a top panel, the still illustration moves down under At a Glance.
         article = HEROES[url]
-          ? withHero(article, url, NOTE, art)
+          ? withHero(article, url, note, art)
           : article.replace(noteHtml, () => noteHtml + img);
         write(`.${url}index.html`, pageShell({ title, rail: pageRail, favicon, article, sec }));
         made.push({ url, title, kind, section: sec.dir });

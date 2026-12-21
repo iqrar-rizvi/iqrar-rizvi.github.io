@@ -9,7 +9,8 @@ for (const url of PAGES) {
     await page.setViewportSize({ width: 390, height: 800 });
     await page.goto(url);
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('.note')).toHaveText('Drafted with Claude from my own project data, and reviewed by me.');
+    // The release notes study uses made-up changes, so its note claims no project data.
+    await expect(page.locator('.note')).toHaveText(url.includes('changes-to-release-notes') ? 'Drafted with Claude and reviewed by me.' : 'Drafted with Claude from my own project data, and reviewed by me.');
     // The full version keeps its illustration; the short version's top is text only.
     if (url.endsWith('/full/')) await expect(page.locator('img.hero-img')).toHaveAttribute('alt', /.{20,}/);
     else await expect(page.locator('.hero-art')).toHaveCount(0);
@@ -75,4 +76,19 @@ test('theme toggle works on a case-study page', async ({ page }) => {
   await page.goto('/product-management/triaging-tickets/');
   await page.locator('#theme').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+});
+
+test('release notes study: one copy of the facts, the course link stays in the tab, and the sample table gives its wordy columns room', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/product-management/changes-to-release-notes/');
+  await expect(page.locator('.hero .facts')).toHaveCount(0);
+  await page.goto('/product-management/changes-to-release-notes/full/');
+  const course = page.locator('main a', { hasText: 'Jira for New Testers' });
+  await expect(course).toHaveAttribute('href', '/training/jira-workflow-guide/');
+  await expect(course).not.toHaveAttribute('target', /.*/);
+  const widths = await page.locator('[aria-labelledby="six-sample-changes"] th').evaluateAll((l) => l.map((e) => e.getBoundingClientRect().width));
+  expect(Math.min(widths[0], widths[4])).toBeGreaterThan(Math.max(widths[1], widths[2], widths[3]));
+  const svg = await (await page.request.get('/assets/product-management/08-release-notes-to-a-change-brief.svg')).text();
+  expect(svg).toContain('#15181d');
+  expect(svg).not.toContain('#ffffff" filter');
 });
