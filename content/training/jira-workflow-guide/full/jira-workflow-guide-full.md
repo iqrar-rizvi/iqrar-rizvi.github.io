@@ -1,5 +1,5 @@
 # Jira for New Testers: Full Version
-<!-- site:blurb: Who it is for, the choices behind it, the three sessions and how learning was checked. -->
+<!-- site:blurb: Who it is for, three sessions, design choices, and learning checks. -->
 
 The longer version of the course page: who it is for, the choices behind it, the three sessions and how learning was checked. All names, tickets and numbers in the practice project are made up.
 
