@@ -54,17 +54,18 @@ test('hover and focus cues are quick, and stand still for people who ask for red
 
 test('the Tools row lists fifteen tools under the About text', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#about .tools li')).toHaveText(['Playwright', 'TypeScript', 'JavaScript', 'Python', 'pytest', 'SQL', 'GraphQL', 'Cucumber', 'Pact', 'Postman', 'k6', 'axe', 'Testcontainers', 'Checkly', 'Jira', 'TestRail', 'Git', 'GitHub Actions', 'GitLab CI', 'Docker', 'Claude Code']);
+  await expect(page.locator('#about .tools li')).toHaveText(['Playwright', 'Cucumber', 'pytest', 'TypeScript', 'JavaScript', 'Python', 'SQL', 'GraphQL', 'Postman', 'Pact', 'k6', 'axe', 'Testcontainers', 'Checkly', 'Jira', 'TestRail', 'Git', 'GitHub Actions', 'GitLab CI', 'Docker', 'Claude Code']);
 });
 
-test('the Tools chips flow across the whole width on a desktop, and the About text has one short closing sentence', async ({ page }) => {
+test('the Tools are three rows by purpose, each running from the left edge to the right edge, and the About text has one short closing sentence', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/');
-  const { width, right, chips } = await page.locator('#about ul.tools').evaluate((u) => ({ width: u.getBoundingClientRect().width, right: u.getBoundingClientRect().right, chips: [...u.children].map((e) => ({ top: Math.round(e.getBoundingClientRect().top), right: e.getBoundingClientRect().right })) }));
-  const rows = [...new Set(chips.map((c) => c.top))];
-  expect(rows.length).toBe(3);
-  // Every row but the last reaches the right edge, give or take the chip that did not fit.
-  for (const top of rows.slice(0, -1)) expect(right - Math.max(...chips.filter((c) => c.top === top).map((c) => c.right))).toBeLessThan(width * 0.18);
+  const rows = await page.locator('#about ul.tools').evaluateAll((l) => l.map((u) => {
+    const box = u.getBoundingClientRect();
+    const chips = [...u.children].map((c) => c.getBoundingClientRect());
+    return { n: chips.length, left: Math.abs(Math.round(chips[0].left - box.left)), right: Math.abs(Math.round(box.right - chips[chips.length - 1].right)), lines: new Set(chips.map((c) => Math.round(c.top))).size };
+  }));
+  expect(rows).toEqual([1, 2, 3].map(() => ({ n: 7, left: 0, right: 0, lines: 1 })));
   await expect(page.locator('#about > .lead, #about p.lead').last()).toHaveText('Across 7+ years, I’ve turned recurring friction into repeatable systems, clear guides, and reliable checks.');
   expect(await page.locator('#about p.lead').count()).toBe(2);
 });

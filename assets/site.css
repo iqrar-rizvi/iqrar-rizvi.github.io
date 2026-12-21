@@ -472,7 +472,7 @@ a.card:hover .view,a.card:focus-visible .view{opacity:1;transform:none}
 .tools li{display:inline-flex;align-items:center;gap:7px}
 .tools svg{width:15px;height:15px;flex:none;color:var(--text-2)}
 footer{justify-content:flex-end}
-.tools{gap:8px}.tools li{font-size:14px;padding:5px 12px}
+.tools-wrap{display:grid;gap:8px}.tools{gap:8px}.tools li{font-size:14px;padding:5px 12px;flex:1 1 auto;justify-content:center}
 #about{padding-top:26px}
 /* v34: the hints under cards and under the Explore box float, so a hidden hint never adds space; every section is the same distance from the next */
 a.card{position:relative}
