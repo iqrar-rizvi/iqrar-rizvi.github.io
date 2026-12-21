@@ -104,3 +104,30 @@ test('a header icon gets a coral box when the pointer is on it, like the cards',
   await expect.poll(() => icon.evaluate((e) => getComputedStyle(e).borderTopColor)).toBe('rgb(217, 119, 87)');
   expect(before).not.toBe('rgb(217, 119, 87)');
 });
+
+test('on a phone a Tools chip left alone on a line is not stretched across it', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const widths = await page.locator('#about .tools li').evaluateAll((l) => l.map((c) => Math.round(c.getBoundingClientRect().width)));
+  expect(widths).toHaveLength(21);
+  expect(Math.max(...widths)).toBeLessThan(200);
+});
+
+// A title or lead that ends on one stranded word looks like a mistake. text-wrap: balance on h1, p.lead and p.note
+// stops it; text-wrap: pretty alone left Templates alone on a line at phone width (found 2026-12-22).
+test('page titles and leads never end on one stranded word, on a phone or a tablet', async ({ page }) => {
+  const pages = ['/training/templates/', '/training/qa-automation-onboarding/lesson-plan/', '/training/qa-automation-onboarding/full/', '/training/git-workflow-guide/full/', '/product-management/triaging-tickets/full/', '/enablement/playbook/onboarding/30-day-ramp/', '/apps/release-triage/', '/writing/reminder-snooze/'];
+  for (const width of [390, 768]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const url of pages) {
+      await page.goto(url);
+      const bad = await page.locator('main h1, main p.lead').evaluateAll((els) => els.filter((el) => el.offsetParent).map((el) => {
+        const words = []; const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const r = document.createRange(); let n;
+        while ((n = walker.nextNode())) for (const m of n.nodeValue.matchAll(/\S+/g)) { r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length); words.push(Math.round(r.getClientRects()[0].top / 4)); }
+        const last = words[words.length - 1];
+        return { text: el.textContent.trim().slice(0, 40), lines: new Set(words).size, onLast: words.filter((t) => t === last).length };
+      }).filter((e) => e.lines > 1 && e.onLast === 1));
+      expect(bad, `${url} at ${width}px`).toEqual([]);
+    }
+  }
+});

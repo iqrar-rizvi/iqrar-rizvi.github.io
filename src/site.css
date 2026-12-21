@@ -473,6 +473,8 @@ a.card:hover .view,a.card:focus-visible .view{opacity:1;transform:none}
 .tools svg{width:15px;height:15px;flex:none;color:var(--text-2)}
 footer{justify-content:flex-end}
 .tools-wrap{display:grid;gap:8px}.tools{gap:8px}.tools li{font-size:14px;padding:5px 12px;flex:1 1 auto;justify-content:center}
+/* phones: chips keep their own width and each line is centred, so a chip left alone on the last line is not stretched across it */
+@media(max-width:560px){.tools{justify-content:center}.tools li{flex:0 0 auto}}
 #about{padding-top:26px}
 /* v34: the hints under cards and under the Explore box float, so a hidden hint never adds space; every section is the same distance from the next */
 a.card{position:relative}
@@ -530,6 +532,8 @@ a.card{position:relative}
 [aria-labelledby="six-sample-changes"] th:first-child{width:27%}[aria-labelledby="six-sample-changes"] th:last-child{width:36%}}
 /* No single word left alone on the last line. */
 main :is(h1,h2,h3,p,li,figcaption,td){text-wrap:pretty}
+/* page titles and the short lead and note paragraphs under them: balanced, so the last line is never one stranded word (pretty alone left Version, Copilot, playbook. on a line by itself on phones) */
+main :is(h1,p.lead,p.note){text-wrap:balance}
 
 /* Triaging Tickets: the flow chart sits in a drawer, and each label stays on one line. */
 [aria-labelledby="the-flow"] .diagram{margin:0}
