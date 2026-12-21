@@ -5,7 +5,7 @@ import { esc } from './pages.mjs';
 // [card title in data.js, title shown (when different), result line (when the card has none)]
 const ROWS = [
   { id: 'enablement', title: 'Enablement', color: '#0f766e', cards: [
-    ['Release-to-Knowledge-Base Workflow', 'Release to Knowledge Base', 'Customer-facing changes open a review task'],
+    ['Release-to-Knowledge-Base Workflow', 'Release to Knowledge Base', 'Customer changes open a review task'],
     ['Triage Simulator', null, '3 scenarios with feedback on each'],
     ['Success Enablement Playbook', null, '6 guides with owners and review dates'],
   ] },

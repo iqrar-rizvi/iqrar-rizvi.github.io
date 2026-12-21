@@ -193,10 +193,10 @@ test('Art shows Lost Tones and Windows Hum as new-tab links, each result on one 
   }
 });
 
-test('Program Management Pages and Triaging Tickets each have their result on one line, so their rows line up', async ({ page }) => {
+test('Program Management Pages, Triaging Tickets and Release to Knowledge Base each have their result on one line, so their rows line up', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
-  for (const title of ['Program Management Pages', 'Triaging Tickets']) {
+  for (const title of ['Program Management Pages', 'Triaging Tickets', 'Release to Knowledge Base']) {
     const line = page.locator('a.card', { has: page.locator('b', { hasText: title }) }).locator('span:not(.sr-only)').last();
     const lines = await line.evaluate((el) => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight)));
     expect(lines, title).toBe(1);
