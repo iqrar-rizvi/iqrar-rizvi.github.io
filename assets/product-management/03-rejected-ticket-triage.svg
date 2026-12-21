@@ -1,25 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="t d" font-family="Roboto, Segoe UI, system-ui, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="t d" font-family="Roboto, Segoe UI, system-ui, sans-serif">
 <title id="t">Triaging Tickets</title>
-<desc id="d">A rejected ticket, EXPORT-42, missing totals row, gets one question: is it in the written acceptance criteria? No means a spec gap: the owner writes the missing criterion. Yes means an implementation gap: the developer fixes it against the criteria.</desc>
-<rect width="1200" height="520" fill="#0e1013"/>
-<rect x="16" y="16" width="1168" height="488" rx="16" fill="#15181d" stroke="#2a2f37"/>
+<desc id="d">A ticket card, EXPORT-42, missing totals row, marked resolved, with one question: is it in the written acceptance criteria? No is a spec gap for the owner: add the criterion to the ticket, aligned in one pass. Yes is an implementation gap for the developer: ship the fix against the criteria, ready for QA sign-off.</desc>
+<defs><filter id="soft" x="-5%" y="-8%" width="110%" height="116%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+<style>.run{animation-duration:6s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+@keyframes litA{0%,44%{opacity:1}52%,94%{opacity:.55}100%{opacity:1}}
+@keyframes litB{0%,44%{opacity:.55}52%,94%{opacity:1}100%{opacity:.55}}
+@keyframes glowA{0%,44%{opacity:.4}52%,94%{opacity:0}100%{opacity:.4}}
+@keyframes glowB{0%,44%{opacity:0}52%,94%{opacity:.4}100%{opacity:0}}
+.lA{animation-name:litA}.lB{animation-name:litB}.gA{animation-name:glowA}.gB{animation-name:glowB}
+.tick{stroke-dasharray:20;stroke-dashoffset:0}
+@keyframes tA0{0%,4%{stroke-dashoffset:20}12%,46%{stroke-dashoffset:0}54%,100%{stroke-dashoffset:20}}.tA0{animation-name:tA0}
+@keyframes tB0{0%,54%{stroke-dashoffset:20}62%,96%{stroke-dashoffset:0}100%{stroke-dashoffset:20}}.tB0{animation-name:tB0}
+@keyframes tA1{0%,12%{stroke-dashoffset:20}20%,46%{stroke-dashoffset:0}54%,100%{stroke-dashoffset:20}}.tA1{animation-name:tA1}
+@keyframes tB1{0%,62%{stroke-dashoffset:20}70%,96%{stroke-dashoffset:0}100%{stroke-dashoffset:20}}.tB1{animation-name:tB1}
+@keyframes tA2{0%,20%{stroke-dashoffset:20}28%,46%{stroke-dashoffset:0}54%,100%{stroke-dashoffset:20}}.tA2{animation-name:tA2}
+@keyframes tB2{0%,70%{stroke-dashoffset:20}78%,96%{stroke-dashoffset:0}100%{stroke-dashoffset:20}}.tB2{animation-name:tB2}
+@media (prefers-reduced-motion: reduce){.run{animation:none!important}.lA,.lB{opacity:1!important}.gA,.gB{opacity:0!important}.tick{stroke-dashoffset:0!important}}</style>
+<rect width="1200" height="600" fill="#0e1013"/>
+<rect x="16" y="16" width="1168" height="568" rx="16" fill="#15181d" stroke="#2a2f37"/>
 <line x1="16" y1="70" x2="1184" y2="70" stroke="#2a2f37"/>
 <circle cx="46" cy="43" r="7" fill="#f87171"/><circle cx="70" cy="43" r="7" fill="#fbbf24"/><circle cx="94" cy="43" r="7" fill="#34d399"/>
-<text x="600" y="50" font-size="19" fill="#8a93a0" text-anchor="middle">rejected-ticket</text>
-<rect x="52" y="98" width="1096" height="92" rx="12" fill="#1b1f26" stroke="#2a2f37"/>
-<text x="84" y="153" font-size="26" fill="#8a93a0" font-weight="600">EXPORT-42</text>
-<text x="236" y="153" font-size="28" fill="#e6e9ee" font-weight="600">Missing totals row</text>
-<rect x="960" y="121" width="156" height="46" rx="23" fill="#2a1a15" stroke="#d97757"/>
-<text x="1038" y="152" font-size="22" fill="#d97757" text-anchor="middle" font-weight="600">Rejected</text>
-<path d="M600 190 V212" fill="none" stroke="#8a93a0" stroke-width="2"/><polygon points="593,211 607,211 600,222" fill="#8a93a0"/>
-<rect x="430" y="222" width="340" height="72" rx="36" fill="#1b1f26" stroke="#8a93a0"/>
-<text x="600" y="268" font-size="30" fill="#e6e9ee" text-anchor="middle" font-weight="600">In written AC?</text>
-<path d="M430 258 H320 V328" fill="none" stroke="#d9a441" stroke-width="2"/><polygon points="313,327 327,327 320,338" fill="#d9a441"/>
-<path d="M770 258 H880 V328" fill="none" stroke="#d97757" stroke-width="2"/><polygon points="873,327 887,327 880,338" fill="#d97757"/>
-<rect x="52" y="338" width="536" height="134" rx="12" fill="#1b1f26" stroke="#d9a441"/>
-<text x="84" y="396" font-size="34" fill="#d9a441" font-weight="600">No → Spec gap</text>
-<text x="84" y="440" font-size="24" fill="#e6e9ee">Owner · write the missing criterion</text>
-<rect x="612" y="338" width="536" height="134" rx="12" fill="#1b1f26" stroke="#d97757"/>
-<text x="644" y="396" font-size="34" fill="#d97757" font-weight="600">Yes → Implementation gap</text>
-<text x="644" y="440" font-size="24" fill="#e6e9ee">Dev · fix against AC</text>
+<text x="600" y="50" font-size="19" fill="#8a93a0" text-anchor="middle">ticket-triage</text>
+<rect x="52" y="96" width="1096" height="84" rx="12" fill="#1b1f26" stroke="#2a2f37"/>
+<text x="84" y="149" font-size="26" fill="#8a93a0" font-weight="600">EXPORT-42</text>
+<text x="236" y="149" font-size="28" fill="#e6e9ee" font-weight="600">Missing totals row</text>
+<rect x="980" y="119" width="140" height="40" rx="20" fill="#10261d" stroke="#2fbf8a" stroke-opacity=".7"/>
+<text x="1050" y="147" font-size="21" fill="#5fd1a8" text-anchor="middle">Resolved</text>
+<rect x="52" y="200" width="400" height="46" rx="23" fill="#1b1f26" stroke="#8a93a0" stroke-opacity=".8"/>
+<text x="76" y="231" font-size="22" fill="#e6e9ee">In written acceptance criteria?</text>
+<rect class="run gA" x="52" y="266" width="536" height="252" rx="14" fill="none" stroke="#d9a441" stroke-width="6" opacity="0" filter="url(#soft)"/>
+<g class="run lA">
+<rect x="52" y="266" width="536" height="252" rx="14" fill="#15181d" stroke="#2a2f37"/>
+<rect x="52" y="266" width="536" height="252" rx="14" fill="none" stroke="#d9a441" stroke-opacity=".5"/>
+<text x="80" y="318" font-size="30" fill="#d9a441" font-weight="600">Spec gap</text>
+<rect x="460" y="290" width="100" height="40" rx="20" fill="none" stroke="#d9a441" stroke-opacity=".7"/>
+<text x="510" y="317" font-size="21" fill="#d9a441" text-anchor="middle">Owner</text>
+<rect x="80" y="346" width="480" height="8" rx="4" fill="#2a2f37" stroke="none"/>
+<rect x="80" y="364" width="380" height="8" rx="4" fill="#2a2f37" stroke="none"/>
+<circle cx="90" cy="409" r="11" fill="#2fbf8a"/>
+<path class="run tick tA0" pathLength="20" d="M84 409 L88.5 413.5 L97 405" fill="none" stroke="#f4f6f8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="118" y="416" font-size="21" fill="#c5ccd6">No: missing requirement</text>
+<line x1="80" y1="430" x2="560" y2="430" stroke="#2a2f37"/>
+<circle cx="90" cy="449" r="11" fill="#2fbf8a"/>
+<path class="run tick tA1" pathLength="20" d="M84 449 L88.5 453.5 L97 445" fill="none" stroke="#f4f6f8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="118" y="456" font-size="21" fill="#c5ccd6">Add criterion to ticket</text>
+<line x1="80" y1="470" x2="560" y2="470" stroke="#2a2f37"/>
+<circle cx="90" cy="489" r="11" fill="#2fbf8a"/>
+<path class="run tick tA2" pathLength="20" d="M84 489 L88.5 493.5 L97 485" fill="none" stroke="#f4f6f8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="118" y="496" font-size="21" fill="#c5ccd6">Aligned in one pass</text>
+</g>
+<rect class="run gB" x="612" y="266" width="536" height="252" rx="14" fill="none" stroke="#d97757" stroke-width="6" opacity="0" filter="url(#soft)"/>
+<g class="run lB">
+<rect x="612" y="266" width="536" height="252" rx="14" fill="#15181d" stroke="#2a2f37"/>
+<rect x="612" y="266" width="536" height="252" rx="14" fill="none" stroke="#d97757" stroke-opacity=".5"/>
+<text x="640" y="318" font-size="30" fill="#d97757" font-weight="600">Implementation gap</text>
+<rect x="1020" y="290" width="100" height="40" rx="20" fill="none" stroke="#d97757" stroke-opacity=".7"/>
+<text x="1070" y="317" font-size="21" fill="#d97757" text-anchor="middle">Dev</text>
+<rect x="640" y="346" width="480" height="8" rx="4" fill="#2a2f37" stroke="none"/>
+<rect x="640" y="364" width="380" height="8" rx="4" fill="#2a2f37" stroke="none"/>
+<circle cx="650" cy="409" r="11" fill="#2fbf8a"/>
+<path class="run tick tB0" pathLength="20" d="M644 409 L648.5 413.5 L657 405" fill="none" stroke="#f4f6f8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="678" y="416" font-size="21" fill="#c5ccd6">Yes: build missed AC</text>
+<line x1="640" y1="430" x2="1120" y2="430" stroke="#2a2f37"/>
+<circle cx="650" cy="449" r="11" fill="#2fbf8a"/>
+<path class="run tick tB1" pathLength="20" d="M644 449 L648.5 453.5 L657 445" fill="none" stroke="#f4f6f8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="678" y="456" font-size="21" fill="#c5ccd6">Ship fix against AC</text>
+<line x1="640" y1="470" x2="1120" y2="470" stroke="#2a2f37"/>
+<circle cx="650" cy="489" r="11" fill="#2fbf8a"/>
+<path class="run tick tB2" pathLength="20" d="M644 489 L648.5 493.5 L657 485" fill="none" stroke="#f4f6f8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="678" y="496" font-size="21" fill="#c5ccd6">Ready for QA sign-off</text>
+</g>
+<rect x="430" y="534" width="340" height="36" rx="18" fill="#10261d" stroke="#2fbf8a" stroke-opacity=".6"/>
+<text x="600" y="559" font-size="20" fill="#5fd1a8" text-anchor="middle">Shared clarity · Fast handoff</text>
 </svg>

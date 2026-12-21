@@ -161,8 +161,31 @@ test('triage pictures: the drawer is a short closed strip, and both pictures col
   expect(await drawer.locator('.fl-no').evaluate((e) => getComputedStyle(e).color)).toBe('rgb(217, 164, 65)');
   expect(await drawer.locator('.fl-fork path[stroke]').evaluateAll((l) => l.map((e) => e.getAttribute('stroke')))).toEqual(['#d97757', '#d9a441', '#8a93a0']);
   await expect(drawer.getByText('Diagram as text')).toBeVisible();
-  await expect(page.locator('img.hero-img')).toHaveAttribute('height', '520');
+  await expect(page.locator('img.hero-img')).toHaveAttribute('height', '600');
   const svg = await (await page.request.get('/assets/product-management/03-rejected-ticket-triage.svg')).text();
   expect(svg).toContain('EXPORT-42');
-  expect(svg).not.toContain('<circle class="tk"');
+  expect(svg).toContain('Shared clarity · Fast handoff');
+  expect(svg).not.toContain('Rejected');
+  expect(svg).toMatch(/animation-duration:6s/);
+  expect(svg).toMatch(/prefers-reduced-motion: reduce\)\{\.run\{animation:none/);
+});
+
+test('triage picture: both routes are fully lit and every check is drawn when motion is reduced, and it cycles calmly otherwise', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/assets/product-management/03-rejected-ticket-triage.svg');
+  const still = await page.evaluate(() => ({
+    lit: [...document.querySelectorAll('.lA,.lB')].map((e) => getComputedStyle(e).opacity),
+    glow: [...document.querySelectorAll('.gA,.gB')].map((e) => getComputedStyle(e).opacity),
+    ticks: [...document.querySelectorAll('.tick')].map((e) => getComputedStyle(e).strokeDashoffset),
+    names: [...document.querySelectorAll('.run')].map((e) => getComputedStyle(e).animationName),
+  }));
+  expect(still.lit).toEqual(['1', '1']);
+  expect(still.glow).toEqual(['0', '0']);
+  expect(new Set(still.ticks)).toEqual(new Set(['0px']));
+  expect(new Set(still.names)).toEqual(new Set(['none']));
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.reload();
+  const moving = await page.evaluate(() => [...document.querySelectorAll('.run')].map((e) => [getComputedStyle(e).animationDuration, getComputedStyle(e).animationName]));
+  expect(moving.length).toBe(10);
+  for (const [d, n] of moving) { expect(d).toBe('6s'); expect(n).not.toBe('none'); }
 });
