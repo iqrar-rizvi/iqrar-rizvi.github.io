@@ -229,7 +229,7 @@ test('testing decisions: no repeated role line, a routing pipeline, one-line shi
 test('testing decisions card: window title, the three-part 60/30/10 bar and the four summary rows', async ({ request }) => {
   const svg = await (await request.get('/assets/product-management/02-testing.svg')).text();
   expect(svg).toContain('>test-allocation<');
-  for (const word of ['Critical: 60%', 'Medium: 30%', 'Low: 10%', 'Core flows, payment, auth', 'Secondary user flows']) expect(svg).toContain(word);
+  for (const word of ['>Critical<', '>Medium<', '>Low<', '>60%<', '>30%<', '>10%<', '8h fixed time', 'Core flows, payment, auth', 'Secondary user flows']) expect(svg).toContain(word);
   for (const colour of ['#10b981', '#f59e0b', '#64748b']) expect(svg).toContain(colour);
   for (const row of ['Tested', 'Not tested', 'Found', 'Recommend']) expect(svg).toContain(`>${row}<`);
   expect(svg).toContain('75% fewer live-site runs');
