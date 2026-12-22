@@ -241,7 +241,7 @@ document.querySelectorAll('[data-tree]').forEach(function (root) {
   pane.querySelector('.dbar').addEventListener('click',function(e){var x=e.target.closest('.dsz');if(x)pick([].indexOf.call(pane.querySelectorAll('.dsz'),x))});
   pick(size);label(true);b.setAttribute('aria-expanded','true');
  }
- function close(){if(!pane)return;pane.remove();pane=frame=null;document.documentElement.classList.remove('dv-on');label(false);b.setAttribute('aria-expanded','false');b.focus()}
+ function close(){if(!pane)return;var there;try{there=frame.contentWindow.location.href}catch(e){}pane.remove();pane=frame=null;document.documentElement.classList.remove('dv-on');label(false);b.setAttribute('aria-expanded','false');/* Links followed inside the frame carry over: the desktop view opens on the page you reached. */if(there&&there!=='about:blank'&&there!==location.href){location.href=there;return}b.focus()}
  b.onclick=function(){pane?close():open()};
  addEventListener('keydown',function(e){if(e.key==='Escape'&&pane)close()});
  /* The theme button keeps working while the preview is open: the frame follows it. */

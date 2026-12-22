@@ -312,3 +312,16 @@ test('there is no device preview button on a phone or tablet-sized window', asyn
     await expect(page.locator('#device')).toBeHidden();
   }
 });
+
+test('going back from the device preview opens the page you reached inside it', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#device').click();
+  const frame = page.frameLocator('.dframe');
+  await frame.locator('a[href^="/enablement/"]').first().waitFor({ state: 'attached' });
+  const target = await frame.locator('a[href^="/enablement/"]').first().evaluate((a) => a.pathname);
+  await frame.locator('html').evaluate((h, p) => { location.href = p; }, target);
+  await expect(frame.locator('h1')).toBeVisible();
+  await page.locator('#device').click();
+  await expect(page).toHaveURL(new RegExp(target.replace(/\//g, '\\/') + '$'));
+  await expect(page.locator('#devpane')).toHaveCount(0);
+});
