@@ -218,3 +218,34 @@ document.querySelectorAll('[data-tree]').forEach(function (root) {
   }, { threshold: 0.6 });
   vids.forEach(function (v) { seen.observe(v); });
 })();
+
+/* device preview: on a wide screen only, shows this same page in a phone, Android or tablet sized frame. The page itself needs nothing: it already adapts to the width. */
+(function(){
+ var theme=document.getElementById('theme'),bar=theme&&theme.parentNode;if(!bar||!window.matchMedia)return;
+ var PHONE='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>',
+  DESK='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="4" width="19" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
+  SIZES=[['Phone',390,'<rect x="8" y="3" width="28" height="58" rx="6"/><path d="M18 55h8"/>','0 0 44 64'],['Android',360,'<rect x="8" y="3" width="28" height="58" rx="3"/><path d="M19 55h6"/>','0 0 44 64'],['Tablet',820,'<rect x="7" y="4" width="48" height="54" rx="6"/><path d="M26 51h10"/>','0 0 62 62']];
+ var b=document.createElement('button');b.id='device';b.type='button';b.setAttribute('aria-expanded','false');
+ function label(on){var l=on?'Back to desktop view':'Preview on a phone';b.innerHTML=on?DESK:PHONE;b.setAttribute('aria-label',l);b.title=l}
+ label(false);bar.insertBefore(b,theme);
+ var pane=null,frame=null,size=0;
+ function pick(i){size=i;var s=SIZES[i];frame.style.width=s[1]+'px';[].forEach.call(pane.querySelectorAll('.dsz'),function(x,j){x.setAttribute('aria-pressed',j===i)});frame.setAttribute('title','This page at '+s[1]+' pixels wide ('+s[0]+')')}
+ function open(){
+  var hdr=document.querySelector('header.site');scrollTo(0,0);document.documentElement.classList.add('dv-on');
+  pane=document.createElement('div');pane.id='devpane';pane.style.top=hdr.getBoundingClientRect().bottom+'px';
+  var h='<div class="dbar" role="group" aria-label="Preview size">';
+  SIZES.forEach(function(s){h+='<button type="button" class="dsz" aria-pressed="false"><svg viewBox="'+s[3]+'" aria-hidden="true" focusable="false">'+s[2]+'</svg>'+s[0]+' '+s[1]+'</button>'});
+  pane.innerHTML=h+'</div><div class="dstage"><iframe class="dframe"></iframe></div>';
+  document.body.appendChild(pane);frame=pane.querySelector('iframe');
+  frame.src=location.href;
+  pane.querySelector('.dbar').addEventListener('click',function(e){var x=e.target.closest('.dsz');if(x)pick([].indexOf.call(pane.querySelectorAll('.dsz'),x))});
+  pick(size);label(true);b.setAttribute('aria-expanded','true');
+ }
+ function close(){if(!pane)return;pane.remove();pane=frame=null;document.documentElement.classList.remove('dv-on');label(false);b.setAttribute('aria-expanded','false');b.focus()}
+ b.onclick=function(){pane?close():open()};
+ addEventListener('keydown',function(e){if(e.key==='Escape'&&pane)close()});
+ /* The theme button keeps working while the preview is open: the frame follows it. */
+ theme.addEventListener('click',function(){if(frame&&frame.contentDocument)frame.contentDocument.documentElement.setAttribute('data-theme',document.documentElement.getAttribute('data-theme'))});
+ /* Back to a narrow window: leave the preview, since the page is already phone sized. */
+ matchMedia('(max-width:899px)').addEventListener('change',function(m){if(m.matches)close()});
+})();

@@ -80,10 +80,10 @@ for (const url of ['/', '/training/git-workflow-guide/']) {
   });
 }
 
-test('the header has the email, LinkedIn, Instagram, X, GitHub and theme icons, and nothing else', async ({ page }) => {
+test('the header has the email, LinkedIn, Instagram, X, GitHub, device preview and theme icons, and nothing else', async ({ page }) => {
   await page.goto('/');
   const icons = page.locator('header.site .ic > *');
-  await expect(icons).toHaveCount(6);
+  await expect(icons).toHaveCount(7);
   for (const h of ['https://www.linkedin.com/in/iqrar-rizvi', 'https://www.instagram.com/iqrar.rizvi.ai/', 'https://x.com/iqrar_rizvi_ai', 'https://github.com/rizvihiqrar'])
     await expect(page.locator(`header.site .ic a[href="${h}"]`)).toHaveCount(1);
   // One menu only: the header holds the name and the icons, with no links of its own.
@@ -268,4 +268,47 @@ test('no two tiles in Enablement and Operations share a layout, and only Release
   expect(new Set(layouts.map(([, shapes]) => shapes)).size).toBe(layouts.length);
   const rows = layouts.filter(([, shapes]) => shapes.split(',').filter((s) => s.startsWith('rect:cell:148:64')).length === 3);
   expect(rows.map(([href]) => href)).toEqual(['/enablement/release-to-kb/']);
+});
+
+test('the device preview shows this page at a phone, Android or tablet width, and goes back', async ({ page }) => {
+  await page.goto('/enablement/release-to-kb/');
+  const btn = page.locator('#device');
+  await expect(btn).toBeVisible();
+  // It sits right before the theme button.
+  const order = await page.evaluate(() => { const k = [...document.querySelectorAll('#icons > *')].map((e) => e.id); return [k.indexOf('device'), k.indexOf('theme')]; });
+  expect(order[0] + 1).toBe(order[1]);
+  await btn.click();
+  await expect(btn).toHaveAttribute('aria-label', 'Back to desktop view');
+  const frame = page.frameLocator('.dframe');
+  for (const [name, width] of [['Phone', 390], ['Android', 360], ['Tablet', 820]]) {
+    await page.locator('.dsz', { hasText: name }).click();
+    await expect(page.locator('.dsz', { hasText: name })).toHaveAttribute('aria-pressed', 'true');
+    // The page inside is laid out for that width: it has its own phone layout, no sideways scroll, and no preview button of its own.
+    await expect.poll(() => page.locator('.dframe').evaluate((f) => f.clientWidth)).toBe(width);
+    await expect(frame.locator('h1')).toBeVisible();
+    await expect(frame.locator('#device')).toBeHidden();
+    expect(await frame.locator('html').evaluate((h) => h.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  }
+  // The theme button still works, and the frame follows it.
+  const before = await page.locator('html').getAttribute('data-theme');
+  await page.locator('#theme').click();
+  const after = await page.locator('html').getAttribute('data-theme');
+  expect(after).not.toBe(before);
+  await expect(frame.locator('html')).toHaveAttribute('data-theme', after);
+  // Back to the normal view, by the button and by Escape.
+  await btn.click();
+  await expect(page.locator('#devpane')).toHaveCount(0);
+  await expect(btn).toHaveAttribute('aria-label', 'Preview on a phone');
+  await btn.click();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#devpane')).toHaveCount(0);
+  await expect(btn).toBeFocused();
+});
+
+test('there is no device preview button on a phone or tablet-sized window', async ({ page }) => {
+  for (const width of [390, 768, 899]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await expect(page.locator('#device')).toBeHidden();
+  }
 });

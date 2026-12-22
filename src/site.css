@@ -617,3 +617,17 @@ main :is(h1,p.lead,p.note){text-wrap:balance}
 .prose .pills a{color:var(--accent)}
 @media(max-width:520px){[aria-labelledby="the-guides"] :is(th,td){padding-left:10px;padding-right:10px;font-size:14px}[aria-labelledby="the-guides"] td:nth-child(3){white-space:nowrap}}
 .prose>.meta.mpills+.note::before{content:none}
+
+/* Device preview: a wide screen only. The page is shown in a frame as wide as a phone, Android or tablet, so its own narrow layout applies. */
+#device{display:none}
+@media(min-width:900px){#device{display:grid}}
+html.dv-on{overflow:hidden}
+#devpane{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--page);display:flex;flex-direction:column;align-items:center;gap:14px;padding:14px 16px 18px;border-top:1px solid var(--border)}
+#devpane .dbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#devpane .dsz{display:flex;align-items:center;gap:8px;border:1px solid var(--hover);background:none;color:var(--text-2);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
+#devpane .dsz svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#devpane .dsz:hover{background:var(--card);color:var(--text)}
+#devpane .dsz[aria-pressed=true]{border-color:var(--accent);color:var(--text);background:var(--card)}
+#devpane .dstage{flex:1;min-height:0;width:100%;display:flex;justify-content:center;background:var(--card);border-radius:14px;padding:14px;box-sizing:border-box;overflow:hidden}
+#devpane .dframe{height:calc(100% - 16px);max-width:100%;border:8px solid var(--text-2);border-radius:28px;background:var(--page);box-sizing:content-box;display:block}
+@media print{#device,#devpane{display:none}}
