@@ -149,3 +149,17 @@ export function withChanges(html, url) {
   const n = (m[2].match(/<li>/g) || []).length;
   return html.replace(re, () => `${m[1]}<div class="ds-folds"><details class="ds-fold"><summary><b>Show the changes</b><span>${n} change${n === 1 ? '' : 's'}</span></summary><div class="ds-in">${m[2]}</div></details></div>`);
 }
+
+// Testing Decisions, full version: the routing table in the Markdown (the one copy of the rules) is drawn as a
+// horizontal pipeline: trigger, scope question, two outcomes. The table's rows become the "Diagram as text" list.
+const ROUTE_TABLE = /<div class="tablewrap"[^>]*>\s*<table>(?:(?!<\/table>)[\s\S])*?<th>What runs<\/th>[\s\S]*?<\/table>\s*<\/div>/;
+const plain = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').trim();
+export function withRouting(html, url) {
+  const m = html.match(ROUTE_TABLE);
+  if (!m) throw new Error(`${url}: no routing table ("When" and "What runs") to draw as a pipeline`);
+  const rows = [...m[0].matchAll(/<tr>\s*<td>([\s\S]*?)<\/td>\s*<td>([\s\S]*?)<\/td>\s*<\/tr>/g)].map((r) => `${plain(r[1])} -> ${plain(r[2])}`);
+  if (rows.length !== 3) throw new Error(`${url}: the routing table needs three rows, found ${rows.length}`);
+  const badge = (t) => `<span class="rt-badge">${t}</span>`;
+  const fig = `<figure class="diagram rt" role="group" aria-label="Diagram: which tests run"><div class="rt-win"><div class="rt-top" aria-hidden="true"><i></i><i></i><i></i><span>automation-scope</span></div><div class="rt-body"><div class="rt-trig"><b>Trigger Event</b>${badge('Pull Request Opened')}${badge('Push to Main / Nightly / Manual')}</div><div class="rt-lk" aria-hidden="true"></div><div class="rt-eval"><b>Scope Evaluator</b><span>Changes test code, full-regression label, or unknown diff?</span></div><div class="rt-fork"><div class="rt-out rt-go"><b>Smoke Tests Only</b><small>16 of 65 browser tests</small>${badge('Default PR')}</div><div class="rt-out rt-stop"><b>Full Regression Suite</b><small>65 of 65 tests</small>${badge('Required')}</div></div></div></div><details><summary>Diagram as text</summary><pre tabindex="0">${rows.map((r) => r.replace(/&/g, '&amp;').replace(/</g, '&lt;')).join('\n')}</pre></details></figure>`;
+  return html.replace(m[0], () => fig);
+}

@@ -29,7 +29,7 @@
 <div class="layout">
 <nav class="rail" id="rail" aria-label="Sections"><a class="item" href="/#about">About Me</a><a class="item" href="/#try">Explore</a><a class="item" href="/#enablement">Enablement</a><a class="item" aria-current="true" href="/#operations">Operations</a><a class="item" href="/#qa">QA Automation</a><a class="item" href="/#training">Training</a><a class="item" href="/#success">Customer Success</a><a class="item" href="/#art">Art</a></nav>
 <main id="main" data-sec="operations"><div class="inner"><article class="prose">
-<p class="crumb"><a href="/#operations">Operations</a> / <a href="/product-management/testing-decisions/">Testing Decisions</a></p><h1 id="testing-decisions">Testing Decisions</h1><p class="note">Drafted with Claude from my own project data, and reviewed by me.</p><img class="hero-img" src="/assets/product-management/02-testing.svg?v=a6e3adc5" alt="An illustration of the case study: a fixed amount of test time split about 60, 30 and 10 percent across critical, medium and low flows, and a four-line release summary." width="1200" height="630">
+<p class="crumb"><a href="/#operations">Operations</a> / <a href="/product-management/testing-decisions/">Testing Decisions</a></p><h1 id="testing-decisions">Testing Decisions</h1><p class="note">Drafted with Claude from my own project data, and reviewed by me.</p><img class="hero-img" src="/assets/product-management/02-testing.svg?v=f4729ca1" alt="An illustration of the case study: a fixed amount of test time split about 60, 30 and 10 percent across critical, medium and low flows, and a four-line release summary: tested, not tested, found, recommend." width="1200" height="630">
 <div class="tablewrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table>
 <thead>
 <tr>
@@ -88,26 +88,9 @@
 </ul>
 <p>That is parts 1 and 4 of the rule in a simple form: the small critical set (the smoke tests) always runs, and a change that touches the tests, or a label I add, moves it up to the full run. The last bullet is a different idea, not one of the five parts: a safe default for when the script cannot tell.</p>
 <p>The figures below come from the project&#39;s <a href="https://github.com/rizvihiqrar/qa-automation-platform/blob/main/TECHNICAL.md" target="_blank" rel="noopener">technical guide</a> and the script <a href="https://github.com/rizvihiqrar/qa-automation-platform/blob/main/scripts/test-scope.mjs" target="_blank" rel="noopener">scripts/test-scope.mjs</a>, as they stood on 2026-11-10. They will change as the project grows.</p>
-<div class="tablewrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table>
-<thead>
-<tr>
-<th>When</th>
-<th>What runs</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Pull request, tests and how they run unchanged</td>
-<td>Smoke tests only: 16 of 65</td>
-</tr>
-<tr>
-<td>Pull request that changes the tests, how they run, or has the <code>full-regression</code> label; or the change is unclear</td>
-<td>Full suite</td>
-</tr>
-<tr>
-<td>Push to main, nightly run, manual run</td>
-<td>Full suite</td>
-</tr>
-</tbody></table></div>
+<figure class="diagram rt" role="group" aria-label="Diagram: which tests run"><div class="rt-win"><div class="rt-top" aria-hidden="true"><i></i><i></i><i></i><span>automation-scope</span></div><div class="rt-body"><div class="rt-trig"><b>Trigger Event</b><span class="rt-badge">Pull Request Opened</span><span class="rt-badge">Push to Main / Nightly / Manual</span></div><div class="rt-lk" aria-hidden="true"></div><div class="rt-eval"><b>Scope Evaluator</b><span>Changes test code, full-regression label, or unknown diff?</span></div><div class="rt-fork"><div class="rt-out rt-go"><b>Smoke Tests Only</b><small>16 of 65 browser tests</small><span class="rt-badge">Default PR</span></div><div class="rt-out rt-stop"><b>Full Regression Suite</b><small>65 of 65 tests</small><span class="rt-badge">Required</span></div></div></div></div><details><summary>Diagram as text</summary><pre tabindex="0">Pull request, tests and how they run unchanged -> Smoke tests only: 16 of 65
+Pull request that changes the tests, how they run, or has the full-regression label; or the change is unclear -> Full suite
+Push to main, nightly run, manual run -> Full suite</pre></details></figure>
 </section>
 <section class="card-sec" aria-labelledby="what-i-measured-and-what-surprised-me"><h2 id="what-i-measured-and-what-surprised-me">What I Measured, and What Surprised Me</h2>
 <p>I expected smoke runs to be faster. They are not. A smoke run makes 75% fewer test runs against the live site, but it is not quicker to finish, because the performance job (about 60 seconds) is the slowest part either way. What the rule really buys is fewer runs against a public site that can be slow or flaky.</p>

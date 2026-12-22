@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { HEROES, withHero } from './heroes.mjs';
-import { withChanges, withFlowDrawer, withSections } from './design.mjs';
+import { withChanges, withFlowDrawer, withRouting, withSections } from './design.mjs';
 import { highlight } from './highlight.mjs';
 import { header } from './chrome.mjs';
 import { Marked } from 'marked';
@@ -102,6 +102,7 @@ export function buildPages({ rail, favicon, art }) {
         let article = body.replace(m[0], () => `${crumb}${m[0]}${noteHtml}`);
         if (kind === 'short' && sec.dir === 'product-management') article = withChanges(article, url);
         if (url === '/product-management/triaging-tickets/full/') article = withFlowDrawer(article, url);
+        if (url === '/product-management/testing-decisions/full/') article = withRouting(article, url);
         // With a top panel, the still illustration moves down under At a Glance.
         article = HEROES[url]
           ? withHero(article, url, note, art)

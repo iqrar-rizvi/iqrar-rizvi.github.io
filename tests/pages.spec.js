@@ -133,7 +133,7 @@ test('prioritizing and testing studies: one copy of the facts, and dark pictures
 });
 
 test('every case-study diagram is dark, fits the page at both widths and is drawn narrow enough to read', async ({ page }) => {
-  for (const [slug, count] of [['organizing-ideas', 1], ['triaging-tickets', 1]]) {
+  for (const [slug, count] of [['organizing-ideas', 1], ['testing-decisions', 1], ['triaging-tickets', 1]]) {
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(`/product-management/${slug}/full/`);
@@ -200,12 +200,20 @@ test('each illustration address carries a version tag, so a changed picture is n
   }
 });
 
-test('testing decisions: no repeated role line, a three-row routing table, one-line ship table, closed changes drawer', async ({ page }) => {
+test('testing decisions: no repeated role line, a routing pipeline, one-line ship table, closed changes drawer', async ({ page }) => {
   await page.goto('/product-management/testing-decisions/full/');
   await expect(page.getByText('Role:', { exact: false })).toHaveCount(0);
-  await expect(page.locator('figure.diagram')).toHaveCount(0);
-  const routing = page.locator('table').filter({ hasText: 'What runs' });
-  await expect(routing.locator('tbody tr')).toHaveCount(3);
+  // The routing rules are drawn as one pipeline: trigger, question, two outcomes; the rows are kept as text.
+  const route = page.locator('figure.diagram.rt');
+  await expect(route).toHaveCount(1);
+  await expect(route.locator('.rt-top span')).toHaveText('automation-scope');
+  await expect(route.locator('.rt-out b')).toHaveText(['Smoke Tests Only', 'Full Regression Suite']);
+  await expect(route.locator('.rt-out small')).toHaveText(['16 of 65 browser tests', '65 of 65 tests']);
+  await expect(route.locator('.rt-badge')).toHaveText(['Pull Request Opened', 'Push to Main / Nightly / Manual', 'Default PR', 'Required']);
+  await expect(page.locator('table').filter({ hasText: 'What runs' })).toHaveCount(0);
+  const text = route.locator('details pre');
+  await route.locator('summary').click();
+  expect((await text.innerText()).trim().split('\n')).toHaveLength(3);
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
     const cell = page.getByRole('cell', { name: '4. Recommend' });
@@ -216,4 +224,14 @@ test('testing decisions: no repeated role line, a three-row routing table, one-l
   await page.goto('/product-management/testing-decisions/');
   await expect(page.locator('details.ds-fold').filter({ hasText: 'Show the changes' })).not.toHaveAttribute('open', /.*/);
   await expect(page.getByText('packs the five parts into four steps')).toBeVisible();
+});
+
+test('testing decisions card: window title, the three-part 60/30/10 bar and the four summary rows', async ({ request }) => {
+  const svg = await (await request.get('/assets/product-management/02-testing.svg')).text();
+  expect(svg).toContain('>test-allocation<');
+  for (const word of ['Critical: 60%', 'Medium: 30%', 'Low: 10%', 'Core flows, payment, auth', 'Secondary user flows']) expect(svg).toContain(word);
+  for (const colour of ['#10b981', '#f59e0b', '#64748b']) expect(svg).toContain(colour);
+  for (const row of ['Tested', 'Not tested', 'Found', 'Recommend']) expect(svg).toContain(`>${row}<`);
+  expect(svg).toContain('75% fewer live-site runs');
+  expect(svg).not.toMatch(/Role:|Question:/);
 });
