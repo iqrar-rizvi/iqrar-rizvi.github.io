@@ -1,7 +1,5 @@
 # Testing Decisions
 
-**Role:** Tester and release checker. **Question:** A release is ready, the time to test it is fixed, and everything cannot be tested. What gets tested, in what order, and what do I tell the person who decides to ship?
-
 | At a glance | |
 |---|---|
 | The question | What do you test first when time is fixed, and what do you tell the person who decides to ship? |
@@ -9,18 +7,6 @@
 | The surprise | Smoke runs make 75% fewer live-site test runs, but are not faster |
 | The output | A four-line release summary |
 | Read time | About 4 minutes |
-
-<!-- site:timebar -->
-
-```mermaid
-flowchart TD
-  A[Release ready, time fixed] --> B[Critical flows: about 60% of the time]
-  B --> C[Medium: about 30%]
-  C --> D[Low: about 10%]
-  D --> E[Four-line summary to the decision maker]
-```
-
-<!-- /site:timebar -->
 
 ## The Problem
 
@@ -57,14 +43,11 @@ The figures below come from the project's [technical guide](https://github.com/r
 
 <!-- site:scope -->
 
-```mermaid
-flowchart TD
-  P[Pull request opened] --> Q{Changes the tests, how they run, or has the full-regression label?}
-  Q -->|yes| F[Full suite]
-  Q -->|no| S[Smoke tests only: 16 of 65]
-  M[Push to main, nightly run, manual run] --> F
-  U[Cannot tell what changed] --> F
-```
+| When | What runs |
+|---|---|
+| Pull request, tests and how they run unchanged | Smoke tests only: 16 of 65 |
+| Pull request that changes the tests, how they run, or has the `full-regression` label; or the change is unclear | Full suite |
+| Push to main, nightly run, manual run | Full suite |
 
 <!-- /site:scope -->
 

@@ -500,6 +500,7 @@ a.card{position:relative}
 .prose .hero .meta{font-size:14px;color:var(--text-3);margin:0}
 @media(max-width:600px){.card-sec{padding:16px}}
 .card-sec .tablewrap table{width:100%}
+[aria-labelledby="what-i-tell-the-person-deciding-to-ship"] td:first-child{white-space:nowrap}
 
 /* v37: every sub page opens the same way: the title, one bold line, then the facts and the note as one muted line */
 .prose>.lead{font-size:19px;font-weight:600;color:var(--text);line-height:1.5;margin:0 0 6px}

@@ -48,10 +48,10 @@ test('each case-study tile in Operations opens its short page, which links to th
 test('diagrams are drawn in the page and also given as text, with no diagram script', async ({ browser, request }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const page = await ctx.newPage();
-  await page.goto('http://127.0.0.1:4173/product-management/testing-decisions/full/');
-  await expect(page.locator('figure.diagram svg')).toHaveCount(2);
+  await page.goto('http://127.0.0.1:4173/product-management/organizing-ideas/full/');
+  await expect(page.locator('figure.diagram svg')).toHaveCount(1);
   await expect(page.locator('figure.diagram details pre').first()).toContainText('flowchart');
-  const html = await (await request.get('/product-management/testing-decisions/full/')).text();
+  const html = await (await request.get('/product-management/organizing-ideas/full/')).text();
   expect(html).not.toContain('cdn.jsdelivr');
   expect(html).not.toMatch(/<script[^>]+src="https?:/);
   await ctx.close();
@@ -133,7 +133,7 @@ test('prioritizing and testing studies: one copy of the facts, and dark pictures
 });
 
 test('every case-study diagram is dark, fits the page at both widths and is drawn narrow enough to read', async ({ page }) => {
-  for (const [slug, count] of [['organizing-ideas', 1], ['testing-decisions', 2], ['triaging-tickets', 1]]) {
+  for (const [slug, count] of [['organizing-ideas', 1], ['triaging-tickets', 1]]) {
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(`/product-management/${slug}/full/`);
@@ -198,4 +198,22 @@ test('each illustration address carries a version tag, so a changed picture is n
     await page.goto(`/product-management/${s}/full/`);
     await expect(page.locator('img.hero-img')).toHaveAttribute('src', /\.svg\?v=[0-9a-f]{8}$/);
   }
+});
+
+test('testing decisions: no repeated role line, a three-row routing table, one-line ship table, closed changes drawer', async ({ page }) => {
+  await page.goto('/product-management/testing-decisions/full/');
+  await expect(page.getByText('Role:', { exact: false })).toHaveCount(0);
+  await expect(page.locator('figure.diagram')).toHaveCount(0);
+  const routing = page.locator('table').filter({ hasText: 'What runs' });
+  await expect(routing.locator('tbody tr')).toHaveCount(3);
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    const cell = page.getByRole('cell', { name: '4. Recommend' });
+    // One line: the label's text takes a single line box (the row may be taller because other columns wrap).
+    expect(await cell.evaluate((c) => { const r = document.createRange(); r.selectNodeContents(c); return r.getClientRects().length; })).toBe(1);
+    expect(await cell.evaluate((c) => c.scrollWidth - c.clientWidth)).toBeLessThanOrEqual(0);
+  }
+  await page.goto('/product-management/testing-decisions/');
+  await expect(page.locator('details.ds-fold').filter({ hasText: 'Show the changes' })).not.toHaveAttribute('open', /.*/);
+  await expect(page.getByText('packs the five parts into four steps')).toBeVisible();
 });

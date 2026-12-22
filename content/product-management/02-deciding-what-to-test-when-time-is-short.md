@@ -14,13 +14,13 @@ Every release has more to check than hours to check it. Without a rule, the orde
 
 ## What I Did
 
-- **Wrote a five-part rule.** Critical flows first, split the time about 60/30/10, finish one whole workflow before the next, raise known problem areas, start with what changed.
+- **Wrote a five-part rule.** Critical flows first, split the time about 60/30/10, finish one whole workflow before the next, raise known problem areas, start with what changed. The prompt below packs the five parts into four steps.
 - **Built it into my test project.** A script runs 16 of 65 browser tests on a pull request, and everything when the change touches the tests, how they run, or carries a label. If it cannot tell, it runs everything.
 - **Wrote a four-line release summary:** what I tested, what I did not test and why, what I found, and my recommendation.
 
 ```prompt
 I have 8 hours to test this release. Notes are in release-notes.md.
-1. List every flow. Mark each critical (revenue or core process), medium or low.
+1. List every flow, starting with what changed. Mark each critical (revenue or core process), medium or low.
 2. Raise anything named in a bug report or that failed last time.
 3. Plan the hours: 60% critical, 30% medium, 10% low. Finish one whole workflow before the next.
 4. When time is up, write four lines: tested, not tested and why, found, recommend.
