@@ -208,8 +208,8 @@ test('testing decisions: no repeated role line, a routing pipeline, one-line shi
   await expect(route).toHaveCount(1);
   await expect(route.locator('.rt-top span')).toHaveText('automation-scope');
   await expect(route.locator('.rt-out b')).toHaveText(['Smoke Tests Only', 'Full Regression Suite']);
-  await expect(route.locator('.rt-out small')).toHaveText(['16 of 65 browser tests', '65 of 65 tests']);
-  await expect(route.locator('.rt-badge')).toHaveText(['Pull Request Opened', 'Push to Main / Nightly / Manual', 'Default PR', 'Required']);
+  await expect(route.locator('.rt-out small')).toHaveText(['16 of 65 browser tests', '65 of 65 browser tests']);
+  await expect(route.locator('.rt-badge')).toHaveText(['Pull Request Opened', 'Push to Main / Nightly / Manual', 'PR default', 'Required']);
   await expect(page.locator('table').filter({ hasText: 'What runs' })).toHaveCount(0);
   const text = route.locator('details pre');
   await route.locator('summary').click();
