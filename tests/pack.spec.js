@@ -60,10 +60,10 @@ for (const [slug, [svg, real]] of Object.entries(STUDIES)) {
     await page.goto(`/product-management/${slug}/`);
     // The top is text only: no recording or picture of the page.
     await expect(page.locator('.hero-art')).toHaveCount(0);
-    await expect(page.locator('img.hero-img')).toHaveCount(0);
+    await expect(page.locator('img.hero-img:visible')).toHaveCount(0);
     // The full version keeps its own copy of the picture.
     await page.goto(`/product-management/${slug}/full/`);
-    await expect(page.locator('img.hero-img')).toHaveCount(1);
+    await expect(page.locator('img.hero-img:visible')).toHaveCount(1);
     await page.goto('/');
     await expect(page.locator(`#operations a.card[href="/product-management/${slug}/"] .shot.thumb svg`)).toHaveCount(1);
   });

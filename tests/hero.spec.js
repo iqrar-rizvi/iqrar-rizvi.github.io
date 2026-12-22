@@ -53,7 +53,7 @@ for (const url of Object.keys(HEROES).filter((u) => u.startsWith('/product-manag
     const rows = await page.locator('.hero + .tablewrap tbody tr').evaluateAll((r) => r.map((tr) => [...tr.cells].map((c) => c.textContent.trim()).join(': ')));
     for (const fact of HEROES[url].facts) expect(rows).toContain(fact);
     await expect(page.locator('.hero + .tablewrap th')).toHaveAttribute('colspan', '2');
-    await expect(page.locator('img.hero-img')).toHaveCount(0);
+    await expect(page.locator('img.hero-img:visible')).toHaveCount(0);
   });
 
   test(`${url}full/ stays a plain reading page`, async ({ page }) => {

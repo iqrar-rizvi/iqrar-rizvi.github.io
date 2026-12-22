@@ -12,7 +12,7 @@ for (const url of PAGES) {
     // These two studies use made-up examples, so their note claims no project data.
     await expect(page.locator('.note')).toHaveText(/changes-to-release-notes|triaging-tickets/.test(url) ? 'Drafted with Claude and reviewed by me.' : 'Drafted with Claude from my own project data, and reviewed by me.');
     // The full version keeps its illustration; the short version's top is text only.
-    if (url.endsWith('/full/')) await expect(page.locator('img.hero-img')).toHaveAttribute('alt', /.{20,}/);
+    if (url.endsWith('/full/')) await expect(page.locator('img.hero-img:visible')).toHaveAttribute('alt', /.{20,}/);
     else await expect(page.locator('.hero-art')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
     await expect(page.locator('a.brand')).toHaveAttribute('href', '/');
@@ -132,7 +132,7 @@ test('prioritizing and testing studies: one copy of the facts, and dark pictures
   }
 });
 
-test('every case-study diagram is dark, fits the page at both widths and is drawn narrow enough to read', async ({ page }) => {
+test('every case-study diagram follows the theme (light by default), fits the page at both widths and is drawn narrow enough to read', async ({ page }) => {
   for (const [slug, count] of [['organizing-ideas', 1], ['testing-decisions', 1], ['triaging-tickets', 1]]) {
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: 900 });
@@ -142,7 +142,7 @@ test('every case-study diagram is dark, fits the page at both widths and is draw
       expect(found).toHaveLength(count);
       for (const d of found) {
         expect(d.spill).toBeLessThanOrEqual(0);
-        expect(d.back).toBe('rgb(21, 24, 29)');
+        expect(d.back).toBe('rgb(246, 247, 249)');
         expect(d.drawn).toBeLessThan(1000);
       }
     }
@@ -164,7 +164,7 @@ test('triage pictures: the drawer is a short closed strip, and both pictures col
   expect(await colour('.fl-lk-yes i', 'backgroundColor')).toBe('rgb(217, 119, 87)');
   expect(await colour('.fl-lk-no i', 'backgroundColor')).toBe('rgb(217, 164, 65)');
   await expect(drawer.getByText('Diagram as text')).toBeVisible();
-  await expect(page.locator('img.hero-img')).toHaveAttribute('height', '600');
+  await expect(page.locator('img.hero-img:visible')).toHaveAttribute('height', '600');
   const svg = await (await page.request.get('/assets/product-management/03-rejected-ticket-triage.svg')).text();
   expect(svg).toContain('EXPORT-42');
   expect(svg).toContain('Shared clarity · Fast handoff');
@@ -196,7 +196,7 @@ test('triage picture: both routes are fully lit and every check is drawn when mo
 test('each illustration address carries a version tag, so a changed picture is never shown from an old saved copy', async ({ page }) => {
   for (const s of STUDIES) {
     await page.goto(`/product-management/${s}/full/`);
-    await expect(page.locator('img.hero-img')).toHaveAttribute('src', /\.svg\?v=[0-9a-f]{8}$/);
+    await expect(page.locator('img.hero-img:visible')).toHaveAttribute('src', /\.svg\?v=[0-9a-f]{8}$/);
   }
 });
 
@@ -234,4 +234,25 @@ test('testing decisions card: window title, the three-part 60/30/10 bar and the 
   for (const row of ['Tested', 'Not tested', 'Found', 'Recommend']) expect(svg).toContain(`>${row}<`);
   expect(svg).toContain('75% fewer live-site runs');
   expect(svg).not.toMatch(/Role:|Question:/);
+});
+
+test('hero pictures and diagram panels follow the theme: light in light mode, dark in dark mode', async ({ page }) => {
+  for (const [scheme, lightPage] of [['light', true], ['dark', false]]) {
+    await page.emulateMedia({ colorScheme: scheme });
+    for (const slug of ['triaging-tickets', 'testing-decisions', 'organizing-ideas', 'changes-to-release-notes']) {
+      await page.goto(`/product-management/${slug}/full/`);
+      const hero = page.locator('img.hero-img:visible');
+      await expect(hero).toHaveCount(1);
+      expect(/-light\.svg/.test(await hero.getAttribute('src'))).toBe(lightPage);
+      const panel = page.locator('.prose .diagram').first();
+      if (await panel.count()) {
+        const [r, g, b] = (await panel.evaluate((el) => getComputedStyle(el).backgroundColor)).match(/\d+/g).map(Number);
+        expect(r + g + b > 600).toBe(lightPage);
+      }
+      for (const box of await page.locator('.prose pre:not(.diagram pre)').all()) {
+        const [r, g, b] = (await box.evaluate((el) => getComputedStyle(el).backgroundColor)).match(/\d+/g).map(Number);
+        expect(r + g + b > 600).toBe(lightPage);
+      }
+    }
+  }
 });
