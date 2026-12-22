@@ -94,7 +94,7 @@ export function buildEnablement({ rail, favicon, art }) {
       guides.push({ dir, label, slug, title, url, meta });
       const html = render(body, '', '', rewriter(dir));
       const src = `${REPO}/blob/main/playbook/${dir}/${file}`;
-      const metaLine = `<p class="meta">Owner: ${esc(meta.owner)} · Last reviewed: ${esc(meta.last_reviewed)} · Applies to: ${esc(meta.applies_to)} · ${external(src, 'View source')}</p>`;
+      const metaLine = `<div class="meta mpills"><ul class="pills"><li><b>Owner:</b> ${esc(meta.owner)}</li><li><b>Last reviewed:</b> ${esc(meta.last_reviewed)}</li><li><b>Applies to:</b> ${esc(meta.applies_to)}</li><li>${external(src, 'View source')}</li></ul></div>`;
       guides[guides.length - 1].page = { html, metaLine, src };
     }
   }

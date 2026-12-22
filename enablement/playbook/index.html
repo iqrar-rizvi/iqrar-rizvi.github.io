@@ -29,7 +29,7 @@
 <div class="layout">
 <nav class="rail" id="rail" aria-label="Sections"><a class="item" href="/#about">About Me</a><a class="item" href="/#try">Explore</a><a class="item" aria-current="true" href="/#enablement">Enablement</a><a class="item" href="/#operations">Operations</a><a class="item" href="/#qa">QA Automation</a><a class="item" href="/#training">Training</a><a class="item" href="/#success">Customer Success</a><a class="item" href="/#art">Art</a></nav>
 <main id="main" data-sec="enablement"><div class="inner"><article class="prose">
-<div class="hero"><div class="hero-text"><h1 id="success-enablement-playbook">Success Enablement Playbook</h1><p class="lead">Guides kept in Git, a review task for each product change, and practice before real cases.</p><ul class="facts"><li>For: a team that talks to customers</li><li>Parts: written guides, a workflow and a simulator</li><li>Product: Tasklane</li></ul><p class="note">Drafted with Claude and reviewed by me. Tasklane is an imaginary product.</p></div></div>
+<div class="hero"><div class="hero-text"><h1 id="success-enablement-playbook">Success Enablement Playbook</h1><p class="lead">Guides kept in Git, a review task for each product change, and practice before real cases.</p><ul class="pills"><li><b>Demo:</b> Tasklane</li><li><b>For:</b> a team that talks to customers</li><li><b>Parts:</b> guides, workflow, simulator</li><li>Drafted with Claude, reviewed by Iqrar</li></ul></div></div>
 <p>A small, working example of how I would run product enablement for a team that talks to customers. The written guides live in Git, a change to the product opens a review task for the enablement owner, and new hires practise on a short simulator before they take real cases.</p>
 <p>The guides are for <strong>Tasklane</strong>, a team to-do app with reminders and saved filters.</p>
 <section class="card-sec" aria-labelledby="the-three-parts"><h2 id="the-three-parts">The Three Parts</h2>
@@ -54,16 +54,14 @@
 </tr>
 </tbody></table></div>
 </section>
-<section class="card-sec" aria-labelledby="how-the-parts-work-together"><h2 id="how-the-parts-work-together">How the Parts Work Together</h2>
+<section class="card-sec" aria-labelledby="how-it-works--guardrails"><h2 id="how-it-works--guardrails">How It Works &amp; Guardrails</h2>
 <ol>
-<li>A product change is described in a pull request, using a template with three questions: what changed, why it matters, and what to tell customers.</li>
-<li>When the pull request is merged with the <code>customer-facing</code> label, the workflow turns those three answers into a review issue assigned to the enablement owner. A person checks the draft, updates the guides, and closes the issue.</li>
-<li>The guide changes go through their own pull request. A check fails the build if a guide has no owner, review date or version, if a link between guides is broken, or if a release note is missing from the <a href="/enablement/playbook/changelog/">changelog</a>.</li>
-<li>New hires practise the common problems in the simulator before their first cases.</li>
+<li><strong>A change is described in a pull request</strong>, using a template with three questions: what changed, why it matters, and what to tell customers.</li>
+<li><strong>A merge with the <code>customer-facing</code> label</strong> turns those answers into a review issue for the enablement owner, who checks the draft, updates the guides and closes the issue.</li>
+<li><strong>Guide changes are checked.</strong> A guide pull request fails the build if a guide has no owner, review date or version, if a link between guides is broken, or if a release note is missing from the <a href="/enablement/playbook/changelog/">changelog</a>.</li>
+<li><strong>New hires practise</strong> the common problems in the simulator before their first cases.</li>
 </ol>
-</section>
-<section class="card-sec" aria-labelledby="what-a-person-still-does"><h2 id="what-a-person-still-does">What a Person Still Does</h2>
-<p>Nothing publishes by itself. The workflow drafts and assigns, and the enablement owner reads, corrects and approves. An AI assistant can write a first draft of a guide from rough notes, which is then corrected by hand. The AI step is not part of the automation, because every draft needs a person to check it first.</p>
+<p>Nothing publishes by itself: the workflow drafts and assigns, and a person reads, corrects and approves. An AI assistant can write a first draft of a guide from rough notes, but that step is not part of the automation, because every draft needs a person to check it first.</p>
 </section>
 <section class="card-sec" aria-labelledby="the-guides"><h2 id="the-guides">The Guides</h2>
 <h3 id="onboarding">Onboarding</h3>

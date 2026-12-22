@@ -57,7 +57,8 @@ export const HEROES = {
   '/enablement/playbook/': {
     color: ENABLEMENT,
     line: 'Guides kept in Git, a review task for each product change, and practice before real cases.',
-    facts: ['For: a team that talks to customers', 'Parts: written guides, a workflow and a simulator', 'Product: Tasklane'],
+    facts: [],
+    pills: ['Demo: Tasklane', 'For: a team that talks to customers', 'Parts: guides, workflow, simulator', 'Drafted with Claude, reviewed by Iqrar'],
     vid: '/assets/real/playbook',
     start: [2.2, 4.2],
     alt: 'A recording of the real playbook page. The jump link goes to the guides, and the Cannot Sign In guide is opened and read.',

@@ -19,7 +19,7 @@ for (const url of PAGES) {
     if (GUIDES.includes(url)) {
       await expect(page.locator('.note')).toHaveText('Drafted with Claude and reviewed by me.');
       await expect(page.locator('.fine')).toHaveText('Tasklane is an imaginary product.');
-    } else if (url.endsWith('/release-to-kb/')) {
+    } else if (url.endsWith('/release-to-kb/') || url === '/enablement/playbook/') {
       // The note and the demo disclosure are two of the meta pills here.
       await expect(page.locator('.note')).toHaveCount(0);
       await expect(page.locator('.hero .pills')).toContainText('Demo: Tasklane');

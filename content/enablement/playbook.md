@@ -12,16 +12,14 @@ The guides are for **Tasklane**, a team to-do app with reminders and saved filte
 | **Release-to-Knowledge-Base workflow**<br>[See the workflow →](/enablement/release-to-kb/) | A merged pull request labelled `customer-facing` opens a review issue for the enablement owner, with a draft summary and a checklist |
 | **Triage simulator**<br>[Open the simulator ↗](https://rizvihiqrar.github.io/success-enablement-playbook/) | A three-scenario practice page: pick the right next step and read why |
 
-## How the Parts Work Together
+## How It Works & Guardrails
 
-1. A product change is described in a pull request, using a template with three questions: what changed, why it matters, and what to tell customers.
-2. When the pull request is merged with the `customer-facing` label, the workflow turns those three answers into a review issue assigned to the enablement owner. A person checks the draft, updates the guides, and closes the issue.
-3. The guide changes go through their own pull request. A check fails the build if a guide has no owner, review date or version, if a link between guides is broken, or if a release note is missing from the [changelog](/enablement/playbook/changelog/).
-4. New hires practise the common problems in the simulator before their first cases.
+1. **A change is described in a pull request**, using a template with three questions: what changed, why it matters, and what to tell customers.
+2. **A merge with the `customer-facing` label** turns those answers into a review issue for the enablement owner, who checks the draft, updates the guides and closes the issue.
+3. **Guide changes are checked.** A guide pull request fails the build if a guide has no owner, review date or version, if a link between guides is broken, or if a release note is missing from the [changelog](/enablement/playbook/changelog/).
+4. **New hires practise** the common problems in the simulator before their first cases.
 
-## What a Person Still Does
-
-Nothing publishes by itself. The workflow drafts and assigns, and the enablement owner reads, corrects and approves. An AI assistant can write a first draft of a guide from rough notes, which is then corrected by hand. The AI step is not part of the automation, because every draft needs a person to check it first.
+Nothing publishes by itself: the workflow drafts and assigns, and a person reads, corrects and approves. An AI assistant can write a first draft of a guide from rough notes, but that step is not part of the automation, because every draft needs a person to check it first.
 
 ## The Guides
 
