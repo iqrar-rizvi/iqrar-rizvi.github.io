@@ -22,7 +22,7 @@ By day 30 you should be able to answer the ten most common questions without hel
 
 - [ ] Read the [discovery call guide](discovery-call-guide.md).
 - [ ] Read the latest two release notes, starting with [saved filters](../release-notes/2026-11-saved-filters.md).
-- [ ] Practise the three scenarios in the triage simulator until you can explain each answer.
+- [ ] Practice the three scenarios in the triage simulator until you can explain each answer.
 - [ ] Answer five real questions with a teammate checking your replies.
 
 ## Week 3: Work With Support

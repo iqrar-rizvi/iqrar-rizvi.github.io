@@ -1,8 +1,8 @@
 # Success Enablement Playbook
 
-A small, working example of how I would run product enablement for a team that talks to customers. The written guides live in Git, a change to the product opens a review task for the enablement owner, and new hires practise on a short simulator before they take real cases.
+A small, working example of product enablement for a team that talks to customers: guides in Git, a review task for each product change, and a simulator for new hires.
 
-The guides are for **Tasklane**, a team to-do app with reminders and saved filters.
+The product is **Tasklane**, a team to-do app with reminders and saved filters.
 
 ## The Three Parts
 
@@ -17,7 +17,7 @@ The guides are for **Tasklane**, a team to-do app with reminders and saved filte
 1. **A change is described in a pull request**, using a template with three questions: what changed, why it matters, and what to tell customers.
 2. **A merge with the `customer-facing` label** turns those answers into a review issue for the enablement owner, who checks the draft, updates the guides and closes the issue.
 3. **Guide changes are checked.** A guide pull request fails the build if a guide has no owner, review date or version, if a link between guides is broken, or if a release note is missing from the [changelog](/enablement/playbook/changelog/).
-4. **New hires practise** the common problems in the simulator before their first cases.
+4. **New hires practice** the common problems in the simulator before their first cases.
 
 Nothing publishes by itself: the workflow drafts and assigns, and a person reads, corrects and approves. An AI assistant can write a first draft of a guide from rough notes, but that step is not part of the automation, because every draft needs a person to check it first.
 

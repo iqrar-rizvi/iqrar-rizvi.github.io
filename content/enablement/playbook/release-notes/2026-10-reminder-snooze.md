@@ -7,7 +7,7 @@ summary: What changed, what to say and the limit
 
 # Release 4.1: Reminder Snooze
 
-Released 2026-10-12.
+Released 2026-10-14.
 
 ## What Changed
 

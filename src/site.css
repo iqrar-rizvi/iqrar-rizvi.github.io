@@ -612,11 +612,9 @@ main :is(h1,p.lead,p.note){text-wrap:balance}
 .prose .ds-in pre{margin:0}
 
 /* Guide pages: owner, review date and version as pills; the drafting note sits under them as a small line. */
-.prose>.meta.mpills{display:block;margin:0 0 8px}.prose>.meta.mpills .pills{margin:10px 0 0}
-.prose>.meta.mpills+.note{display:block;margin:0 0 18px}
+.prose>.meta.mpills{display:block;margin:0 0 20px}.prose>.meta.mpills .pills{margin:10px 0 0}
 .prose .pills a{color:var(--accent)}
 @media(max-width:520px){[aria-labelledby="the-guides"] :is(th,td){padding-left:10px;padding-right:10px;font-size:14px}[aria-labelledby="the-guides"] td:nth-child(3){white-space:nowrap}}
-.prose>.meta.mpills+.note::before{content:none}
 
 /* Device preview: a wide screen only. The page is shown in a frame as wide as a phone, Android or tablet, so its own narrow layout applies. */
 #device{display:none}

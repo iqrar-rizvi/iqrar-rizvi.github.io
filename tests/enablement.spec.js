@@ -16,15 +16,17 @@ for (const url of PAGES) {
     await page.setViewportSize({ width: 390, height: 800 });
     await page.goto(url);
     await expect(page.locator('h1')).toHaveCount(1);
-    if (GUIDES.includes(url)) {
-      await expect(page.locator('.note')).toHaveText('Drafted with Claude and reviewed by me.');
-      await expect(page.locator('.fine')).toHaveText('Tasklane is an imaginary product.');
+    if (GUIDES.includes(url) || url.endsWith('/changelog/')) {
+      // One compact row: the demo product and the drafting note are two of its pills, and no sentence is left at the top or foot.
+      await expect(page.locator('.note, .fine')).toHaveCount(0);
+      await expect(page.locator('.prose > .meta .pills')).toContainText('Demo: Tasklane');
+      await expect(page.locator('.prose > .meta .pills')).toContainText('Drafted with Claude, reviewed by Iqrar');
     } else if (url.endsWith('/release-to-kb/') || url === '/enablement/playbook/') {
       // The note and the demo disclosure are two of the meta pills here.
       await expect(page.locator('.note')).toHaveCount(0);
       await expect(page.locator('.hero .pills')).toContainText('Demo: Tasklane');
       await expect(page.locator('.hero .pills')).toContainText('Drafted with Claude, reviewed by Iqrar');
-    } else await expect(page.locator('.note')).toHaveText('Drafted with Claude and reviewed by me. Tasklane is an imaginary product.');
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
     await expect(page.locator('#rail a[aria-current="true"]')).toHaveAttribute('href', '/#enablement');
   });
@@ -135,4 +137,24 @@ test('the X link in the header is the X logo, not a cross that looks like a clos
   expect(path).not.toBe('M4 4l16 16M20 4L4 20');
   expect(path.length).toBeGreaterThan(80);
   await expect(page.locator('header.site a[href*="x.com"]')).toHaveAttribute('aria-label', /^X /);
+});
+
+test('every playbook page has the same header, and the facts agree', async ({ page }) => {
+  const seen = new Set();
+  for (const url of PAGES) {
+    await page.goto(url);
+    const h = await page.evaluate(() => {
+      const b = document.querySelector('header.site .brand'), cs = getComputedStyle(b);
+      return JSON.stringify({ name: b.textContent, size: cs.fontSize, weight: cs.fontWeight, spacing: cs.letterSpacing, icons: [...document.querySelectorAll('header.site .ic > *')].map((e) => e.id || e.getAttribute('aria-label') || e.title) });
+    });
+    seen.add(h);
+  }
+  expect(seen.size).toBe(1);
+  // Release 4.1 has one date, on its page and in the changelog.
+  await page.goto('/enablement/playbook/release-notes/2026-10-reminder-snooze/');
+  const day = (await page.locator('main').innerText()).match(/Released (\d{4}-\d\d-\d\d)/)[1];
+  await page.goto('/enablement/playbook/changelog/');
+  await expect(page.locator('main')).toContainText(day + ': Release 4.1');
+  // One spelling: practice, never practise, on the playbook pages.
+  for (const url of PAGES) { await page.goto(url); expect(await page.locator('main').innerText()).not.toMatch(/practis/i); }
 });

@@ -68,14 +68,16 @@ export function buildEnablement({ rail, favicon, art }) {
   };
   // A link to another site opens in a new tab, says so to a screen reader, and shows the arrow.
   const external = (href, text) => `<a class="ext" href="${href}" target="_blank" rel="noopener noreferrer">${text} <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>`;
-  const withHead = (html, crumb, extra = '') => {
+  // The facts pills end with the same two on every page that has them: the demo product and who wrote the page.
+  const DEMO = '<li><b>Demo:</b> Tasklane</li><li>Drafted with Claude, reviewed by Iqrar</li>';
+  const withHead = (html, crumb, extra = '', lead = true) => {
     const m = html.match(/<h1[^>]*>[\s\S]*?<\/h1>/);
     // A guide opens like the writing sample: the title, its first sentence in bold, then one line of facts. A page with a top panel keeps its order.
     let intro = '';
-    if (extra) html = html.replace(/(<\/h1>)\s*<p>([\s\S]*?)<\/p>/, (_, h, p) => { intro = `<p class="lead">${p}</p>`; return h; });
-    // The line that Tasklane is imaginary moves to the foot of a guide, so the opening line stays short.
-    const note = extra ? NOTE.replace(' Tasklane is an imaginary product.', '') : NOTE;
-    return html.replace(m[0], () => `${crumb ? `<p class="crumb">${crumb}</p>` : ''}${m[0]}${intro}${extra}<p class="note">${esc(note)}</p>`);
+    if (extra && lead) html = html.replace(/(<\/h1>)\s*<p>([\s\S]*?)<\/p>/, (_, h, p) => { intro = `<p class="lead">${p}</p>`; return h; });
+    // With a row of pills, the demo product and the drafting note are two of the pills, so there is no separate sentence.
+    const note = extra ? '' : `<p class="note">${esc(NOTE)}</p>`;
+    return html.replace(m[0], () => `${crumb ? `<p class="crumb">${crumb}</p>` : ''}${m[0]}${intro}${extra}${note}`);
   };
   // A page one level down has no back link: the left list already shows its section. A page two levels down links to its parent.
   const sectionCrumb = '';
@@ -94,7 +96,7 @@ export function buildEnablement({ rail, favicon, art }) {
       guides.push({ dir, label, slug, title, url, meta });
       const html = render(body, '', '', rewriter(dir));
       const src = `${REPO}/blob/main/playbook/${dir}/${file}`;
-      const metaLine = `<div class="meta mpills"><ul class="pills"><li><b>Owner:</b> ${esc(meta.owner)}</li><li><b>Last reviewed:</b> ${esc(meta.last_reviewed)}</li><li><b>Applies to:</b> ${esc(meta.applies_to)}</li><li>${external(src, 'View source')}</li></ul></div>`;
+      const metaLine = `<div class="meta mpills"><ul class="pills"><li><b>Owner:</b> ${esc(meta.owner)}</li><li><b>Last reviewed:</b> ${esc(meta.last_reviewed)}</li><li><b>Applies to:</b> ${esc(meta.applies_to)}</li>${DEMO}<li>${external(src, 'View source')}</li></ul></div>`;
       guides[guides.length - 1].page = { html, metaLine, src };
     }
   }
@@ -104,7 +106,7 @@ export function buildEnablement({ rail, favicon, art }) {
     const pair = PAIRS[g.slug] || {};
     const prev = pair.prev || (guides[i - 1] && { href: guides[i - 1].url, title: guides[i - 1].title });
     const next = pair.next || (guides[i + 1] && { href: guides[i + 1].url, title: guides[i + 1].title });
-    const pager = `<nav class="pager" aria-label="Next and previous guide">${prev ? `<a class="prev" href="${prev.href}">&larr; Previous: ${esc(prev.title)}</a>` : '<span></span>'}${external(g.page.src, 'Source: GitHub Markdown')}${next ? `<a class="next" href="${next.href}">Next: ${esc(next.title)} &rarr;</a>` : '<span></span>'}</nav><p class="fine">Tasklane is an imaginary product.</p>`;
+    const pager = `<nav class="pager" aria-label="Next and previous guide">${prev ? `<a class="prev" href="${prev.href}">&larr; Previous: ${esc(prev.title)}</a>` : '<span></span>'}${external(g.page.src, 'Source: GitHub Markdown')}${next ? `<a class="next" href="${next.href}">Next: ${esc(next.title)} &rarr;</a>` : '<span></span>'}</nav>`;
     emit(g.url, g.title, withHead(g.page.html, playbookCrumb, g.page.metaLine) + pager);
   });
 
@@ -112,8 +114,7 @@ export function buildEnablement({ rail, favicon, art }) {
   {
     const body = read('content/enablement/changelog.md');
     const html = render(body, '', '', rewriter(''));
-    const source = `<p class="source"><a href="${REPO}/blob/main/playbook/CHANGELOG.md" target="_blank" rel="noopener">View the changelog source on GitHub</a></p>`;
-    emit(`${PLAYBOOK}changelog/`, 'Changelog', withHead(html, playbookCrumb) + source);
+    emit(`${PLAYBOOK}changelog/`, 'Changelog', withHead(html, playbookCrumb, `<div class="meta mpills"><ul class="pills">${DEMO}<li>${external(`${REPO}/blob/main/playbook/CHANGELOG.md`, 'View source')}</li></ul></div>`, false) + '');
   }
 
   // Playbook index, with the guide table.
