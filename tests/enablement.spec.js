@@ -19,6 +19,11 @@ for (const url of PAGES) {
     if (GUIDES.includes(url)) {
       await expect(page.locator('.note')).toHaveText('Drafted with Claude and reviewed by me.');
       await expect(page.locator('.fine')).toHaveText('Tasklane is an imaginary product.');
+    } else if (url.endsWith('/release-to-kb/')) {
+      // The note and the demo disclosure are two of the meta pills here.
+      await expect(page.locator('.note')).toHaveCount(0);
+      await expect(page.locator('.hero .pills')).toContainText('Demo: Tasklane');
+      await expect(page.locator('.hero .pills')).toContainText('Drafted with Claude, reviewed by Iqrar');
     } else await expect(page.locator('.note')).toHaveText('Drafted with Claude and reviewed by me. Tasklane is an imaginary product.');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
     await expect(page.locator('#rail a[aria-current="true"]')).toHaveAttribute('href', '/#enablement');
@@ -64,8 +69,8 @@ test('the workflow page shows the real workflow file and an example issue', asyn
   await expect(page.locator('pre code.language-yaml')).toContainText("contains(github.event.pull_request.labels.*.name, 'customer-facing')");
   const blocks = page.locator('pre code.language-markdown');
   await expect(blocks).toHaveCount(3);
-  await expect(blocks.nth(0)).toContainText('## What To Tell Customers');
-  await expect(blocks.nth(1)).toContainText('Missing in the pull request. Ask the author.');
+  await expect(blocks.nth(0)).toContainText('Missing in the pull request. Ask the author.');
+  await expect(blocks.nth(1)).toContainText('## What To Tell Customers');
   await expect(blocks.nth(2)).toContainText('Review Checklist');
   expect(await page.locator('main').innerText()).not.toContain('{{file:');
 });
@@ -103,4 +108,31 @@ test('the guides step through in playbook order, and the first and last have one
   expect(first.some((t) => /Next: /.test(t))).toBe(true);
   await page.locator('.pager .next').click();
   await expect(page.locator('.pager .prev')).toContainText('30-Day Ramp');
+});
+
+test('the workflow page scans fast: meta pills, a four-step strip, closed examples, and code that wraps', async ({ page }) => {
+  for (const width of [1440, 1024, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/enablement/release-to-kb/');
+    await expect(page.locator('.hero .pills li')).toHaveText(['Demo: Tasklane', 'Trigger: customer-facing PR', 'Human gate: owner review', 'Drafted with Claude, reviewed by Iqrar']);
+    await expect(page.locator('.kbflow li b')).toHaveText(['PR', 'Draft issue', 'Owner review', 'Guides updated']);
+    await expect(page.getByRole('heading', { name: 'How It Works & Guardrails' })).toHaveCount(1);
+    await expect(page.getByRole('heading', { name: 'What Happens' })).toHaveCount(0);
+    // The template and the example are closed by default; the workflow file stays open and shows its two permissions.
+    for (const d of await page.locator('details.ds-fold').all()) await expect(d).not.toHaveAttribute('open', '');
+    await expect(page.locator('pre code.language-yaml')).toContainText('contents: read');
+    await expect(page.locator('pre code.language-yaml')).toContainText('issues: write');
+    await page.locator('details.ds-fold').evaluateAll((l) => l.forEach((d) => { d.open = true; }));
+    const spill = await page.locator('pre').evaluateAll((l) => l.map((p) => p.scrollWidth - p.clientWidth));
+    expect(Math.max(...spill)).toBeLessThanOrEqual(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+});
+
+test('the X link in the header is the X logo, not a cross that looks like a close button', async ({ page }) => {
+  await page.goto('/');
+  const path = await page.locator('header.site a[href*="x.com"] path').getAttribute('d');
+  expect(path).not.toBe('M4 4l16 16M20 4L4 20');
+  expect(path.length).toBeGreaterThan(80);
+  await expect(page.locator('header.site a[href*="x.com"]')).toHaveAttribute('aria-label', /^X /);
 });
