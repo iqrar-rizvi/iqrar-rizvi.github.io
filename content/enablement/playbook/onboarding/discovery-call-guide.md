@@ -7,7 +7,7 @@ summary: Questions to ask and what to listen for
 
 # Discovery Call Guide
 
-Use this on a first call with a new customer team. The goal is to learn how they work today, so the first week with Tasklane solves a real problem for them.
+Use this on a first call with a new customer team. The goal is to learn how they work today so the first week with Tasklane solves a real problem for them.
 
 ## Before The Call
 
