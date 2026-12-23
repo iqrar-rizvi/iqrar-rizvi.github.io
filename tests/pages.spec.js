@@ -51,7 +51,7 @@ test('the funnel is drawn in the page and also given as text, with no diagram sc
   const page = await ctx.newPage();
   await page.goto('http://127.0.0.1:4173/product-management/organizing-ideas/full/');
   await expect(page.locator('figure.diagram.fn .fn-strip li')).toHaveCount(4);
-  await expect(page.locator('figure.diagram.fn details table')).toHaveCount(2);
+  await expect(page.locator('.fn-wrap details table')).toHaveCount(2);
   const html = await (await request.get('/product-management/organizing-ideas/full/')).text();
   expect(html).not.toContain('cdn.jsdelivr');
   expect(html).not.toMatch(/<script[^>]+src="https?:/);

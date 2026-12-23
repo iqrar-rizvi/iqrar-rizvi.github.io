@@ -27,7 +27,7 @@ for (const url of PAGES) {
     const strip = page.locator('.fn-strip');
     for (const n of [N.listed, N.distinct, N.done]) await expect(strip).toContainText(String(n));
     await expect(strip).toContainText(`−${N.net}`);
-    await expect(page.locator('.fn-cap')).toContainText(`${N.listed} − ${N.removed} removed`);
+    await expect(page.locator('.fn-cap')).toContainText(`${N.listed} entries − ${N.removed} removed`);
     await expect(page.locator('.fn-cap')).toContainText(`= ${N.distinct} real ideas`);
     await expect(page.locator('.fn-szh')).toContainText(`${N.remaining} ideas`);
     await expect(page.locator('.fn-key')).toContainText(`${N.small} Small`);

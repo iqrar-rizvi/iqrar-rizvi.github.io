@@ -1,6 +1,21 @@
 # Organizing Ideas
 
-**Role:** Product owner of my own portfolio. **Kept current:** the tracker is updated at the end of every build day, and every number on this page comes from it (as of {{ideas.asOfLong}}).
+**Role:** Product owner of my own portfolio. **Kept current:** updated at the end of every build day (as of {{ideas.asOfLong}}).
+
+| Number | Stage | What happened | Tag | Also |
+|---|---|---|---|---|
+| {{ideas.listed}} | Raw entries | Collected from postings, courses and my own gaps | Initial backlog | |
+| −{{ideas.net}} | Cleaned | {{ideas.notes}} notes and {{ideas.merged}} duplicates removed, {{ideas.kept}} kept | De-duplicated and filtered | |
+| {{ideas.distinct}} | Real ideas | Sorted by fit, size and dependency | Validated backlog | |
+| {{ideas.done}} | Built so far | {{ideas.wholePct}}% of all {{ideas.distinct}} | Built in public with tests | {{ideas.pct}}% of {{ideas.active}} active ideas |
+
+{{ideas.listed}} entries − {{ideas.removed}} removed ({{ideas.notes}} notes + {{ideas.merged}} duplicates) = {{ideas.afterClean}}, plus {{ideas.kept}} roadmap projects kept = {{ideas.distinct}} real ideas.
+
+| Size | Still to build |
+|---|---|
+| Small | {{ideas.small}} |
+| Medium | {{ideas.medium}} |
+| Large | {{ideas.large}} |
 
 | At a glance | |
 |---|---|
@@ -8,21 +23,6 @@
 | The method | Clean the list, sort on fit, size and dependency, bundle the small ones, date milestones not items |
 | The key number | {{ideas.done}} of {{ideas.active}} active ideas built ({{ideas.pct}}%). That is {{ideas.wholePct}}% of all {{ideas.distinct}}, a separate number: {{ideas.parked}} are parked on purpose |
 | Read time | About 4 minutes |
-
-| Number | Stage | What happened | Also |
-|---|---|---|---|
-| {{ideas.listed}} | Raw entries | Collected from postings, courses and my own gaps | |
-| −{{ideas.net}} | Cleaned | {{ideas.notes}} notes and {{ideas.merged}} duplicates removed, {{ideas.kept}} kept | |
-| {{ideas.distinct}} | Real ideas | Sorted by fit, size and dependency | |
-| {{ideas.done}} | Built so far | {{ideas.pct}}% of the {{ideas.active}} active ideas | {{ideas.wholePct}}% of all {{ideas.distinct}} |
-
-{{ideas.listed}} − {{ideas.removed}} removed ({{ideas.notes}} notes + {{ideas.merged}} duplicates) = {{ideas.afterClean}}, plus {{ideas.kept}} kept from the roadmap = {{ideas.distinct}} real ideas.
-
-| Size | Still to build |
-|---|---|
-| Small | {{ideas.small}} |
-| Medium | {{ideas.medium}} |
-| Large | {{ideas.large}} |
 
 ## The Problem
 

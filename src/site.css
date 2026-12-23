@@ -630,24 +630,31 @@ html.dv-on{overflow:hidden}
 #devpane .dframe{height:calc(100% - 16px);max-width:100%;border:8px solid var(--text-2);border-radius:28px;background:var(--page);box-sizing:content-box;display:block}
 @media print{#device,#devpane{display:none}}
 
-/* Organizing Ideas: a funnel strip of four stages that narrows to the right, and one bar of what is still to build. Flat, hairline borders, no shadows. */
-.prose .diagram.fn{padding:16px;display:grid;gap:14px}
-.prose .diagram.fn .fn-strip{list-style:none;margin:0;padding:0;display:flex;align-items:center}
-.prose .diagram.fn .fn-key{padding:0;margin:0}
-.fn-strip li{--c:#60a5fa;flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:16px 16px 14px;border:1px solid color-mix(in srgb,var(--c) 45%,var(--dg-bd));background:color-mix(in srgb,var(--c) 9%,var(--dg-in));margin-left:-1px}
-.fn-strip li:first-child{margin-left:0;border-radius:12px 0 0 12px}
-.fn-strip li:last-child{border-radius:0 12px 12px 0}
-.fn-strip .fn-1{--c:#60a5fa;padding-block:26px 24px}.fn-strip .fn-2{--c:#a78bfa;padding-block:22px 20px;margin-block:6px}.fn-strip .fn-3{--c:#2dd4bf;padding-block:18px 16px;margin-block:12px}.fn-strip .fn-4{--c:#34d399;padding-block:14px 12px;margin-block:18px}
-.fn-n{font-size:34px;line-height:1.05;font-weight:700;color:var(--dg-tx);font-variant-numeric:tabular-nums}
-.fn-l{font-size:15px;font-weight:600;color:var(--dg-tx)}
-.fn-d{font-size:13px;line-height:1.35;color:var(--dg-tx2)}
-.fn-b{align-self:flex-start;margin-top:4px;font-size:12px;line-height:1;padding:5px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 55%,var(--dg-bd));background:color-mix(in srgb,var(--c) 16%,var(--dg-in));color:var(--dg-tx)}
-.fn-cap{font-size:13.5px;color:var(--dg-tx3);margin:-2px 2px 0}
-.fn-sz{border:1px solid var(--dg-bd);border-radius:12px;background:var(--dg-in);padding:14px 16px;display:grid;gap:10px}
-.fn-szh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.fn-szh b{font-size:15px;color:var(--dg-tx)}.fn-szh span{font-size:13px;color:var(--dg-tx3)}
+/* Organizing Ideas: a funnel that narrows to the right (four gradient stages with notched joins), then one bar of what is still to build. */
+.prose .fn-wrap{display:grid;gap:14px;margin:18px 0}
+.prose .diagram.fn{padding:18px;margin:0}
+.prose .diagram.fn .fn-strip{list-style:none;margin:0;padding:0;display:flex;align-items:stretch;min-height:250px;filter:drop-shadow(0 0 14px rgba(99,102,241,.16))}
+.fn-strip li{--g1:#3b5bdb;--g2:#2563eb;flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:22px 28px 22px 24px;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));position:relative}
+.fn-strip .fn-1{--g1:#3b4fd8;--g2:#2563eb;clip-path:polygon(0 0,100% 3.5%,100% 96.5%,0 100%);border-radius:14px 0 0 14px}
+.fn-strip .fn-2{--g1:#6d3fd8;--g2:#7c3aed;clip-path:polygon(0 3.5%,100% 7%,100% 93%,0 96.5%,16px 50%)}
+.fn-strip .fn-3{--g1:#0e7490;--g2:#0891b2;clip-path:polygon(0 7%,100% 10.5%,100% 89.5%,0 93%,16px 50%)}
+.fn-strip .fn-4{--g1:#059669;--g2:#10b981;clip-path:polygon(0 10.5%,100% 14%,100% 86%,0 89.5%,16px 50%);border-radius:0 14px 14px 0;padding-left:30px}
+.fn-n{font-size:44px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;color:#fff}
+.fn-l{font-size:19px;font-weight:600;color:#fff}
+.fn-d{font-size:14.5px;line-height:1.4;color:rgba(255,255,255,.82)}
+.fn-t{font-size:13.5px;color:rgba(255,255,255,.7);margin-top:6px}
+.fn-b{align-self:flex-start;margin:4px 0 2px;font-size:13px;font-weight:600;line-height:1;padding:6px 10px;border-radius:7px;background:rgba(167,243,208,.9);color:#064e3b}
+.fn-cap{font-size:14px;color:var(--dg-tx3);margin:0 2px}
+.fn-sz{border:1px solid var(--dg-bd);border-radius:12px;background:var(--dg-bg);padding:16px 18px;display:grid;gap:12px}
+.fn-szh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.fn-szh b{font-size:16px;color:var(--dg-tx)}.fn-szh span{font-size:13.5px;color:var(--dg-tx3)}
 .fn-bar{display:flex;gap:2px;height:14px;border-radius:7px;overflow:hidden}
-.fn-bar i,.fn-key i{background:var(--k);display:block}.fz-s{--k:#2dd4bf}.fz-m{--k:#818cf8}.fz-l{--k:#fbbf24}
-.fn-key{list-style:none;margin:0;padding:0;display:flex;gap:6px 22px;flex-wrap:wrap;font-size:14px;color:var(--dg-tx2)}
-.fn-key li{display:flex;align-items:center;gap:7px}.fn-key i{width:10px;height:10px;border-radius:3px}.fn-key b{color:var(--dg-tx)}.fn-key small{color:var(--dg-tx3);font-size:12.5px}
-.prose .diagram.fn>details{margin:0}
-@container (max-width:700px){.fn-strip{flex-direction:column;align-items:center}.fn-strip li{width:100%;margin:-1px 0 0!important;padding:14px 16px!important;border-radius:0!important}.fn-strip li:first-child{border-radius:12px 12px 0 0!important;margin-top:0!important}.fn-strip li:last-child{border-radius:0 0 12px 12px!important}.fn-strip .fn-2{width:96%}.fn-strip .fn-3{width:92%}.fn-strip .fn-4{width:88%}.fn-n{font-size:30px}}
+.fn-bar i,.fn-key i{background:var(--k);display:block}.fz-s{--k:#22c55e}.fz-m{--k:#3b82f6}.fz-l{--k:#f59e0b}
+.prose .diagram.fn~.fn-sz .fn-key,.prose .fn-wrap .fn-key{list-style:none;margin:0;padding:0;display:flex;gap:6px 22px;flex-wrap:wrap;font-size:15px;color:var(--dg-tx2)}
+.fn-key li{display:flex;align-items:center;gap:7px}.fn-key i{width:10px;height:10px;border-radius:50%}.fn-key b{color:var(--dg-tx)}.fn-key small{color:var(--dg-tx3);font-size:13px}
+/* The same numbers as text: a quiet one-line drawer with compact tables side by side. */
+.prose .fn-wrap>details.ds-fold{background:none;border:0;border-radius:0}
+.prose .fn-wrap>details.ds-fold>summary{padding:2px 4px;font-size:13.5px}
+.prose .fn-wrap>details.ds-fold .ds-in{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;align-items:start;padding:8px 0 0}
+.prose .fn-wrap .ds-in .tablewrap{margin:0}.prose .fn-wrap .ds-in table{font-size:13px}.prose .fn-wrap .ds-in :is(th,td){padding:6px 10px}
+@container (max-width:760px){.prose .diagram.fn .fn-strip{flex-direction:column;align-items:center;min-height:0;gap:0}.fn-strip li{width:100%;clip-path:none!important;border-radius:0!important;padding:18px 20px!important}.fn-strip .fn-1{border-radius:14px 14px 0 0!important}.fn-strip .fn-2{width:96%}.fn-strip .fn-3{width:92%}.fn-strip .fn-4{width:88%;border-radius:0 0 14px 14px!important}.fn-n{font-size:38px}}
+@media(max-width:760px){.prose .fn-wrap>details.ds-fold .ds-in{grid-template-columns:minmax(0,1fr)}}

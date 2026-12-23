@@ -175,11 +175,11 @@ export function withFunnel(html, url) {
   const stages = cells(f[0]), sizes = cells(s[0]);
   if (stages.length !== 4 || sizes.length !== 3) throw new Error(`${url}: the funnel needs 4 stages and 3 sizes`);
   const total = sizes.reduce((n, r) => n + Number(r[1]), 0);
-  const cap = f[1] ? `<figcaption class="fn-cap">${f[1]}</figcaption>` : '';
-  const strip = stages.map(([n, label, detail, badge], i) => `<li class="fn-${i + 1}"><b class="fn-n">${esc(n)}</b><span class="fn-l">${esc(label)}</span><span class="fn-d">${esc(detail)}</span>${badge ? `<span class="fn-b">${esc(badge)}</span>` : ''}</li>`).join('');
+  const cap = f[1] ? `<p class="fn-cap">${f[1]}</p>` : '';
+  const strip = stages.map(([n, label, detail, tag, badge], i) => `<li class="fn-${i + 1}"><b class="fn-n">${esc(n)}</b><span class="fn-l">${esc(label)}</span>${badge ? `<span class="fn-b">${esc(badge)}</span>` : ''}<span class="fn-d">${esc(detail)}</span>${tag ? `<span class="fn-t">${esc(tag)}</span>` : ''}</li>`).join('');
   const names = ['s', 'm', 'l'];
   const bar = sizes.map((r, i) => `<i class="fz-${names[i]}" style="flex:${r[1]}" title="${esc(r[0])}: ${r[1]}"></i>`).join('');
   const key = sizes.map((r, i) => `<li><i class="fz-${names[i]}" aria-hidden="true"></i><b>${r[1]}</b> ${esc(r[0])}<small>${Math.round((Number(r[1]) / total) * 100)}%</small></li>`).join('');
-  const fig = `<figure class="diagram fn" role="group" aria-label="Diagram: from 843 entries to 42 built"><ol class="fn-strip">${strip}</ol>${cap}<div class="fn-sz"><div class="fn-szh"><b>Still to build</b><span>${total} ideas, by size</span></div><div class="fn-bar" aria-hidden="true">${bar}</div><ul class="fn-key">${key}</ul></div><details class="ds-fold"><summary><b>Diagram as text</b><span>2 tables</span></summary><div class="ds-in">${f[0].replace(/<\/div>[\s\S]*$/, '</div>')}${s[0]}</div></details></figure>`;
+  const fig = `<div class="fn-wrap"><figure class="diagram fn" role="group" aria-label="Diagram: from ${esc(stages[0][0])} entries to ${esc(stages[3][0])} built"><ol class="fn-strip">${strip}</ol></figure>${cap}<div class="fn-sz"><div class="fn-szh"><b>Still to build</b><span>${total} ideas remaining, by size</span></div><div class="fn-bar" aria-hidden="true">${bar}</div><ul class="fn-key">${key}</ul></div><details class="ds-fold"><summary><b>Diagram as text</b><span>2 tables</span></summary><div class="ds-in">${f[0].replace(/<\/div>[\s\S]*$/, '</div>')}${s[0]}</div></details></div>`;
   return html.replace(s[0], () => '').replace(f[0], () => fig);
 }
