@@ -630,31 +630,51 @@ html.dv-on{overflow:hidden}
 #devpane .dframe{height:calc(100% - 16px);max-width:100%;border:8px solid var(--text-2);border-radius:28px;background:var(--page);box-sizing:content-box;display:block}
 @media print{#device,#devpane{display:none}}
 
-/* Organizing Ideas: a funnel that narrows to the right (four gradient stages with notched joins), then one bar of what is still to build. */
+/* Organizing Ideas: a pipeline that narrows to the right (four gradient stages with notched joins), then one bar of what is still to build. */
 .prose .fn-wrap{display:grid;gap:14px;margin:18px 0}
 .prose .diagram.fn{padding:18px;margin:0}
-.prose .diagram.fn .fn-strip{list-style:none;margin:0;padding:0;display:flex;align-items:stretch;min-height:250px;filter:drop-shadow(0 0 14px rgba(99,102,241,.16))}
-.fn-strip li{--g1:#3b5bdb;--g2:#2563eb;flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:22px 28px 22px 24px;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));position:relative}
-.fn-strip .fn-1{--g1:#3b4fd8;--g2:#2563eb;clip-path:polygon(0 0,100% 3.5%,100% 96.5%,0 100%);border-radius:14px 0 0 14px}
-.fn-strip .fn-2{--g1:#6d3fd8;--g2:#7c3aed;clip-path:polygon(0 3.5%,100% 7%,100% 93%,0 96.5%,16px 50%)}
-.fn-strip .fn-3{--g1:#0e7490;--g2:#0891b2;clip-path:polygon(0 7%,100% 10.5%,100% 89.5%,0 93%,16px 50%)}
-.fn-strip .fn-4{--g1:#059669;--g2:#10b981;clip-path:polygon(0 10.5%,100% 14%,100% 86%,0 89.5%,16px 50%);border-radius:0 14px 14px 0;padding-left:30px}
-.fn-n{font-size:44px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;color:#fff}
-.fn-l{font-size:19px;font-weight:600;color:#fff}
-.fn-d{font-size:14.5px;line-height:1.4;color:rgba(255,255,255,.82)}
-.fn-t{font-size:13.5px;color:rgba(255,255,255,.7);margin-top:6px}
-.fn-b{align-self:flex-start;margin:4px 0 2px;font-size:13px;font-weight:600;line-height:1;padding:6px 10px;border-radius:7px;background:rgba(167,243,208,.9);color:#064e3b}
 .fn-cap{font-size:14px;color:var(--dg-tx3);margin:0 2px}
 .fn-sz{border:1px solid var(--dg-bd);border-radius:12px;background:var(--dg-bg);padding:16px 18px;display:grid;gap:12px}
 .fn-szh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.fn-szh b{font-size:16px;color:var(--dg-tx)}.fn-szh span{font-size:13.5px;color:var(--dg-tx3)}
-.fn-bar{display:flex;gap:2px;height:14px;border-radius:7px;overflow:hidden}
+.fn-bar{display:flex;gap:2px;height:12px;border-radius:6px;overflow:hidden;background:var(--dg-bg)}
+.fn-bar i{flex-basis:0}
 .fn-bar i,.fn-key i{background:var(--k);display:block}.fz-s{--k:#22c55e}.fz-m{--k:#3b82f6}.fz-l{--k:#f59e0b}
-.prose .diagram.fn~.fn-sz .fn-key,.prose .fn-wrap .fn-key{list-style:none;margin:0;padding:0;display:flex;gap:6px 22px;flex-wrap:wrap;font-size:15px;color:var(--dg-tx2)}
+.prose .fn-sz .fn-key{list-style:none;margin:0;padding:0;display:flex;gap:8px 28px;flex-wrap:wrap;font-size:15px;color:var(--dg-tx2)}
 .fn-key li{display:flex;align-items:center;gap:7px}.fn-key i{width:10px;height:10px;border-radius:50%}.fn-key b{color:var(--dg-tx)}.fn-key small{color:var(--dg-tx3);font-size:13px}
-/* The same numbers as text: a quiet one-line drawer with compact tables side by side. */
-.prose .fn-wrap>details.ds-fold{background:none;border:0;border-radius:0}
-.prose .fn-wrap>details.ds-fold>summary{padding:2px 4px;font-size:13.5px}
-.prose .fn-wrap>details.ds-fold .ds-in{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;align-items:start;padding:8px 0 0}
-.prose .fn-wrap .ds-in .tablewrap{margin:0}.prose .fn-wrap .ds-in table{font-size:13px}.prose .fn-wrap .ds-in :is(th,td){padding:6px 10px}
-@container (max-width:760px){.prose .diagram.fn .fn-strip{flex-direction:column;align-items:center;min-height:0;gap:0}.fn-strip li{width:100%;clip-path:none!important;border-radius:0!important;padding:18px 20px!important}.fn-strip .fn-1{border-radius:14px 14px 0 0!important}.fn-strip .fn-2{width:96%}.fn-strip .fn-3{width:92%}.fn-strip .fn-4{width:88%;border-radius:0 0 14px 14px!important}.fn-n{font-size:38px}}
-@media(max-width:760px){.prose .fn-wrap>details.ds-fold .ds-in{grid-template-columns:minmax(0,1fr)}}
+.prose .diagram.fn .fn-strip{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fn-strip li{--g1:#3b5bdb;--g2:#2563eb;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:20px 16px 18px;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));border-radius:14px;min-width:0;min-height:230px}
+.fn-strip .fn-1{--g1:#2f55e0;--g2:#2563eb}.fn-strip .fn-2{--g1:#6d3fd8;--g2:#7c3aed}.fn-strip .fn-3{--g1:#0369a1;--g2:#0891b2}.fn-strip .fn-4{--g1:#059669;--g2:#10b981}
+.fn-n{font-size:46px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;color:#fff}
+.fn-l{font-size:19px;font-weight:600;color:#fff}
+.fn-d{font-size:14.5px;line-height:1.4;color:rgba(255,255,255,.84)}
+.fn-t{margin-top:auto;font-size:12.5px;line-height:1;padding:6px 10px;border-radius:7px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff}
+/* Process diagram: a left-aligned flow with a branch to the right, like the mockup. Tints follow the pipeline colours. */
+.prose .diagram.pf{border:1px solid var(--dg-bd);border-radius:12px;background:var(--dg-bg);padding:20px 22px 26px;margin:0;container-type:inline-size}
+.pf figcaption{font-size:15.5px;font-weight:600;color:var(--dg-tx);margin:0 0 18px}
+.pf-grid{display:grid;grid-template-columns:310px minmax(0,380px);column-gap:44px;justify-content:center}
+.pf-grid>*{grid-column:1}
+.pf-box{border:1px solid var(--c);border-radius:10px;padding:12px 16px;background:color-mix(in srgb,var(--c) 12%,var(--dg-bg));display:grid;gap:2px;box-sizing:border-box}
+.pf-box b{font-size:17px;color:var(--dg-tx);font-variant-numeric:tabular-nums}.pf-box>span{font-size:14px;color:var(--dg-tx2);line-height:1.4}
+.pf-c{align-self:start}
+.pf-a{--c:#3b5bdb}.pf-b{--c:#7c3aed;margin:0 0 0 22px}.pf-c{--c:#10b981}.pf-e{--c:#8b93a1;margin-top:14px}
+.pf-arrow{display:flex;align-items:center;gap:16px;min-height:62px;padding-left:34px;color:var(--dg-tx2);font-size:14px;line-height:1.35}
+.pf-arrow i{width:2px;align-self:stretch;background:var(--dg-tx3);position:relative;flex:none}
+.pf-arrow i::after{content:"";position:absolute;left:-4px;bottom:-1px;border:5px solid transparent;border-top:7px solid var(--dg-tx3);border-bottom:0}
+.pf-arrow span{width:max-content;max-width:min(520px,calc(100cqw - 120px));position:relative;z-index:1}
+.pf-grid>.pf-side{grid-column:2;grid-row:4 / 6;align-self:start;display:grid;gap:0}
+.pf-h{display:flex;align-items:center;gap:12px;min-height:62px;font-size:17px;color:var(--dg-tx)}.pf-h b{font-weight:600}
+.pf-h i{flex:none;width:320px;height:2px;background:var(--dg-tx3);position:relative;margin-left:-320px}
+.pf-h i::before{content:"";position:absolute;left:-1px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--dg-tx3)}
+.pf-h i::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--dg-tx3);border-right:0}
+.pf-tree{list-style:none;margin:0 0 0 4px;padding:0;display:grid;gap:8px;font-size:15px;color:var(--dg-tx2)}
+.pf-tree li{margin:0;padding:0 0 0 20px;position:relative}.pf-tree li::before{content:"";position:absolute;left:0;top:-8px;bottom:50%;width:14px;border-left:1.5px solid var(--dg-tx3);border-bottom:1.5px solid var(--dg-tx3)}
+.pf-tree li:not(:last-child)::after{content:"";position:absolute;left:0;top:50%;bottom:-8px;border-left:1.5px solid var(--dg-tx3)}
+.pf-tree b{color:var(--dg-tx);font-size:15px}.pf-tree small{font-size:14px;color:var(--dg-tx2)}
+.pf-tree small::before{content:"("}.pf-tree small::after{content:")"}
+@container (max-width:760px){.pf-grid{grid-template-columns:minmax(0,1fr)}.pf-grid>.pf-side{grid-column:1;grid-row:auto}.pf-h i{display:none}.pf-h{min-height:0;padding:14px 0 10px 34px}.pf-b{margin-left:0}.pf-arrow span{max-width:calc(100cqw - 110px)}.pf-tree{margin:0 0 0 34px}}
+@container (max-width:680px){.prose .diagram.fn .fn-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:520px){.prose .diagram.fn .fn-strip{grid-template-columns:minmax(0,1fr)}.fn-strip li{min-height:0}.fn-n{font-size:40px}.fn-t{margin-top:6px}}
+.fn-szh em{font-style:normal;color:var(--dg-tx3);margin-left:8px;font-size:13px}
+.fn-key small{margin-left:2px}
+.prose>.fn-sz{margin:16px 0}
+.prose>.tablewrap:has(th[colspan="2"]) table{width:100%}

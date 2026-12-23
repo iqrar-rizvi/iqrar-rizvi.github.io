@@ -4,7 +4,7 @@ import { lightSvg } from './light-svg.mjs';
 import { createHash } from 'node:crypto';
 import { HEROES, withHero } from './heroes.mjs';
 import { fillIdeas } from './ideas.mjs';
-import { withChanges, withFlowDrawer, withFunnel, withRouting, withSections } from './design.mjs';
+import { withChanges, withFlowDrawer, withSteps, withRouting, withSizeBar, withSections } from './design.mjs';
 import { highlight } from './highlight.mjs';
 import { header } from './chrome.mjs';
 import { Marked } from 'marked';
@@ -109,7 +109,7 @@ export function buildPages({ rail, favicon, art }) {
         if (kind === 'short' && sec.dir === 'product-management') article = withChanges(article, url);
         if (url === '/product-management/triaging-tickets/full/') article = withFlowDrawer(article, url);
         if (url === '/product-management/testing-decisions/full/') article = withRouting(article, url);
-        if (f.slug === 'organizing-ideas') article = withFunnel(article, url);
+        if (f.slug === 'organizing-ideas') article = kind === 'full' ? withSteps(article, url) : withSizeBar(article, url);
         // With a top panel, the still illustration moves down under At a Glance.
         article = HEROES[url]
           ? withHero(article, url, note, art)

@@ -5,17 +5,24 @@
 | Number | Stage | What happened | Tag | Also |
 |---|---|---|---|---|
 | {{ideas.listed}} | Raw entries | Collected from postings, courses and my own gaps | Initial backlog | |
-| −{{ideas.net}} | Cleaned | {{ideas.notes}} notes and {{ideas.merged}} duplicates removed, {{ideas.kept}} kept | De-duplicated and filtered | |
+| −{{ideas.net}} | Cleaned | {{ideas.notes}} notes and {{ideas.merged}} duplicates removed, {{ideas.kept}} kept | Filtered | |
 | {{ideas.distinct}} | Real ideas | Sorted by fit, size and dependency | Validated backlog | |
-| {{ideas.done}} | Built so far | {{ideas.wholePct}}% of all {{ideas.distinct}} | Built in public with tests | {{ideas.pct}}% of {{ideas.active}} active ideas |
+| {{ideas.done}} | Built so far | {{ideas.pct}}% of {{ideas.active}} active ideas ({{ideas.wholePct}}% of {{ideas.distinct}}) | Built and tested | |
 
-{{ideas.listed}} entries − {{ideas.removed}} removed ({{ideas.notes}} notes + {{ideas.merged}} duplicates) = {{ideas.afterClean}}, plus {{ideas.kept}} roadmap projects kept = {{ideas.distinct}} real ideas.
+{{ideas.listed}} entries − {{ideas.removed}} removed ({{ideas.notes}} notes + {{ideas.merged}} duplicates) = {{ideas.afterClean}}, plus {{ideas.kept}} roadmap projects kept = {{ideas.distinct}} real ideas
 
-| Size | Still to build |
-|---|---|
-| Small | {{ideas.small}} |
-| Medium | {{ideas.medium}} |
-| Large | {{ideas.large}} |
+
+| Flow | Number | Detail |
+|---|---|---|
+| Raw entries | {{ideas.listed}} | Collected from job postings, courses and gaps |
+| Cleaning | −{{ideas.removed}} | removed ({{ideas.notes}} notes, {{ideas.merged}} duplicates), then {{ideas.kept}} roadmap projects kept |
+| Real ideas | {{ideas.distinct}} | Validated backlog |
+| Built so far | {{ideas.done}} | {{ideas.pct}}% of active, {{ideas.wholePct}}% of all. Shipped to public repositories with full test suites |
+| Still to build | {{ideas.remaining}} | Sorted by size |
+| Parked on purpose | {{ideas.parked}} | Held back deliberately, not dropped |
+| Small | {{ideas.small}} | One build session |
+| Medium | {{ideas.medium}} | A new package or tool |
+| Large | {{ideas.large}} | Several stages |
 
 | At a glance | |
 |---|---|

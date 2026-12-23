@@ -61,7 +61,7 @@ for (const [slug, [svg, real]] of Object.entries(STUDIES)) {
     // The top is text only: no recording or picture of the page.
     await expect(page.locator('.hero-art')).toHaveCount(0);
     await expect(page.locator('img.hero-img:visible')).toHaveCount(0);
-    // The full version keeps its own copy of the picture (Organizing Ideas leads with its funnel instead).
+    // The full version keeps its own copy of the picture (Organizing Ideas leads with its pipeline instead).
     await page.goto(`/product-management/${slug}/full/`);
     await expect(page.locator('img.hero-img:visible')).toHaveCount(slug === 'organizing-ideas' ? 0 : 1);
     await page.goto('/');

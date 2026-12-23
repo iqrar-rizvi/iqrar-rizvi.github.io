@@ -12,7 +12,7 @@ for (const url of PAGES) {
     // These two studies use made-up examples, so their note claims no project data.
     await expect(page.locator('.note')).toHaveText(/changes-to-release-notes|triaging-tickets/.test(url) ? 'Drafted with Claude and reviewed by me.' : 'Drafted with Claude from my own project data, and reviewed by me.');
     // The full version keeps its illustration; the short version's top is text only.
-    // Organizing Ideas leads with its funnel, not a picture.
+    // Organizing Ideas leads with its pipeline, not a picture.
     if (url.endsWith('/full/') && !url.includes('organizing-ideas')) await expect(page.locator('img.hero-img:visible')).toHaveAttribute('alt', /.{20,}/);
     else await expect(page.locator('.hero-art')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
@@ -46,12 +46,13 @@ test('each case-study tile in Operations opens its short page, which links to th
   await expect(page).toHaveURL(/\/#operations$/);
 });
 
-test('the funnel is drawn in the page and also given as text, with no diagram script', async ({ browser, request }) => {
+test('the pipeline and process diagram are drawn in the page as real text, with no diagram script', async ({ browser, request }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const page = await ctx.newPage();
   await page.goto('http://127.0.0.1:4173/product-management/organizing-ideas/full/');
   await expect(page.locator('figure.diagram.fn .fn-strip li')).toHaveCount(4);
-  await expect(page.locator('.fn-wrap details table')).toHaveCount(2);
+  await expect(page.locator('figure.pf .pf-box')).toHaveCount(4);
+  await expect(page.locator('.fn-wrap table')).toHaveCount(0);
   const html = await (await request.get('/product-management/organizing-ideas/full/')).text();
   expect(html).not.toContain('cdn.jsdelivr');
   expect(html).not.toMatch(/<script[^>]+src="https?:/);
