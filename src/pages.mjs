@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import { lightSvg } from './light-svg.mjs';
 import { createHash } from 'node:crypto';
 import { HEROES, withHero } from './heroes.mjs';
-import { withChanges, withFlowDrawer, withRouting, withSections } from './design.mjs';
+import { fillIdeas } from './ideas.mjs';
+import { withChanges, withFlowDrawer, withFunnel, withRouting, withSections } from './design.mjs';
 import { highlight } from './highlight.mjs';
 import { header } from './chrome.mjs';
 import { Marked } from 'marked';
@@ -80,8 +81,8 @@ export function buildPages({ rail, favicon, art }) {
       .replace(/href="#/g, 'href="/#')
       .replace(`<a class="item" href="/#${sec.anchor}"`, `<a class="item" aria-current="true" href="/#${sec.anchor}"`);
     for (const f of sec.files) {
-      const shortMd = read(`content/${sec.dir}/${f.md}.md`);
-      const fullMd = read(`content/${sec.dir}/full/${f.md}.md`);
+      const shortMd = fillIdeas(read(`content/${sec.dir}/${f.md}.md`));
+      const fullMd = fillIdeas(read(`content/${sec.dir}/full/${f.md}.md`));
       const h1 = shortMd.match(/^# (.+)$/m)[1];
       const svg = read(`assets/${sec.dir}/${f.svg}.svg`);
       const alt = (svg.match(/<desc[^>]*>([^<]+)<\/desc>/) || [, h1])[1];
@@ -108,10 +109,11 @@ export function buildPages({ rail, favicon, art }) {
         if (kind === 'short' && sec.dir === 'product-management') article = withChanges(article, url);
         if (url === '/product-management/triaging-tickets/full/') article = withFlowDrawer(article, url);
         if (url === '/product-management/testing-decisions/full/') article = withRouting(article, url);
+        if (f.slug === 'organizing-ideas') article = withFunnel(article, url);
         // With a top panel, the still illustration moves down under At a Glance.
         article = HEROES[url]
           ? withHero(article, url, note, art)
-          : article.replace(noteHtml, () => noteHtml + img);
+          : article.replace(noteHtml, () => noteHtml + (f.slug === 'organizing-ideas' ? '' : img));
         write(`.${url}index.html`, pageShell({ title, rail: pageRail, favicon, article, sec }));
         made.push({ url, title, kind, section: sec.dir });
       }

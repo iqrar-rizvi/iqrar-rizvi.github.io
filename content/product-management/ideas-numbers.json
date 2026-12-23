@@ -1,0 +1,23 @@
+{
+  "asOf": "2026-12-22",
+  "listed": 892,
+  "notes": 71,
+  "merged": 251,
+  "distinct": 573,
+  "done": 93,
+  "parked": 198,
+  "remaining": 282,
+  "smallBundles": 33,
+  "mediumBundles": 128,
+  "backlogBundles": 90,
+  "active": 375,
+  "small": 92,
+  "medium": 173,
+  "large": 17,
+  "pct": 24.8,
+  "wholePct": 16,
+  "removed": 322,
+  "afterClean": 570,
+  "kept": 3,
+  "net": 319
+}

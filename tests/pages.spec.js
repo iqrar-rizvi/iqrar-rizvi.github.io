@@ -12,7 +12,8 @@ for (const url of PAGES) {
     // These two studies use made-up examples, so their note claims no project data.
     await expect(page.locator('.note')).toHaveText(/changes-to-release-notes|triaging-tickets/.test(url) ? 'Drafted with Claude and reviewed by me.' : 'Drafted with Claude from my own project data, and reviewed by me.');
     // The full version keeps its illustration; the short version's top is text only.
-    if (url.endsWith('/full/')) await expect(page.locator('img.hero-img:visible')).toHaveAttribute('alt', /.{20,}/);
+    // Organizing Ideas leads with its funnel, not a picture.
+    if (url.endsWith('/full/') && !url.includes('organizing-ideas')) await expect(page.locator('img.hero-img:visible')).toHaveAttribute('alt', /.{20,}/);
     else await expect(page.locator('.hero-art')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
     await expect(page.locator('a.brand')).toHaveAttribute('href', '/');
@@ -45,12 +46,12 @@ test('each case-study tile in Operations opens its short page, which links to th
   await expect(page).toHaveURL(/\/#operations$/);
 });
 
-test('diagrams are drawn in the page and also given as text, with no diagram script', async ({ browser, request }) => {
+test('the funnel is drawn in the page and also given as text, with no diagram script', async ({ browser, request }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const page = await ctx.newPage();
   await page.goto('http://127.0.0.1:4173/product-management/organizing-ideas/full/');
-  await expect(page.locator('figure.diagram svg')).toHaveCount(1);
-  await expect(page.locator('figure.diagram details pre').first()).toContainText('flowchart');
+  await expect(page.locator('figure.diagram.fn .fn-strip li')).toHaveCount(4);
+  await expect(page.locator('figure.diagram.fn details table')).toHaveCount(2);
   const html = await (await request.get('/product-management/organizing-ideas/full/')).text();
   expect(html).not.toContain('cdn.jsdelivr');
   expect(html).not.toMatch(/<script[^>]+src="https?:/);
@@ -133,7 +134,7 @@ test('prioritizing and testing studies: one copy of the facts, and dark pictures
 });
 
 test('every case-study diagram follows the theme (light by default), fits the page at both widths and is drawn narrow enough to read', async ({ page }) => {
-  for (const [slug, count] of [['organizing-ideas', 1], ['testing-decisions', 1], ['triaging-tickets', 1]]) {
+  for (const [slug, count] of [['testing-decisions', 1], ['triaging-tickets', 1]]) {
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(`/product-management/${slug}/full/`);
@@ -194,7 +195,7 @@ test('triage picture: both routes are fully lit and every check is drawn when mo
 });
 
 test('each illustration address carries a version tag, so a changed picture is never shown from an old saved copy', async ({ page }) => {
-  for (const s of STUDIES) {
+  for (const s of STUDIES.filter((x) => x !== 'organizing-ideas')) {
     await page.goto(`/product-management/${s}/full/`);
     await expect(page.locator('img.hero-img:visible')).toHaveAttribute('src', /\.svg\?v=[0-9a-f]{8}$/);
   }
@@ -239,7 +240,7 @@ test('testing decisions card: window title, the three-part 60/30/10 bar and the 
 test('hero pictures and diagram panels follow the theme: light in light mode, dark in dark mode', async ({ page }) => {
   for (const [scheme, lightPage] of [['light', true], ['dark', false]]) {
     await page.emulateMedia({ colorScheme: scheme });
-    for (const slug of ['triaging-tickets', 'testing-decisions', 'organizing-ideas', 'changes-to-release-notes']) {
+    for (const slug of ['triaging-tickets', 'testing-decisions', 'changes-to-release-notes']) {
       await page.goto(`/product-management/${slug}/full/`);
       const hero = page.locator('img.hero-img:visible');
       await expect(hero).toHaveCount(1);

@@ -1,6 +1,7 @@
 // The home page below About: the Explore panel, then one row of tiles for each word in the first sentence of About.
 // Each tile is a small drawing of the thing (the same drawings that animate on the other pages), shown as it looks when finished, and held still.
 import { esc } from './pages.mjs';
+import { fillIdeas } from './ideas.mjs';
 
 // [card title in data.js, title shown (when different), result line (when the card has none)]
 const ROWS = [
@@ -12,7 +13,7 @@ const ROWS = [
   { id: 'operations', title: 'Operations', color: '#b45309', cards: [
     ['Release Gate'],
     ['Live CI Dashboard', null, 'Live pass, fail and flaky counts'],
-    ['Organizing Ideas', null, '29 of 171 top ideas built, by size'],
+    ['Organizing Ideas', null, fillIdeas('{{ideas.done}} of {{ideas.active}} ideas built, by size')],
     ['Testing Decisions', null, '75% fewer live-site runs, chosen by risk'],
     ['Triaging Tickets', null, 'Spec gap or implementation gap'],
     ['Changes to Release Notes', null, 'Customer actions first, in a one-page brief'],

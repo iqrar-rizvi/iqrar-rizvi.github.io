@@ -129,7 +129,7 @@ const STUDIES = ['organizing-ideas', 'testing-decisions', 'triaging-tickets', 'c
 for (const s of STUDIES) {
   test(`${s}: what I would change sits in a closed drawer, and the full-version link stays outside it`, async ({ page }) => {
     await page.goto(`/product-management/${s}/`);
-    const drawer = page.locator('.ds-fold');
+    const drawer = page.locator('.ds-fold').filter({ hasText: 'Show the changes' });
     await expect(drawer).toHaveCount(1);
     await expect(drawer).not.toHaveAttribute('open', '');
     const items = await drawer.locator('li').count();
@@ -141,7 +141,8 @@ for (const s of STUDIES) {
     await expect(drawer.locator('li').first()).toBeVisible();
     // The full version keeps its own layout; only the triage one folds its flow chart away.
     await page.goto(`/product-management/${s}/full/`);
-    await expect(page.locator('.ds-fold')).toHaveCount(s === 'triaging-tickets' ? 1 : 0);
+    // (Organizing Ideas folds its two tables away as text of the funnel.)
+    await expect(page.locator('.ds-fold')).toHaveCount(s === 'triaging-tickets' || s === 'organizing-ideas' ? 1 : 0);
   });
 }
 

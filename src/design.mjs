@@ -163,3 +163,23 @@ export function withRouting(html, url) {
   const fig = `<figure class="diagram rt" role="group" aria-label="Diagram: which tests run"><div class="rt-win"><div class="rt-top" aria-hidden="true"><i></i><i></i><i></i><span>automation-scope</span></div><div class="rt-body"><div class="rt-trig"><b>Trigger Event</b>${badge('Pull Request Opened')}${badge('Push to Main / Nightly / Manual')}</div><div class="rt-lk" aria-hidden="true"></div><div class="rt-eval"><b>Scope Evaluator</b><span>Changes test code, full-regression label, or unclear change?</span></div><div class="rt-fork"><div class="rt-out rt-go"><b>Smoke Tests Only</b><small>16 of 65 browser tests</small>${badge('PR default')}</div><div class="rt-out rt-stop"><b>Full Regression Suite</b><small>65 of 65 browser tests</small>${badge('Required')}</div></div></div></div><details><summary>Diagram as text</summary><pre tabindex="0">${rows.map((r) => r.replace(/&/g, '&amp;').replace(/</g, '&lt;')).join('\n')}</pre></details></figure>`;
   return html.replace(m[0], () => fig);
 }
+
+// Organizing Ideas: two small tables in the Markdown (the one copy of the numbers) are drawn as a funnel strip and a size bar.
+// The tables stay on the page, in a closed "Diagram as text" drawer. The line after the funnel table is its caption.
+const FUNNEL = /<div class="tablewrap"[^>]*>\s*<table>(?:(?!<\/table>)[\s\S])*?<th>Number<\/th>[\s\S]*?<\/table>\s*<\/div>\s*(?:<p>([\s\S]*?)<\/p>)?/;
+const SIZES = /<div class="tablewrap"[^>]*>\s*<table>(?:(?!<\/table>)[\s\S])*?<th>Still to build<\/th>[\s\S]*?<\/table>\s*<\/div>/;
+const cells = (t) => [...t.matchAll(/<tr>\s*((?:<td>[\s\S]*?<\/td>\s*)+)<\/tr>/g)].map((r) => [...r[1].matchAll(/<td>([\s\S]*?)<\/td>/g)].map((c) => plain(c[1])));
+export function withFunnel(html, url) {
+  const f = html.match(FUNNEL), s = html.match(SIZES);
+  if (!f || !s) throw new Error(`${url}: needs the funnel table (Number) and the size table (Still to build)`);
+  const stages = cells(f[0]), sizes = cells(s[0]);
+  if (stages.length !== 4 || sizes.length !== 3) throw new Error(`${url}: the funnel needs 4 stages and 3 sizes`);
+  const total = sizes.reduce((n, r) => n + Number(r[1]), 0);
+  const cap = f[1] ? `<figcaption class="fn-cap">${f[1]}</figcaption>` : '';
+  const strip = stages.map(([n, label, detail, badge], i) => `<li class="fn-${i + 1}"><b class="fn-n">${esc(n)}</b><span class="fn-l">${esc(label)}</span><span class="fn-d">${esc(detail)}</span>${badge ? `<span class="fn-b">${esc(badge)}</span>` : ''}</li>`).join('');
+  const names = ['s', 'm', 'l'];
+  const bar = sizes.map((r, i) => `<i class="fz-${names[i]}" style="flex:${r[1]}" title="${esc(r[0])}: ${r[1]}"></i>`).join('');
+  const key = sizes.map((r, i) => `<li><i class="fz-${names[i]}" aria-hidden="true"></i><b>${r[1]}</b> ${esc(r[0])}<small>${Math.round((Number(r[1]) / total) * 100)}%</small></li>`).join('');
+  const fig = `<figure class="diagram fn" role="group" aria-label="Diagram: from 843 entries to 42 built"><ol class="fn-strip">${strip}</ol>${cap}<div class="fn-sz"><div class="fn-szh"><b>Still to build</b><span>${total} ideas, by size</span></div><div class="fn-bar" aria-hidden="true">${bar}</div><ul class="fn-key">${key}</ul></div><details class="ds-fold"><summary><b>Diagram as text</b><span>2 tables</span></summary><div class="ds-in">${f[0].replace(/<\/div>[\s\S]*$/, '</div>')}${s[0]}</div></details></figure>`;
+  return html.replace(s[0], () => '').replace(f[0], () => fig);
+}

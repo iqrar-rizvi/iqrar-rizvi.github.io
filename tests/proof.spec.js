@@ -1,9 +1,12 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import fs from 'node:fs';
+
+const IDEAS = JSON.parse(fs.readFileSync(new URL('../content/product-management/ideas-numbers.json', import.meta.url), 'utf8'));
 
 // A tile's result line leads with a figure that the page behind it also shows. A figure with no source on the site fails here.
 const FIGURES = [
-  ['Organizing Ideas', '/product-management/organizing-ideas/', '29 of 171', '29 of 171'],
+  ['Organizing Ideas', '/product-management/organizing-ideas/', `${IDEAS.done} of ${IDEAS.active}`, `${IDEAS.done} of ${IDEAS.active}`],
   ['Testing Decisions', '/product-management/testing-decisions/', '75% fewer', '75% fewer'],
   ['Triaging Tickets', '/product-management/triaging-tickets/', 'spec gap', 'Spec gap'],
   ['QA Automation Onboarding', '/training/qa-automation-onboarding/', '10 days, 1 hour a day', '10 days'],

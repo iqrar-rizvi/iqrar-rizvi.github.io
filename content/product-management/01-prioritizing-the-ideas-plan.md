@@ -4,20 +4,37 @@
 |---|---|
 | Question | What do you build first when one person has far more ideas than time? |
 | Method | Clean the list, sort three ways, bundle the small ones, date milestones |
-| Key number | 29 of 171 first-choice ideas built (17%) |
+| Key number | {{ideas.done}} of {{ideas.active}} active ideas built ({{ideas.pct}}%). {{ideas.wholePct}}% of all {{ideas.distinct}}, a separate number: {{ideas.parked}} are parked on purpose |
 | Read time | About 2 minutes |
+
+| Number | Stage | What happened | Also |
+|---|---|---|---|
+| {{ideas.listed}} | Raw entries | Collected from postings, courses and my own gaps | |
+| −{{ideas.net}} | Cleaned | {{ideas.notes}} notes and {{ideas.merged}} duplicates removed, {{ideas.kept}} kept | |
+| {{ideas.distinct}} | Real ideas | Sorted by fit, size and dependency | |
+| {{ideas.done}} | Built so far | {{ideas.pct}}% of the {{ideas.active}} active ideas | {{ideas.wholePct}}% of all {{ideas.distinct}} |
+
+{{ideas.listed}} − {{ideas.removed}} removed ({{ideas.notes}} notes + {{ideas.merged}} duplicates) = {{ideas.afterClean}}, plus {{ideas.kept}} kept from the roadmap = {{ideas.distinct}} real ideas.
+
+| Size | Still to build |
+|---|---|
+| Small | {{ideas.small}} |
+| Medium | {{ideas.medium}} |
+| Large | {{ideas.large}} |
 
 ## The Problem
 
-I collected 843 ideas from job postings, courses and my own gaps, and I can build one small piece a day. The raw list did not say what to build next, what to skip, or how far along I was.
+I collected {{ideas.listed}} ideas from job postings, courses and my own gaps, and I can build one small piece a day. The raw list did not say what to build next, what to skip, or how far along I was.
 
 ## What I Did
 
-- **Cleaned the list first.** 65 entries were notes and 209 were duplicates, which left 570 real ideas.
+- **Cleaned the list first.** {{ideas.notes}} entries were notes and {{ideas.merged}} were duplicates.
 - **Sorted three ways instead of scoring.** Who is it for, how big is it, and does it wait on money or a setting only I can change.
 - **Bundled the small ones.** Two or three Small ideas for the same package go in one pull request, so setup is paid once.
 - **Dated milestones, not items.** One change then moves one date, not hundreds.
 - **Left some things out on purpose,** such as anything needing a paid account.
+
+<details class="ds-fold"><summary><b>The prompt I used</b><span>4 steps</span></summary><div class="ds-in">
 
 ```prompt
 Read ideas.md (one idea per line).
@@ -27,30 +44,29 @@ Read ideas.md (one idea per line).
 4. Group the Small ideas by package so each group fits one pull request.
 ```
 
+</div></details>
+
 ## The Result
 
-29 of the 171 ideas for my first-choice roles are built (17%, as of 10 November), each in a public package with tests, at about one build day per working day. That is the number to watch. The overall 7.4% is smaller on purpose, because the list also holds ideas I only build when a posting asks for one. When I added 46 entries the percent fell from 7.7% to 7.4%, and I left it falling, so the number stays honest.
+{{ideas.done}} of the {{ideas.active}} ideas I am actively building from are done ({{ideas.pct}}%, as of {{ideas.asOfLong}}), each in a public package with tests, at about one build day per working day. The overall {{ideas.wholePct}}% is lower on purpose: the list also holds ideas I only build when a posting asks for one.
 
-<!-- site:run ideas -->
+<details class="ds-fold"><summary><b>What the tool printed</b><span>an illustration of the prompt, with the real counts</span></summary><div class="ds-in">
 
 ```text
 $ sort-ideas ideas.md
-read     843 entries
-removed  65 notes and 209 duplicates
-570      real ideas
-171      for first-choice roles
-29       built (17%)
+read     {{ideas.listed}} entries
+removed  {{ideas.notes}} notes and {{ideas.merged}} duplicates
+{{ideas.distinct}}      real ideas
+{{ideas.done}}       built ({{ideas.pct}}% of {{ideas.active}} active)
 ```
 
-<!-- /site:run -->
-
-An illustration of the prompt above, using the real counts.
+</div></details>
 
 ## What I Would Change
 
-- A simple score (fit times size, minus dependency risk) will make the order defensible, not gut feel.
-- An ID and a size the day each idea is written will close the gap in the 13 unnumbered sections.
-- Re-checking sizes on build day will shrink the Medium total, which was sized from titles.
+- **Add a score:** fit times size, minus dependency risk, so the order is defensible and not gut feel.
+- **Give every idea an ID and a size the day it is written,** to close the gap in the 13 unnumbered sections.
+- **Re-check Medium sizes on build day:** the Medium total was sized from titles, so it will shrink.
 
 <!-- site:fold -->
 

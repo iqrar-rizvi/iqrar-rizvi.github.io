@@ -629,3 +629,25 @@ html.dv-on{overflow:hidden}
 #devpane .dstage{flex:1;min-height:0;width:100%;display:flex;justify-content:center;background:var(--card);border-radius:14px;padding:14px;box-sizing:border-box;overflow:hidden}
 #devpane .dframe{height:calc(100% - 16px);max-width:100%;border:8px solid var(--text-2);border-radius:28px;background:var(--page);box-sizing:content-box;display:block}
 @media print{#device,#devpane{display:none}}
+
+/* Organizing Ideas: a funnel strip of four stages that narrows to the right, and one bar of what is still to build. Flat, hairline borders, no shadows. */
+.prose .diagram.fn{padding:16px;display:grid;gap:14px}
+.prose .diagram.fn .fn-strip{list-style:none;margin:0;padding:0;display:flex;align-items:center}
+.prose .diagram.fn .fn-key{padding:0;margin:0}
+.fn-strip li{--c:#60a5fa;flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:16px 16px 14px;border:1px solid color-mix(in srgb,var(--c) 45%,var(--dg-bd));background:color-mix(in srgb,var(--c) 9%,var(--dg-in));margin-left:-1px}
+.fn-strip li:first-child{margin-left:0;border-radius:12px 0 0 12px}
+.fn-strip li:last-child{border-radius:0 12px 12px 0}
+.fn-strip .fn-1{--c:#60a5fa;padding-block:26px 24px}.fn-strip .fn-2{--c:#a78bfa;padding-block:22px 20px;margin-block:6px}.fn-strip .fn-3{--c:#2dd4bf;padding-block:18px 16px;margin-block:12px}.fn-strip .fn-4{--c:#34d399;padding-block:14px 12px;margin-block:18px}
+.fn-n{font-size:34px;line-height:1.05;font-weight:700;color:var(--dg-tx);font-variant-numeric:tabular-nums}
+.fn-l{font-size:15px;font-weight:600;color:var(--dg-tx)}
+.fn-d{font-size:13px;line-height:1.35;color:var(--dg-tx2)}
+.fn-b{align-self:flex-start;margin-top:4px;font-size:12px;line-height:1;padding:5px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 55%,var(--dg-bd));background:color-mix(in srgb,var(--c) 16%,var(--dg-in));color:var(--dg-tx)}
+.fn-cap{font-size:13.5px;color:var(--dg-tx3);margin:-2px 2px 0}
+.fn-sz{border:1px solid var(--dg-bd);border-radius:12px;background:var(--dg-in);padding:14px 16px;display:grid;gap:10px}
+.fn-szh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.fn-szh b{font-size:15px;color:var(--dg-tx)}.fn-szh span{font-size:13px;color:var(--dg-tx3)}
+.fn-bar{display:flex;gap:2px;height:14px;border-radius:7px;overflow:hidden}
+.fn-bar i,.fn-key i{background:var(--k);display:block}.fz-s{--k:#2dd4bf}.fz-m{--k:#818cf8}.fz-l{--k:#fbbf24}
+.fn-key{list-style:none;margin:0;padding:0;display:flex;gap:6px 22px;flex-wrap:wrap;font-size:14px;color:var(--dg-tx2)}
+.fn-key li{display:flex;align-items:center;gap:7px}.fn-key i{width:10px;height:10px;border-radius:3px}.fn-key b{color:var(--dg-tx)}.fn-key small{color:var(--dg-tx3);font-size:12.5px}
+.prose .diagram.fn>details{margin:0}
+@container (max-width:700px){.fn-strip{flex-direction:column;align-items:center}.fn-strip li{width:100%;margin:-1px 0 0!important;padding:14px 16px!important;border-radius:0!important}.fn-strip li:first-child{border-radius:12px 12px 0 0!important;margin-top:0!important}.fn-strip li:last-child{border-radius:0 0 12px 12px!important}.fn-strip .fn-2{width:96%}.fn-strip .fn-3{width:92%}.fn-strip .fn-4{width:88%}.fn-n{font-size:30px}}
