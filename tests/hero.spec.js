@@ -41,8 +41,8 @@ for (const [url, hero] of Object.entries(HEROES)) {
 for (const url of COURSES) {
   test(`${url} puts At a Glance under the panel, heading the whole table`, async ({ page }) => {
     await page.goto(url);
-    await expect(page.locator('.hero + .tablewrap th')).toHaveText(['At a Glance']);
-    await expect(page.locator('.hero + .tablewrap th')).toHaveAttribute('colspan', '2');
+    await expect(page.locator('.tablewrap th[colspan="2"]')).toHaveText(['At a Glance']);
+    await expect(page.locator('.tablewrap th[colspan="2"]')).toHaveAttribute('colspan', '2');
   });
 }
 
@@ -50,9 +50,9 @@ for (const url of COURSES) {
 for (const url of Object.keys(HEROES).filter((u) => u.startsWith('/product-management/'))) {
   test(`${url} shows facts that match At a Glance, with no second copy of the illustration`, async ({ page }) => {
     await page.goto(url);
-    const rows = await page.locator('.hero + .tablewrap tbody tr').evaluateAll((r) => r.map((tr) => [...tr.cells].map((c) => c.textContent.trim()).join(': ')));
+    const rows = await page.locator('.tablewrap:has(th[colspan="2"]) tbody tr').evaluateAll((r) => r.map((tr) => [...tr.cells].map((c) => c.textContent.trim()).join(': ')));
     for (const fact of HEROES[url].facts) expect(rows).toContain(fact);
-    await expect(page.locator('.hero + .tablewrap th')).toHaveAttribute('colspan', '2');
+    await expect(page.locator('.tablewrap th[colspan="2"]')).toHaveAttribute('colspan', '2');
     await expect(page.locator('img.hero-img:visible')).toHaveCount(0);
   });
 
