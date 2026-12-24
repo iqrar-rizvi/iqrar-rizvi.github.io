@@ -133,7 +133,11 @@ test('Release to Knowledge Base, Changes to Release Notes, Lost Tones and Window
   await has('Changes to Release Notes', 'Re-save your', 'export templates', 'Actions first');
   await has('Lost Tones', '84 forgotten ringtones');
   await has('Windows Hum', 'Toronto at night');
-  const lit = await card(page, 'Windows Hum').locator('svg rect.lit').count();
-  expect(lit, 'Windows Hum has lit windows').toBeGreaterThan(5);
+  const hum = card(page, 'Windows Hum').locator('svg');
+  await expect(hum.locator('g.tw'), 'the CN Tower').toHaveCount(1);
+  await expect(hum.locator('circle.beacon'), 'its red beacon').toHaveCount(1);
+  await expect(hum.locator('rect.pw'), 'lit windows in its pod').toHaveCount(18);
+  await expect(hum.locator('path.lit.w'), 'lit building windows').toHaveCount(1);
+  expect(await hum.locator('path.lit.w').getAttribute('d'), 'a lit window').toContain('h16v22h-16z');
   expect(await card(page, 'Lost Tones').locator('svg rect[fill="var(--t-am)"]').count(), 'Lost Tones has waves').toBeGreaterThan(10);
 });

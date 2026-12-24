@@ -149,13 +149,33 @@ ART['Lost Tones'] = () => win('lost-tones', [0, 1, 2, 3, 4].map((i) => {
     '<circle cx="' + (x + 74) + '" cy="' + (y + 208) + '" r="16" fill="none" stroke="var(--t-line2)" stroke-width="2.5"/>' + (i % 2 ? '' : T(x + 74, y - 18, '♪', { size: 36, w: 700, fill: 'var(--t-am)', anchor: 'middle' }));
 }).join('') + T(480, 506, '84 forgotten ringtones', { size: 30, w: 600, fill: 'var(--text)', anchor: 'middle' }));
 
-// 16. Windows Hum: a night skyline; each lit window hums one note. Always dark, in both themes.
+// Windows Hum: the Toronto skyline at night with the CN Tower, each lit window humming one note. Always dark, in both themes.
 ART['Windows Hum'] = () => {
-  const B = [[32, 250, 130], [182, 170, 150], [352, 290, 120], [492, 140, 160], [672, 230, 130], [822, 190, 106]];
-  const wins = B.map(([x, y, w], bi) => { let s = ''; for (let r = 0; r < 5; r++) for (let c = 0; c < Math.floor((w - 20) / 34); c++) { const lit = (bi * 7 + r * 3 + c * 5) % 4 === 0; const wy = y + 26 + r * 44; if (wy + 24 < 470) s += '<rect x="' + (x + 14 + c * 34) + '" y="' + wy + '" width="20" height="26" rx="3" class="' + (lit ? 'lit' : 'unlit') + '"/>'; } return s; }).join('');
-  return win('hum-of-windows', '<defs><radialGradient id="hum-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fbbf24" stop-opacity=".35"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></radialGradient></defs>' +
-    '<rect x="0" y="44" width="960" height="496" class="night"/><circle cx="800" cy="130" r="120" fill="url(#hum-glow)"/><circle cx="800" cy="130" r="34" class="moon"/>' +
-    B.map(([x, y, w]) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + (480 - y) + '" class="bld"/>').join('') + wins + '<rect x="0" y="480" width="960" height="60" class="bld"/>' + T(480, 520, 'Toronto at night', { size: 24, w: 600, fill: 'var(--hum-text)', anchor: 'middle' }));
+  const cx = 500;
+  const far = [[0, 340, 70], [66, 300, 60], [120, 360, 64], [190, 320, 56], [610, 330, 60], [676, 290, 70], [780, 340, 58], [860, 300, 100]];
+  const near = [[24, 300, 100], [136, 232, 88], [236, 330, 78], [330, 318, 84], [420, 380, 46], [560, 290, 86], [654, 190, 100], [766, 262, 80], [854, 150, 90]];
+  let lit = '', unlit = '';
+  near.forEach(([x, y, w], bi) => { for (let r = 0; r < 7; r++) for (let c = 0; c < Math.floor((w - 14) / 28); c++) { const wy = y + 20 + r * 38; if (wy + 20 >= 454) continue; const d = 'M' + (x + 12 + c * 28) + ' ' + wy + 'h16v22h-16z'; if ((bi * 7 + r * 3 + c * 5) % 4 === 0) lit += d; else unlit += d; } });
+  const tower = '<g class="tw rim"><path d="M' + (cx - 34) + ' 462C' + (cx - 16) + ' 410 ' + (cx - 10) + ' 330 ' + (cx - 8) + ' 226H' + (cx + 8) + 'C' + (cx + 10) + ' 330 ' + (cx + 16) + ' 410 ' + (cx + 34) + ' 462Z"/>' +
+    '<path d="M' + (cx - 8) + ' 226L' + (cx - 50) + ' 206Q' + (cx - 58) + ' 197 ' + (cx - 46) + ' 192H' + (cx + 46) + 'Q' + (cx + 58) + ' 197 ' + (cx + 50) + ' 206L' + (cx + 8) + ' 226Z"/>' +
+    '<rect x="' + (cx - 52) + '" y="178" width="104" height="15" rx="7.5"/><rect x="' + (cx - 36) + '" y="165" width="72" height="14" rx="7"/>' +
+    '<path d="M' + (cx - 7) + ' 165L' + (cx - 5) + ' 118H' + (cx + 5) + 'L' + (cx + 7) + ' 165Z"/><rect x="' + (cx - 11) + '" y="102" width="22" height="17" rx="7"/>' +
+    '<path d="M' + (cx - 4.5) + ' 102L' + (cx - 1.3) + ' 70H' + (cx + 1.3) + 'L' + (cx + 4.5) + ' 102Z"/></g>' +
+    '<ellipse cx="' + cx + '" cy="186" rx="64" ry="22" fill="url(#hum-pod)"/>' +
+    Array.from({ length: 11 }, (_, n) => '<rect x="' + (cx - 46 + n * 9) + '" y="183" width="5" height="4" rx="1" class="lit pw"/>').join('') +
+    Array.from({ length: 7 }, (_, n) => '<rect x="' + (cx - 27 + n * 9) + '" y="170" width="5" height="3.5" rx="1" class="lit pw"/>').join('') +
+    '<rect x="' + (cx - 2.4) + '" y="88" width="4.8" height="9" class="band"/><rect x="' + (cx - 1.9) + '" y="76" width="3.8" height="8" class="band"/>' +
+    '<circle cx="' + cx + '" cy="68" r="28" fill="url(#hum-beacon)"/><circle cx="' + cx + '" cy="70" r="3.6" class="beacon"/>';
+  const water = '<rect y="462" width="960" height="78" fill="url(#hum-water)"/>' + near.filter((_, n) => n % 2 === 0).map(([x], n) => '<rect x="' + (x + 14) + '" y="466" width="' + (n % 2 ? 8 : 12) + '" height="' + (28 + (n % 3) * 6) + '" rx="4" class="lit" opacity=".28"/>').join('') + '<rect x="' + (cx - 3) + '" y="466" width="6" height="40" rx="3" class="beacon" opacity=".3"/>';
+  return win('hum-of-windows', '<defs><radialGradient id="hum-glow"><stop offset="0" stop-color="#fbbf24" stop-opacity=".3"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></radialGradient>' +
+    '<radialGradient id="hum-beacon"><stop offset="0" stop-color="#f87171" stop-opacity=".6"/><stop offset="1" stop-color="#f87171" stop-opacity="0"/></radialGradient>' +
+    '<radialGradient id="hum-pod"><stop offset="0" stop-color="#fbbf24" stop-opacity=".35"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></radialGradient>' +
+    '<linearGradient id="hum-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121722"/><stop offset="1" stop-color="#0a0d13"/></linearGradient></defs>' +
+    '<rect x="0" y="44" width="960" height="496" class="night"/><circle cx="150" cy="130" r="110" fill="url(#hum-glow)"/><circle cx="150" cy="130" r="30" class="moon"/>' +
+    far.map(([x, y, w]) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + (470 - y) + '" class="far"/>').join('') +
+    near.map(([x, y, w]) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + (470 - y) + '" class="bld"/>').join('') +
+    tower + '<path class="unlit w" d="' + unlit + '"/><path class="lit w" d="' + lit + '"/>' + water +
+    T(480, 522, 'Toronto at night', { size: 24, w: 600, fill: 'var(--hum-text)', anchor: 'middle' }));
 };
 
 // Git for New Testers: a main line, a short feature branch, a merged pull request, and the command that starts it.

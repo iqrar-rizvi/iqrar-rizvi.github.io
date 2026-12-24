@@ -690,6 +690,6 @@ html.dv-on{overflow:hidden}
 :root[data-theme=dark]{--t-em:#34d399;--t-em-bg:rgba(52,211,153,.1);--t-am:#fbbf24;--t-am-bg:rgba(251,191,36,.1);--t-bl:#60a5fa;--t-bl-bg:rgba(96,165,250,.1);--t-sl:#94a3b8;--t-sl-bg:rgba(148,163,184,.1);--t-rd:#f87171;--t-rd-bg:rgba(248,113,113,.1);--t-bar:#1b1f26;--t-line:#232832;--t-line2:#3a414c;--t-dot:#3a414c}
 .t2 svg text{font-family:var(--font);font-variant-numeric:tabular-nums;white-space:pre}
 .t2 svg text.m{font-family:var(--mono)}
-.t2 .night{fill:#10131a}.t2 .bld{fill:#0a0c11}.t2 .moon{fill:#f3e7b8}.t2 .lit{fill:#fbbf24}.t2 .unlit{fill:#1b2029}
+.t2 .night{fill:#10131a}.t2 .far{fill:#151b26}.t2 .tw{fill:#0c0f15}.t2 .rim{stroke:#2a3140;stroke-width:1.5}.t2 .band{fill:#e8eaee;fill-opacity:.6}.t2 .beacon{fill:#f87171}.t2 .w{stroke-width:3;stroke-linejoin:round}.t2 .lit.w{stroke:#fbbf24}.t2 .unlit.w{stroke:#1b2029}.t2 .bld{fill:#0a0c11}.t2 .moon{fill:#f3e7b8}.t2 .lit{fill:#fbbf24}.t2 .unlit{fill:#1b2029}
 :root{--hum-text:#e8eaee}
 .t2 svg{fill:var(--text)}
