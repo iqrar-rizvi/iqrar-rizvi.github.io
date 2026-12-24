@@ -700,7 +700,7 @@ html.dv-on{overflow:hidden}
 .rg-preview{margin:0 0 18px;padding:0}.rg-preview svg{display:block;width:100%;height:auto}
 .rg-preview figcaption{margin-top:8px;font-size:14px;color:var(--text-3)}
 .prose ul.proof{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0}
-.prose ul.proof li{margin:0;padding:6px 14px;border:1px solid var(--border);border-radius:999px;font-size:14px;color:var(--text-2);font-variant-numeric:tabular-nums}
+.prose ul.proof li{margin:0;padding:6px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;color:var(--text-2);font-variant-numeric:tabular-nums}
 .prose ul.proof b{color:var(--text);font-size:15px}
 main:has(.rg-preview) .card-sec td:first-child{white-space:nowrap}
 .card-sec details summary{cursor:pointer;font-weight:600;color:var(--text)}

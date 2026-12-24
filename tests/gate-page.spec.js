@@ -72,5 +72,7 @@ test('the checks table keeps each check name on one line, and the proof numbers 
   expect(lines.length).toBe(3);
   for (const n of lines) expect(n).toBe(1);
   const pills = await page.locator('ul.proof li').allInnerTexts();
-  expect(pills.map((p) => p.replace(/\s+/g, ' '))).toEqual(['213 package tests', '23 plan faults found', '16 note faults found', '20 runs in the drift baseline']);
+  const radius = await page.locator('ul.proof li').first().evaluate((e) => getComputedStyle(e).borderTopLeftRadius);
+  expect(radius, 'rounded rectangles, not full pills').toBe('8px');
+  expect(pills.map((p) => p.replace(/\s+/g, ' '))).toEqual(['213 package tests', '23/23 seeded plan faults found', '16/16 seeded note faults found', '20 runs in the drift baseline']);
 });
