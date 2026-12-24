@@ -79,8 +79,49 @@ for (const width of [1280, 1440]) {
   });
 }
 
+// Windows Hum is the one tile that is always night, so it sets its colours in the stylesheet (.night, .bld, .moon, .lit, .unlit), not in the drawing.
 test('the redrawn tiles follow the theme: no fixed dark colours in the drawings', async ({ page }) => {
   await page.goto('/');
   const bad = await page.locator('.t2 svg [fill], .t2 svg [stroke]').evaluateAll((l) => l.flatMap((e) => ['fill', 'stroke'].map((a) => e.getAttribute(a)).filter((v) => v && /^#|^rgb/.test(v))));
   expect(bad).toEqual([]);
+});
+
+const IDEAS = JSON.parse(fs.readFileSync(new URL('../content/product-management/ideas-numbers.json', import.meta.url), 'utf8'));
+
+test('the Organizing Ideas tile shows the tracker numbers, with the size bar in proportion', async ({ page }) => {
+  await page.goto('/');
+  const svg = card(page, 'Organizing Ideas').locator('svg');
+  await expect(svg.locator('text', { hasText: new RegExp(`^${IDEAS.done}$`) })).toHaveCount(1);
+  await expect(svg.locator('text', { hasText: `of ${IDEAS.active} ideas built` })).toHaveCount(1);
+  for (const [k, n] of [['S', IDEAS.small], ['M', IDEAS.medium], ['L', IDEAS.large]]) await expect(svg.locator('text', { hasText: new RegExp(`^${k}\\s+${n}$`) })).toHaveCount(1);
+  const w = await svg.locator('rect[height="96"]').evaluateAll((l) => l.map((r) => +r.getAttribute('width')));
+  const total = w.reduce((a, b) => a + b, 0);
+  [IDEAS.small, IDEAS.medium, IDEAS.large].forEach((n, i) => expect(w[i] / total).toBeCloseTo(n / (IDEAS.small + IDEAS.medium + IDEAS.large), 2));
+});
+
+test('the Git and Jira tiles list every session with its length, and say the total', async ({ page }) => {
+  await page.goto('/');
+  for (const [title, n, total] of [['Git for New Testers', 4, '4 × 30 min'], ['Jira for New Testers', 3, '3 × 30 min']]) {
+    const svg = card(page, title).locator('svg');
+    await expect(svg.locator('text', { hasText: /^30 min$/ }), title).toHaveCount(n);
+    await expect(svg.locator('text', { hasText: total }), title).toHaveCount(1);
+  }
+});
+
+test('the Testing Decisions tile shows the three risk shares and the 75% claim', async ({ page }) => {
+  await page.goto('/');
+  const svg = card(page, 'Testing Decisions').locator('svg');
+  for (const v of ['60%', '30%', '10%', '75%']) await expect(svg.locator('text', { hasText: new RegExp(`^${v}$`) }), v).toHaveCount(1);
+});
+
+test('Release to Knowledge Base, Changes to Release Notes, Lost Tones and Windows Hum say what they show', async ({ page }) => {
+  await page.goto('/');
+  const has = async (title, ...words) => { for (const w of words) await expect(card(page, title).locator('svg text', { hasText: w }), title + ': ' + w).toHaveCount(1); };
+  await has('Release to Knowledge Base', 'Labelled PR', 'Diff', 'Review task', 'Owner notified');
+  await has('Changes to Release Notes', 'Re-save your', 'export templates', 'Actions first');
+  await has('Lost Tones', '84 forgotten ringtones');
+  await has('Windows Hum', 'Toronto at night');
+  const lit = await card(page, 'Windows Hum').locator('svg rect.lit').count();
+  expect(lit, 'Windows Hum has lit windows').toBeGreaterThan(5);
+  expect(await card(page, 'Lost Tones').locator('svg rect[fill="var(--t-am)"]').count(), 'Lost Tones has waves').toBeGreaterThan(10);
 });

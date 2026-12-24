@@ -4,6 +4,7 @@
 // duration uses tabular figures (see .t2 svg text in site.css).
 // Numbers come from one place: content/ci-numbers.json (npm run tiles:sync) for the CI figures.
 import fs from 'node:fs';
+import { IDEAS } from './ideas.mjs';
 
 const CI = JSON.parse(fs.readFileSync(new URL('../content/ci-numbers.json', import.meta.url), 'utf8'));
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -99,5 +100,72 @@ ART['Success Enablement Playbook'] = () => win('playbook/', `
 ${R(32, 72, 896, 52, { fill: 'var(--t-bar)', rx: 12 })}${T(60, 106, 'Guide', { size: 21, w: 600, fill: 'var(--text-2)' })}${T(470, 106, 'Owner', { size: 21, w: 600, fill: 'var(--text-2)' })}${T(650, 106, 'Last reviewed', { size: 21, w: 600, fill: 'var(--text-2)' })}${T(902, 106, 'Version', { size: 21, w: 600, fill: 'var(--text-2)', anchor: 'end' })}
 ${['Cannot sign in', 'Reminders not arriving', '30-day ramp', 'Discovery call guide'].map((g, i) => `${R(32, 136 + i * 74, 896, 62, { rx: 11 })}${T(60, 177 + i * 74, g, { size: 26, w: 600 })}${T(470, 177 + i * 74, 'Iqrar Rizvi', { size: 22, fill: 'var(--text-2)' })}${T(650, 177 + i * 74, '2026-11-12', { size: 22, mono: true, fill: 'var(--text-2)' })}${PILL(822, 148 + i * 74, '4.2', 'sl', 90)}`).join('')}
 ${R(32, 442, 896, 70, { fill: 'var(--t-em-bg)', stroke: 'var(--t-em)', rx: 12 })}${T(480, 487, 'Owner approves every change', { size: 26, w: 600, fill: 'var(--t-em)', anchor: 'middle' })}`);
+
+
+// 9. Release to Knowledge Base: a labelled PR, its diff, a review task.
+ART['Release-to-Knowledge-Base Workflow'] = () => {
+  const N = [['Labelled PR', 'customer-facing', 'bl'], ['Diff', 'what changed', 'sl'], ['Review task', 'for the guide owner', 'am']];
+  return win('release-to-kb.yml', N.map(([n, s, c], i) => {
+    const x = 32 + i * 320;
+    return R(x, 96, 256, 220, { rx: 16, stroke: COL[c][1] }) + '<circle cx="' + (x + 44) + '" cy="150" r="9" fill="' + COL[c][1] + '"/>' + T(x + 66, 158, 'Step ' + (i + 1), { size: 22, w: 600, fill: 'var(--text-3)' }) + T(x + 28, 232, n, { size: 34, w: 700 }) + T(x + 28, 276, s, { size: 22, fill: 'var(--text-2)' }) + (i < 2 ? '<path d="M' + (x + 266) + ' 206h40m-12-12l12 12-12 12" fill="none" stroke="var(--text-3)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' : '');
+  }).join('') + R(262, 372, 436, 84, { stroke: 'var(--text-2)', rx: 42, sw: 2 }) + TICK(318, 414) + T(364, 424, 'Owner notified', { size: 32, w: 700 }));
+};
+
+// 10. Organizing Ideas: how many ideas are built, and the rest by size. Numbers come from ideas-numbers.json.
+ART['Organizing Ideas'] = () => {
+  const { done, active, small, medium, large, pct } = IDEAS;
+  const rest = small + medium + large, W = 896;
+  const wS = Math.round((small / rest) * W), wM = Math.round((medium / rest) * W), wL = W - wS - wM;
+  const xM = 32 + wS, xL = 32 + wS + wM;
+  return win('ideas plan', T(32, 140, String(done), { size: 84, w: 800 }) + T(32 + String(done).length * 50 + 24, 140, 'of ' + active + ' ideas built', { size: 34, fill: 'var(--text-2)' }) + PILL(790, 96, pct + '%', 'em', 138, 44) +
+    R(32, 172, W, 28, { fill: 'var(--t-bar)', rx: 14, stroke: 'var(--t-line)' }) + '<rect x="32" y="172" width="' + Math.max(28, Math.round((done / active) * W)) + '" height="28" rx="14" fill="var(--t-em)"/>' +
+    T(32, 276, rest + ' still to build, by size', { size: 26, w: 600, fill: 'var(--text-2)' }) +
+    '<rect x="32" y="300" width="' + wS + '" height="96" rx="12" fill="var(--t-em-bg)" stroke="var(--t-em)" stroke-width="2"/><rect x="' + xM + '" y="300" width="' + wM + '" height="96" rx="12" fill="var(--t-am-bg)" stroke="var(--t-am)" stroke-width="2"/><rect x="' + xL + '" y="300" width="' + wL + '" height="96" rx="12" fill="var(--t-rd-bg)" stroke="var(--t-rd)" stroke-width="2"/>' +
+    T(48, 432, 'S  ' + small, { size: 34, w: 700, fill: 'var(--t-em)' }) + T(xM + 16, 432, 'M  ' + medium, { size: 34, w: 700, fill: 'var(--t-am)' }) + T(xL + wL, 432, 'L  ' + large, { size: 34, w: 700, fill: 'var(--t-rd)', anchor: 'end' }) +
+    T(32, 490, 'Small first: quick wins, then medium, then large', { size: 22, fill: 'var(--text-3)' }));
+};
+
+// 11. Testing Decisions: where the test time goes when it is chosen by risk.
+ART['Testing Decisions'] = () => {
+  const rows = [['Critical', 60, 'rd'], ['Medium', 30, 'am'], ['Low', 10, 'sl']], X = 190, TW = 360, ev = X + TW / 3;
+  return win('test time', R(32, 72, 576, 440, { rx: 14 }) + T(56, 118, 'Share of test time', { size: 24, w: 600, fill: 'var(--text-2)' }) +
+    '<line x1="' + ev + '" x2="' + ev + '" y1="148" y2="440" stroke="var(--text-3)" stroke-width="2" stroke-dasharray="7 6"/>' + T(ev, 468, 'even split', { size: 22, fill: 'var(--text-3)', anchor: 'middle' }) +
+    rows.map(([n, v, c], i) => { const y = 170 + i * 104; return T(56, y + 36, n, { size: 28, w: 600 }) + '<rect x="' + X + '" y="' + y + '" width="' + TW + '" height="48" rx="10" fill="var(--t-bar)"/><rect x="' + X + '" y="' + y + '" width="' + Math.round((TW * v) / 100) + '" height="48" rx="10" fill="' + COL[c][1] + '"/>' + T(576, y + 36, v + '%', { size: 30, w: 700, anchor: 'end' }); }).join('') +
+    R(632, 72, 296, 440, { fill: 'var(--t-em-bg)', stroke: 'var(--t-em)', rx: 16 }) + T(780, 232, '75%', { size: 112, w: 800, fill: 'var(--t-em)', anchor: 'middle' }) + T(780, 292, 'fewer live-site', { size: 28, fill: 'var(--text)', anchor: 'middle' }) + T(780, 328, 'runs', { size: 28, fill: 'var(--text)', anchor: 'middle' }) + PILL(682, 420, 'Critical first', 'em', 196));
+};
+
+// 12. Changes to Release Notes: a list of commits, and the one line a customer has to act on.
+ART['Changes to Release Notes'] = () => {
+  const L = ['fix: null check', 'chore: bump deps', 'feat: new export', 'refactor: auth'];
+  return win('change-brief', R(32, 72, 396, 440, { rx: 14 }) + T(56, 124, 'Changelog', { size: 28, w: 700 }) +
+    L.map((l, i) => (i === 2 ? R(48, 188 + i * 72 - 36, 364, 56, { fill: 'var(--t-am-bg)', stroke: 'var(--t-am)', rx: 10 }) : '') + T(64, 188 + i * 72, l, { size: 24, mono: true, fill: i === 2 ? 'var(--t-am)' : 'var(--text-2)' })).join('') +
+    '<path d="M428 332C462 332 462 292 492 292" fill="none" stroke="var(--t-am)" stroke-width="3"/><path d="M480 280l14 12-14 12" fill="none" stroke="var(--t-am)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
+    R(500, 72, 428, 440, { fill: 'var(--t-am-bg)', stroke: 'var(--t-am)', rx: 16, sw: 2 }) + T(528, 128, 'Customer action', { size: 28, w: 700, fill: 'var(--t-am)' }) + T(528, 230, 'Re-save your', { size: 40, w: 700 }) + T(528, 284, 'export templates', { size: 40, w: 700 }) + T(528, 350, 'Customers see this first', { size: 24, fill: 'var(--text-2)' }) + PILL(528, 426, 'Actions first', 'am', 190));
+};
+
+// 13 and 14. Git and Jira for New Testers: the same grammar, one row for each session with its length.
+const sessions = (file, S, label) => win(file, S.map(([n, name], i) => {
+  const h = S.length === 4 ? 86 : 118, y = 72 + i * (h + 14);
+  return R(32, y, 896, h, { rx: 14 }) + '<circle cx="74" cy="' + (y + h / 2) + '" r="10" fill="var(--t-em)"/>' + T(112, y + h / 2 + 11, n + '  ' + name, { size: 32, w: 600 }) + PILL(770, y + h / 2 - 19, '30 min', 'sl', 134);
+}).join('') + T(32, 508, label, { size: 24, w: 600, fill: 'var(--text-2)' }));
+ART['Git for New Testers'] = () => sessions('git practice · 4 sessions', [['1', 'Save Points'], ['2', 'Branches'], ['3', 'Sharing'], ['4', 'Conflicts']], '4 × 30 min');
+ART['Jira for New Testers'] = () => sessions('bug ticket · 3 sessions', [['1', 'The Ticket'], ['2', 'The Workflow'], ['3', 'Finding Tickets']], '3 × 30 min');
+
+// 15. Lost Tones: old phones, each with a ringtone wave in amber.
+ART['Lost Tones'] = () => win('lost-tones', [0, 1, 2, 3, 4].map((i) => {
+  const x = 40 + i * 180, y = i % 2 ? 190 : 104, hs = [30, 62, 90, 54, 36];
+  return R(x, y, 148, 252, { fill: 'var(--t-bar)', stroke: 'var(--t-line2)', rx: 22, sw: 2.5 }) + R(x + 14, y + 20, 120, 150, { fill: 'var(--t-am-bg)', stroke: 'var(--t-am)', rx: 10 }) +
+    hs.map((h, k) => '<rect x="' + (x + 28 + k * 22) + '" y="' + (y + 95 - ((h + i * 8) % 80) / 2 - 6) + '" width="10" height="' + (((h + i * 8) % 80) + 12) + '" rx="5" fill="var(--t-am)"/>').join('') +
+    '<circle cx="' + (x + 74) + '" cy="' + (y + 208) + '" r="16" fill="none" stroke="var(--t-line2)" stroke-width="2.5"/>' + (i % 2 ? '' : T(x + 74, y - 18, '♪', { size: 36, w: 700, fill: 'var(--t-am)', anchor: 'middle' }));
+}).join('') + T(480, 506, '84 forgotten ringtones', { size: 30, w: 600, fill: 'var(--text)', anchor: 'middle' }));
+
+// 16. Windows Hum: a night skyline; each lit window hums one note. Always dark, in both themes.
+ART['Windows Hum'] = () => {
+  const B = [[32, 250, 130], [182, 170, 150], [352, 290, 120], [492, 140, 160], [672, 230, 130], [822, 190, 106]];
+  const wins = B.map(([x, y, w], bi) => { let s = ''; for (let r = 0; r < 5; r++) for (let c = 0; c < Math.floor((w - 20) / 34); c++) { const lit = (bi * 7 + r * 3 + c * 5) % 4 === 0; const wy = y + 26 + r * 44; if (wy + 24 < 470) s += '<rect x="' + (x + 14 + c * 34) + '" y="' + wy + '" width="20" height="26" rx="3" class="' + (lit ? 'lit' : 'unlit') + '"/>'; } return s; }).join('');
+  return win('hum-of-windows', '<defs><radialGradient id="hum-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fbbf24" stop-opacity=".35"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></radialGradient></defs>' +
+    '<rect x="0" y="44" width="960" height="496" class="night"/><circle cx="800" cy="130" r="120" fill="url(#hum-glow)"/><circle cx="800" cy="130" r="34" class="moon"/>' +
+    B.map(([x, y, w]) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + (480 - y) + '" class="bld"/>').join('') + wins + '<rect x="0" y="480" width="960" height="60" class="bld"/>' + T(480, 520, 'Toronto at night', { size: 24, w: 600, fill: 'var(--hum-text)', anchor: 'middle' }));
+};
 
 export const TILE_ART = ART;
