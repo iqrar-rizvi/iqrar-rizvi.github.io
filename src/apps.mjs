@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import { pageShell, render, read, write, esc } from './pages.mjs';
 import { withHero } from './heroes.mjs';
+import { gatePreview } from './tiles.mjs';
 
 export const APP_HOST = 'https://iqrar-rizvi.github.io/small-apps/#/';
 export const NOTE_APP = 'Built with Claude and reviewed by me. Every example is invented.';
@@ -32,9 +33,16 @@ export function buildApps({ rail, favicon, art }) {
     const body = render(md);
     const h1 = body.match(/<h1[^>]*>[\s\S]*?<\/h1>/)[0];
     const open = `<a class="ap-btn" href="${APP_HOST}${slug}" target="_blank" rel="noopener">Open the App <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>`;
-    const crumb = `<p class="crumb">${open}</p>`;
+    // Release Gate pairs the button with a second link, to the package and its proofs.
+    const more = slug === 'release-gate' ? ` <a class="ap-btn ap-alt" href="https://github.com/rizvihiqrar/qa-automation-platform/tree/main/packages/release-gate" target="_blank" rel="noopener">View package and proofs <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>` : '';
+    const crumb = `<p class="crumb">${open}${more}</p>`;
     let article = body.replace(h1, () => `${crumb}${h1}<p class="note">${esc(NOTE_APP)}</p>`);
     article = withHero(article, url, NOTE_APP, art);
+    // A sample verdict right under the top panel, so the page shows what it makes before it explains it.
+    if (slug === 'release-gate') {
+      if (!article.includes('</div></div>\n')) throw new Error('release-gate: no top panel to put the sample verdict under');
+      article = article.replace('</div></div>\n', (end) => end + `<figure class="rg-preview t2">${gatePreview()}<figcaption>A sample verdict from the real package: the example is release 1.4.0, stopped by one failing check.</figcaption></figure>\n`);
+    }
     // The Open the App button sits in the crumb row, above the title. The left list already says where the page sits.
     write(`.${url}index.html`, pageShell({ title, rail: pageRail, favicon, article, sec: SEC }));
     made.push({ url, title, section: 'apps' });

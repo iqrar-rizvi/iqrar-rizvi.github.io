@@ -24,7 +24,7 @@ export const HEROES = {
     start: [1.3, 1.5],
     alt: 'A recording of the real app. The results of the smoke tests, the API contract check and the performance run are entered, and the verdict changes to Go or No-Go with a reason for each check.',
     line: 'Enter the check results and see whether a release can ship, and why not if it cannot.',
-    facts: ['For: a QA or release lead before a release', 'Decides: go or no-go, with the reasons', 'Stack: React and Vite, installable', 'Privacy: runs in your browser, nothing is sent'],
+    facts: ['For: a QA, release or support lead who must show someone the reason', 'Decides: go or no-go, with the reasons', 'Stack: React and Vite, installable', 'Privacy: runs in your browser, nothing is sent'],
     caption: 'The real app: results are entered and the verdict says Go or No-Go.',
   },
   '/training/qa-automation-onboarding/': {

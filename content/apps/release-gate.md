@@ -2,11 +2,7 @@
 
 ## The Problem
 
-Before a release goes out, someone has to look at the smoke tests, the API contract check and the performance run, and say yes or no. Done by eye, the answer shifts from person to person: one lead lets a flaky test through, another does not, and a check that never ran can look like a check that passed. The [release-gate package](https://github.com/rizvihiqrar/qa-automation-platform/tree/main/packages/release-gate) of the QA automation platform makes that decision with fixed rules. This app lets anyone try those rules without any code.
-
-## Who It Is For
-
-A QA lead, release manager or support lead who needs a clear go or no-go before a release, and a reason that can be shown to someone else.
+Before a release goes out, someone has to read the smoke, contract and performance results and say yes or no, and by eye the answer shifts from person to person. The [release-gate package](https://github.com/rizvihiqrar/qa-automation-platform/tree/main/packages/release-gate) makes that call with fixed rules, and this app lets anyone try them without any code.
 
 ## How It Decides
 
@@ -18,9 +14,15 @@ Type the results and the verdict updates as you type. The page opens on a worked
 | API contract check | It failed, or it did not run |
 | Performance run | A threshold was missed, or it did not run |
 
-The policy has two limits, with a default of no failed tests and one test that passed only on retry. A team that allows one known failure can say so. A check that did not run is never read as a pass. Every reason that blocks the release is listed under Blocking, so a No-Go says what to fix. Failed and flaky tests together cannot be more than the tests run, and a result that is not a whole number is refused with a message.
+- **The limits:** by default no failed tests and at most one test that passed only on retry. A team that allows one known failure can say so.
+- **Not run is not passed:** a check that did not run is never read as a pass, and every reason that blocks the release is listed under Blocking, so a No-Go says what to fix.
+- **Bad input is refused:** failed and flaky tests together cannot be more than the tests run, and a result that is not a whole number is refused with a message.
 
 ## How It Was Checked
+
+<ul class="proof"><li><b>213</b> package tests</li><li><b>23</b> plan faults found</li><li><b>16</b> note faults found</li><li><b>20</b> runs in the drift baseline</li></ul>
+
+The app is checked in four ways, and the package behind it has the numbers above.
 
 - **The rules:** tested apart from the page, for each check passing, failing and not running, for the limits being exactly met and exceeded, and for a run with zero tests.
 - **The screen:** browser tests in Chromium and Firefox fill in the results, cycle the five examples, clear the form, press Copy Markdown and reload to find the draft kept.
@@ -29,6 +31,12 @@ The policy has two limits, with a default of no failed tests and one test that p
 
 ## Limits
 
+The examples are invented, and the app judges only the three checks above.
+
+<details><summary>All the limits</summary>
+
 - It judges only the three checks listed. It does not run any tests, and it does not read a CI system.
 - The examples are invented, and so is the product in them.
 - The results stay in the browser on that device. Copy Markdown needs the browser to allow clipboard access, and says so if it does not.
+
+</details>

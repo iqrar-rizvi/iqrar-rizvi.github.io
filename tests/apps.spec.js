@@ -7,6 +7,8 @@ const APPS = [
   ['release-gate', 'Release Gate'],
 ];
 const SECTIONS = ['The Problem', 'Who It Is For', 'How It Decides', 'How It Was Checked', 'Limits'];
+// Release Gate says who it is for in the top panel, so it has no card for it.
+const sectionsFor = (slug) => (slug === 'release-gate' ? SECTIONS.filter((s) => s !== 'Who It Is For') : SECTIONS);
 
 test('Release Triage is the Explore panel and Release Gate is a tile in Operations, and each opens its detail page or the app', async ({ page }) => {
   await page.goto('/');
@@ -36,10 +38,10 @@ for (const [slug, title] of APPS) {
     await expect(open).toHaveAttribute('rel', /noopener/);
     await expect(open).toContainText('opens in a new tab');
     expect(await open.evaluate((e) => [getComputedStyle(e).backgroundColor, getComputedStyle(e).color, e.getBoundingClientRect().height >= 38])).toEqual(['rgb(180, 83, 47)', 'rgb(255, 255, 255)', true]);
-    // The button is the only thing in the row above the title; the left list already shows the section.
-    await expect(page.locator('.hero .crumb a')).toHaveCount(1);
+    // The button is first in the row above the title (Release Gate adds a link to its package); the left list already shows the section.
+    await expect(page.locator('.hero .crumb a')).toHaveCount(slug === 'release-gate' ? 2 : 1);
     const headings = await page.locator('article h2').allTextContents();
-    expect(headings).toEqual(SECTIONS);
+    expect(headings).toEqual(sectionsFor(slug));
     await expect(page.locator('main')).toHaveAttribute('data-sec', 'apps');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   });

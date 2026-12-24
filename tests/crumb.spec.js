@@ -80,7 +80,8 @@ test('on every page with a top panel the title is the first thing in the panel t
 test('an app page keeps the Open the App button above the title, with no back pill beside it', async ({ page }) => {
   for (const slug of ['release-triage', 'release-gate']) {
     await page.goto(`/apps/${slug}/`);
-    await expect(page.locator('.hero .hero-text > .crumb a')).toHaveCount(1);
-    await expect(page.locator('.hero .hero-text > .crumb a.ap-btn')).toBeVisible();
+    await expect(page.locator('.hero .hero-text > .crumb a.ap-btn:first-child')).toHaveCount(1);
+    await expect(page.locator('.hero .hero-text > .crumb a'), 'no back pill, only the app button and the package link').toHaveCount(slug === 'release-gate' ? 2 : 1);
+    await expect(page.locator('.hero .hero-text > .crumb a.ap-btn:first-child')).toBeVisible();
   }
 });

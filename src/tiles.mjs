@@ -207,4 +207,19 @@ ART['Triaging Tickets'] = () => win('ticket triage', T(480, 116, 'Does a written
     R(x + 22, 232, 392, 92, { fill: 'var(--page)', rx: 10 }) + T(x + 40, 272, tk, { size: 24, w: 600 }) + T(x + 40, 306, why, { size: 22, fill: 'var(--text-2)' }) +
     '<path d="M' + (x + 218) + ' 336v34m-12-12l12 12 12-12" fill="none" stroke="' + COL[c][1] + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' + R(x + 22, 392, 392, 90, { fill: COL[c][0], stroke: COL[c][1], rx: 10 }) + T(x + 40, 428, 'Goes to', { size: 22, fill: 'var(--text-3)' }) + T(x + 40, 466, who, { size: 28, w: 700 }); }).join(''));
 
+// The sample verdict under the Release Gate page's title: the real 1.4.0 example from the release-gate package README.
+const CROSS = (x, y, col = 'var(--t-rd)', r = 19) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + col + '" fill-opacity=".14" stroke="' + col + '" stroke-opacity=".6" stroke-width="1.5"/><path d="M' + (x - 7) + ' ' + (y - 7) + 'l14 14m0-14l-14 14" stroke="' + col + '" stroke-width="3" stroke-linecap="round"/>';
+const GATE_ROWS = [['smoke-tests', '10/10 passed, 0 failed, 0 flaky', 'Pass', true], ['api-contract', '18/20 responses match the spec', 'Fail', false], ['performance', '6/6 thresholds met', 'Pass', true]];
+const GATE_LABEL = 'Sample verdict for release 1.4.0: No-Go. Smoke tests pass, the API contract check fails with 18 of 20 responses matching, performance passes.';
+// The same card stacked for a phone: the verdict on top, the three checks under it.
+const gatePhone = () => '<svg class="rg-m" viewBox="0 0 480 330" role="img" aria-label="' + GATE_LABEL + '">' +
+  R(2, 2, 476, 86, { fill: 'var(--t-rd-bg)', stroke: 'var(--t-rd)', rx: 14, sw: 2 }) + T(24, 62, 'NO-GO', { size: 54, w: 800, fill: 'var(--t-rd)' }) + T(456, 38, 'RELEASE 1.4.0', { size: 20, w: 600, fill: 'var(--text-2)', anchor: 'end' }) + PILL(246, 48, '1 blocking reason', 'rd', 210, 34) +
+  GATE_ROWS.map(([n, d, r, ok], i) => { const y = 98 + i * 76; return R(2, y, 476, 68, { rx: 12, stroke: ok ? 'var(--t-line)' : 'var(--t-rd)', fill: ok ? 'none' : 'var(--t-rd-bg)', sw: ok ? 1.5 : 2 }) + (ok ? TICK(36, y + 34, 'var(--t-em)', 16) : CROSS(36, y + 34, 'var(--t-rd)', 16)) + T(66, y + 30, n, { size: 22, w: 700, mono: true }) + T(66, y + 56, d, { size: 18, fill: 'var(--text-2)' }) + T(458, y + 42, r, { size: 24, w: 700, fill: ok ? 'var(--t-em)' : 'var(--t-rd)', anchor: 'end' }); }).join('') + '</svg>';
+export const gatePreview = () => {
+  const rows = GATE_ROWS;
+  return '<svg class="rg-d" viewBox="0 0 960 250" role="img" aria-label="' + GATE_LABEL + '">' +
+    R(2, 2, 270, 246, { fill: 'var(--t-rd-bg)', stroke: 'var(--t-rd)', rx: 16, sw: 2 }) + T(137, 62, 'RELEASE 1.4.0', { size: 22, w: 600, fill: 'var(--text-2)', anchor: 'middle' }) + T(137, 140, 'NO-GO', { size: 76, w: 800, fill: 'var(--t-rd)', anchor: 'middle' }) + PILL(41, 176, '1 blocking reason', 'rd', 192) +
+    rows.map(([n, d, r, ok], i) => { const y = 4 + i * 82; return R(292, y, 666, 74, { rx: 14, stroke: ok ? 'var(--t-line)' : 'var(--t-rd)', fill: ok ? 'none' : 'var(--t-rd-bg)', sw: ok ? 1.5 : 2 }) + (ok ? TICK(334, y + 37) : CROSS(334, y + 37)) + T(372, y + 34, n, { size: 26, w: 700, mono: true }) + T(372, y + 61, d, { size: 22, fill: 'var(--text-2)' }) + T(930, y + 46, r, { size: 28, w: 700, fill: ok ? 'var(--t-em)' : 'var(--t-rd)', anchor: 'end' }); }).join('') + '</svg>' + gatePhone();
+};
+
 export const TILE_ART = ART;
