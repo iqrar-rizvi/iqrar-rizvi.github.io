@@ -54,7 +54,7 @@ export function buildHome(P, thumbFor) {
     if (!res) throw new Error(`"${t}" has no result line`);
     const art = thumbFor(t);
     if (!art) throw new Error(`"${t}" has no drawing`);
-    return `<a class="card" href="${p.u}"${ext ? ' target="_blank" rel="noopener"' : ''}><div class="win"><div class="shot thumb">${art}</div></div><b>${esc(shown || p.t)}${ext ? ' <span class="sr-only">(opens in a new tab)</span>' : ''}</b><span>${esc(res)}</span><i class="view" aria-hidden="true">View →</i></a>`;
+    return `<a class="card" href="${p.u}"${ext ? ' target="_blank" rel="noopener"' : ''}><b>${esc(shown || p.t)}${ext ? ' <span class="sr-only">(opens in a new tab)</span>' : ''}</b><span>${esc(res)}</span><div class="win"><div class="shot thumb${art.startsWith('<svg data-tile') ? ' t2' : ''}">${art}</div></div><i class="view" aria-hidden="true">View →</i></a>`;
   };
   const section = (id, title, inner) => `<section id="${id}"><div class="sec-hd"><h2>${title}</h2></div>\n<div class="cards">\n${inner}\n</div></section>`;
 

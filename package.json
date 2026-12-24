@@ -8,6 +8,7 @@
     "build": "node build.mjs",
     "check:pins": "node scripts/check-pins.mjs",
     "ideas:sync": "node scripts/ideas-sync.mjs",
+    "tiles:sync": "node scripts/tiles-sync.mjs",
     "check:names": "node scripts/scan-names.mjs",
     "check:links": "node scripts/check-links.mjs",
     "test": "npx playwright test",

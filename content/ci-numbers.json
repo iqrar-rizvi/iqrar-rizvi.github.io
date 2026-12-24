@@ -1,0 +1,173 @@
+{
+  "asOf": "2026-12-24",
+  "runs": 27,
+  "passPct": 96.3,
+  "medianMinutes": 3.4,
+  "flakyJobs": 0,
+  "failingNow": 0,
+  "packages": 39,
+  "trend": [
+    {
+      "n": 749,
+      "min": 4.8,
+      "ok": true,
+      "event": "push"
+    },
+    {
+      "n": 752,
+      "min": 3.6,
+      "ok": true,
+      "event": "push"
+    },
+    {
+      "n": 755,
+      "min": 5.3,
+      "ok": true,
+      "event": "push"
+    },
+    {
+      "n": 773,
+      "min": 3.8,
+      "ok": true,
+      "event": "push"
+    },
+    {
+      "n": 777,
+      "min": 3.3,
+      "ok": true,
+      "event": "push"
+    },
+    {
+      "n": 779,
+      "min": 4.9,
+      "ok": true,
+      "event": "push"
+    },
+    {
+      "n": 780,
+      "min": 3.3,
+      "ok": true,
+      "event": "schedule"
+    },
+    {
+      "n": 781,
+      "min": 0.6,
+      "ok": false,
+      "event": "schedule"
+    },
+    {
+      "n": 784,
+      "min": 4.9,
+      "ok": true,
+      "event": "push"
+    },
+    {
+      "n": 787,
+      "min": 3.8,
+      "ok": true,
+      "event": "push"
+    },
+    {
+      "n": 790,
+      "min": 4.9,
+      "ok": true,
+      "event": "push"
+    },
+    {
+      "n": 792,
+      "min": 3.8,
+      "ok": true,
+      "event": "push"
+    },
+    {
+      "n": 794,
+      "min": 5.1,
+      "ok": true,
+      "event": "push"
+    },
+    {
+      "n": 796,
+      "min": 4.4,
+      "ok": true,
+      "event": "push"
+    },
+    {
+      "n": 798,
+      "min": 3.3,
+      "ok": true,
+      "event": "push"
+    },
+    {
+      "n": 800,
+      "min": 3.3,
+      "ok": true,
+      "event": "push"
+    },
+    {
+      "n": 802,
+      "min": 4.8,
+      "ok": true,
+      "event": "push"
+    },
+    {
+      "n": 804,
+      "min": 4.4,
+      "ok": true,
+      "event": "push"
+    },
+    {
+      "n": 807,
+      "min": 3.3,
+      "ok": true,
+      "event": "push"
+    },
+    {
+      "n": 809,
+      "min": 2.8,
+      "ok": true,
+      "event": "push"
+    },
+    {
+      "n": 811,
+      "min": 3.3,
+      "ok": true,
+      "event": "push"
+    },
+    {
+      "n": 813,
+      "min": 3,
+      "ok": true,
+      "event": "push"
+    },
+    {
+      "n": 815,
+      "min": 3.3,
+      "ok": true,
+      "event": "push"
+    },
+    {
+      "n": 817,
+      "min": 2.9,
+      "ok": true,
+      "event": "push"
+    },
+    {
+      "n": 819,
+      "min": 3.4,
+      "ok": true,
+      "event": "push"
+    },
+    {
+      "n": 821,
+      "min": 3.3,
+      "ok": true,
+      "event": "push"
+    },
+    {
+      "n": 823,
+      "min": 3.1,
+      "ok": true,
+      "event": "push"
+    }
+  ]
+}

@@ -8,6 +8,7 @@ import { buildApps } from './src/apps.mjs';
 import { LOGOS } from './src/logos.mjs';
 import { fillIdeas } from './src/ideas.mjs';
 import { buildHome } from './src/home.mjs';
+import { TILE_ART } from './src/tiles.mjs';
 import { header, rail as railLinks } from './src/chrome.mjs';
 
 const read = (p) => fs.readFileSync(new URL(p, import.meta.url), 'utf8');
@@ -24,7 +25,7 @@ const run = (code) => vm.runInContext(code, ctx);
 
 const rail = railLinks();
 // A drawing for each card: the same ones that animate elsewhere, here as the finished picture. They are held still by the stylesheet.
-const thumbFor = (title) => run(`(function(t){var T=THUMBS[t];return T?TH[T[0]](T[1]):''})(${JSON.stringify(title)})`);
+const thumbFor = (title) => (TILE_ART[title] ? TILE_ART[title]() : run(`(function(t){var T=THUMBS[t];return T?TH[T[0]](T[1]):''})(${JSON.stringify(title)})`));
 const { tryIt, sections } = buildHome(run('P'), thumbFor);
 
 const chip = ([n, d]) => '<li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" fill-rule="evenodd"><path d="' + d + '"/></svg>' + n + '</li>';

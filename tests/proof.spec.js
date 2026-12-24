@@ -51,22 +51,23 @@ for (const width of [320, 390, 1280]) {
   });
 }
 
-test('tiles sit three across on a wide screen, two on a tablet and one on a phone', async ({ page }) => {
-  for (const [width, across] of [[1440, 3], [800, 2], [390, 1]]) {
+test('tiles sit two across on a wide screen and one on a tablet or phone', async ({ page }) => {
+  for (const [width, across] of [[1440, 2], [1280, 2], [800, 1], [390, 1]]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
     const xs = await page.locator('#training a.card').evaluateAll((l) => l.map((a) => Math.round(a.getBoundingClientRect().left)));
-    expect(new Set(xs).size, `${width}px`).toBe(across === 1 ? 1 : Math.min(across, 3));
+    expect(new Set(xs).size, `${width}px`).toBe(across);
   }
 });
 
-test('the tiles in a row line up: pictures start level and titles start level', async ({ page }) => {
+test('the tiles in a row line up: titles start level and pictures start level', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   for (const id of ['operations', 'training']) {
-    const tops = await page.locator(`#${id} a.card .shot`).evaluateAll((l) => l.map((e) => Math.round(e.getBoundingClientRect().top)));
-    const rows = new Set(tops);
-    expect(rows.size, id).toBe(tops.length / 3);
+    for (const part of ['b', '.shot']) {
+      const tops = await page.locator(`#${id} a.card ${part}`).evaluateAll((l) => l.map((e) => Math.round(e.getBoundingClientRect().top)));
+      expect(new Set(tops).size, `${id} ${part}`).toBe(Math.ceil(tops.length / 2));
+    }
   }
 });
 
