@@ -42,7 +42,7 @@ test('About comes first, names the five words in orange, and nothing moves by it
   const heads = await page.locator('#about .lead em').allTextContents();
   const menu = await page.locator('#rail a.item').allTextContents();
   expect(menu.slice(2, 7).map((m) => m.toLowerCase())).toEqual(heads.map((h) => h.toLowerCase()));
-  expect(await page.locator('main video, [aria-roledescription=carousel], main svg:not(.shot svg):not(.tools svg)').count()).toBe(0);
+  expect(await page.locator('main video, [aria-roledescription=carousel], main svg:not(.shot svg):not(.tools svg):not(.sprite)').count()).toBe(0);
 });
 
 test('there are no See all links and no second copy of a card', async ({ page }) => {
@@ -259,15 +259,20 @@ test('the pages come from the same list of cards: every link in data.js that use
     expect((await request.get(u)).status(), u).toBe(200);
 });
 
-test('no two tiles in Enablement and Operations share a layout, and only Release to Knowledge Base is a three-box row', async ({ page }) => {
+test('no two tiles in Enablement and Operations share a layout, and none is a row of three equal boxes', async ({ page }) => {
   await page.goto('/');
   // The shapes a tile is drawn with, without its words: two tiles with one layout give the same string.
   const layouts = await page.locator('#enablement a.card, #operations a.card').evaluateAll((cards) => cards.map((c) => [c.getAttribute('href'),
     [...c.querySelectorAll('.shot.thumb svg :is(rect,circle,path)')].map((e) => [e.tagName, e.getAttribute('class'), e.getAttribute('width'), e.getAttribute('height')].join(':')).join()]));
   expect(layouts.length).toBe(9);
   expect(new Set(layouts.map(([, shapes]) => shapes)).size).toBe(layouts.length);
-  const rows = layouts.filter(([, shapes]) => shapes.split(',').filter((s) => s.startsWith('rect::256:220')).length === 3);
-  expect(rows.map(([href]) => href)).toEqual(['/enablement/release-to-kb/']);
+  // Three rects of one size side by side was the old Release to Knowledge Base ribbon; no tile may use it again.
+  const threeBoxes = layouts.filter(([, shapes]) => {
+    const count = {};
+    for (const part of shapes.split(',')) { const [tag, , w, h] = part.split(':'); if (tag === 'rect' && +w >= 180 && +w <= 300 && +h >= 150 && +h <= 300) count[part] = (count[part] || 0) + 1; }
+    return Object.values(count).some((n) => n >= 3);
+  });
+  expect(threeBoxes.map(([href]) => href)).toEqual([]);
 });
 
 test('the device preview shows this page at a phone, Android or tablet width, and goes back', async ({ page }) => {

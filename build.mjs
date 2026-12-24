@@ -8,7 +8,7 @@ import { buildApps } from './src/apps.mjs';
 import { LOGOS } from './src/logos.mjs';
 import { fillIdeas } from './src/ideas.mjs';
 import { buildHome } from './src/home.mjs';
-import { TILE_ART } from './src/tiles.mjs';
+import { TILE_ART, WINDOW_BAR } from './src/tiles.mjs';
 import { header, rail as railLinks } from './src/chrome.mjs';
 
 const read = (p) => fs.readFileSync(new URL(p, import.meta.url), 'utf8');
@@ -37,7 +37,7 @@ const TOOL_ROWS = [
 ];
 if ([...TOOL_ROWS.flat()].sort().join() !== Object.keys(LOGOS).sort().join()) throw new Error('The tool rows and the logos file list different tools');
 const tools = '<div class="tools-wrap">' + TOOL_ROWS.map((row) => '<ul class="tools">' + row.map((n) => chip([n, LOGOS[n]])).join('') + '</ul>').join('') + '</div>';
-const body = read('./src/body.html').replace('{{HEADER}}', () => header({ home: true })).replace('{{RAIL}}', () => rail).replace('{{TRY}}', () => tryIt).replace('{{TOOLS}}', () => tools).replace('{{SECTIONS}}', () => sections);
+const body = read('./src/body.html').replace('{{HEADER}}', () => header({ home: true })).replace('{{RAIL}}', () => rail).replace('{{TRY}}', () => tryIt).replace('{{TOOLS}}', () => tools).replace('{{SECTIONS}}', () => WINDOW_BAR + sections);
 
 const favicon =
   'data:image/svg+xml,' +

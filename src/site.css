@@ -692,3 +692,4 @@ html.dv-on{overflow:hidden}
 .t2 svg text.m{font-family:var(--mono)}
 .t2 .night{fill:#10131a}.t2 .bld{fill:#0a0c11}.t2 .moon{fill:#f3e7b8}.t2 .lit{fill:#fbbf24}.t2 .unlit{fill:#1b2029}
 :root{--hum-text:#e8eaee}
+.t2 svg{fill:var(--text)}

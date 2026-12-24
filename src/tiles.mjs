@@ -15,7 +15,7 @@ const num = (n) => Math.round(n * 10) / 10;
 
 // text: x, y (baseline), words. Sizes are in picture units: the picture is 960 wide and shows at about 430 px, so 22 is about 10 px.
 const T = (x, y, s, { size = 24, w = 400, fill = 'var(--text)', mono = false, anchor = 'start' } = {}) =>
-  `<text x="${x}" y="${y}" font-size="${size}" font-weight="${w}" fill="${fill}"${anchor === 'start' ? '' : ` text-anchor="${anchor}"`}${mono ? ' class="m"' : ''}>${esc(s)}</text>`;
+  `<text x="${x}" y="${y}" font-size="${size}"${w === 400 ? '' : ` font-weight="${w}"`}${fill === 'var(--text)' ? '' : ` fill="${fill}"`}${anchor === 'start' ? '' : ` text-anchor="${anchor}"`}${mono ? ' class="m"' : ''}>${esc(s)}</text>`;
 const R = (x, y, w, h, { fill = 'none', stroke = 'var(--t-line)', rx = 12, sw = 1.5 } = {}) =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
 const COL = { em: ['var(--t-em-bg)', 'var(--t-em)'], am: ['var(--t-am-bg)', 'var(--t-am)'], bl: ['var(--t-bl-bg)', 'var(--t-bl)'], sl: ['var(--t-sl-bg)', 'var(--t-sl)'], rd: ['var(--t-rd-bg)', 'var(--t-rd)'] };
@@ -27,10 +27,10 @@ const PILL = (x, y, s, col = 'em', w = Math.round(s.length * 12.6 + 34), h = 38)
 const TICK = (x, y, col = 'var(--t-em)', r = 19) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" fill-opacity=".14" stroke="${col}" stroke-opacity=".6" stroke-width="1.5"/><path d="M${x - 7} ${y + 1}l5.5 5.5 9.5-11.5" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
 
 // The window: header strip with three dots and a file name, then the body. 960 x 540 is 16:9.
-const win = (file, body) => `<svg data-tile viewBox="0 0 960 540" aria-hidden="true" focusable="false">
-<rect x="0" y="0" width="960" height="44" fill="var(--t-bar)"/><path d="M0 44h960" stroke="var(--t-line)" stroke-width="1.5"/>
-<circle cx="26" cy="22" r="6" fill="var(--t-dot)"/><circle cx="46" cy="22" r="6" fill="var(--t-dot)"/><circle cx="66" cy="22" r="6" fill="var(--t-dot)"/>${T(92, 29, file, { size: 22, fill: 'var(--text-3)', mono: true })}
+const win = (file, body) => `<svg data-tile viewBox="0 0 960 540" aria-hidden="true" focusable="false"><use href="#tw" width="960" height="44"/>${T(92, 30, file, { size: 22, fill: 'var(--text-3)', mono: true })}
 ${body}</svg>`;
+// The window bar is drawn once, in a hidden symbol that every tile points to.
+export const WINDOW_BAR = '<svg class="sprite" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="tw" viewBox="0 0 960 44"><rect width="960" height="44" fill="var(--t-bar)"/><path d="M0 44h960" stroke="var(--t-line)" stroke-width="1.5"/><circle cx="26" cy="22" r="6" fill="var(--t-dot)"/><circle cx="46" cy="22" r="6" fill="var(--t-dot)"/><circle cx="66" cy="22" r="6" fill="var(--t-dot)"/></symbol></svg>';
 
 const ART = {};
 
@@ -102,27 +102,25 @@ ${['Cannot sign in', 'Reminders not arriving', '30-day ramp', 'Discovery call gu
 ${R(32, 442, 896, 70, { fill: 'var(--t-em-bg)', stroke: 'var(--t-em)', rx: 12 })}${T(480, 487, 'Owner approves every change', { size: 26, w: 600, fill: 'var(--t-em)', anchor: 'middle' })}`);
 
 
-// 9. Release to Knowledge Base: a labelled PR, its diff, a review task.
-ART['Release-to-Knowledge-Base Workflow'] = () => {
-  const N = [['Labelled PR', 'customer-facing', 'bl'], ['Diff', 'what changed', 'sl'], ['Review task', 'for the guide owner', 'am']];
-  return win('release-to-kb.yml', N.map(([n, s, c], i) => {
-    const x = 32 + i * 320;
-    return R(x, 96, 256, 220, { rx: 16, stroke: COL[c][1] }) + '<circle cx="' + (x + 44) + '" cy="150" r="9" fill="' + COL[c][1] + '"/>' + T(x + 66, 158, 'Step ' + (i + 1), { size: 22, w: 600, fill: 'var(--text-3)' }) + T(x + 28, 232, n, { size: 34, w: 700 }) + T(x + 28, 276, s, { size: 22, fill: 'var(--text-2)' }) + (i < 2 ? '<path d="M' + (x + 266) + ' 206h40m-12-12l12 12-12 12" fill="none" stroke="var(--text-3)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' : '');
-  }).join('') + R(262, 372, 436, 84, { stroke: 'var(--text-2)', rx: 42, sw: 2 }) + TICK(318, 414) + T(364, 424, 'Owner notified', { size: 32, w: 700 }));
-};
+// 9. Release to Knowledge Base: a merged PR with its changed lines on the left, the review task it creates on the right.
+ART['Release-to-Knowledge-Base Workflow'] = () => win('release-to-kb · sample change', R(32, 72, 436, 336, { rx: 14 }) + PILL(56, 94, 'Merged PR', 'sl', 168) + PILL(236, 94, 'docs', 'bl', 100) + T(56, 184, 'Add totals row to export', { size: 26, w: 700 }) +
+  R(56, 208, 388, 156, { fill: 'var(--page)', rx: 10 }) + T(72, 252, '- Export all rows', { size: 24, mono: true, fill: 'var(--t-rd)' }) + T(72, 296, '+ Export rows and totals', { size: 24, mono: true, fill: 'var(--t-em)' }) + T(72, 340, 'guide changes with it', { size: 22, fill: 'var(--text-3)' }) +
+  '<path d="M468 240h72m-14-14l14 14-14 14" fill="none" stroke="var(--text-3)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
+  R(548, 72, 380, 336, { rx: 14, stroke: 'var(--t-am)' }) + T(572, 122, 'Review task created', { size: 26, w: 700 }) +
+  R(572, 150, 332, 72, { fill: 'var(--page)', rx: 10 }) + R(592, 170, 32, 32, { rx: 7, stroke: 'var(--text-3)', sw: 2 }) + T(640, 195, 'Check the export guide', { size: 22 }) +
+  T(572, 276, 'Owner', { size: 22, fill: 'var(--text-3)' }) + PILL(572, 292, 'Guide owner', 'am', 196) + T(572, 372, 'Due with the release', { size: 22, fill: 'var(--text-2)' }) +
+  R(262, 436, 436, 76, { stroke: 'var(--text-2)', rx: 38, sw: 2 }) + TICK(316, 474) + T(362, 484, 'Owner notified', { size: 30, w: 700 }));
 
-// 10. Organizing Ideas: how many ideas are built, and the rest by size. Numbers come from ideas-numbers.json.
+// 10. Organizing Ideas: one stacked bar for the whole list (built, then the rest by size). Numbers come from ideas-numbers.json.
 ART['Organizing Ideas'] = () => {
-  const { done, active, small, medium, large, pct } = IDEAS;
-  const rest = small + medium + large, W = 896;
-  const wS = Math.round((small / rest) * W), wM = Math.round((medium / rest) * W), wL = W - wS - wM;
-  const xM = 32 + wS, xL = 32 + wS + wM;
+  const { done, active, small, medium, large, pct } = IDEAS, W = 896;
+  const parts = [['Built', done, 'em'], ['S', small, 'bl'], ['M', medium, 'am'], ['L', large, 'rd']];
+  let x = 32;
+  const segs = parts.map(([, n, c], i) => { const w = i === 3 ? 32 + W - x : Math.round((n / active) * W); const r = '<rect class="seg" x="' + x + '" y="196" width="' + w + '" height="64" fill="' + COL[c][1] + '" fill-opacity="' + (i === 0 ? 0.85 : 0.55) + '"/>'; x += w; return r; });
   return win('ideas plan', T(32, 140, String(done), { size: 84, w: 800 }) + T(32 + String(done).length * 50 + 24, 140, 'of ' + active + ' ideas built', { size: 34, fill: 'var(--text-2)' }) + PILL(790, 96, pct + '%', 'em', 138, 44) +
-    R(32, 172, W, 28, { fill: 'var(--t-bar)', rx: 14, stroke: 'var(--t-line)' }) + '<rect x="32" y="172" width="' + Math.max(28, Math.round((done / active) * W)) + '" height="28" rx="14" fill="var(--t-em)"/>' +
-    T(32, 276, rest + ' still to build, by size', { size: 26, w: 600, fill: 'var(--text-2)' }) +
-    '<rect x="32" y="300" width="' + wS + '" height="96" rx="12" fill="var(--t-em-bg)" stroke="var(--t-em)" stroke-width="2"/><rect x="' + xM + '" y="300" width="' + wM + '" height="96" rx="12" fill="var(--t-am-bg)" stroke="var(--t-am)" stroke-width="2"/><rect x="' + xL + '" y="300" width="' + wL + '" height="96" rx="12" fill="var(--t-rd-bg)" stroke="var(--t-rd)" stroke-width="2"/>' +
-    T(48, 432, 'S  ' + small, { size: 34, w: 700, fill: 'var(--t-em)' }) + T(xM + 16, 432, 'M  ' + medium, { size: 34, w: 700, fill: 'var(--t-am)' }) + T(xL + wL, 432, 'L  ' + large, { size: 34, w: 700, fill: 'var(--t-rd)', anchor: 'end' }) +
-    T(32, 490, 'Small first: quick wins, then medium, then large', { size: 22, fill: 'var(--text-3)' }));
+    '<clipPath id="ideas-bar"><rect x="32" y="196" width="' + W + '" height="64" rx="14"/></clipPath><g clip-path="url(#ideas-bar)">' + segs.join('') + '</g>' + R(32, 196, W, 64, { rx: 14, stroke: 'var(--t-line2)', sw: 2 }) +
+    parts.map(([k, n, c], i) => '<circle cx="' + (52 + i * 224) + '" cy="332" r="9" fill="' + COL[c][1] + '"/>' + T(74 + i * 224, 342, k + '  ' + n, { size: 30, w: 700 })).join('') +
+    T(32, 410, done + ' built · ' + (active - done) + ' queued', { size: 28, w: 600, fill: 'var(--text-2)' }) + T(32, 470, 'Queued ideas are sorted small, medium, large', { size: 22, fill: 'var(--text-3)' }));
 };
 
 // 11. Testing Decisions: where the test time goes when it is chosen by risk.
@@ -143,14 +141,6 @@ ART['Changes to Release Notes'] = () => {
     R(500, 72, 428, 440, { fill: 'var(--t-am-bg)', stroke: 'var(--t-am)', rx: 16, sw: 2 }) + T(528, 128, 'Customer action', { size: 28, w: 700, fill: 'var(--t-am)' }) + T(528, 230, 'Re-save your', { size: 40, w: 700 }) + T(528, 284, 'export templates', { size: 40, w: 700 }) + T(528, 350, 'Customers see this first', { size: 24, fill: 'var(--text-2)' }) + PILL(528, 426, 'Actions first', 'am', 190));
 };
 
-// 13 and 14. Git and Jira for New Testers: the same grammar, one row for each session with its length.
-const sessions = (file, S, label) => win(file, S.map(([n, name], i) => {
-  const h = S.length === 4 ? 86 : 118, y = 72 + i * (h + 14);
-  return R(32, y, 896, h, { rx: 14 }) + '<circle cx="74" cy="' + (y + h / 2) + '" r="10" fill="var(--t-em)"/>' + T(112, y + h / 2 + 11, n + '  ' + name, { size: 32, w: 600 }) + PILL(770, y + h / 2 - 19, '30 min', 'sl', 134);
-}).join('') + T(32, 508, label, { size: 24, w: 600, fill: 'var(--text-2)' }));
-ART['Git for New Testers'] = () => sessions('git practice · 4 sessions', [['1', 'Save Points'], ['2', 'Branches'], ['3', 'Sharing'], ['4', 'Conflicts']], '4 × 30 min');
-ART['Jira for New Testers'] = () => sessions('bug ticket · 3 sessions', [['1', 'The Ticket'], ['2', 'The Workflow'], ['3', 'Finding Tickets']], '3 × 30 min');
-
 // 15. Lost Tones: old phones, each with a ringtone wave in amber.
 ART['Lost Tones'] = () => win('lost-tones', [0, 1, 2, 3, 4].map((i) => {
   const x = 40 + i * 180, y = i % 2 ? 190 : 104, hs = [30, 62, 90, 54, 36];
@@ -167,5 +157,34 @@ ART['Windows Hum'] = () => {
     '<rect x="0" y="44" width="960" height="496" class="night"/><circle cx="800" cy="130" r="120" fill="url(#hum-glow)"/><circle cx="800" cy="130" r="34" class="moon"/>' +
     B.map(([x, y, w]) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + (480 - y) + '" class="bld"/>').join('') + wins + '<rect x="0" y="480" width="960" height="60" class="bld"/>' + T(480, 520, 'Toronto at night', { size: 24, w: 600, fill: 'var(--hum-text)', anchor: 'middle' }));
 };
+
+// Git for New Testers: a main line, a short feature branch, a merged pull request, and the command that starts it.
+ART['Git for New Testers'] = () => win('git practice · sample history', '<path d="M48 250H912" stroke="var(--t-line2)" stroke-width="5" stroke-linecap="round"/>' +
+  '<path d="M196 250C236 250 236 150 290 150H470C524 150 524 250 568 250" fill="none" stroke="var(--t-bl)" stroke-width="5" stroke-dasharray="3 12" stroke-linecap="round"/>' +
+  [96, 196, 696, 812].map((cx) => '<circle cx="' + cx + '" cy="250" r="15" fill="var(--t-bar)" stroke="var(--text-2)" stroke-width="4"/>').join('') + [340, 440].map((cx) => '<circle cx="' + cx + '" cy="150" r="15" fill="var(--t-bar)" stroke="var(--t-bl)" stroke-width="4"/>').join('') +
+  '<circle cx="568" cy="250" r="18" fill="var(--t-em)"/>' + T(48, 304, 'main', { size: 26, w: 700, fill: 'var(--text-2)' }) + T(290, 112, 'fix-login', { size: 26, w: 700, fill: 'var(--t-bl)' }) +
+  PILL(560, 172, 'PR #14 merged', 'em', 230, 44) +
+  R(32, 360, 896, 70, { fill: 'var(--page)', rx: 12 }) + T(60, 405, '$ git switch -c fix-login', { size: 28, mono: true }) + PILL(744, 376, '4 × 30 min', 'sl', 160));
+
+// Jira for New Testers: a bug ticket with its steps, expected and actual results, and where it is in the workflow.
+ART['Jira for New Testers'] = () => win('bug ticket · sample', R(32, 72, 896, 440, { rx: 14 }) + T(60, 124, 'QA-104', { size: 28, w: 700, mono: true, fill: 'var(--text-2)' }) + T(212, 124, 'Export button does nothing', { size: 30, w: 700 }) +
+  PILL(60, 148, 'Bug', 'rd', 100) + PILL(176, 148, 'High', 'am', 106) + PILL(298, 148, 'Staging', 'sl', 148) +
+  '<path d="M480 212V400" stroke="var(--t-line)" stroke-width="2"/>' +
+  T(60, 246, 'Steps to repeat', { size: 22, w: 600, fill: 'var(--text-3)' }) + T(60, 288, '1  Open Reports', { size: 26 }) + T(60, 330, '2  Click Export', { size: 26 }) + T(60, 372, '3  Wait ten seconds', { size: 26 }) +
+  T(512, 246, 'Expected', { size: 22, w: 600, fill: 'var(--t-em)' }) + T(512, 288, 'A file downloads', { size: 26 }) + T(512, 330, 'Actual', { size: 22, w: 600, fill: 'var(--t-rd)' }) + T(512, 372, 'Nothing happens', { size: 26 }) +
+  PILL(60, 436, 'Blocked', 'sl', 150) + T(226, 464, '→', { size: 26, fill: 'var(--text-3)' }) + PILL(256, 436, 'In QA', 'am', 124) + T(396, 464, '→', { size: 26, fill: 'var(--text-3)' }) + PILL(426, 436, 'Ready', 'sl', 124));
+
+// CI/CD Pipeline: five slim stage bars with their run times, and the three platforms the same pipeline is written for.
+ART['CI/CD Pipeline'] = () => {
+  const S = [['Lint', '18s', 18], ['Unit', '42s', 42], ['Integration', '1m 12s', 72], ['Build', '36s', 36], ['Deploy', '24s', 24]];
+  return win('ci-cd.yml · sample run', S.map(([n, d, v], i) => { const y = 78 + i * 62; return '<circle cx="54" cy="' + (y + 24) + '" r="9" fill="var(--t-em)"/>' + T(80, y + 33, n, { size: 26, w: 600 }) + '<rect x="270" y="' + (y + 10) + '" width="520" height="28" rx="8" fill="var(--t-bar)" stroke="var(--t-line)" stroke-width="1.5"/><rect x="270" y="' + (y + 10) + '" width="' + Math.round((v / 72) * 520) + '" height="28" rx="8" fill="var(--t-em)" fill-opacity=".55"/>' + T(912, y + 33, d, { size: 26, w: 600, mono: true, anchor: 'end' }); }).join('') +
+    T(32, 442, 'Same five stages on three platforms', { size: 24, w: 600, fill: 'var(--text-2)' }) + PILL(32, 462, 'GitHub Actions', 'sl', 232, 40) + PILL(282, 462, 'GitLab CI', 'sl', 168, 40) + PILL(468, 462, 'Azure DevOps', 'sl', 214, 40));
+};
+
+// Triaging Tickets: one question sorts a rejected ticket to the spec owner or the developer.
+ART['Triaging Tickets'] = () => win('ticket triage', T(480, 116, 'Does a written criterion already say it?', { size: 30, w: 700, anchor: 'middle' }) +
+  [['No', 'Spec gap', 'am', 'Export has no totals row', 'No criterion says it', 'Requirement owner'], ['Yes', 'Implementation gap', 'bl', 'Export button does nothing', 'A criterion fails', 'Developer']].map(([a, h, c, tk, why, who], i) => { const x = 32 + i * 460; return R(x, 148, 436, 364, { rx: 14, stroke: COL[c][1] }) + PILL(x + 22, 168, a + ' → ' + h, c, 392, 44) +
+    R(x + 22, 232, 392, 92, { fill: 'var(--page)', rx: 10 }) + T(x + 40, 272, tk, { size: 24, w: 600 }) + T(x + 40, 306, why, { size: 22, fill: 'var(--text-2)' }) +
+    '<path d="M' + (x + 218) + ' 336v34m-12-12l12 12 12-12" fill="none" stroke="' + COL[c][1] + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' + R(x + 22, 392, 392, 90, { fill: COL[c][0], stroke: COL[c][1], rx: 10 }) + T(x + 40, 428, 'Goes to', { size: 22, fill: 'var(--text-3)' }) + T(x + 40, 466, who, { size: 28, w: 700 }); }).join(''));
 
 export const TILE_ART = ART;

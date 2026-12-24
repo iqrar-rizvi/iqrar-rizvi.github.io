@@ -94,18 +94,30 @@ test('the Organizing Ideas tile shows the tracker numbers, with the size bar in 
   await expect(svg.locator('text', { hasText: new RegExp(`^${IDEAS.done}$`) })).toHaveCount(1);
   await expect(svg.locator('text', { hasText: `of ${IDEAS.active} ideas built` })).toHaveCount(1);
   for (const [k, n] of [['S', IDEAS.small], ['M', IDEAS.medium], ['L', IDEAS.large]]) await expect(svg.locator('text', { hasText: new RegExp(`^${k}\\s+${n}$`) })).toHaveCount(1);
-  const w = await svg.locator('rect[height="96"]').evaluateAll((l) => l.map((r) => +r.getAttribute('width')));
+  const w = await svg.locator('rect.seg').evaluateAll((l) => l.map((r) => +r.getAttribute('width')));
+  expect(w).toHaveLength(4);
   const total = w.reduce((a, b) => a + b, 0);
-  [IDEAS.small, IDEAS.medium, IDEAS.large].forEach((n, i) => expect(w[i] / total).toBeCloseTo(n / (IDEAS.small + IDEAS.medium + IDEAS.large), 2));
+  [IDEAS.done, IDEAS.small, IDEAS.medium, IDEAS.large].forEach((n, i) => expect(w[i] / total, 'segment ' + i).toBeCloseTo(n / IDEAS.active, 2));
+  await expect(svg.locator('text', { hasText: `${IDEAS.done} built · ${IDEAS.active - IDEAS.done} queued` })).toHaveCount(1);
 });
 
-test('the Git and Jira tiles list every session with its length, and say the total', async ({ page }) => {
+test('the Git tile draws a branch and a merged PR, and Jira a ticket with its status', async ({ page }) => {
   await page.goto('/');
-  for (const [title, n, total] of [['Git for New Testers', 4, '4 × 30 min'], ['Jira for New Testers', 3, '3 × 30 min']]) {
-    const svg = card(page, title).locator('svg');
-    await expect(svg.locator('text', { hasText: /^30 min$/ }), title).toHaveCount(n);
-    await expect(svg.locator('text', { hasText: total }), title).toHaveCount(1);
-  }
+  const g = card(page, 'Git for New Testers').locator('svg');
+  for (const w of ['main', 'fix-login', 'PR #14 merged', '$ git switch -c fix-login', '4 × 30 min']) await expect(g.locator('text').filter({ hasText: w }), w).not.toHaveCount(0);
+  await expect(g.locator('text', { hasText: /^fix-login$/ })).toHaveCount(1);
+  expect(await g.locator('circle').count(), 'commit dots').toBeGreaterThanOrEqual(7);
+  const j = card(page, 'Jira for New Testers').locator('svg');
+  for (const w of ['QA-104', 'Steps to repeat', 'Expected', 'Actual', 'Blocked', 'In QA', 'Ready']) await expect(j.locator('text', { hasText: new RegExp('^' + w + '$') }), w).toHaveCount(1);
+});
+
+test('the CI/CD tile has five stage bars with times and the three platforms, and Triaging Tickets has real examples', async ({ page }) => {
+  await page.goto('/');
+  const c = card(page, 'CI/CD Pipeline').locator('svg');
+  for (const w of ['Lint', 'Unit', 'Integration', 'Build', 'Deploy', 'GitHub Actions', 'GitLab CI', 'Azure DevOps']) await expect(c.locator('text', { hasText: new RegExp('^' + w + '$') }), w).toHaveCount(1);
+  await expect(c.locator('text.m', { hasText: /^(\d+m )?\d+s$/ }), 'five times').toHaveCount(5);
+  const t = card(page, 'Triaging Tickets').locator('svg');
+  for (const w of ['Export has no totals row', 'Export button does nothing', 'Requirement owner', 'Developer']) await expect(t.locator('text', { hasText: w }), w).toHaveCount(1);
 });
 
 test('the Testing Decisions tile shows the three risk shares and the 75% claim', async ({ page }) => {
@@ -117,7 +129,7 @@ test('the Testing Decisions tile shows the three risk shares and the 75% claim',
 test('Release to Knowledge Base, Changes to Release Notes, Lost Tones and Windows Hum say what they show', async ({ page }) => {
   await page.goto('/');
   const has = async (title, ...words) => { for (const w of words) await expect(card(page, title).locator('svg text', { hasText: w }), title + ': ' + w).toHaveCount(1); };
-  await has('Release to Knowledge Base', 'Labelled PR', 'Diff', 'Review task', 'Owner notified');
+  await has('Release to Knowledge Base', 'Merged PR', 'Add totals row to export', 'Review task created', 'Owner notified');
   await has('Changes to Release Notes', 'Re-save your', 'export templates', 'Actions first');
   await has('Lost Tones', '84 forgotten ringtones');
   await has('Windows Hum', 'Toronto at night');
