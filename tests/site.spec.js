@@ -228,11 +228,11 @@ test('Workbench shows the whole suite: a one-line summary, a chip for each tool,
   await expect(page.locator('#try .try p')).toHaveText('Browser-based QA and enablement tools. No sign-in, runs locally.');
   const chips = page.locator('#try .chips a');
   await expect(chips).toHaveText([/Release Triage/, /Release Gate/]);
-  await expect(chips.first()).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/small-apps/#/release-triage');
-  await expect(chips.last()).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/small-apps/#/release-gate');
+  await expect(chips.first()).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/#/release-triage');
+  await expect(chips.last()).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/#/release-gate');
   const go = page.locator('#try a.go');
   await expect(go).toContainText('Open Workbench');
-  await expect(go).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/small-apps/');
+  await expect(go).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/');
   await expect(go).toHaveAttribute('target', '_blank');
   await expect(page.getByText('Small Apps', { exact: false })).toHaveCount(0);
 });
@@ -341,7 +341,7 @@ test('going back from the device preview opens the page you reached inside it', 
   await expect(page.locator('#devpane')).toHaveCount(0);
 });
 
-test('every section has a one-line sub-heading and an origin pill, and only the work-informed cards carry a tag', async ({ page }) => {
+test('provenance is said once per section: one plain pill after the sub-heading, none on any card, and no Work-informed wording', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   const subs = page.locator('main section .sec-hd .sub-l');
@@ -350,12 +350,17 @@ test('every section has a one-line sub-heading and an origin pill, and only the 
     const words = (await s.locator('span').first().textContent()).trim().split(/\s+/).length;
     expect(words, 'a sub-heading is one short line').toBeLessThanOrEqual(15);
     await expect(s.locator('.origin')).toHaveCount(1);
+    // The pill follows the sentence closely instead of floating off to the right.
+    const [text, pill] = await s.evaluate((el) => [el.querySelector('span').getBoundingClientRect().right, el.querySelector('.origin').getBoundingClientRect().left]);
+    expect(pill - text, 'the pill sits right after the sentence').toBeLessThan(40);
   }
-  await expect(page.locator('#operations .origin')).toHaveText('Portfolio builds');
-  await expect(page.locator('#art .origin')).toHaveText('Side projects');
-  const tagged = await page.locator('a.card.has-tag b').evaluateAll((l) => l.map((e) => e.textContent.replace('(opens in a new tab)', '').trim()));
-  expect(tagged.sort()).toEqual(['Git for New Testers', 'Jira for New Testers', 'One Change, Three Readers', 'QA Automation Onboarding', 'Release to Knowledge Base', 'Success Enablement Playbook', 'Triage Simulator', 'Triaging Tickets']);
-  await expect(page.locator('a.card .tagx')).toHaveText(Array(8).fill('Work-informed'));
+  const pills = Object.fromEntries(await page.locator('main section:has(.sec-hd .origin)').evaluateAll((l) => l.map((s) => [s.id, s.querySelector('.origin').textContent])));
+  expect(pills).toEqual({ qa: 'Portfolio', operations: 'Portfolio', enablement: 'Based on real workflows', training: 'Based on real workflows', try: 'Portfolio', art: 'Side projects' });
+  await expect(page.locator('#enablement .sub-l span').first()).toHaveText('Playbooks, simulators, and customer guidance based on real support and release workflows.');
+  await expect(page.locator('#training .sub-l span').first()).toHaveText('Onboarding curricula and hands-on sessions based on real tester ramp-ups.');
+  await expect(page.locator('#art .sub-l span').first()).toHaveText('Interactive sound and visual experiments made outside of work.');
+  await expect(page.locator('a.card .tagx, a.card.has-tag, a.card .origin')).toHaveCount(0);
+  await expect(page.locator('body')).not.toContainText(/work-informed/i);
   await expect(page.locator('#about .proof-note')).toContainText('B2B software vendor');
   await expect(page.locator('body')).not.toContainText('planted');
 });

@@ -1,12 +1,12 @@
 // A detail page for each small app: a top panel with a large picture, then what the app is for, how it
-// decides and how it was checked. The app itself lives in its own repository, small-apps, and opens
+// decides and how it was checked. The app itself lives in its own repository, workbench, and opens
 // from a button on the page.
 import fs from 'node:fs';
 import { pageShell, render, read, write, esc } from './pages.mjs';
 import { withHero } from './heroes.mjs';
 import { gatePreview } from './tiles.mjs';
 
-export const APP_HOST = 'https://iqrar-rizvi.github.io/small-apps/#/';
+export const APP_HOST = 'https://iqrar-rizvi.github.io/workbench/#/';
 export const NOTE_APP = 'Built with Claude and reviewed by me. Every example is invented.';
 // Release Triage is in the Projects panel on the home page; Release Gate is a tile under Operations.
 const SECS = { 'release-triage': { label: 'Projects', anchor: 'try', key: 'apps' }, 'release-gate': { label: 'Operations', anchor: 'operations', key: 'apps' } };

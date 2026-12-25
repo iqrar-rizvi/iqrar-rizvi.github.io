@@ -1,6 +1,6 @@
-// Records a real app of the small-apps repository as a short silent video and a still frame.
+// Records a real app of the workbench repository as a short silent video and a still frame.
 // Usage: node scripts/record-app.mjs <url of the running app> [output folder] [release-triage|release-gate]
-//   e.g. node scripts/record-app.mjs http://127.0.0.1:4190/small-apps/ assets/apps release-gate
+//   e.g. node scripts/record-app.mjs http://127.0.0.1:4190/workbench/ assets/apps release-gate
 // The app is driven the way a person would, one scene per app (see SCENES below).
 // A round cursor is drawn on the page because recorded videos do not show the mouse.
 import fs from 'node:fs';

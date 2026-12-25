@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-// The apps themselves live in the small-apps repository. Here each one has a detail page and a card.
+// The apps themselves live in the workbench repository. Here each one has a detail page and a card.
 const APPS = [
   ['release-triage', 'Release Triage'],
   ['release-gate', 'Release Gate'],
@@ -14,7 +14,7 @@ test('the Workbench panel covers the suite and Release Gate is a tile in Operati
   await page.goto('/');
   await expect(page.locator('#try h2')).toHaveText('Projects');
   await expect(page.locator('#try h3')).toHaveText('Workbench');
-  await expect(page.locator('#try a.go')).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/small-apps/');
+  await expect(page.locator('#try a.go')).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/');
   const gate = page.locator('#operations a.card[href="/apps/release-gate/"]');
   await expect(gate).toHaveCount(1);
   await expect(gate.locator('b')).toContainText('Release Gate');
@@ -34,7 +34,7 @@ for (const [slug, title] of APPS) {
     await expect(page.locator('.hero-art')).toHaveCount(0);
     await expect(page.locator('.hero .facts li')).toHaveText([/^For: /, /^Decides: /, /^Stack: /, /^Privacy: /]);
     const open = page.getByRole('link', { name: /Open the App/ });
-    await expect(open).toHaveAttribute('href', `https://iqrar-rizvi.github.io/small-apps/#/${slug}`);
+    await expect(open).toHaveAttribute('href', `https://iqrar-rizvi.github.io/workbench/#/${slug}`);
     await expect(open).toHaveAttribute('target', '_blank');
     await expect(open).toHaveAttribute('rel', /noopener/);
     await expect(open).toContainText('opens in a new tab');
