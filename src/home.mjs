@@ -18,13 +18,13 @@ const ROWS = [
     ['Triaging Tickets', null, 'Spec gap or implementation gap'],
     ['Changes to Release Notes', null, 'Customer actions first, in a one-page brief'],
   ] },
-  { id: 'enablement', title: 'Enablement', color: '#0f766e', sub: 'Playbooks, simulators, and customer guidance based on real support and release workflows.', origin: 'Based on real workflows', cards: [
+  { id: 'enablement', title: 'Enablement', color: '#0f766e', sub: 'Playbooks, simulators, and guidance modelled on real support teams.', origin: 'Real workflows', cards: [
     ['Release-to-Knowledge-Base Workflow', 'Release to Knowledge Base', 'Customer changes open a review task'],
     ['Triage Simulator', null, '3 scenarios with feedback on each'],
     ['Success Enablement Playbook', null, '6 guides with owners and review dates'],
     ['One Change, Three Readers', null, 'One note, three tailored views'],
   ] },
-  { id: 'training', title: 'Training', color: '#7c3aed', sub: 'Onboarding curricula and hands-on sessions based on real tester ramp-ups.', origin: 'Based on real workflows', cards: [
+  { id: 'training', title: 'Training', color: '#7c3aed', sub: 'Onboarding curricula and hands-on sessions based on real tester ramp-ups.', origin: 'Real workflows', cards: [
     ['QA Automation Onboarding', null, '10 days · 1 hour each'],
     ['Git for New Testers', null, '4 sessions · 30 minutes each'],
     ['Jira for New Testers', null, '3 sessions · 30 minutes each'],

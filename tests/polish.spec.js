@@ -197,3 +197,24 @@ test('the pill stays beside the sub-heading on desktop and wraps below it on a p
     expect(Math.max(...rows.map((r) => r.subToGrid)) - Math.min(...rows.map((r) => r.subToGrid)), `sub-heading to tiles at ${w}px`).toBeLessThanOrEqual(2);
   }
 });
+
+test('every provenance pill has the same coral tint, readable on its own tint, in light and dark', async ({ page }) => {
+  for (const scheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto('about:blank');
+    await page.goto('/');
+    const pills = await page.locator('.origin').evaluateAll((l) => l.map((e) => { const c = getComputedStyle(e); return { text: c.color, bg: c.backgroundColor, border: c.borderTopColor }; }));
+    expect(pills.length).toBe(6);
+    expect(new Set(pills.map((p) => JSON.stringify(p))).size, 'all six pills share one style').toBe(1);
+    const nums = (s) => s.match(/[\d.]+/g).map(Number);
+    const [r, g, b] = nums(pills[0].text);
+    expect(r, `${scheme}: coral text, not slate`).toBeGreaterThan(b + 40);
+    const page_ = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    const base = nums(page_).slice(0, 3);
+    const [tr, tg, tb, ta = 1] = nums(pills[0].bg);
+    const bg = [tr, tg, tb].map((v, i) => v * ta + base[i] * (1 - ta));
+    const lum = (c) => { const x = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * x[0] + 0.7152 * x[1] + 0.0722 * x[2]; };
+    const [hi, lo] = [lum([r, g, b]), lum(bg)].sort((a, b2) => b2 - a);
+    expect((hi + 0.05) / (lo + 0.05), `${scheme}: pill text contrast on its tint`).toBeGreaterThanOrEqual(4.5);
+  }
+});

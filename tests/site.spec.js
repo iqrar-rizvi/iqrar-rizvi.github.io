@@ -355,8 +355,8 @@ test('provenance is said once per section: one plain pill after the sub-heading,
     expect(pill - text, 'the pill sits right after the sentence').toBeLessThan(40);
   }
   const pills = Object.fromEntries(await page.locator('main section:has(.sec-hd .origin)').evaluateAll((l) => l.map((s) => [s.id, s.querySelector('.origin').textContent])));
-  expect(pills).toEqual({ qa: 'Portfolio', operations: 'Portfolio', enablement: 'Based on real workflows', training: 'Based on real workflows', try: 'Portfolio', art: 'Side projects' });
-  await expect(page.locator('#enablement .sub-l span').first()).toHaveText('Playbooks, simulators, and customer guidance based on real support and release workflows.');
+  expect(pills).toEqual({ qa: 'Portfolio', operations: 'Portfolio', enablement: 'Real workflows', training: 'Real workflows', try: 'Portfolio', art: 'Side projects' });
+  await expect(page.locator('#enablement .sub-l span').first()).toHaveText('Playbooks, simulators, and guidance modelled on real support teams.');
   await expect(page.locator('#training .sub-l span').first()).toHaveText('Onboarding curricula and hands-on sessions based on real tester ramp-ups.');
   await expect(page.locator('#art .sub-l span').first()).toHaveText('Interactive sound and visual experiments made outside of work.');
   await expect(page.locator('a.card .tagx, a.card.has-tag, a.card .origin')).toHaveCount(0);
