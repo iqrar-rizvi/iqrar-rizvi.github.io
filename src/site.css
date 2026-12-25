@@ -710,3 +710,4 @@ main:has(.rg-preview) .card-sec td:first-child{white-space:nowrap}
 .try .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 16px;padding:0}
 .try .chips a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--border);border-radius:999px;color:var(--text);text-decoration:none;font-size:14px;font-weight:500}
 .try .chips a:hover,.try .chips a:focus-visible{border-color:var(--accent)}
+.check-why{margin:0 0 8px;font-size:14px;color:var(--text-2)}

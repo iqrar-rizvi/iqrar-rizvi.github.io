@@ -21,7 +21,8 @@ ${link('https://github.com/rizvihiqrar', 'GitHub', 'github')}
 <button id="theme" type="button" aria-label="Switch to Dark Mode" title="Switch to Dark Mode"></button>
 </div></div>
 <div class="mailbox" id="mailbox" hidden aria-live="polite">
-<form id="check" class="check"><label for="ans" id="q">What is 4 + 3?</label><input id="ans" inputmode="numeric" autocomplete="off" aria-describedby="err"><button class="btn small" type="submit">Verify</button><span id="err" class="err" role="alert"></span></form>
+<p class="check-why" id="check-why">One quick sum shows my email address and keeps spam bots out.</p>
+<form id="check" class="check" aria-describedby="check-why"><label for="ans" id="q">What is 4 + 3?</label><input id="ans" inputmode="numeric" autocomplete="off" aria-describedby="err"><button class="btn small" type="submit">Verify</button><span id="err" class="err" role="alert"></span></form>
 <div class="reveal" id="reveal" hidden><span class="addr" id="addr"></span><button class="btn small" id="copy" type="button">Copy</button></div>
 </div></header>`;
 

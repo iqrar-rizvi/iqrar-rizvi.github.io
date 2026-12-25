@@ -1,7 +1,7 @@
 {
   "asOf": "2026-12-24",
-  "runs": 27,
-  "passPct": 96.3,
+  "runs": 29,
+  "passPct": 96.6,
   "medianMinutes": 3.4,
   "flakyJobs": 0,
   "failingNow": 0,
@@ -168,6 +168,20 @@
       "min": 3.1,
       "ok": true,
       "event": "push"
+    },
+    {
+      "n": 824,
+      "min": 4.3,
+      "ok": true,
+      "event": "schedule"
+    },
+    {
+      "n": 826,
+      "min": 3.2,
+      "ok": true,
+      "event": "push"
     }
-  ]
+  ],
+  "platformPackages": 39,
+  "platformChecks": 3390
 }

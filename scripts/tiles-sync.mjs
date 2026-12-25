@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const URL_LIVE = process.env.CI_METRICS_URL || 'https://rizvihiqrar.github.io/qa-automation-platform/metrics.json';
+const URL_README = process.env.PLATFORM_README_URL || 'https://raw.githubusercontent.com/rizvihiqrar/qa-automation-platform/main/README.md';
 const OUT = new URL('../content/ci-numbers.json', import.meta.url);
 
 const round1 = (n) => Math.round(n * 10) / 10;
@@ -34,10 +35,19 @@ export function fromMetrics(m) {
   };
 }
 
+/** The sentence the platform README keeps true (its own test checks it against the package tables): N packages, about N automated tests and checks. */
+export function fromReadme(text) {
+  const m = text.match(/(\d+) packages, about ([\d,]+) automated tests and checks/);
+  if (!m) throw new Error('The platform README has no sentence "N packages, about N automated tests and checks"');
+  return { platformPackages: Number(m[1]), platformChecks: Number(m[2].replace(/,/g, '')) };
+}
+
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   const res = await fetch(URL_LIVE);
   if (!res.ok) throw new Error(`${URL_LIVE}: ${res.status}`);
-  const next = JSON.stringify(fromMetrics(await res.json()), null, 2) + '\n';
+  const rd = await fetch(URL_README);
+  if (!rd.ok) throw new Error(`${URL_README}: ${rd.status}`);
+  const next = JSON.stringify({ ...fromMetrics(await res.json()), ...fromReadme(await rd.text()) }, null, 2) + '\n';
   const now = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
   if (process.argv.includes('--check')) {
     if (now !== next) { console.error('ci-numbers.json differs from the live dashboard: run npm run tiles:sync, then npm run build'); process.exit(1); }

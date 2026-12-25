@@ -65,6 +65,7 @@ for (const url of ['/', '/training/git-workflow-guide/']) {
     await page.goto(url);
     await expect(page.locator('#mailbox')).toBeHidden();
     await page.locator('#showmail').click();
+    await expect(page.locator('#check-why'), 'the sum says what it is for').toContainText('spam');
     await expect(page.locator('#reveal')).toBeHidden();
     const q = await page.locator('#q').textContent();
     const [, a, b] = q.match(/(\d+) \+ (\d+)/).map(Number);

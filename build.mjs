@@ -7,6 +7,7 @@ import { buildTraining } from './src/training.mjs';
 import { buildApps } from './src/apps.mjs';
 import { LOGOS } from './src/logos.mjs';
 import { fillIdeas } from './src/ideas.mjs';
+import { fillPlatform } from './src/platform.mjs';
 import { buildHome } from './src/home.mjs';
 import { TILE_ART, WINDOW_BAR } from './src/tiles.mjs';
 import { header, rail as railLinks } from './src/chrome.mjs';
@@ -20,7 +21,7 @@ const write = (p, s) => {
 
 // data.js is plain browser script: it defines IC, svg, SECTIONS, P, esc, thumb, ONE.
 const ctx = vm.createContext({ Math, String });
-vm.runInContext(fillIdeas(read('./src/data.js')), ctx);
+vm.runInContext(fillPlatform(fillIdeas(read('./src/data.js'))), ctx);
 const run = (code) => vm.runInContext(code, ctx);
 
 const rail = railLinks();
