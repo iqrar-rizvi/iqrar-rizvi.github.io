@@ -10,10 +10,10 @@ const SECTIONS = ['The Problem', 'Who It Is For', 'How It Decides', 'How It Was 
 // Release Gate says who it is for in the top panel, so it has no card for it.
 const sectionsFor = (slug) => (slug === 'release-gate' ? SECTIONS.filter((s) => s !== 'Who It Is For') : SECTIONS);
 
-test('Release Triage is the Explore panel and Release Gate is a tile in Operations, and each opens its detail page or the app', async ({ page }) => {
+test('the Workbench panel covers the suite and Release Gate is a tile in Operations, and each opens its detail page or the app', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#try h3')).toHaveText('Release Triage');
-  await expect(page.locator('#try a.go')).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/small-apps/#/release-triage');
+  await expect(page.locator('#try h3')).toHaveText('Workbench');
+  await expect(page.locator('#try a.go')).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/small-apps/');
   const gate = page.locator('#operations a.card[href="/apps/release-gate/"]');
   await expect(gate).toHaveCount(1);
   await expect(gate.locator('b')).toContainText('Release Gate');

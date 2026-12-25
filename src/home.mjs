@@ -1,4 +1,4 @@
-// The home page below About: the Explore panel, then one row of tiles for each word in the first sentence of About.
+// The home page below About: the Workbench panel, then one row of tiles for each word in the first sentence of About.
 // Each tile is a small drawing of the thing (the same drawings that animate on the other pages), shown as it looks when finished, and held still.
 import { esc } from './pages.mjs';
 import { fillIdeas } from './ideas.mjs';
@@ -58,11 +58,9 @@ export function buildHome(P, thumbFor) {
   };
   const section = (id, title, inner) => `<section id="${id}"><div class="sec-hd"><h2>${title}</h2></div>\n<div class="cards">\n${inner}\n</div></section>`;
 
-  const triage = find('Release Triage');
-  const APP = 'https://iqrar-rizvi.github.io/small-apps/#/release-triage';
-  const tryIt = `<section id="try"><div class="sec-hd"><h2>Explore</h2></div>
-<div class="try"><a href="${APP}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="l" src="/assets/tiles/release-triage-wide-light.png" alt="" width="1260" height="708"><img class="d" src="/assets/tiles/release-triage-wide-dark.png" alt="" width="1260" height="708"></a><div><h3>${esc(triage.t)}</h3><p>Paste a release, tick who is affected, and get the writing it needs.</p><a class="go" href="${APP}" target="_blank" rel="noopener">Open the App <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><small class="micro">No sign-in · Runs in your browser</small></div></div>
-<p class="more"><a href="https://iqrar-rizvi.github.io/small-apps/" target="_blank" rel="noopener">More <span aria-hidden="true">→</span><span class="sr-only"> small apps</span><span class="sr-only"> (opens in a new tab)</span></a></p></section>`;
+  const HUB = 'https://iqrar-rizvi.github.io/small-apps/';
+  const tryIt = `<section id="try"><div class="sec-hd"><h2>Workbench</h2></div>
+<div class="try"><a href="${HUB}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="l" src="/assets/tiles/workbench-light.svg" alt="" width="1260" height="708"><img class="d" src="/assets/tiles/workbench-dark.svg" alt="" width="1260" height="708"></a><div><h3>Workbench</h3><p>Browser-based QA and enablement tools. No sign-in, runs locally.</p><ul class="chips"><li><a href="${HUB}#/release-triage" target="_blank" rel="noopener">Release Triage<span class="sr-only"> (opens in a new tab)</span></a></li><li><a href="${HUB}#/release-gate" target="_blank" rel="noopener">Release Gate<span class="sr-only"> (opens in a new tab)</span></a></li></ul><a class="go" href="${HUB}" target="_blank" rel="noopener">Open Workbench <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div></div></section>`;
 
   const rows = ROWS.map((r) => section(r.id, r.title, r.cards.length ? r.cards.map(card(r.color)).join('\n') : PLACEHOLDER)).join('\n\n');
   return { tryIt, sections: rows };

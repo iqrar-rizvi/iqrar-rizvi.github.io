@@ -67,15 +67,15 @@ test('the top panels do not take their padding from the home page', async ({ pag
   await expect(page.locator('.hero')).toHaveCSS('padding-top', '0px');
 });
 
-test('every tile on the home page is a drawing with the same shape, and the Explore picture is there', async ({ request, page }) => {
+test('every tile on the home page is a drawing with the same shape, and the Workbench picture is there', async ({ request, page }) => {
   await page.goto('/');
   const shapes = await page.locator('a.card .shot.thumb').evaluateAll((l) => l.map((e) => Math.round((e.getBoundingClientRect().width / e.getBoundingClientRect().height) * 100)));
   expect(shapes.length).toBe(18);
   expect(new Set(shapes).size).toBe(1);
-  for (const src of ['/assets/tiles/release-triage-wide-light.png', '/assets/tiles/release-triage-wide-dark.png']) {
+  for (const src of ['/assets/tiles/workbench-light.svg', '/assets/tiles/workbench-dark.svg']) {
     const r = await request.get(src);
     expect(r.status(), src).toBe(200);
-    expect((await r.body()).length, src).toBeGreaterThan(5_000);
+    expect((await r.body()).length, src).toBeGreaterThan(2_000);
   }
 });
 

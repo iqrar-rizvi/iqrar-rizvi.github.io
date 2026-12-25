@@ -22,13 +22,13 @@ test('no horizontal scroll at 390px wide', async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
-test('the page is all in the HTML: About first, then Explore and the six sections, with no script needed', async ({ browser }) => {
+test('the page is all in the HTML: About first, then Workbench and the six sections, with no script needed', async ({ browser }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const page = await ctx.newPage();
   await page.goto('http://127.0.0.1:4173/');
   await expect(page.locator('h1')).toHaveText('Iqrar Rizvi');
-  await expect(page.locator('main section h2')).toHaveText(['Explore', ...WORDS]);
-  await expect(page.locator('#rail a.item')).toHaveText(['About Me', 'Explore', ...WORDS]);
+  await expect(page.locator('main section h2')).toHaveText(['Workbench', ...WORDS]);
+  await expect(page.locator('#rail a.item')).toHaveText(['About Me', 'Workbench', ...WORDS]);
   await expect(page.locator('a.card')).toHaveCount(18);
   await ctx.close();
 });
@@ -219,12 +219,19 @@ test('a section with nothing in it yet shows one placeholder that is not a link'
   for (let i = 0; i < n; i++) await expect(page.locator('div.card.soon').nth(i)).not.toHaveAttribute('href', /.*/);
 });
 
-test('Explore shows Release Triage with one button that opens the app, and a quiet link to the rest', async ({ page }) => {
+test('Workbench shows the whole suite: a one-line summary, a chip for each tool, and one button that opens the Workbench', async ({ page }) => {
   await page.goto('/');
+  await expect(page.locator('#try h3')).toHaveText('Workbench');
+  await expect(page.locator('#try .try p')).toHaveText('Browser-based QA and enablement tools. No sign-in, runs locally.');
+  const chips = page.locator('#try .chips a');
+  await expect(chips).toHaveText([/Release Triage/, /Release Gate/]);
+  await expect(chips.first()).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/small-apps/#/release-triage');
+  await expect(chips.last()).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/small-apps/#/release-gate');
   const go = page.locator('#try a.go');
-  await expect(go).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/small-apps/#/release-triage');
+  await expect(go).toContainText('Open Workbench');
+  await expect(go).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/small-apps/');
   await expect(go).toHaveAttribute('target', '_blank');
-  await expect(page.locator('#try .more a')).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/small-apps/');
+  await expect(page.getByText('Small Apps', { exact: false })).toHaveCount(0);
 });
 
 test('page stays under the size budget', async () => {

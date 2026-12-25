@@ -30,7 +30,7 @@ export const TOAST = '<div class="toast" id="toast" role="status"></div>';
 // The first five words are the five in the first sentence of About, in the same order. Art comes last.
 export const MENU = [
   ['about', 'About Me'],
-  ['try', 'Explore'],
+  ['try', 'Workbench'],
   ['enablement', 'Enablement'],
   ['operations', 'Operations'],
   ['qa', 'QA Automation'],

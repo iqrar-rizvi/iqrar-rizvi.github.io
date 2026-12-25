@@ -13,7 +13,7 @@ test('every card line is short, plain, and does not repeat its title', async ({ 
   }
 });
 
-test('in dark mode the stat cards, the Explore box and every tile frame share one surface and one hairline border', async ({ page }) => {
+test('in dark mode the stat cards, the Workbench box and every tile frame share one surface and one hairline border', async ({ page }) => {
   await page.goto('about:blank');
   await page.goto('/');
   await page.addStyleTag({ content: '*{transition:none!important}' });
@@ -31,7 +31,7 @@ test('in dark mode the stat cards, the Explore box and every tile frame share on
   expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(14, 16, 19)');
 });
 
-test('the accent is one coral: current list item, highlighted words and the More link match', async ({ page }) => {
+test('the accent is one coral: current list item, highlighted words match', async ({ page }) => {
   await page.goto('about:blank');
   await page.goto('/');
   await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
@@ -39,7 +39,6 @@ test('the accent is one coral: current list item, highlighted words and the More
   const coral = 'rgb(217, 119, 87)';
   expect(await colour('#rail a.item[aria-current=true]')).toBe(coral);
   expect(await colour('#about .lead em')).toBe(coral);
-  expect(await colour('.more a')).toBe(coral);
 });
 
 test('hover and focus cues are quick, and stand still for people who ask for reduced motion', async ({ page }) => {
