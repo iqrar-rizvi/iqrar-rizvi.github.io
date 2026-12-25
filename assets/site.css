@@ -535,7 +535,9 @@ a.card{position:relative}
 /* No single word left alone on the last line. */
 main :is(h1,h2,h3,p,li,figcaption,td){text-wrap:pretty}
 /* page titles and the short lead and note paragraphs under them: balanced, so the last line is never one stranded word (pretty alone left Version, Copilot, playbook. on a line by itself on phones) */
-main :is(h1,p.lead,p.note){text-wrap:balance}
+main :is(h1,p.note){text-wrap:balance}
+/* the lead under the title is balanced only on a phone; on a wide screen it fills the line */
+@media(max-width:560px){main p.lead{text-wrap:balance}}
 
 /* Triaging Tickets: the flow chart sits in a drawer, and each label stays on one line. */
 [aria-labelledby="the-flow"] .diagram{margin:0}

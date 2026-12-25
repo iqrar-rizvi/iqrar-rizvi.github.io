@@ -115,9 +115,9 @@ test('on a phone a Tools chip left alone on a line is not stretched across it', 
 
 // A title or lead that ends on one stranded word looks like a mistake. text-wrap: balance on h1, p.lead and p.note
 // stops it; text-wrap: pretty alone left Templates alone on a line at phone width (found 2026-12-22).
-test('page titles and leads never end on one stranded word, on a phone or a tablet', async ({ page }) => {
+test('page titles and leads never end on one stranded word, on a phone, a tablet or a desktop', async ({ page }) => {
   const pages = ['/training/templates/', '/training/qa-automation-onboarding/lesson-plan/', '/training/qa-automation-onboarding/full/', '/training/git-workflow-guide/full/', '/product-management/triaging-tickets/full/', '/enablement/playbook/onboarding/30-day-ramp/', '/apps/release-triage/', '/writing/reminder-snooze/'];
-  for (const width of [390, 768]) {
+  for (const width of [390, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     for (const url of pages) {
       await page.goto(url);
@@ -130,4 +130,20 @@ test('page titles and leads never end on one stranded word, on a phone or a tabl
       expect(bad, `${url} at ${width}px`).toEqual([]);
     }
   }
+});
+
+// The lead under the title is balanced only on a phone. On a wide screen its first line runs to the edge of the text column, not to the middle.
+test('on a desktop the lead under the title fills its first line; on a phone it is balanced', async ({ page }) => {
+  const firstLine = () => page.locator('main p.lead').first().evaluate((el) => {
+    const box = el.getBoundingClientRect(); const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const r = document.createRange(); let n, top = null, right = 0;
+    while ((n = w.nextNode())) for (const m of n.nodeValue.matchAll(/\S+/g)) { r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length); const q = r.getClientRects()[0]; if (top === null) top = q.top; if (Math.abs(q.top - top) < 4) right = Math.max(right, q.right); }
+    return (right - box.left) / box.width;
+  });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/apps/release-triage/');
+  expect(await page.locator('main p.lead').first().evaluate((el) => getComputedStyle(el).textWrap || getComputedStyle(el).textWrapStyle)).not.toContain('balance');
+  expect(await firstLine(), 'first line fills at least 85% of the column').toBeGreaterThan(0.85);
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto('/apps/release-triage/');
+  expect(await page.locator('main p.lead').first().evaluate((el) => getComputedStyle(el).textWrap || getComputedStyle(el).textWrapStyle)).toContain('balance');
 });
