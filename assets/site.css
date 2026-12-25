@@ -712,8 +712,7 @@ main:has(.rg-preview) .card-sec td:first-child{white-space:nowrap}
 .check-why{margin:0 0 8px;font-size:14px;color:var(--text-2)}
 /* Section sub-lines, origin pills and per-card tags (2026-12-24) */
 .sec-hd{display:block;margin-bottom:18px}.sec-hd h2{margin:0 0 6px}
-.sub-l{margin:0;color:var(--text-2);font-size:15px;line-height:1.6}
-.sub-l .origin{margin-left:10px;vertical-align:1px}
+.sub-l{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0;color:var(--text-2);font-size:15px;line-height:1.5}
 .origin{display:inline-flex;align-items:center;height:24px;padding:0 10px;border:1px solid var(--border);border-radius:999px;font-size:12.5px;font-weight:500;color:var(--text-2);white-space:nowrap}
 .tools-l{display:block;margin:-2px 0 8px;color:var(--text-2)}
 .proof-note{margin:0 0 14px;font-size:14px;color:var(--text-2)}

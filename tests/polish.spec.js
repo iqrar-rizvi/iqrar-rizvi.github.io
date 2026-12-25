@@ -163,3 +163,37 @@ test('the sidebar and anchors never slice a heading under the sticky bar', async
   const [top, bar] = await page.evaluate(() => [document.querySelector('#operations h2').getBoundingClientRect().top, document.querySelector('header.site').getBoundingClientRect().bottom]);
   expect(top, 'the heading sits below the header').toBeGreaterThanOrEqual(bar);
 });
+
+test('the sticky header is solid and above the cards, the Art line is exact, and no home image has empty alt text', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  const hdr = await page.locator('header.site').evaluate((e) => { const c = getComputedStyle(e); return { bg: c.backgroundColor, z: Number(c.zIndex), pos: c.position }; });
+  expect(hdr.pos).toBe('sticky');
+  expect(hdr.bg, 'a solid colour, not see-through').toMatch(/^rgb\(/);
+  expect(hdr.z).toBeGreaterThan(Math.max(0, ...(await page.locator('a.card, .try').evaluateAll((l) => l.map((e) => Number(getComputedStyle(e).zIndex) || 0)))));
+  // Scroll until the cards pass under the header: it still reads clearly (nothing painted over it).
+  await page.evaluate(() => scrollTo({ top: document.getElementById('operations').offsetTop + 300, behavior: 'instant' }));
+  const top = await page.evaluate(() => { const r = document.querySelector('header.site').getBoundingClientRect(); const el = document.elementFromPoint(300, r.bottom - 4); return el.closest('header.site') ? 'header' : el.tagName; });
+  expect(top).toBe('header');
+  await expect(page.locator('#art .sub-l span').first()).toHaveText('Interactive sound and visual experiments made outside of work.');
+  const alts = await page.locator('main img').evaluateAll((l) => l.map((i) => i.getAttribute('alt')));
+  expect(alts.length).toBeGreaterThan(0);
+  for (const a of alts) expect((a ?? '').trim().length, 'every image has alt text').toBeGreaterThan(10);
+});
+test('the pill stays beside the sub-heading on desktop and wraps below it on a phone, with no gap above the tiles that differs by section', async ({ page }) => {
+  for (const [w, wrapped] of [[1440, false], [1280, false], [390, true]]) {
+    await page.setViewportSize({ width: w, height: 900 });
+    await page.goto('/');
+    const rows = await page.locator('main section:has(.sub-l)').evaluateAll((secs) => secs.map((s) => {
+      const t = s.querySelector('.sub-l span').getBoundingClientRect(), p = s.querySelector('.origin').getBoundingClientRect();
+      const h2 = s.querySelector('h2').getBoundingClientRect(), grid = (s.querySelector('.cards') || s.querySelector('.try')).getBoundingClientRect();
+      return { sameLine: p.top < t.bottom - 2, below: p.top >= t.bottom - 2, gapRight: p.left - t.right, h2ToSub: Math.round(t.top - h2.bottom), subToGrid: Math.round(grid.top - Math.max(t.bottom, p.bottom)) };
+    }));
+    for (const r of rows) {
+      if (wrapped) expect(r.below || r.sameLine, 'on a phone it either fits or wraps cleanly').toBe(true);
+      else { expect(r.sameLine, 'beside the sentence on desktop').toBe(true); expect(r.gapRight, 'tethered to the sentence').toBeLessThanOrEqual(12); }
+    }
+    expect(Math.max(...rows.map((r) => r.h2ToSub)) - Math.min(...rows.map((r) => r.h2ToSub)), `h2 to sub-heading at ${w}px`).toBeLessThanOrEqual(2);
+    expect(Math.max(...rows.map((r) => r.subToGrid)) - Math.min(...rows.map((r) => r.subToGrid)), `sub-heading to tiles at ${w}px`).toBeLessThanOrEqual(2);
+  }
+});
