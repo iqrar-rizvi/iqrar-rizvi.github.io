@@ -67,7 +67,7 @@ ${T(X0, 496, `#${trend[0].n}`, { size: 22, fill: 'var(--text-3)' })}${T(56, 246,
 ART['Program Management Pages'] = () => win('docs/program-management', `
 ${R(32, 72, 896, 52, { fill: 'var(--t-bar)', rx: 12 })}${T(60, 106, '3 documents', { size: 22, w: 600, fill: 'var(--text-2)' })}${T(500, 106, 'Check', { size: 22, w: 600, fill: 'var(--text-2)' })}${T(900, 106, 'Result', { size: 22, w: 600, fill: 'var(--text-2)', anchor: 'end' })}
 ${[['Statement of work', 'Scope', 'sl'], ['Document review', 'Redlines', 'bl'], ['Feedback themes', 'Themes', 'am']].map(([n, tag, c], i) => `${R(32, 140 + i * 96, 896, 84, { rx: 12 })}${T(60, 192 + i * 96, n, { size: 30, w: 600 })}${PILL(500, 163 + i * 96, tag, c, 150)}${PILL(740, 163 + i * 96, 'checked ✓', 'em', 164)}`).join('')}
-${T(32, 484, 'Problems planted on purpose, then found', { size: 22, fill: 'var(--text-3)' })}${PILL(694, 458, '5 of 5 caught', 'em', 234, 44)}`);
+${T(32, 484, 'Seeded problems, then found', { size: 22, fill: 'var(--text-3)' })}${PILL(694, 458, '5 of 5 caught', 'em', 234, 44)}`);
 
 // 4. One Change, Three Readers: one note, three views.
 ART['One Change, Three Readers'] = () => win('reminder-snooze.md', `

@@ -420,7 +420,7 @@ main:focus{outline:none}
 @media(prefers-reduced-motion:reduce){.totop{transition:none}.win{transition:none}}
 @media print{.totop{display:none}header.site .ic{display:none}}
 .ic{flex:none}
-@media(max-width:560px){.hr{padding:0 12px;gap:0 8px}.brand{font-size:16px}.ic a,.ic button{width:38px;height:44px}}
+@media(max-width:560px){.hr{padding:0 12px 0 24px;gap:0 8px}.brand{font-size:16px}.ic a,.ic button{width:38px;height:44px}}
 h1.brand{margin:0 auto 0 0}h1.brand a{color:inherit;text-decoration:none}
 .brand.big{font-weight:700;font-size:clamp(28px,4.2vw,42px);letter-spacing:-.02em;line-height:1.15;padding:10px 0}
 @media(max-width:560px){.brand.big{font-size:22px}}
@@ -711,3 +711,12 @@ main:has(.rg-preview) .card-sec td:first-child{white-space:nowrap}
 .try .chips a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--border);border-radius:999px;color:var(--text);text-decoration:none;font-size:14px;font-weight:500}
 .try .chips a:hover,.try .chips a:focus-visible{border-color:var(--accent)}
 .check-why{margin:0 0 8px;font-size:14px;color:var(--text-2)}
+/* Section sub-lines, origin pills and per-card tags (2026-12-24) */
+.sec-hd{display:block;margin-bottom:18px}.sec-hd h2{margin:0 0 6px}
+.sub-l{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0;color:var(--text-2);font-size:15px;line-height:1.4}
+.origin{display:inline-flex;align-items:center;height:24px;padding:0 10px;border:1px solid var(--border);border-radius:999px;font-size:12.5px;font-weight:500;color:var(--text-2);white-space:nowrap}
+.card.has-tag{position:relative}
+.card.has-tag>b{padding-right:112px}
+.card .tagx{position:absolute;top:0;right:0;display:inline-flex;align-items:center;height:22px;padding:0 9px;border:1px solid var(--border);border-radius:999px;font-style:normal;font-size:12px;font-weight:500;color:var(--text-2);background:var(--card)}
+.tools-l{display:block;margin:-2px 0 8px;color:var(--text-2)}
+.proof-note{margin:0 0 14px;font-size:14px;color:var(--text-2)}

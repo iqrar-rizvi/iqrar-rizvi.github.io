@@ -22,13 +22,13 @@ test('no horizontal scroll at 390px wide', async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
-test('the page is all in the HTML: About first, then Workbench and the six sections, with no script needed', async ({ browser }) => {
+test('the page is all in the HTML: About first, then Projects and the six sections, with no script needed', async ({ browser }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const page = await ctx.newPage();
   await page.goto('http://127.0.0.1:4173/');
   await expect(page.locator('h1')).toHaveText('Iqrar Rizvi');
-  await expect(page.locator('main section h2')).toHaveText(['Workbench', ...WORDS]);
-  await expect(page.locator('#rail a.item')).toHaveText(['About Me', 'Workbench', ...WORDS]);
+  await expect(page.locator('main section h2')).toHaveText(['Projects', ...WORDS]);
+  await expect(page.locator('#rail a.item')).toHaveText(['About Me', 'Projects', ...WORDS]);
   await expect(page.locator('a.card')).toHaveCount(18);
   await ctx.close();
 });
@@ -222,6 +222,7 @@ test('a section with nothing in it yet shows one placeholder that is not a link'
 
 test('Workbench shows the whole suite: a one-line summary, a chip for each tool, and one button that opens the Workbench', async ({ page }) => {
   await page.goto('/');
+  await expect(page.locator('#try h2')).toHaveText('Projects');
   await expect(page.locator('#try h3')).toHaveText('Workbench');
   await expect(page.locator('#try .try p')).toHaveText('Browser-based QA and enablement tools. No sign-in, runs locally.');
   const chips = page.locator('#try .chips a');
@@ -337,4 +338,23 @@ test('going back from the device preview opens the page you reached inside it', 
   await page.locator('#device').click();
   await expect(page).toHaveURL(new RegExp(target.replace(/\//g, '\\/') + '$'));
   await expect(page.locator('#devpane')).toHaveCount(0);
+});
+
+test('every section has a one-line sub-heading and an origin pill, and only the work-informed cards carry a tag', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const subs = page.locator('main section .sec-hd .sub-l');
+  await expect(subs).toHaveCount(7);
+  for (const s of await subs.all()) {
+    const words = (await s.locator('span').first().textContent()).trim().split(/\s+/).length;
+    expect(words, 'a sub-heading is one short line').toBeLessThanOrEqual(15);
+    await expect(s.locator('.origin')).toHaveCount(1);
+  }
+  await expect(page.locator('#operations .origin')).toHaveText('Portfolio builds');
+  await expect(page.locator('#art .origin')).toHaveText('Side projects');
+  const tagged = await page.locator('a.card.has-tag b').evaluateAll((l) => l.map((e) => e.textContent.replace('(opens in a new tab)', '').trim()));
+  expect(tagged.sort()).toEqual(['Git for New Testers', 'Jira for New Testers', 'One Change, Three Readers', 'QA Automation Onboarding', 'Release to Knowledge Base', 'Success Enablement Playbook', 'Triage Simulator', 'Triaging Tickets']);
+  await expect(page.locator('a.card .tagx')).toHaveText(Array(8).fill('Work-informed'));
+  await expect(page.locator('#about .proof-note')).toContainText('B2B software vendor');
+  await expect(page.locator('body')).not.toContainText('planted');
 });

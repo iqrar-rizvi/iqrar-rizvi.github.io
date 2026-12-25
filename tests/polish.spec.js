@@ -146,3 +146,20 @@ test('on a desktop the lead under the title fills its first line; on a phone it 
   await page.goto('/apps/release-triage/');
   expect(await page.locator('main p.lead').first().evaluate((el) => getComputedStyle(el).textWrap || getComputedStyle(el).textWrapStyle)).toContain('balance');
 });
+
+test('on a phone the name in the header lines up with the text below it, and nothing is cut off', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const left = (sel) => page.locator(sel).first().evaluate((e) => Math.round(e.getBoundingClientRect().left));
+  expect(await left('h1.brand a')).toBe(await left('#about .lead'));
+  const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(over, 'no sideways scroll').toBeLessThanOrEqual(0);
+});
+
+test('the sidebar and anchors never slice a heading under the sticky bar', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#operations');
+  await page.waitForTimeout(600);
+  const [top, bar] = await page.evaluate(() => [document.querySelector('#operations h2').getBoundingClientRect().top, document.querySelector('header.site').getBoundingClientRect().bottom]);
+  expect(top, 'the heading sits below the header').toBeGreaterThanOrEqual(bar);
+});

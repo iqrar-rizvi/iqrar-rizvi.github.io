@@ -8,8 +8,8 @@ import { gatePreview } from './tiles.mjs';
 
 export const APP_HOST = 'https://iqrar-rizvi.github.io/small-apps/#/';
 export const NOTE_APP = 'Built with Claude and reviewed by me. Every example is invented.';
-// Release Triage is in the Workbench panel on the home page; Release Gate is a tile under Operations.
-const SECS = { 'release-triage': { label: 'Workbench', anchor: 'try', key: 'apps' }, 'release-gate': { label: 'Operations', anchor: 'operations', key: 'apps' } };
+// Release Triage is in the Projects panel on the home page; Release Gate is a tile under Operations.
+const SECS = { 'release-triage': { label: 'Projects', anchor: 'try', key: 'apps' }, 'release-gate': { label: 'Operations', anchor: 'operations', key: 'apps' } };
 
 // The first three apps are parked in archive/apps. To bring one back, move its page to content/apps, its picture to assets/apps,
 // its card and hero entry back, and list it here and in TRY.
