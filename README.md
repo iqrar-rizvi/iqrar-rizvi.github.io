@@ -1,6 +1,6 @@
 # Iqrar Rizvi: Portfolio Site
 
-One site for my enablement, operations, QA automation, training and customer success work. The home page opens with About, then Try It, then one row of picture tiles for each of those five words. Each tile is a small drawing of the thing, held still; the same drawings animate on the pages behind them.
+One site for my QA automation, operations, enablement and training work. The home page opens with About, then one row of picture tiles for each of those four words, then Projects (the Workbench), then Art as side projects. Each tile is a small drawing of the thing, held still; the same drawings animate on the pages behind them.
 Live at https://iqrar-rizvi.github.io/.
 
 ## How it works

@@ -89,7 +89,7 @@ test('every section is the same distance from the one above it', async ({ page }
       return Math.round(sec.querySelector('h2, h3').getBoundingClientRect().top - last.getBoundingClientRect().bottom);
     });
   });
-  expect(gaps.length).toBe(7);
+  expect(gaps.length).toBe(6);
   expect(Math.max(...gaps) - Math.min(...gaps), `gaps: ${gaps}`).toBeLessThanOrEqual(2);
 });
 

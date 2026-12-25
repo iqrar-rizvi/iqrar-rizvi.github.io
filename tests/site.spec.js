@@ -3,9 +3,10 @@ import AxeBuilder from '@axe-core/playwright';
 import fs from 'node:fs';
 
 const EMAIL = 'iqrar.h.rizvi+portfolio@gmail.com';
-// The five words in the first sentence of About are the headings below it, in the same order. Art is a sixth heading after them.
-const WORDS = ['Enablement', 'Operations', 'QA Automation', 'Training', 'Customer Success', 'Art'];
-const IDS = ['enablement', 'operations', 'qa', 'training', 'success', 'art'];
+// The four words in the first sentence of About are the headings below it, in the same order. Projects comes after them, then Art (side projects).
+const FOUR = ['QA Automation', 'Operations', 'Enablement', 'Training'];
+const WORDS = [...FOUR, 'Projects', 'Art'];
+const IDS = ['qa', 'operations', 'enablement', 'training', 'try', 'art'];
 
 for (const scheme of ['light', 'dark']) {
   test(`no serious accessibility problems (${scheme})`, async ({ page }) => {
@@ -22,26 +23,26 @@ test('no horizontal scroll at 390px wide', async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
-test('the page is all in the HTML: About first, then Projects and the six sections, with no script needed', async ({ browser }) => {
+test('the page is all in the HTML: About first, then the four sections, Projects and Art, with no script needed', async ({ browser }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const page = await ctx.newPage();
   await page.goto('http://127.0.0.1:4173/');
   await expect(page.locator('h1')).toHaveText('Iqrar Rizvi');
-  await expect(page.locator('main section h2')).toHaveText(['Projects', ...WORDS]);
-  await expect(page.locator('#rail a.item')).toHaveText(['About Me', 'Projects', ...WORDS]);
+  await expect(page.locator('main section h2')).toHaveText(WORDS);
+  await expect(page.locator('#rail a.item')).toHaveText(['About Me', ...WORDS]);
   await expect(page.locator('a.card')).toHaveCount(18);
   await ctx.close();
 });
 
-test('About comes first, names the five words in orange, and nothing moves by itself', async ({ page }) => {
+test('About comes first, names the four words in orange, and nothing moves by itself', async ({ page }) => {
   await page.goto('/');
   const first = await page.locator('main section').first().getAttribute('id');
   expect(first).toBe('about');
-  await expect(page.locator('#about .lead em')).toHaveText(['enablement', 'operations', 'QA automation', 'training', 'customer success']);
+  await expect(page.locator('#about .lead em')).toHaveText(['QA automation', 'operations', 'enablement', 'training']);
   // The words in the list are the words in the sentence, in the same order.
   const heads = await page.locator('#about .lead em').allTextContents();
   const menu = await page.locator('#rail a.item').allTextContents();
-  expect(menu.slice(2, 7).map((m) => m.toLowerCase())).toEqual(heads.map((h) => h.toLowerCase()));
+  expect(menu.slice(1, 5).map((m) => m.toLowerCase())).toEqual(heads.map((h) => h.toLowerCase()));
   expect(await page.locator('main video, [aria-roledescription=carousel], main svg:not(.shot svg):not(.tools svg):not(.sprite)').count()).toBe(0);
 });
 
@@ -215,7 +216,7 @@ test('the Program Management tile names what each box holds, and the onboarding 
 
 test('a section with nothing in it yet shows one placeholder that is not a link', async ({ page }) => {
   await page.goto('/');
-  // Customer Success holds a real piece now. The placeholder exists so a heading can stay while its piece is built.
+  // Every section holds a real piece now. The placeholder exists so a heading can stay while its piece is built.
   const n = await page.locator('div.card.soon').count();
   for (let i = 0; i < n; i++) await expect(page.locator('div.card.soon').nth(i)).not.toHaveAttribute('href', /.*/);
 });
@@ -273,7 +274,7 @@ test('no two tiles in Enablement and Operations share a layout, and none is a ro
   // The shapes a tile is drawn with, without its words: two tiles with one layout give the same string.
   const layouts = await page.locator('#enablement a.card, #operations a.card').evaluateAll((cards) => cards.map((c) => [c.getAttribute('href'),
     [...c.querySelectorAll('.shot.thumb svg :is(rect,circle,path)')].map((e) => [e.tagName, e.getAttribute('class'), e.getAttribute('width'), e.getAttribute('height')].join(':')).join()]));
-  expect(layouts.length).toBe(9);
+  expect(layouts.length).toBe(10);
   expect(new Set(layouts.map(([, shapes]) => shapes)).size).toBe(layouts.length);
   // Three rects of one size side by side was the old Release to Knowledge Base ribbon; no tile may use it again.
   const threeBoxes = layouts.filter(([, shapes]) => {
@@ -344,7 +345,7 @@ test('every section has a one-line sub-heading and an origin pill, and only the 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   const subs = page.locator('main section .sec-hd .sub-l');
-  await expect(subs).toHaveCount(7);
+  await expect(subs).toHaveCount(6);
   for (const s of await subs.all()) {
     const words = (await s.locator('span').first().textContent()).trim().split(/\s+/).length;
     expect(words, 'a sub-heading is one short line').toBeLessThanOrEqual(15);
@@ -357,4 +358,12 @@ test('every section has a one-line sub-heading and an origin pill, and only the 
   await expect(page.locator('a.card .tagx')).toHaveText(Array(8).fill('Work-informed'));
   await expect(page.locator('#about .proof-note')).toContainText('B2B software vendor');
   await expect(page.locator('body')).not.toContainText('planted');
+});
+
+test('sections run QA Automation, Operations, Enablement, Training, Projects, Art, and Customer Success is gone', async ({ page }) => {
+  await page.goto('/');
+  expect(await page.locator('main section').evaluateAll((s) => s.map((e) => e.id))).toEqual(['about', 'qa', 'operations', 'enablement', 'training', 'try', 'art']);
+  await expect(page.locator('#success')).toHaveCount(0);
+  await expect(page.locator('#rail')).not.toContainText('Customer Success');
+  await expect(page.locator('#enablement a.card b')).toContainText(['Release to Knowledge Base', 'Triage Simulator', 'Success Enablement Playbook', 'One Change, Three Readers']);
 });

@@ -23,11 +23,11 @@ for (const scheme of ['light', 'dark']) {
   });
 }
 
-test('the Customer Success tile opens the sample, which links to the troubleshooting guide', async ({ page }) => {
+test('the One Change, Three Readers tile opens the sample, which links to the troubleshooting guide', async ({ page }) => {
   await page.goto('/');
-  await page.locator('#success a.card').click();
+  await page.locator('#enablement a.card', { hasText: 'One Change, Three Readers' }).click();
   await expect(page).toHaveURL(/\/writing\/reminder-snooze\/$/);
-  await expect(page.locator('#rail a[aria-current="true"]')).toHaveAttribute('href', '/#success');
+  await expect(page.locator('#rail a[aria-current="true"]')).toHaveAttribute('href', '/#enablement');
   await page.getByRole('link', { name: 'Reminders Not Arriving' }).click();
   await expect(page.locator('h1')).toHaveText('Reminders Not Arriving');
 });

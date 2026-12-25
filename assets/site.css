@@ -133,7 +133,6 @@ main[data-sec=enablement]{--sc:#0f766e}
 main[data-sec=training]{--sc:#7c3aed}
 main[data-sec=operations]{--sc:#b45309}
 main[data-sec=apps]{--sc:#0369a1}
-main[data-sec=success]{--sc:#be185d}
 .inner:has(>.prose){padding-top:32px}
 @media(max-width:700px){.inner:has(>.prose){padding-top:20px}}
 .prose .crumb a:first-child:not(.ap-btn),.prose .crumb a:last-child:not(.ap-btn){display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 18px;border-radius:999px;box-sizing:border-box;border:1px solid #b8bec8;background:#fff;color:#1a1a1a;text-decoration:none;font-weight:700;font-size:15px;transition:transform .2s,filter .2s,background .2s}

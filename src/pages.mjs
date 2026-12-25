@@ -126,10 +126,10 @@ export function buildPages({ rail, favicon, art }) {
 const SAMPLES = ['reminder-snooze'];
 
 export function buildWriting({ rail, favicon, art }) {
-  const sec = { label: 'Customer Success', anchor: 'success' };
+  const sec = { label: 'Enablement', anchor: 'enablement' };
   const pageRail = rail
     .replace(/href="#/g, 'href="/#')
-    .replace('<a class="item" href="/#success"', '<a class="item" aria-current="true" href="/#success"');
+    .replace('<a class="item" href="/#enablement"', '<a class="item" aria-current="true" href="/#enablement"');
   return SAMPLES.map((slug) => {
     const md = read(`content/writing/${slug}.md`);
     const title = md.match(/^# (.+)$/m)[1];

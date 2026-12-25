@@ -27,7 +27,7 @@ const run = (code) => vm.runInContext(code, ctx);
 const rail = railLinks();
 // A drawing for each card: the same ones that animate elsewhere, here as the finished picture. They are held still by the stylesheet.
 const thumbFor = (title) => (TILE_ART[title] ? TILE_ART[title]() : run(`(function(t){var T=THUMBS[t];return T?TH[T[0]](T[1]):''})(${JSON.stringify(title)})`));
-const { tryIt, sections } = buildHome(run('P'), thumbFor);
+const { sections } = buildHome(run('P'), thumbFor);
 
 const chip = ([n, d]) => '<li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" fill-rule="evenodd"><path d="' + d + '"/></svg>' + n + '</li>';
 // Three rows by what the tools do, each stretched to the page width. Every logo must sit in exactly one row.
@@ -38,7 +38,7 @@ const TOOL_ROWS = [
 ];
 if ([...TOOL_ROWS.flat()].sort().join() !== Object.keys(LOGOS).sort().join()) throw new Error('The tool rows and the logos file list different tools');
 const tools = '<div class="tools-wrap">' + TOOL_ROWS.map((row) => '<ul class="tools">' + row.map((n) => chip([n, LOGOS[n]])).join('') + '</ul>').join('') + '</div>';
-const body = read('./src/body.html').replace('{{HEADER}}', () => header({ home: true })).replace('{{RAIL}}', () => rail).replace('{{TRY}}', () => tryIt).replace('{{TOOLS}}', () => tools).replace('{{SECTIONS}}', () => WINDOW_BAR + sections);
+const body = read('./src/body.html').replace('{{HEADER}}', () => header({ home: true })).replace('{{RAIL}}', () => rail).replace('{{TOOLS}}', () => tools).replace('{{SECTIONS}}', () => WINDOW_BAR + sections);
 
 const favicon =
   'data:image/svg+xml,' +
