@@ -39,6 +39,11 @@ ART['Release Gate'] = () => win('release-gate · sample inputs', `
 ${R(32, 72, 288, 440, { fill: 'var(--t-em-bg)', stroke: 'var(--t-em)', rx: 16 })}${T(176, 124, 'VERDICT', { size: 22, w: 600, fill: 'var(--text-2)', anchor: 'middle' })}${T(176, 280, 'GO', { size: 150, w: 800, fill: 'var(--t-em)', anchor: 'middle' })}${T(176, 340, 'all three pass', { size: 24, fill: 'var(--text-2)', anchor: 'middle' })}${PILL(61, 440, 'Owner approved', 'em', 230)}
 ${[['Smoke tests', 'required'], ['Contract tests', 'required'], ['Accessibility', 'required']].map(([n, s], i) => `${R(344, 72 + i * 154, 584, 132, { rx: 14 })}${TICK(392, 138 + i * 154)}${T(436, 130 + i * 154, n, { size: 32, w: 600 })}${T(436, 168 + i * 154, s, { size: 22, fill: 'var(--text-3)' })}${T(896, 150 + i * 154, 'Pass', { size: 34, w: 700, fill: 'var(--t-em)', anchor: 'end' })}`).join('')}`);
 
+// Release Test Plan: pasted notes on the left, a checklist by area on the right.
+ART['Release Test Plan'] = () => win('release-test-plan · sample notes', `
+${R(32, 72, 300, 440, { rx: 14 })}${PILL(56, 96, 'release notes', 'sl', 190)}${['Fixed login timeout', 'Export now adds PDF', 'Billing tax rounding', 'Removed old report'].map((l, i) => T(56, 196 + i * 62, '• ' + l, { size: 22, fill: 'var(--text-2)' })).join('')}
+${[['Login', '1 check', 'Fix: repeat the steps'], ['Export', '3 checks', 'New: every format'], ['Billing', '2 checks', 'Change: old and new']].map(([n, c, ex], i) => `${R(356, 72 + i * 152, 572, 128, { rx: 14 })}${TICK(404, 136 + i * 152)}${T(448, 126 + i * 152, n, { size: 32, w: 700 })}${T(448, 168 + i * 152, ex, { size: 22, fill: 'var(--text-3)' })}${PILL(752, 90 + i * 152, c, 'em', 150)}`).join('')}`);
+
 // 2. Live CI Dashboard: three figures and the runs on main, from content/ci-numbers.json.
 ART['Live CI Dashboard'] = () => {
   const { trend, medianMinutes: med, runs, passPct, flakyJobs, asOf } = CI;

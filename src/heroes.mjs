@@ -27,6 +27,15 @@ export const HEROES = {
     facts: ['For: a QA, release or support lead who must show someone the reason', 'Decides: go or no-go, with the reasons', 'Stack: React and Vite, installable', 'Privacy: runs in your browser, nothing is sent'],
     caption: 'The real app: results are entered and the verdict says Go or No-Go.',
   },
+  '/apps/release-test-plan/': {
+    color: APPS,
+    vid: '/assets/apps/release-test-plan',
+    start: [0, 0],
+    alt: 'The real app: release notes are pasted and a regression checklist appears for each area.',
+    line: 'Paste release notes and get a regression checklist for each area, with the checks that fit each kind of change.',
+    facts: ['For: a QA, release or support lead planning regression testing', 'Decides: which areas to test, and what to check in each', 'Stack: React and Vite, installable', 'Privacy: runs in your browser, nothing is sent'],
+    caption: 'The real app: release notes in, a checklist by area out.',
+  },
   '/training/qa-automation-onboarding/': {
     color: TRAINING,
     line: 'Ten one-hour days take a tester who has never written code to a running Playwright test.',
