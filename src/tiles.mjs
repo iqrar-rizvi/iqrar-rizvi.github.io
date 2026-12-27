@@ -111,12 +111,11 @@ ART['Release-to-Knowledge-Base Workflow'] = () => win('release-to-kb · sample c
   T(572, 276, 'Owner', { size: 22, fill: 'var(--text-3)' }) + PILL(572, 292, 'Guide owner', 'am', 196) + T(572, 372, 'Due with the release', { size: 22, fill: 'var(--text-2)' }) +
   R(262, 436, 436, 76, { stroke: 'var(--text-2)', rx: 38, sw: 2 }) + TICK(316, 474) + T(362, 484, 'Owner notified', { size: 30, w: 700 }));
 
-// Applecroft Data Checks: the same ten checks on the raw records and after cleanup. The 5 and 10 are the check counts of the Applecroft page.
-ART['Applecroft Data Checks'] = () => win('applecroft · 10 checks', `
-${R(32, 72, 408, 330, { fill: 'var(--t-rd-bg)', stroke: 'var(--t-rd)', rx: 16 })}${T(236, 124, 'RAW RECORDS', { size: 22, w: 600, fill: 'var(--text-2)', anchor: 'middle' })}${T(236, 244, '5 of 10', { size: 100, w: 800, fill: 'var(--t-rd)', anchor: 'middle' })}${T(236, 304, 'checks fail', { size: 30, anchor: 'middle' })}${T(236, 356, 'bad records flagged', { size: 24, fill: 'var(--text-2)', anchor: 'middle' })}
-<path d="M452 237h56m-14-14l14 14-14 14" fill="none" stroke="var(--text-1, var(--text))" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-${R(520, 72, 408, 330, { fill: 'var(--t-em-bg)', stroke: 'var(--t-em)', rx: 16 })}${T(724, 124, 'AFTER CLEANUP', { size: 22, w: 600, fill: 'var(--text-2)', anchor: 'middle' })}${T(724, 244, '10 of 10', { size: 100, w: 800, fill: 'var(--t-em)', anchor: 'middle' })}${T(724, 304, 'checks pass', { size: 30, anchor: 'middle' })}${T(724, 356, 'records corrected, not deleted', { size: 24, fill: 'var(--text-2)', anchor: 'middle' })}
-${R(32, 430, 896, 82, { rx: 14 })}${PILL(56, 452, 'Five role views', 'bl')}${PILL(298, 452, 'Five SOPs', 'am')}${T(480, 486, 'Run every check yourself', { size: 26, w: 600, fill: 'var(--text-2)' })}`);
+// Data Validation Suite (the Applecroft page): three groups of checks, each shown failing on the raw records and passing after the repair. 2 + 2 + 1 = the 5 seeded faults; the 10 rules are on the Applecroft page.
+ART['Data Validation Suite'] = () => win('applecroft-checks · 10 rules', `
+${R(32, 72, 896, 52, { fill: 'var(--t-bar)', rx: 12 })}${T(60, 106, '10 rules', { size: 22, w: 600, fill: 'var(--text-2)' })}${T(500, 106, 'Before', { size: 22, w: 600, fill: 'var(--text-2)' })}${T(900, 106, 'After', { size: 22, w: 600, fill: 'var(--text-2)', anchor: 'end' })}
+${[['Schema & types', '2 failed'], ['Referential keys', '2 failed'], ['Date & null bounds', '1 failed']].map(([n, bad], i) => `${R(32, 140 + i * 96, 896, 84, { rx: 12 })}${T(60, 192 + i * 96, n, { size: 30, w: 600 })}${PILL(500, 163 + i * 96, bad, 'rd', 150)}${T(695, 193 + i * 96, '→', { size: 28, fill: 'var(--text-3)', anchor: 'middle' })}${PILL(740, 163 + i * 96, 'pass', 'em', 164)}`).join('')}
+${T(32, 484, '5 seeded faults', { size: 22, fill: 'var(--text-3)' })}${T(670, 484, '5 role views · 5 SOPs', { size: 22, fill: 'var(--text-3)', anchor: 'end' })}${PILL(694, 458, '10/10 pass', 'em', 234, 44)}`);
 
 // 10. Organizing Ideas: one stacked bar for the whole list (built, then the rest by size). Numbers come from ideas-numbers.json.
 ART['Organizing Ideas'] = () => {

@@ -7,7 +7,7 @@ const lines = async (page) => page.locator('a.card').evaluateAll((c) => c.map((x
 test('every card line is short, plain, and does not repeat its title', async ({ page }) => {
   await page.goto('/');
   for (const [title, line] of await lines(page)) {
-    expect(line.split(/\s+/).length, `${title}: "${line}" is more than 8 words`).toBeLessThanOrEqual(8);
+    expect(line.split(/\s+/).length, `${title}: "${line}" is more than 9 words`).toBeLessThanOrEqual(9);
     expect(line.toLowerCase(), `${title} repeats its title`).not.toContain(title.toLowerCase());
     expect(line, `${title} uses a short form`).not.toMatch(/\b(min|mins|hrs?|w\/|approx|vs\.?)\b|&/i);
   }

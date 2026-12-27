@@ -23,7 +23,7 @@ const ROWS = [
     ['Automation Platform'],
     ['CI/CD Pipeline'],
     ['Program Management Pages', null, '3 documents, 5 seeded problems caught'],
-    ['Applecroft Data Checks', null, '5 seeded faults caught, then fixed'],
+    ['Data Validation Suite', null, '10 checks across 5 seeded faults, repaired in place'],
   ] },
   { id: 'training', title: 'Training', color: '#7c3aed', sub: 'Onboarding curricula and hands-on sessions based on real tester ramp-ups.', origin: 'Real workflows', cards: [
     ['QA Automation Onboarding', null, '10 days · 1 hour each'],

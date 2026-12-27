@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 
 const CI = JSON.parse(fs.readFileSync(new URL('../content/ci-numbers.json', import.meta.url), 'utf8'));
-const TILES = ['Release Gate', 'Live CI Dashboard', 'Program Management Pages', 'One Change, Three Readers', 'QA Automation Onboarding', 'Triage Simulator', 'Automation Platform', 'Success Enablement Playbook', 'Applecroft Data Checks'];
+const TILES = ['Release Gate', 'Live CI Dashboard', 'Program Management Pages', 'One Change, Three Readers', 'QA Automation Onboarding', 'Triage Simulator', 'Automation Platform', 'Success Enablement Playbook', 'Data Validation Suite'];
 const card = (page, title) => page.locator('a.card', { has: page.locator('b', { hasText: title }) }).first();
 
 test('the CI numbers file agrees with itself', () => {
