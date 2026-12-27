@@ -3,6 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 
 const GUIDES = [
   '/enablement/playbook/onboarding/30-day-ramp/',
+  '/enablement/playbook/onboarding/customer-migration-playbook/',
   '/enablement/playbook/onboarding/discovery-call-guide/',
   '/enablement/playbook/release-notes/2026-10-reminder-snooze/',
   '/enablement/playbook/release-notes/2026-11-saved-filters/',
@@ -50,7 +51,7 @@ test('Enablement cards open the playbook, the workflow page and the live simulat
 test('the playbook page lists every guide with owner, review date and version', async ({ page }) => {
   await page.goto('/enablement/playbook/');
   for (const g of GUIDES) await expect(page.locator(`main a[href="${g}"]`)).toHaveCount(1);
-  await expect(page.locator('main tbody tr:has(a[href^="/enablement/playbook/"])')).toHaveCount(6);
+  await expect(page.locator('main tbody tr:has(a[href^="/enablement/playbook/"])')).toHaveCount(7);
   await expect(page.locator('main tbody tr:has(a[href^="/enablement/playbook/"])').first()).toContainText('Tasklane 4.');
 });
 
@@ -80,7 +81,7 @@ test('the workflow page shows the real workflow file and an example issue', asyn
 test('each guide has a few words under its link, and the three parts say where their link goes', async ({ page }) => {
   await page.goto('/enablement/playbook/');
   const notes = page.locator('main td small');
-  await expect(notes).toHaveCount(6);
+  await expect(notes).toHaveCount(7);
   for (const t of await notes.allInnerTexts()) expect(t.length).toBeGreaterThan(10);
   for (const name of ['Jump to the guides', 'See the workflow', 'Open the simulator']) {
     await expect(page.getByRole('link', { name })).toHaveCount(1);

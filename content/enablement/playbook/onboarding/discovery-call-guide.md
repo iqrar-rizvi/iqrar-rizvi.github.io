@@ -1,6 +1,6 @@
 ---
 owner: Iqrar Rizvi
-last_reviewed: 2026-11-12
+last_reviewed: 2026-12-27
 applies_to: Tasklane 4.2
 summary: Questions to ask and what to listen for
 ---
@@ -32,4 +32,5 @@ Use this on a first call with a new customer team. The goal is to learn how they
 ## After The Call
 
 - Send a short summary the same day: what you heard, what you will set up, and the next step with a date.
+- If they are moving work in from another tool or a spreadsheet, plan it with the [customer migration and adoption playbook](customer-migration-playbook.md).
 - Log any question you could not answer and tell the guide owner, so the gap gets fixed.

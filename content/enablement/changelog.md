@@ -2,6 +2,11 @@
 
 Every release note in `release-notes/` must be listed here with the date and the guides it changed. The playbook check fails if one is missing.
 
+## 2026-12-27: Customer migration and adoption playbook
+
+- New guide: [customer migration and adoption playbook](onboarding/customer-migration-playbook.md)
+- Updated: [discovery call guide](onboarding/discovery-call-guide.md) points to it
+
 ## 2026-11-12: Release 4.2, Saved Filters
 
 - Release note: [2026-11-saved-filters.md](release-notes/2026-11-saved-filters.md)

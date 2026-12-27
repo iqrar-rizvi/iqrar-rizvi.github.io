@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Migration And Adoption Playbook | Iqrar Rizvi</title>
+<meta name="description" content="Customer Migration And Adoption Playbook, from the Enablement section of Iqrar Rizvi's portfolio.">
+<meta property="og:title" content="Customer Migration And Adoption Playbook | Iqrar Rizvi">
+<meta name="theme-color" content="#0f1115">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%230f766e%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22Arial%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EIR%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to Content</a>
+<header class="site"><div class="hr"><a class="brand big" href="/">Iqrar Rizvi</a>
+<div class="ic" id="icons">
+<button id="showmail" type="button" aria-expanded="false" aria-controls="mailbox" aria-label="Show email address" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></button>
+<a href="https://www.linkedin.com/in/iqrar-rizvi" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V16M8 7.6v.1M12 16v-5.5M12 13c0-1.6 1-2.5 2.3-2.5S16.5 11.4 16.5 13v3"/></svg></a>
+<a href="https://www.instagram.com/iqrar.rizvi.ai/" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></svg></a>
+<a href="https://x.com/iqrar_rizvi_ai" target="_blank" rel="noopener" aria-label="X (opens in a new tab)" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+<a href="https://github.com/rizvihiqrar" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 00-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+<button id="theme" type="button" aria-label="Switch to Dark Mode" title="Switch to Dark Mode"></button>
+</div></div>
+<div class="mailbox" id="mailbox" hidden aria-live="polite">
+<p class="check-why" id="check-why">One quick sum shows my email address and keeps spam bots out.</p>
+<form id="check" class="check" aria-describedby="check-why"><label for="ans" id="q">What is 4 + 3?</label><input id="ans" inputmode="numeric" autocomplete="off" aria-describedby="err"><button class="btn small" type="submit">Verify</button><span id="err" class="err" role="alert"></span></form>
+<div class="reveal" id="reveal" hidden><span class="addr" id="addr"></span><button class="btn small" id="copy" type="button">Copy</button></div>
+</div></header>
+<div class="layout">
+<nav class="rail" id="rail" aria-label="Sections"><a class="item" href="/#about">About Me</a><a class="item" href="/#operations">Operations</a><a class="item" aria-current="true" href="/#enablement">Enablement</a><a class="item" href="/#qa">QA Automation</a><a class="item" href="/#training">Training</a><a class="item" href="/#try">Projects</a><a class="item" href="/#art">Art</a></nav>
+<main id="main" data-sec="enablement"><div class="inner"><article class="prose">
+<p class="crumb"><a href="/#enablement">Enablement</a> / <a href="/enablement/playbook/">Playbook</a></p><h1 id="customer-migration-and-adoption-playbook">Customer Migration And Adoption Playbook</h1><p class="lead">Use this when a customer team is moving its work into Tasklane from something else, such as shared spreadsheets, a chat channel or an older to-do tool. The goal is a move that nobody has to redo: the right work is copied over, everyone knows what changes on day one, and 90 days later the team is still using Tasklane.</p><div class="meta mpills"><ul class="pills"><li><b>Owner:</b> Iqrar Rizvi</li><li><b>Last reviewed:</b> 2026-12-27</li><li><b>Applies to:</b> Tasklane 4.2</li><li><b>Demo:</b> Tasklane</li><li>Drafted with Claude, reviewed by Iqrar</li><li><a class="ext" href="https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/onboarding/customer-migration-playbook.md" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a></li></ul></div>
+<p>The example customer is <strong>Birchfield Dental</strong>, an invented group of six clinics that tracks front-desk and lab tasks in one shared spreadsheet and a group chat.</p>
+<section class="card-sec" aria-labelledby="who-does-what"><h2 id="who-does-what">Who Does What</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Owns</th>
+<th>Does not own</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Customer lead</td>
+<td>The list of what moves, the go-live date, who attends training</td>
+<td>Tasklane settings</td>
+</tr>
+<tr>
+<td>Success owner (you)</td>
+<td>The plan, the check-ins, the 30 and 90-day review</td>
+<td>The customer&#39;s own rules for who does what</td>
+</tr>
+<tr>
+<td>Support contact</td>
+<td>Questions in the first two weeks, escalating problems to the guide owner</td>
+<td>The plan</td>
+</tr>
+<tr>
+<td>Workspace admin (customer)</td>
+<td>Members, assignees and reminder channels</td>
+<td>Deciding what moves</td>
+</tr>
+</tbody></table></div>
+<p>Write the four names at the top of the plan before anything else. A role with no name is the most common reason a migration slips.</p>
+</section>
+<section class="card-sec" aria-labelledby="timeline"><h2 id="timeline">Timeline</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table>
+<thead>
+<tr>
+<th>When</th>
+<th>What happens</th>
+<th>Done when</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Week -3</td>
+<td>Kickoff call using the <a href="/enablement/playbook/onboarding/discovery-call-guide/">discovery call guide</a></td>
+<td>The customer lead has named what moves and what stays behind</td>
+</tr>
+<tr>
+<td>Week -2</td>
+<td>Clean up the old list; map old columns to Tasklane fields; set up the workspace</td>
+<td>The mapping table is signed off</td>
+</tr>
+<tr>
+<td>Week -1</td>
+<td>Trial import of 20 rows; two training sessions of 30 minutes</td>
+<td>The trial rows match the old list and every attendee has made a task</td>
+</tr>
+<tr>
+<td>Day 0</td>
+<td>Final import and go-live</td>
+<td>The counts match and the old list is marked read-only</td>
+</tr>
+<tr>
+<td>Day 1 to 14</td>
+<td>Daily 10-minute check, then twice a week</td>
+<td>No open question older than one working day</td>
+</tr>
+<tr>
+<td>Day 30</td>
+<td>First adoption review</td>
+<td>The signals below are met, or each gap has an owner and a date</td>
+</tr>
+<tr>
+<td>Day 90</td>
+<td>Second review and handover to normal support</td>
+<td>The customer lead confirms it replaced the old list</td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="card-sec" aria-labelledby="before-the-move"><h2 id="before-the-move">Before The Move</h2>
+<ul>
+<li><span aria-hidden="true">☐</span><span class="sr-only">To do: </span>  Ask the customer lead which items to leave behind. Closed work older than six months usually should not move.</li>
+<li><span aria-hidden="true">☐</span><span class="sr-only">To do: </span>  Map every old column to a Tasklane field and write the mapping down.</li>
+</ul>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table>
+<thead>
+<tr>
+<th>Old column</th>
+<th>Tasklane field</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Task</td>
+<td>Title</td>
+<td>Keep the customer&#39;s words</td>
+</tr>
+<tr>
+<td>Who</td>
+<td>Assignee</td>
+<td>Every task must have exactly one assignee; &quot;front desk&quot; becomes a named person</td>
+</tr>
+<tr>
+<td>Due</td>
+<td>Due date</td>
+<td>A blank due date stays blank; never guess one</td>
+</tr>
+<tr>
+<td>Notes</td>
+<td>Description</td>
+<td>Copy as written</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Task status and a saved filter</td>
+<td>Done is the task status. Open and late become <a href="/enablement/playbook/release-notes/2026-11-saved-filters/">saved filters</a>, which are private to the person who makes them, so each person makes their own in session 2</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><span aria-hidden="true">☐</span><span class="sr-only">To do: </span>  Set the reminder channel for each person, then read the <a href="/enablement/playbook/troubleshooting/reminders-not-arriving/">reminders guide</a> with the workspace admin.</li>
+<li><span aria-hidden="true">☐</span><span class="sr-only">To do: </span>  Add every member before day 0 so nobody meets an invitation email on the day.</li>
+<li><span aria-hidden="true">☐</span><span class="sr-only">To do: </span>  Choose a single date and time for go-live and tell everyone, including who to ask for help.</li>
+</ul>
+</section>
+<section class="card-sec" aria-labelledby="moving-the-data"><h2 id="moving-the-data">Moving The Data</h2>
+<p>The import is assisted: the success owner sends the cleaned file (a CSV with the mapped columns) to the support contact, who loads it into the customer&#39;s workspace. The customer does not run it.</p>
+<ol>
+<li>Export the old list as it stands and keep the file untouched. This is the proof of what was moved.</li>
+<li>Run the trial import of 20 rows. Compare each row with the old list by eye.</li>
+<li>Fix the mapping, not the rows, when something is wrong, so the final import is the same as the trial.</li>
+<li>Run the final import. Compare three numbers with the old list: total tasks, tasks with a due date, and tasks per assignee.</li>
+<li>If any of the three numbers differs, stop. Find the cause before anyone starts working in the new list.</li>
+<li>Mark the old list read-only and put the link to Tasklane at the top of it.</li>
+</ol>
+<p>Keep the exported file for 90 days in case someone asks where an old item went.</p>
+</section>
+<section class="card-sec" aria-labelledby="training-plan"><h2 id="training-plan">Training Plan</h2>
+<p>Two sessions of 30 minutes, held in the week before go-live, with the customer&#39;s own tasks on screen.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table>
+<thead>
+<tr>
+<th>Session</th>
+<th>Who</th>
+<th>What they can do afterwards</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1: Everyday work</td>
+<td>Everyone</td>
+<td>Create a task, assign it, set a reminder, mark it done</td>
+</tr>
+<tr>
+<td>2: Finding things</td>
+<td>Leads and the front desk</td>
+<td>Make their own saved filters for open and late work, change an assignee, find what is late</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Use real tasks from the trial import, not made-up ones.</li>
+<li>End each session with one task each: &quot;make a task you would have put in the spreadsheet today.&quot;</li>
+<li>Send a one-page cheat sheet the same day: the actions in the two tables above and who to ask for help.</li>
+</ul>
+</section>
+<section class="card-sec" aria-labelledby="go-live-day"><h2 id="go-live-day">Go-Live Day</h2>
+<ul>
+<li><span aria-hidden="true">☐</span><span class="sr-only">To do: </span>  Confirm the final import counts with the customer lead on a call.</li>
+<li><span aria-hidden="true">☐</span><span class="sr-only">To do: </span>  Ask each team to create their first new task in Tasklane, not in the old list.</li>
+<li><span aria-hidden="true">☐</span><span class="sr-only">To do: </span>  Stay reachable for the first two hours. Most questions come from the first reminder arriving.</li>
+<li><span aria-hidden="true">☐</span><span class="sr-only">To do: </span>  Send a short note at the end of the day: what moved, what did not, and who to ask.</li>
+</ul>
+</section>
+<section class="card-sec" aria-labelledby="adoption-signals"><h2 id="adoption-signals">Adoption Signals</h2>
+<p>Check these at day 30 and day 90. They show use, not only logins.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Day 30</th>
+<th>Day 90</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Members who created or finished a task this week</td>
+<td>at least 80%</td>
+<td>at least 90%</td>
+</tr>
+<tr>
+<td>New tasks made in Tasklane instead of the old list</td>
+<td>all of them</td>
+<td>all of them</td>
+</tr>
+<tr>
+<td>Tasks with an assignee</td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Reminders that reached the person</td>
+<td>no open complaints</td>
+<td>no open complaints</td>
+</tr>
+<tr>
+<td>Questions that took more than a day to answer</td>
+<td>none</td>
+<td>none</td>
+</tr>
+</tbody></table></div>
+<p>If a signal is missed, do not add more training first. Ask what the team still goes back to the old list for, then fix that one thing.</p>
+</section>
+<section class="card-sec" aria-labelledby="if-something-goes-wrong"><h2 id="if-something-goes-wrong">If Something Goes Wrong</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>First step</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Counts differ after the final import</td>
+<td>Stop, restore from the untouched export, fix the mapping, and repeat the trial</td>
+</tr>
+<tr>
+<td>People keep adding work to the old list</td>
+<td>Make it read-only and move what was added by hand</td>
+</tr>
+<tr>
+<td>Reminders arrive on the wrong channel</td>
+<td>Check each person&#39;s channel with the <a href="/enablement/playbook/troubleshooting/reminders-not-arriving/">reminders guide</a></td>
+</tr>
+<tr>
+<td>Someone cannot sign in on go-live day</td>
+<td>Use the <a href="/enablement/playbook/troubleshooting/cannot-sign-in/">sign-in guide</a></td>
+</tr>
+<tr>
+<td>The team asks to go back</td>
+<td>Ask what they miss, write it down, and answer it at the next check-in</td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="card-sec" aria-labelledby="how-we-know-it-worked"><h2 id="how-we-know-it-worked">How We Know It Worked</h2>
+<ul>
+<li>The counts matched on day 0 and the export is kept.</li>
+<li>At day 90 the customer lead says the old list is no longer used.</li>
+<li>Every question that took more than a day to answer has been added to a guide, and the guide owner has been told.</li>
+</ul>
+</section>
+<nav class="pager" aria-label="Next and previous guide"><a class="prev" href="/enablement/playbook/onboarding/30-day-ramp/">&larr; Previous: 30-Day Ramp For New Customer Team Members</a><a class="ext" href="https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/onboarding/customer-migration-playbook.md" target="_blank" rel="noopener noreferrer">Source: GitHub Markdown <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a><a class="next" href="/enablement/playbook/onboarding/discovery-call-guide/">Next: Discovery Call Guide &rarr;</a></nav>
+</article></div></main>
+</div>
+<footer><span>© 2026 Iqrar Rizvi. All rights reserved.</span></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="/assets/page.js"></script>
+</body>
+</html>
