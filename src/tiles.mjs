@@ -113,8 +113,8 @@ ART['Release-to-Knowledge-Base Workflow'] = () => win('release-to-kb · sample c
 
 // Applecroft Data Checks: the same ten checks on the raw records and after cleanup. The 5 and 10 are the check counts of the Applecroft page.
 ART['Applecroft Data Checks'] = () => win('applecroft · 10 checks', `
-${R(32, 72, 408, 330, { fill: 'var(--t-rd-bg)', stroke: 'var(--t-rd)', rx: 16 })}${T(236, 124, 'RAW RECORDS', { size: 22, w: 600, fill: 'var(--text-2)', anchor: 'middle' })}${T(236, 244, '5 of 10', { size: 100, w: 800, fill: 'var(--t-rd)', anchor: 'middle' })}${T(236, 304, 'checks fail', { size: 30, anchor: 'middle' })}${T(236, 356, 'five seeded faults', { size: 24, fill: 'var(--text-2)', anchor: 'middle' })}
-<path d="M452 237h56m-14-14l14 14-14 14" fill="none" stroke="var(--text-3)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+${R(32, 72, 408, 330, { fill: 'var(--t-rd-bg)', stroke: 'var(--t-rd)', rx: 16 })}${T(236, 124, 'RAW RECORDS', { size: 22, w: 600, fill: 'var(--text-2)', anchor: 'middle' })}${T(236, 244, '5 of 10', { size: 100, w: 800, fill: 'var(--t-rd)', anchor: 'middle' })}${T(236, 304, 'checks fail', { size: 30, anchor: 'middle' })}${T(236, 356, 'bad records flagged', { size: 24, fill: 'var(--text-2)', anchor: 'middle' })}
+<path d="M452 237h56m-14-14l14 14-14 14" fill="none" stroke="var(--text-1, var(--text))" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 ${R(520, 72, 408, 330, { fill: 'var(--t-em-bg)', stroke: 'var(--t-em)', rx: 16 })}${T(724, 124, 'AFTER CLEANUP', { size: 22, w: 600, fill: 'var(--text-2)', anchor: 'middle' })}${T(724, 244, '10 of 10', { size: 100, w: 800, fill: 'var(--t-em)', anchor: 'middle' })}${T(724, 304, 'checks pass', { size: 30, anchor: 'middle' })}${T(724, 356, 'records corrected, not deleted', { size: 24, fill: 'var(--text-2)', anchor: 'middle' })}
 ${R(32, 430, 896, 82, { rx: 14 })}${PILL(56, 452, 'Five role views', 'bl')}${PILL(298, 452, 'Five SOPs', 'am')}${T(480, 486, 'Run every check yourself', { size: 26, w: 600, fill: 'var(--text-2)' })}`);
 
