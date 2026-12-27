@@ -3,6 +3,7 @@ owner: Iqrar Rizvi
 last_reviewed: 2026-12-27
 applies_to: Tasklane 4.2
 summary: Move a customer from another tool and check it stuck
+tile: Customer migration
 ---
 
 # Customer Migration And Adoption Playbook

@@ -19,7 +19,7 @@ var SECTIONS=[
  {id:'roadmap',icon:'roadmap',rail:'Roadmap',chip:'Roadmap',title:'Roadmap',intro:'Upcoming tools and courses.',acc:'Roadmap',color:'#475569'}
 ];
 var P=[
- {s:'enablement',t:'Success Enablement Playbook',r:'7 guides, each with an owner and a review date',tags:[['Invented Product','b']],b:'Onboarding, release notes and troubleshooting guides, each with an owner and a review date.',shows:'Guides kept in Git',tools:'Markdown, GitHub Actions',a:'Open Playbook',u:'/enablement/playbook/'},
+ {s:'enablement',t:'Success Enablement Playbook',r:'8 guides, each with an owner and a review date',tags:[['Invented Product','b']],b:'Onboarding, release notes and troubleshooting guides, each with an owner and a review date.',shows:'Guides kept in Git',tools:'Markdown, GitHub Actions',a:'Open Playbook',u:'/enablement/playbook/'},
  {s:'enablement',t:'Release-to-Knowledge-Base Workflow',r:'3 answers open 1 review issue',tags:[['Automation','b']],b:'A customer-facing change opens a review task for the enablement owner.',shows:'A change that triggers a review',tools:'GitHub Actions',a:'Open Workflow',u:'/enablement/release-to-kb/'},
  {s:'enablement',t:'Triage Simulator',r:'3 practice scenarios',tags:[['Live Site','g']],b:'Three practice scenarios: pick the right next step, then read why.',shows:'Practice before real cases',tools:'HTML, JavaScript',a:'Open Simulator',u:'https://rizvihiqrar.github.io/success-enablement-playbook/'},
  {s:'roadmap',g:'Next',t:'Training Operations Tools',tags:[['Coming Soon']],b:'Plan and run training at scale.',shows:'Operations behind training',tools:'To be decided',soon:1},

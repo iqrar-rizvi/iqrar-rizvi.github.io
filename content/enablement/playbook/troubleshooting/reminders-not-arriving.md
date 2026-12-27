@@ -1,6 +1,6 @@
 ---
 owner: Iqrar Rizvi
-last_reviewed: 2026-11-12
+last_reviewed: 2026-12-27
 applies_to: Tasklane 4.2
 summary: Time zone, channel and spam checks
 ---
@@ -21,6 +21,7 @@ Use this when a customer says a reminder did not reach them, or came at the wron
 
 - Ask for the task link, the time the reminder was expected, and the time zone shown in the profile.
 - Pass those three details to the support team so they can check the delivery log. Do not guess a cause.
+- If the page itself looks broken when you open it, follow the [web troubleshooting guide](web-troubleshooting-for-support.md) and attach what it asks for.
 
 ## What To Tell The Customer
 

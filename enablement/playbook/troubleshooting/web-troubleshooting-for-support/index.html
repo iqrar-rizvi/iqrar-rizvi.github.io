@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Troubleshooting For Support Engineers | Iqrar Rizvi</title>
+<meta name="description" content="Web Troubleshooting For Support Engineers, from the Enablement section of Iqrar Rizvi's portfolio.">
+<meta property="og:title" content="Web Troubleshooting For Support Engineers | Iqrar Rizvi">
+<meta name="theme-color" content="#0f1115">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%230f766e%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22Arial%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EIR%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to Content</a>
+<header class="site"><div class="hr"><a class="brand big" href="/">Iqrar Rizvi</a>
+<div class="ic" id="icons">
+<button id="showmail" type="button" aria-expanded="false" aria-controls="mailbox" aria-label="Show email address" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></button>
+<a href="https://www.linkedin.com/in/iqrar-rizvi" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V16M8 7.6v.1M12 16v-5.5M12 13c0-1.6 1-2.5 2.3-2.5S16.5 11.4 16.5 13v3"/></svg></a>
+<a href="https://www.instagram.com/iqrar.rizvi.ai/" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></svg></a>
+<a href="https://x.com/iqrar_rizvi_ai" target="_blank" rel="noopener" aria-label="X (opens in a new tab)" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+<a href="https://github.com/rizvihiqrar" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 00-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+<button id="theme" type="button" aria-label="Switch to Dark Mode" title="Switch to Dark Mode"></button>
+</div></div>
+<div class="mailbox" id="mailbox" hidden aria-live="polite">
+<p class="check-why" id="check-why">One quick sum shows my email address and keeps spam bots out.</p>
+<form id="check" class="check" aria-describedby="check-why"><label for="ans" id="q">What is 4 + 3?</label><input id="ans" inputmode="numeric" autocomplete="off" aria-describedby="err"><button class="btn small" type="submit">Verify</button><span id="err" class="err" role="alert"></span></form>
+<div class="reveal" id="reveal" hidden><span class="addr" id="addr"></span><button class="btn small" id="copy" type="button">Copy</button></div>
+</div></header>
+<div class="layout">
+<nav class="rail" id="rail" aria-label="Sections"><a class="item" href="/#about">About Me</a><a class="item" href="/#operations">Operations</a><a class="item" aria-current="true" href="/#enablement">Enablement</a><a class="item" href="/#qa">QA Automation</a><a class="item" href="/#training">Training</a><a class="item" href="/#try">Projects</a><a class="item" href="/#art">Art</a></nav>
+<main id="main" data-sec="enablement"><div class="inner"><article class="prose">
+<p class="crumb"><a href="/#enablement">Enablement</a> / <a href="/enablement/playbook/">Playbook</a></p><h1 id="web-troubleshooting-for-support-engineers">Web Troubleshooting For Support Engineers</h1><p class="lead">Use this when a customer says &quot;the page is broken&quot; and the usual checks in the <a href="/enablement/playbook/troubleshooting/cannot-sign-in/">sign-in guide</a> and the <a href="/enablement/playbook/troubleshooting/reminders-not-arriving/">reminders guide</a> do not explain it. The goal is a bug report that an engineer can act on without writing back to ask what you saw.</p><div class="meta mpills"><ul class="pills"><li><b>Owner:</b> Iqrar Rizvi</li><li><b>Last reviewed:</b> 2026-12-27</li><li><b>Applies to:</b> Tasklane 4.2</li><li><b>Demo:</b> Tasklane</li><li>Drafted with Claude, reviewed by Iqrar</li><li><a class="ext" href="https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/troubleshooting/web-troubleshooting-for-support.md" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a></li></ul></div>
+<p>You do not need to read code. You need to open two browser tabs, find one line in each, and copy it into the report.</p>
+<section class="card-sec" aria-labelledby="open-the-tools"><h2 id="open-the-tools">Open The Tools</h2>
+<ol>
+<li>Open the page where the problem happens, in a private window if the customer cannot do so, so that extensions are off.</li>
+<li>Press F12, or right-click the page and choose Inspect.</li>
+<li>Open the <strong>Console</strong> tab and the <strong>Network</strong> tab. Keep both open.</li>
+<li>Do the steps that cause the problem, once, slowly.</li>
+</ol>
+<p>Open the tools before you repeat the problem. The Network tab only shows requests made after it was opened.</p>
+</section>
+<section class="card-sec" aria-labelledby="what-each-tab-tells-you"><h2 id="what-each-tab-tells-you">What Each Tab Tells You</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>It shows</th>
+<th>Look for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Console</td>
+<td>Messages the page wrote about itself</td>
+<td>Lines in red, which are errors</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>Every request the page made to the server</td>
+<td>A red row, or a status that starts with 4 or 5, or a very long time</td>
+</tr>
+</tbody></table></div>
+<p>A status that starts with 4 means the request was refused or wrong, for example 403 not allowed or 404 not found. A status that starts with 5 means the server failed, for example 500. A status of 200 means the server said it worked.</p>
+</section>
+<section class="card-sec" aria-labelledby="three-cases"><h2 id="three-cases">Three Cases</h2>
+<h3 id="case-1-a-task-will-not-save">Case 1: A Task Will Not Save</h3>
+<p>What the customer saw: they typed a task, pressed Save, and the task vanished after a moment.</p>
+<ol>
+<li>Clear the Network tab, then repeat the save.</li>
+<li>Find the row for the save request. It is red, and its status is <strong>500</strong>.</li>
+<li>Click the row and open <strong>Response</strong>. It says <code>{&quot;error&quot;: &quot;internal&quot;}</code>.</li>
+<li>Write down the request address, the status, the response text and the time.</li>
+</ol>
+<p>What it means: the server failed, so this is not the customer&#39;s mistake. Send it to engineering with the four details above. Do not ask the customer to try again more than once.</p>
+<h3 id="case-2-the-task-list-is-blank">Case 2: The Task List Is Blank</h3>
+<p>What the customer saw: the page opens, the header is there, and the list is empty.</p>
+<ol>
+<li>In the Network tab, the list request has status <strong>200</strong>, so the server answered.</li>
+<li>Open the Console tab. There is one red line: <code>Cannot read properties of undefined (reading &#39;length&#39;)</code>.</li>
+<li>Copy the red line and the file name at its right side.</li>
+<li>Check the customer&#39;s saved filter. If the filter was made on an older version, the page may fail to read it. Ask them to open the list without the filter.</li>
+</ol>
+<p>What it means: the server was fine, and the page failed while drawing the list. The console line is the clue. Include it word for word.</p>
+<h3 id="case-3-the-page-is-very-slow">Case 3: The Page Is Very Slow</h3>
+<p>What the customer saw: it takes about half a minute for the list to appear.</p>
+<ol>
+<li>Reload with the Network tab open.</li>
+<li>Sort the rows by <strong>Time</strong>. One request takes 28 seconds and the others take under one second.</li>
+<li>Write down which request it was and how long it took. Check whether it is the same on a second reload.</li>
+</ol>
+<p>What it means: one slow request, not the whole page. Two reloads that agree are better evidence than one.</p>
+</section>
+<section class="card-sec" aria-labelledby="what-to-copy-into-the-bug-report"><h2 id="what-to-copy-into-the-bug-report">What To Copy Into The Bug Report</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Where to find it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>What the customer did and what they expected</td>
+<td>Their words, then yours</td>
+</tr>
+<tr>
+<td>Time of the problem, with the time zone</td>
+<td>The clock, or the Network row&#39;s time</td>
+</tr>
+<tr>
+<td>Browser and version</td>
+<td>The browser&#39;s About page</td>
+</tr>
+<tr>
+<td>Request address, status, and response text</td>
+<td>The Network row and its Response</td>
+</tr>
+<tr>
+<td>Console error, word for word</td>
+<td>The red line in the Console</td>
+</tr>
+<tr>
+<td>How often it happens</td>
+<td>Every time, or one in how many tries</td>
+</tr>
+</tbody></table></div>
+<p>Take a screenshot with both the page and the open tools in it, so the time and the lines are visible.</p>
+</section>
+<section class="card-sec" aria-labelledby="keep-the-customers-data-safe"><h2 id="keep-the-customers-data-safe">Keep The Customer&#39;s Data Safe</h2>
+<ul>
+<li>Never paste a cookie, a token or a password into a report. In the Network tab these appear under <strong>Headers</strong>. Leave Headers out unless engineering asks for a named header.</li>
+<li>Cover other people&#39;s names and task titles in screenshots if the customer has not agreed to share them.</li>
+<li>Say in the report that you removed something, so nobody thinks the report is missing it by mistake.</li>
+</ul>
+</section>
+<section class="card-sec" aria-labelledby="if-you-still-cannot-tell"><h2 id="if-you-still-cannot-tell">If You Still Cannot Tell</h2>
+<ul>
+<li>Say what you did see: &quot;The save request returned 500 at 14:02 and the console had no errors.&quot;</li>
+<li>Say what you did not check. Do not guess a cause.</li>
+<li>Tell the customer what happens next and when you will write again, as in the <a href="/enablement/playbook/troubleshooting/reminders-not-arriving/">reminders guide</a>.</li>
+</ul>
+</section>
+<nav class="pager" aria-label="Next and previous guide"><a class="prev" href="/enablement/playbook/troubleshooting/reminders-not-arriving/">&larr; Previous: Reminders Not Arriving</a><a class="ext" href="https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/troubleshooting/web-troubleshooting-for-support.md" target="_blank" rel="noopener noreferrer">Source: GitHub Markdown <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a><span></span></nav>
+</article></div></main>
+</div>
+<footer><span>© 2026 Iqrar Rizvi. All rights reserved.</span></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="/assets/page.js"></script>
+</body>
+</html>

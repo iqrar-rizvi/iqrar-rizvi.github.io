@@ -1,6 +1,7 @@
 // The home page below About: the Workbench panel, then one row of tiles for each word in the first sentence of About (Projects sits just before Art).
 // Each tile is a small drawing of the thing (the same drawings that animate on the other pages), shown as it looks when finished, and held still.
 import { esc } from './pages.mjs';
+import { PLAYBOOK_GUIDES } from './tiles.mjs';
 import { fillIdeas } from './ideas.mjs';
 
 // [card title in data.js, title shown (when different), result line (when the card has none)]
@@ -17,7 +18,7 @@ const ROWS = [
   { id: 'enablement', title: 'Enablement', color: '#0f766e', sub: 'Playbooks, simulators, and guidance modelled on real support teams.', origin: 'Real workflows', cards: [
     ['Release-to-Knowledge-Base Workflow', 'Release to Knowledge Base', 'Customer changes open a review task'],
     ['Triage Simulator', null, '3 scenarios with feedback on each'],
-    ['Success Enablement Playbook', null, '7 guides with owners and review dates'],
+    ['Success Enablement Playbook', null, `${PLAYBOOK_GUIDES.length} guides with owners and review dates`],
     ['One Change, Three Readers', null, 'One note, three tailored views'],
   ] },
   { id: 'qa', title: 'QA Automation', color: '#1d4ed8', sub: 'Automated test suites, pipelines, and program checks.', origin: 'Portfolio', cards: [

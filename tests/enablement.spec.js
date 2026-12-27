@@ -9,6 +9,7 @@ const GUIDES = [
   '/enablement/playbook/release-notes/2026-11-saved-filters/',
   '/enablement/playbook/troubleshooting/cannot-sign-in/',
   '/enablement/playbook/troubleshooting/reminders-not-arriving/',
+  '/enablement/playbook/troubleshooting/web-troubleshooting-for-support/',
 ];
 const PAGES = ['/enablement/playbook/', '/enablement/playbook/changelog/', '/enablement/release-to-kb/', ...GUIDES];
 
@@ -51,7 +52,7 @@ test('Enablement cards open the playbook, the workflow page and the live simulat
 test('the playbook page lists every guide with owner, review date and version', async ({ page }) => {
   await page.goto('/enablement/playbook/');
   for (const g of GUIDES) await expect(page.locator(`main a[href="${g}"]`)).toHaveCount(1);
-  await expect(page.locator('main tbody tr:has(a[href^="/enablement/playbook/"])')).toHaveCount(7);
+  await expect(page.locator('main tbody tr:has(a[href^="/enablement/playbook/"])')).toHaveCount(8);
   await expect(page.locator('main tbody tr:has(a[href^="/enablement/playbook/"])').first()).toContainText('Tasklane 4.');
 });
 
@@ -81,7 +82,7 @@ test('the workflow page shows the real workflow file and an example issue', asyn
 test('each guide has a few words under its link, and the three parts say where their link goes', async ({ page }) => {
   await page.goto('/enablement/playbook/');
   const notes = page.locator('main td small');
-  await expect(notes).toHaveCount(7);
+  await expect(notes).toHaveCount(8);
   for (const t of await notes.allInnerTexts()) expect(t.length).toBeGreaterThan(10);
   for (const name of ['Jump to the guides', 'See the workflow', 'Open the simulator']) {
     await expect(page.getByRole('link', { name })).toHaveCount(1);

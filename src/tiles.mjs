@@ -100,10 +100,23 @@ ART['Automation Platform'] = () => win('login.spec.ts', `
 ${R(32, 72, 584, 440, { fill: 'var(--page)', rx: 14 })}${["test('sign in', async ({ page }) => {", "  await page.goto('/login');", "  await expect(page).toHaveURL('/');", '});'].map((l, i) => `${T(56, 130 + i * 56, String(i + 1), { size: 22, fill: 'var(--text-3)', mono: true })}${T(96, 130 + i * 56, l, { size: 22, mono: true, fill: i === 2 ? 'var(--t-em)' : 'var(--text)' })}`).join('')}
 ${R(640, 72, 288, 440, { rx: 14 })}${T(668, 120, 'Result', { size: 22, w: 600, fill: 'var(--text-2)' })}${T(668, 196, '✓ 1 passed', { size: 40, w: 700, fill: 'var(--t-em)' })}${T(668, 256, 'npx playwright test', { size: 22, mono: true, fill: 'var(--text-2)' })}${T(668, 314, '0 failed · 0 flaky', { size: 22, fill: 'var(--text-2)' })}${PILL(668, 440, `${CI.packages} packages in CI`, 'bl', 240)}`);
 
-// 8. Success Enablement Playbook: guides, owners, review dates.
-ART['Success Enablement Playbook'] = () => win('playbook/', `
-${R(32, 72, 896, 52, { fill: 'var(--t-bar)', rx: 12 })}${T(60, 106, 'Guide', { size: 21, w: 600, fill: 'var(--text-2)' })}${T(470, 106, 'Owner', { size: 21, w: 600, fill: 'var(--text-2)' })}${T(650, 106, 'Last reviewed', { size: 21, w: 600, fill: 'var(--text-2)' })}${T(902, 106, 'Version', { size: 21, w: 600, fill: 'var(--text-2)', anchor: 'end' })}
-${['Cannot sign in', 'Reminders not arriving', '30-day ramp', 'Discovery call guide'].map((g, i) => `${R(32, 136 + i * 74, 896, 62, { rx: 11 })}${T(60, 177 + i * 74, g, { size: 26, w: 600 })}${T(470, 177 + i * 74, 'Iqrar Rizvi', { size: 22, fill: 'var(--text-2)' })}${T(650, 177 + i * 74, '2026-11-12', { size: 22, mono: true, fill: 'var(--text-2)' })}${PILL(822, 148 + i * 74, '4.2', 'sl', 90)}`).join('')}
+// 8. Success Enablement Playbook: the four most recently reviewed guides, read from the guide files so the picture cannot go stale.
+const PLAYBOOK_DIR = new URL('../content/enablement/playbook/', import.meta.url);
+const guideFiles = (dir = PLAYBOOK_DIR) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? guideFiles(new URL(e.name + '/', dir)) : e.name.endsWith('.md') ? [new URL(e.name, dir)] : []));
+export const PLAYBOOK_GUIDES = guideFiles().map((f) => {
+  const text = fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
+  const fm = (text.match(/^---\n([\s\S]*?)\n---\n/) || [])[1];
+  if (!fm) throw new Error(`${f.pathname}: a guide needs front matter (owner, last_reviewed, applies_to)`);
+  const get = (k) => (fm.match(new RegExp('^' + k + ': (.+)$', 'm')) || [])[1];
+  for (const k of ['owner', 'last_reviewed', 'applies_to']) if (!get(k)) throw new Error(`${f.pathname}: missing ${k}`);
+  return { title: get('tile') || text.match(/^# (.+)$/m)[1], owner: get('owner'), reviewed: get('last_reviewed'), version: get('applies_to').replace('Tasklane ', '') };
+});
+const NEWEST = [...PLAYBOOK_GUIDES].sort((a, b) => b.reviewed.localeCompare(a.reviewed) || a.title.localeCompare(b.title)).slice(0, 4);
+// Title Case words after the first become lower case; acronyms and names such as SSO stay as written.
+const SENTENCE = (t) => t.replace(/\b([A-Z])([a-z]+)\b/g, (m, a, b, i) => (i === 0 ? m : a.toLowerCase() + b));
+ART['Success Enablement Playbook'] = () => win(`playbook/ · ${PLAYBOOK_GUIDES.length} guides`, `
+${R(32, 72, 896, 52, { fill: 'var(--t-bar)', rx: 12 })}${T(60, 106, 'Newest guides', { size: 21, w: 600, fill: 'var(--text-2)' })}${T(500, 106, 'Owner', { size: 21, w: 600, fill: 'var(--text-2)' })}${T(660, 106, 'Last reviewed', { size: 21, w: 600, fill: 'var(--text-2)' })}${T(902, 106, 'Version', { size: 21, w: 600, fill: 'var(--text-2)', anchor: 'end' })}
+${NEWEST.map((g, i) => `${R(32, 136 + i * 74, 896, 62, { rx: 11 })}${T(60, 177 + i * 74, SENTENCE(g.title), { size: 26, w: 600 })}${T(500, 177 + i * 74, g.owner, { size: 22, fill: 'var(--text-2)' })}${T(660, 177 + i * 74, g.reviewed, { size: 22, mono: true, fill: 'var(--text-2)' })}${PILL(822, 148 + i * 74, g.version, 'sl', 90)}`).join('')}
 ${R(32, 442, 896, 70, { fill: 'var(--t-em-bg)', stroke: 'var(--t-em)', rx: 12 })}${T(480, 487, 'Owner approves every change', { size: 26, w: 600, fill: 'var(--t-em)', anchor: 'middle' })}`);
 
 

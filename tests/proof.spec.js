@@ -36,11 +36,11 @@ test('the figure on each tile is also on the page behind it', async ({ page }) =
   }
 });
 
-test('the playbook tile says 7 guides, and the playbook lists 7', async ({ page }) => {
+test('the playbook tile says 8 guides, and the playbook lists 8', async ({ page }) => {
   await page.goto('/');
-  await expect(result(page, '/enablement/playbook/')).toContainText('7 guides');
+  await expect(result(page, '/enablement/playbook/')).toContainText('8 guides');
   await page.goto('/enablement/playbook/');
-  await expect(page.locator('main tbody tr:has(a[href^="/enablement/playbook/"])')).toHaveCount(7);
+  await expect(page.locator('main tbody tr:has(a[href^="/enablement/playbook/"])')).toHaveCount(8);
 });
 
 for (const width of [320, 390, 1280]) {

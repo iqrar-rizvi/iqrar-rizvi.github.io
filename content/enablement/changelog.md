@@ -2,6 +2,11 @@
 
 Every release note in `release-notes/` must be listed here with the date and the guides it changed. The playbook check fails if one is missing.
 
+## 2026-12-27: Web troubleshooting for support engineers
+
+- New guide: [web troubleshooting for support engineers](troubleshooting/web-troubleshooting-for-support.md)
+- Updated: [reminders not arriving](troubleshooting/reminders-not-arriving.md) points to it
+
 ## 2026-12-27: Customer migration and adoption playbook
 
 - New guide: [customer migration and adoption playbook](onboarding/customer-migration-playbook.md)
