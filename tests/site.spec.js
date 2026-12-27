@@ -155,15 +155,20 @@ test('each list item goes to its section, and the heading is not hidden under th
   }
 });
 
-test('every tile opens the page it names, external ones in a new tab, and none is a dead link', async ({ page }) => {
+test('every tile opens the page it names, other sites in a new tab and this site in the same tab, and none is a dead link', async ({ page }) => {
   await page.goto('/');
   const cards = await page.locator('a.card').evaluateAll((l) => l.map((a) => [a.querySelector('b').textContent.replace('(opens in a new tab)', '').trim(), a.getAttribute('href'), a.getAttribute('target')]));
   expect(cards.length).toBe(19);
   for (const [title, href, target] of cards) {
     expect(href, title).toBeTruthy();
     expect(href, title).not.toBe('#');
-    if (/^https?:/.test(href)) { expect(target, title).toBe('_blank'); } else { expect(target, title).toBeNull(); }
+    // a page on this same site (Applecroft) opens in the same tab; any other site opens in a new one
+    if (/^https?:/.test(href) && !href.startsWith('https://iqrar-rizvi.github.io/')) { expect(target, title).toBe('_blank'); } else { expect(target, title).toBeNull(); }
   }
+  const dvs = page.locator('a.card[href="https://iqrar-rizvi.github.io/applecroft/"]');
+  await expect(dvs).toHaveCount(1);
+  await expect(dvs).not.toHaveAttribute('target', /.*/);
+  await expect(dvs).not.toContainText('opens in a new tab');
   for (const href of ['/training/qa-automation-onboarding/', '/training/git-workflow-guide/', '/training/jira-workflow-guide/', '/enablement/playbook/', '/enablement/release-to-kb/', '/apps/release-gate/', '/writing/reminder-snooze/'])
     await expect(page.locator(`a.card[href="${href}"]`)).toHaveCount(1);
 });

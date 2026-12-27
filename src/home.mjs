@@ -50,7 +50,8 @@ export function buildHome(P, thumbFor) {
   };
   const card = (color) => ([t, shown, line]) => {
     const p = find(t);
-    const ext = /^https?:/.test(p.u);
+    // A page on this same site (Applecroft lives at /applecroft/) opens in the same tab, because it carries the same header and left list. Other sites open in a new tab.
+    const ext = /^https?:/.test(p.u) && !p.u.startsWith('https://iqrar-rizvi.github.io/');
     const res = line || p.r;
     if (!res) throw new Error(`"${t}" has no result line`);
     const art = thumbFor(t);
