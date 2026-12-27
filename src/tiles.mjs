@@ -59,7 +59,7 @@ ${R(32, 216, 896, 296, { rx: 14 })}
 <line x1="${X0}" x2="${X1}" y1="${py(med)}" y2="${py(med)}" stroke="var(--text-3)" stroke-width="1.5" stroke-dasharray="8 7"/>${T(X1, py(med) + 26, `${med} min median`, { size: 22, fill: 'var(--text-3)', anchor: 'end' })}
 <polyline points="${trend.map((r, i) => `${px(i)},${py(r.min)}`).join(' ')}" fill="none" stroke="var(--t-bl)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
 ${spike ? `<circle cx="${px(at(spike))}" cy="${py(spike.min)}" r="11" fill="none" stroke="var(--t-am)" stroke-width="3.5"/>${T(clampX(px(at(spike))), py(spike.min) - 22, `#${spike.n} · ${spike.min} min · ${num(spike.min / med)}× median`, { size: 21, w: 600, fill: 'var(--t-am)', anchor: 'middle' })}` : ''}
-${bad.map((r) => `<circle cx="${px(at(r))}" cy="${py(r.min)}" r="11" fill="var(--t-rd-bg)" stroke="var(--t-rd)" stroke-width="3.5"/>${T(clampX(px(at(r))), py(r.min) + 44, `#${r.n} ${r.event} run failed`, { size: 21, w: 600, fill: 'var(--t-rd)', anchor: 'middle' })}`).join('')}
+${bad.map((r) => `<circle cx="${px(at(r))}" cy="${py(r.min)}" r="11" fill="var(--t-rd-bg)" stroke="var(--t-rd)" stroke-width="3.5"/>${T(clampX(px(at(r))), (py(r.min) + 44 > 470 ? py(r.min) - 24 : py(r.min) + 44), `#${r.n} ${r.event} run failed`, { size: 21, w: 600, fill: 'var(--t-rd)', anchor: 'middle' })}`).join('')}
 ${T(X0, 496, `#${trend[0].n}`, { size: 22, fill: 'var(--text-3)' })}${T(56, 246, `last ${runs} runs on main`, { size: 22, fill: 'var(--text-3)' })}${T(X1, 496, `#${trend[trend.length - 1].n}`, { size: 22, fill: 'var(--text-3)', anchor: 'end' })}`);
 };
 
