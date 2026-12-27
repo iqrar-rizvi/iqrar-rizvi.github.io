@@ -4,9 +4,9 @@ import fs from 'node:fs';
 
 const EMAIL = 'iqrar.h.rizvi+portfolio@gmail.com';
 // The four words in the first sentence of About are the headings below it, in the same order. Projects comes after them, then Art (side projects).
-const FOUR = ['QA Automation', 'Operations', 'Enablement', 'Training'];
+const FOUR = ['Operations', 'Enablement', 'QA Automation', 'Training'];
 const WORDS = [...FOUR, 'Projects', 'Art'];
-const IDS = ['qa', 'operations', 'enablement', 'training', 'try', 'art'];
+const IDS = ['operations', 'enablement', 'qa', 'training', 'try', 'art'];
 
 for (const scheme of ['light', 'dark']) {
   test(`no serious accessibility problems (${scheme})`, async ({ page }) => {
@@ -38,7 +38,7 @@ test('About comes first, names the four words in orange, and nothing moves by it
   await page.goto('/');
   const first = await page.locator('main section').first().getAttribute('id');
   expect(first).toBe('about');
-  await expect(page.locator('#about .lead em')).toHaveText(['QA automation', 'operations', 'enablement', 'training']);
+  await expect(page.locator('#about .lead em')).toHaveText(['operations', 'enablement', 'QA automation', 'training']);
   // The words in the list are the words in the sentence, in the same order.
   const heads = await page.locator('#about .lead em').allTextContents();
   const menu = await page.locator('#rail a.item').allTextContents();
@@ -239,7 +239,7 @@ test('Workbench shows the whole suite: a one-line summary, a chip for each tool,
 
 test('page stays under the size budget', async () => {
   const total = ['index.html', 'assets/site.css', 'assets/site.js'].reduce((n, f) => n + fs.statSync(f).size, 0);
-  expect(total).toBeLessThan(168 * 1024);
+  expect(total).toBeLessThan(184 * 1024);
 });
 
 test('clicking the name goes to the site home page', async ({ page }) => {
@@ -365,9 +365,9 @@ test('provenance is said once per section: one plain pill after the sub-heading,
   await expect(page.locator('body')).not.toContainText('planted');
 });
 
-test('sections run QA Automation, Operations, Enablement, Training, Projects, Art, and Customer Success is gone', async ({ page }) => {
+test('sections run Operations, Enablement, QA Automation, Training, Projects, Art, and Customer Success is gone', async ({ page }) => {
   await page.goto('/');
-  expect(await page.locator('main section').evaluateAll((s) => s.map((e) => e.id))).toEqual(['about', 'qa', 'operations', 'enablement', 'training', 'try', 'art']);
+  expect(await page.locator('main section').evaluateAll((s) => s.map((e) => e.id))).toEqual(['about', 'operations', 'enablement', 'qa', 'training', 'try', 'art']);
   await expect(page.locator('#success')).toHaveCount(0);
   await expect(page.locator('#rail')).not.toContainText('Customer Success');
   await expect(page.locator('#enablement a.card b')).toContainText(['Release to Knowledge Base', 'Triage Simulator', 'Success Enablement Playbook', 'One Change, Three Readers']);

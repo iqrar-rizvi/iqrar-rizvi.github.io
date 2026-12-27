@@ -31,9 +31,9 @@ export const TOAST = '<div class="toast" id="toast" role="status"></div>';
 // The four words after About Me are the four in the first sentence of About, in the same order. Projects comes next, and Art (side projects) last.
 export const MENU = [
   ['about', 'About Me'],
-  ['qa', 'QA Automation'],
   ['operations', 'Operations'],
   ['enablement', 'Enablement'],
+  ['qa', 'QA Automation'],
   ['training', 'Training'],
   ['try', 'Projects'],
   ['art', 'Art'],

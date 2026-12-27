@@ -30,11 +30,12 @@ const thumbFor = (title) => (TILE_ART[title] ? TILE_ART[title]() : run(`(functio
 const { sections } = buildHome(run('P'), thumbFor);
 
 const chip = ([n, d]) => '<li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" fill-rule="evenodd"><path d="' + d + '"/></svg>' + n + '</li>';
-// Three rows by what the tools do, each stretched to the page width. Every logo must sit in exactly one row.
+// Four rows by what the tools do, each stretched to the page width. Every logo must sit in exactly one row.
 const TOOL_ROWS = [
   ['Playwright', 'Cucumber', 'pytest', 'TypeScript', 'JavaScript', 'Python', 'SQL'],
   ['GraphQL', 'Postman', 'Pact', 'k6', 'axe', 'Testcontainers', 'Checkly'],
   ['Jira', 'TestRail', 'Git', 'GitHub Actions', 'GitLab CI', 'Docker', 'Claude Code'],
+  ['Cypress', 'Apache JMeter', 'Node.js', 'React', 'PostgreSQL', 'Sentry', 'OpenTelemetry'],
 ];
 if ([...TOOL_ROWS.flat()].sort().join() !== Object.keys(LOGOS).sort().join()) throw new Error('The tool rows and the logos file list different tools');
 const tools = '<div class="tools-wrap">' + TOOL_ROWS.map((row) => '<ul class="tools">' + row.map((n) => chip([n, LOGOS[n]])).join('') + '</ul>').join('') + '</div>';

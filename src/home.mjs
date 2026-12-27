@@ -5,12 +5,6 @@ import { fillIdeas } from './ideas.mjs';
 
 // [card title in data.js, title shown (when different), result line (when the card has none)]
 const ROWS = [
-  { id: 'qa', title: 'QA Automation', color: '#1d4ed8', sub: 'Automated test suites, pipelines, and program checks.', origin: 'Portfolio', cards: [
-    ['Automation Platform'],
-    ['CI/CD Pipeline'],
-    ['Program Management Pages', null, '3 documents, 5 seeded problems caught'],
-    ['Applecroft Data Checks', null, '5 seeded faults caught, then fixed'],
-  ] },
   { id: 'operations', title: 'Operations', color: '#b45309', sub: 'Release gates, CI telemetry, and triage workflows.', origin: 'Portfolio', cards: [
     ['Release Gate'],
     ['Live CI Dashboard', null, 'Live pass, fail and flaky counts'],
@@ -24,6 +18,12 @@ const ROWS = [
     ['Triage Simulator', null, '3 scenarios with feedback on each'],
     ['Success Enablement Playbook', null, '6 guides with owners and review dates'],
     ['One Change, Three Readers', null, 'One note, three tailored views'],
+  ] },
+  { id: 'qa', title: 'QA Automation', color: '#1d4ed8', sub: 'Automated test suites, pipelines, and program checks.', origin: 'Portfolio', cards: [
+    ['Automation Platform'],
+    ['CI/CD Pipeline'],
+    ['Program Management Pages', null, '3 documents, 5 seeded problems caught'],
+    ['Applecroft Data Checks', null, '5 seeded faults caught, then fixed'],
   ] },
   { id: 'training', title: 'Training', color: '#7c3aed', sub: 'Onboarding curricula and hands-on sessions based on real tester ramp-ups.', origin: 'Real workflows', cards: [
     ['QA Automation Onboarding', null, '10 days · 1 hour each'],
@@ -64,7 +64,7 @@ export function buildHome(P, thumbFor) {
   const tryIt = `<section id="try"><div class="sec-hd"><h2>Projects</h2>${subLine('Interactive browser-based tools I built to test release and enablement workflows.', 'Portfolio')}</div>
 <div class="try"><a href="${HUB}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="l" src="/assets/tiles/workbench-light.svg" alt="Workbench: Release Triage and Release Gate side by side, shown as small app windows" width="1260" height="708"><img class="d" src="/assets/tiles/workbench-dark.svg" alt="Workbench: Release Triage and Release Gate side by side, shown as small app windows" width="1260" height="708"></a><div><h3>Workbench</h3><small class="tools-l">Release Triage · Release Gate</small><p>Browser-based QA and enablement tools. No sign-in, runs locally.</p><ul class="chips"><li><a href="${HUB}#/release-triage" target="_blank" rel="noopener">Release Triage<span class="sr-only"> (opens in a new tab)</span></a></li><li><a href="${HUB}#/release-gate" target="_blank" rel="noopener">Release Gate<span class="sr-only"> (opens in a new tab)</span></a></li></ul><a class="go" href="${HUB}" target="_blank" rel="noopener">Open Workbench <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div></div></section>`;
 
-  // Order down the page: QA Automation, Operations, Enablement, Training, then Projects, then Art (side projects) last.
+  // Order down the page (changed 2026-12-27, the focus is enablement and operations): Operations, Enablement, QA Automation, Training, then Projects, then Art (side projects) last.
   const parts = ROWS.map((r) => section(r.id, r.title, r.cards.length ? r.cards.map(card(r.color)).join('\n') : PLACEHOLDER, subLine(r.sub, r.origin)));
   const at = ROWS.findIndex((r) => r.id === 'art');
   parts.splice(at, 0, tryIt);
