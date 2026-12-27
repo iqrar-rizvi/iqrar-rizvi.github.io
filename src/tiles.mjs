@@ -111,6 +111,13 @@ ART['Release-to-Knowledge-Base Workflow'] = () => win('release-to-kb · sample c
   T(572, 276, 'Owner', { size: 22, fill: 'var(--text-3)' }) + PILL(572, 292, 'Guide owner', 'am', 196) + T(572, 372, 'Due with the release', { size: 22, fill: 'var(--text-2)' }) +
   R(262, 436, 436, 76, { stroke: 'var(--text-2)', rx: 38, sw: 2 }) + TICK(316, 474) + T(362, 484, 'Owner notified', { size: 30, w: 700 }));
 
+// Applecroft Data Checks: the same ten checks on the raw records and after cleanup. The 5 and 10 are the check counts of the Applecroft page.
+ART['Applecroft Data Checks'] = () => win('applecroft · 10 checks', `
+${R(32, 72, 408, 330, { fill: 'var(--t-rd-bg)', stroke: 'var(--t-rd)', rx: 16 })}${T(236, 124, 'RAW RECORDS', { size: 22, w: 600, fill: 'var(--text-2)', anchor: 'middle' })}${T(236, 244, '5 of 10', { size: 100, w: 800, fill: 'var(--t-rd)', anchor: 'middle' })}${T(236, 304, 'checks fail', { size: 30, anchor: 'middle' })}${T(236, 356, 'five seeded faults', { size: 24, fill: 'var(--text-2)', anchor: 'middle' })}
+<path d="M452 237h56m-14-14l14 14-14 14" fill="none" stroke="var(--text-3)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+${R(520, 72, 408, 330, { fill: 'var(--t-em-bg)', stroke: 'var(--t-em)', rx: 16 })}${T(724, 124, 'AFTER CLEANUP', { size: 22, w: 600, fill: 'var(--text-2)', anchor: 'middle' })}${T(724, 244, '10 of 10', { size: 100, w: 800, fill: 'var(--t-em)', anchor: 'middle' })}${T(724, 304, 'checks pass', { size: 30, anchor: 'middle' })}${T(724, 356, 'records corrected, not deleted', { size: 24, fill: 'var(--text-2)', anchor: 'middle' })}
+${R(32, 430, 896, 82, { rx: 14 })}${PILL(56, 452, 'Five role views', 'bl')}${PILL(298, 452, 'Five SOPs', 'am')}${T(480, 486, 'Run every check yourself', { size: 26, w: 600, fill: 'var(--text-2)' })}`);
+
 // 10. Organizing Ideas: one stacked bar for the whole list (built, then the rest by size). Numbers come from ideas-numbers.json.
 ART['Organizing Ideas'] = () => {
   const { done, active, small, medium, large, pct } = IDEAS, W = 896;

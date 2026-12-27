@@ -9,6 +9,7 @@ const ROWS = [
     ['Automation Platform'],
     ['CI/CD Pipeline'],
     ['Program Management Pages', null, '3 documents, 5 seeded problems caught'],
+    ['Applecroft Data Checks', null, 'Five seeded faults caught, then fixed'],
   ] },
   { id: 'operations', title: 'Operations', color: '#b45309', sub: 'Release gates, CI telemetry, and triage workflows.', origin: 'Portfolio', cards: [
     ['Release Gate'],
