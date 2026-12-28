@@ -73,6 +73,25 @@ ${[['Upload Gaps', 3], ['Late Entries', 5], ['Duplicate Lines', 4], ['Cost Drift
 ${T(32, 424, 'Uploads per day', { size: 24, fill: 'var(--text-3)' })}${T(928, 424, '3 days with no upload', { size: 24, w: 600, fill: 'var(--t-rd)', anchor: 'end' })}
 ${UA_DAYS.map((h, i) => (h ? `<rect x="${32 + i * 37}" y="${512 - h}" width="26" height="${h}" rx="5" fill="var(--t-bl-bg)" stroke="var(--t-bl)" stroke-width="1.5"/>` : `<rect x="${32 + i * 37}" y="${496}" width="26" height="16" rx="5" fill="none" stroke="var(--t-rd)" stroke-width="2" stroke-dasharray="5 4"/>`)).join('')}`);
 
+// Rollout Gate: the error-spike scenario as a staircase of four stages (5, 25, 50, 100 percent). The first passes, the second rolls back, the last two are not reached (dashed).
+const RG_STAGES = [['5%', 'Continue', 110, 'em'], ['25%', 'Rollback', 160, 'rd'], ['50%', 'Not reached', 210, null], ['100%', 'Not reached', 260, null]];
+ART['Rollout Gate'] = () => win('rollout-gate · 4 stages', `
+${R(32, 64, 896, 64, { rx: 14 })}${T(56, 106, 'Error spike at 25%', { size: 28, w: 700 })}${UPILL(708, 76, 'Rolled back', 'rd', 200)}
+${T(32, 176, '6 seeded scenarios, 4 gates', { size: 26, fill: 'var(--text-2)' })}
+${RG_STAGES.map(([p, d, h, col], i) => `<rect x="${32 + i * 228}" y="${460 - h}" width="212" height="${h}" rx="14" fill="${col ? `var(--t-${col}-bg)` : 'none'}" stroke="${col ? `var(--t-${col})` : 'var(--t-line)'}" stroke-width="${col ? 2 : 1.5}"${col ? '' : ' stroke-dasharray="7 6"'}/>${T(52 + i * 228, 506 - h, p, { size: 32, w: 700 })}${T(52 + i * 228, 548 - h, d, { size: 24, w: 600, fill: col ? `var(--t-${col})` : 'var(--text-2)' })}`).join('')}
+${T(32, 504, 'New version back to 0% of traffic', { size: 26, w: 600, fill: 'var(--t-rd)' })}`);
+
+// AP Controls: 29 invoice lines in three segments (matched, partial, exception), the vendors held and the payments to them, and a dot for each of 12 vendors (a tick for clear, a cross for held).
+const AP_HELD = [5, 6, 7, 8, 9, 10];
+ART['AP Controls'] = () => win('ap-controls · 29 lines', `
+${R(32, 64, 896, 64, { rx: 14 })}${T(56, 106, '16 seeded problems found', { size: 28, w: 700 })}${UPILL(708, 76, 'Read only', 'sl', 200)}
+${[[32, 607, 'em'], [647, 61, 'am'], [716, 212, 'rd']].map(([x, w, c]) => `<rect x="${x}" y="148" width="${w}" height="52" rx="12" fill="var(--t-${c}-bg)" stroke="var(--t-${c})" stroke-width="2"/>`).join('')}
+${T(32, 250, '20 matched', { size: 26, w: 600, fill: 'var(--t-em)' })}${T(300, 250, '2 partial', { size: 26, w: 600, fill: 'var(--t-am)' })}${T(500, 250, '7 exceptions', { size: 26, w: 600, fill: 'var(--t-rd)' })}
+${R(32, 288, 440, 84, { rx: 14 })}${T(56, 340, 'Vendors held', { size: 26, w: 600 })}${T(448, 342, '6 of 12', { size: 36, w: 700, fill: 'var(--t-rd)', anchor: 'end' })}
+${R(488, 288, 440, 84, { rx: 14 })}${T(512, 340, 'Held payments', { size: 26, w: 600 })}${T(904, 342, '1', { size: 36, w: 700, fill: 'var(--t-rd)', anchor: 'end' })}
+${T(32, 424, 'The 12 vendors', { size: 24, fill: 'var(--text-3)' })}${T(928, 424, '6 held, 6 clear', { size: 24, w: 600, fill: 'var(--t-rd)', anchor: 'end' })}
+${Array.from({ length: 12 }, (_, i) => { const cx = Math.round(54 + i * 77.45); return AP_HELD.includes(i) ? `<circle cx="${cx}" cy="480" r="22" fill="var(--t-rd-bg)" stroke="var(--t-rd)" stroke-width="2"/><path d="M${cx - 8} 472l16 16M${cx + 8} 472l-16 16" fill="none" stroke="var(--t-rd)" stroke-width="3" stroke-linecap="round"/>` : TICK(cx, 480, 'var(--t-em)', 22); }).join('')}`);
+
 // Alert Enrichment: an alert strip on top, the customer and recent tickets side by side, and the first step along the bottom.
 ART['Alert Enrichment'] = () => win('alert-enrichment · 1 alert', `
 ${R(32, 64, 896, 76, { rx: 14 })}${PILL(52, 83, 'Critical', 'rd', 120)}${T(196, 112, 'Export job failing for acct 1042', { size: 28, w: 600 })}

@@ -13,6 +13,8 @@ const ROWS = [
     ['Alert Enrichment', null, '1 alert, 1 customer, a first step'],
     ['AI Delivery Metrics', null, '12 changes, 4 numbers side by side'],
     ['Upload Audit', null, '8 queries, 20 seeded problems found'],
+    ['Rollout Gate', null, '6 seeded scenarios, 4 gates, rollback is final'],
+    ['AP Controls', null, '29 lines, 16 seeded problems found'],
     ['Live CI Dashboard', null, 'Live pass, fail and flaky counts'],
     ['Organizing Ideas', null, fillIdeas('{{ideas.done}} of {{ideas.active}} ideas built, by size')],
     ['Testing Decisions', null, '75% fewer live-site runs, chosen by risk'],

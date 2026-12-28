@@ -1,12 +1,14 @@
-// A detail page for each platform package shown under Operations (so far, Upload Audit). It is built like an app page,
+// A detail page for each platform package shown under Operations (Upload Audit, Rollout Gate and AP Controls). It is built like an app page,
 // with the buttons above the title, but it has no top panel and no app to open: the first button opens a checked-in sample
-// of the package's own output (assets/upload-audit/sample-dashboard.html), the second opens the package on GitHub.
+// of the package's own output (assets/<slug>/sample-dashboard.html or sample-report.html), the second opens the package on GitHub.
 import { pageShell, render, read, write, esc } from './pages.mjs';
 
 export const NOTE_PACKAGE = 'Built with Claude and reviewed by me. Every example is invented.';
 const SEC = { label: 'Operations', anchor: 'operations' };
 const PACKAGES = [
   { slug: 'upload-audit', sample: '/assets/upload-audit/sample-dashboard.html', sampleLabel: 'Open The Sample Dashboard', repo: 'https://github.com/rizvihiqrar/qa-automation-platform/tree/main/packages/upload-audit' },
+  { slug: 'rollout-gate', sample: '/assets/rollout-gate/sample-report.html', sampleLabel: 'Open The Sample Report', repo: 'https://github.com/rizvihiqrar/qa-automation-platform/tree/main/packages/rollout-gate' },
+  { slug: 'ap-controls', sample: '/assets/ap-controls/sample-report.html', sampleLabel: 'Open The Sample Report', repo: 'https://github.com/rizvihiqrar/qa-automation-platform/tree/main/packages/ap-controls' },
 ];
 
 export function buildOperations({ rail, favicon }) {

@@ -2,39 +2,53 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import fs from 'node:fs';
 
-const URL_PAGE = '/operations/upload-audit/';
+// Each Operations page: its tile, its page and the numbers that must match the platform package's own docs, and its checked-in sample.
+const PAGES = [
+  { title: 'Upload Audit', url: '/operations/upload-audit/', pkg: 'upload-audit', sampleLabel: /Open The Sample Dashboard/, sample: '/assets/upload-audit/sample-dashboard.html', proof: ['507', '20 of 20', '43 of 45'], rows: 7 },
+  { title: 'Rollout Gate', url: '/operations/rollout-gate/', pkg: 'rollout-gate', sampleLabel: /Open The Sample Report/, sample: '/assets/rollout-gate/sample-report.html', proof: ['494', '6 of 6', '70', '21'], rows: 6 },
+  { title: 'AP Controls', url: '/operations/ap-controls/', pkg: 'ap-controls', sampleLabel: /Open The Sample Report/, sample: '/assets/ap-controls/sample-report.html', proof: ['577', '16 of 16', '4 of 4', '50 of 50'], rows: 17 },
+];
 
-test('Upload Audit has a tile in Operations that opens its page', async ({ page }) => {
-  await page.goto('/');
-  const card = page.locator(`#operations a.card[href="${URL_PAGE}"]`);
-  await expect(card).toHaveCount(1);
-  await expect(card.locator('b')).toContainText('Upload Audit');
-  await card.click();
-  await expect(page).toHaveURL(/\/operations\/upload-audit\/$/);
-});
+for (const p of PAGES) {
+  test(`${p.title} has a tile in Operations that opens its page`, async ({ page }) => {
+    await page.goto('/');
+    const card = page.locator(`#operations a.card[href="${p.url}"]`);
+    await expect(card).toHaveCount(1);
+    await expect(card.locator('b')).toContainText(p.title);
+    await card.click();
+    await expect(page).toHaveURL(new RegExp(`${p.url}$`));
+  });
 
-test('the page has its four sections, the numbers that match the package, and two buttons that open in a new tab', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 800 });
-  await page.goto(URL_PAGE);
-  await expect(page.locator('h1')).toHaveText('Upload Audit');
-  await expect(page.locator('.note')).toHaveText('Built with Claude and reviewed by me. Every example is invented.');
-  expect(await page.locator('article h2').allTextContents()).toEqual(['The Problem', 'How It Decides', 'How It Was Checked', 'Limits']);
-  await expect(page.locator('main')).toHaveAttribute('data-sec', 'operations');
-  await expect(page.locator('#rail a[aria-current="true"]')).toHaveAttribute('href', '/#operations');
-  const sample = page.getByRole('link', { name: /Open The Sample Dashboard/ });
-  await expect(sample).toHaveAttribute('href', '/assets/upload-audit/sample-dashboard.html');
-  await expect(sample).toHaveAttribute('target', '_blank');
-  await expect(sample).toHaveAttribute('rel', /noopener/);
-  await expect(sample).toContainText('opens in a new tab');
-  const repo = page.getByRole('link', { name: /View Package And Proofs/ });
-  await expect(repo).toHaveAttribute('href', /qa-automation-platform\/tree\/main\/packages\/upload-audit$/);
-  await expect(repo).toHaveAttribute('target', '_blank');
-  await expect(page.locator('.proof')).toContainText('507');
-  await expect(page.locator('.proof')).toContainText('20 of 20');
-  await expect(page.locator('.proof')).toContainText('43 of 45');
-  await expect(page.locator('main tbody tr')).toHaveCount(7);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-});
+  test(`${p.title}: the page has its four sections, the numbers that match the package, and two buttons that open in a new tab`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.goto(p.url);
+    await expect(page.locator('h1')).toHaveText(p.title);
+    await expect(page.locator('.note')).toHaveText('Built with Claude and reviewed by me. Every example is invented.');
+    expect(await page.locator('article h2').allTextContents()).toEqual(['The Problem', 'How It Decides', 'How It Was Checked', 'Limits']);
+    await expect(page.locator('main')).toHaveAttribute('data-sec', 'operations');
+    await expect(page.locator('#rail a[aria-current="true"]')).toHaveAttribute('href', '/#operations');
+    const sample = page.getByRole('link', { name: p.sampleLabel });
+    await expect(sample).toHaveAttribute('href', p.sample);
+    await expect(sample).toHaveAttribute('target', '_blank');
+    await expect(sample).toHaveAttribute('rel', /noopener/);
+    await expect(sample).toContainText('opens in a new tab');
+    const repo = page.getByRole('link', { name: /View Package And Proofs/ });
+    await expect(repo).toHaveAttribute('href', new RegExp(`qa-automation-platform/tree/main/packages/${p.pkg}$`));
+    await expect(repo).toHaveAttribute('target', '_blank');
+    for (const n of p.proof) await expect(page.locator('.proof')).toContainText(n);
+    await expect(page.locator('main tbody tr')).toHaveCount(p.rows);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  });
+
+  for (const scheme of ['light', 'dark']) {
+    test(`${p.url} has no serious accessibility problems (${scheme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+      await page.goto(p.url);
+      const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+      expect(r.violations.flatMap((v) => v.nodes.map((x) => `${v.id}: ${x.html.slice(0, 80)} ${x.any[0]?.message ?? ''}`))).toEqual([]);
+    });
+  }
+}
 
 test('the sample dashboard is the package file: one self-contained page with 8 queries and 20 problems, and no web address', async ({ request }) => {
   const r = await request.get('/assets/upload-audit/sample-dashboard.html');
@@ -46,11 +60,57 @@ test('the sample dashboard is the package file: one self-contained page with 8 q
   expect(fs.statSync(new URL('../assets/upload-audit/sample-dashboard.html', import.meta.url)).size).toBeLessThan(40 * 1024);
 });
 
-for (const scheme of ['light', 'dark']) {
-  test(`${URL_PAGE} has no serious accessibility problems (${scheme})`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
-    await page.goto(URL_PAGE);
-    const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
-    expect(r.violations.flatMap((v) => v.nodes.map((x) => `${v.id}: ${x.html.slice(0, 80)} ${x.any[0]?.message ?? ''}`))).toEqual([]);
+// The two sample reports are built by scripts/build-samples.mjs from the packages' own --json output, so the numbers here are the tool's.
+const REPORTS = [
+  { name: 'Rollout Gate', file: '/assets/rollout-gate/sample-report.html', h1: 'Rollout Gate Sample Report',
+    status: '6 scenarios run. 1 completed, 1 held, 4 rolled back.',
+    has: ['error-spike-at-25', 'clean-rollout', 'slow-requests-at-50', 'too-little-traffic-at-5', 'exactly-at-limit-then-one-over', 'recovery-does-not-undo-rollback',
+      'Automatic rollback at 25%:', 'gate maxErrorRate, saw 0.06, limit 0.02.', 'Traffic is back to 100% on the previous version and 0% on the new one. No later stage can start.',
+      'error rate 6% is above the limit 2% (60 of 1000 requests)', 'NOT REACHED', 'Lantern Freight Tracking API'],
+    h2: ['The Six Scenarios', 'The Error Spike, Stage By Stage', 'The Rollback Line', 'The Other Five Scenarios, Stage By Stage'] },
+  { name: 'AP Controls', file: '/assets/ap-controls/sample-report.html', h1: 'AP Controls Sample Report',
+    status: '29 lines checked: 20 matched, 2 partial, 7 exceptions. 6 of 12 vendors held. 1 invoice line would pay a held vendor.',
+    has: ['Harbourline Supply Co.', 'INV-20017', 'invoiced but not received: 39 units invoiced and nothing received', 'duplicate invoice', 'V106', 'Pinecrest Cable Co.',
+      'pay would go to a held vendor', '20 matched lines', '6 clear vendors', 'as of 2026-03-31'],
+    h2: ['Summary', 'Exceptions', 'Partial Lines', 'Vendors Held From Payment', 'Payments To Held Vendors', 'Lines That Matched And Vendors That Are Clear'] },
+];
+
+for (const s of REPORTS) {
+  test(`the ${s.name} sample report is one self-contained page with the tool's numbers, no web address and no script`, async ({ request }) => {
+    const r = await request.get(s.file);
+    expect(r.status()).toBe(200);
+    const html = await r.text();
+    expect(html).toContain(`<h1>${s.h1}</h1>`);
+    expect(html).toContain(`role="status">${s.status}</p>`);
+    for (const w of s.has) expect(html, w).toContain(w);
+    expect(html).not.toMatch(/https?:\/\//);
+    expect(html).not.toMatch(/<(link|img|iframe|script|form|input)\b/i);
+    expect(html).not.toMatch(/\son[a-z]+=/i);
+    expect(html).toMatch(/<html lang="en">/);
+    expect(html).toContain('prefers-color-scheme:dark');
+    expect(fs.statSync(new URL(`..${s.file}`, import.meta.url)).size).toBeLessThan(40 * 1024);
   });
+
+  test(`the ${s.name} sample report has Title Case headings, never colour alone, and 44px targets`, async ({ page }) => {
+    await page.goto(s.file);
+    await expect(page.locator('h1')).toHaveText(s.h1);
+    await expect(page.locator('#status')).toHaveAttribute('role', 'status');
+    expect(await page.locator('h2').allTextContents()).toEqual(s.h2);
+    // Every chip carries its word as text, not just a colour.
+    for (const t of await page.locator('.chip').allTextContents()) expect(t.replace(/[^A-Za-z]/g, '').length, t).toBeGreaterThan(3);
+    // Summaries (the only targets besides table regions) are at least 44px high.
+    for (const h of await page.locator('summary').evaluateAll((l) => l.map((e) => e.getBoundingClientRect().height))) expect(h).toBeGreaterThanOrEqual(44);
+    await page.setViewportSize({ width: 390, height: 800 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  });
+
+  for (const scheme of ['light', 'dark']) {
+    test(`the ${s.name} sample report has no serious accessibility problems (${scheme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+      await page.goto(s.file);
+      await page.locator('details').evaluateAll((l) => l.forEach((d) => { d.open = true; }));
+      const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+      expect(r.violations.flatMap((v) => v.nodes.map((x) => `${v.id}: ${x.html.slice(0, 80)} ${x.any[0]?.message ?? ''}`))).toEqual([]);
+    });
+  }
 }

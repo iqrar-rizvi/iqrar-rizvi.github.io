@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP Controls Sample Report</title>
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--fg:#1b1b1f;--muted:#4a4d57;--card:#f3f4f8;--line:#c9ccd6;--accent:#0b57d0;--bad:#b3261e;--ok:#146c2e;--warn:#7a4b00;--focus:#0b57d0}
+@media (prefers-color-scheme:dark){:root{--bg:#121316;--fg:#ececf1;--muted:#b4b7c4;--card:#1d1f26;--line:#3b3e4a;--accent:#8ab4f8;--bad:#f2b8b5;--ok:#7fd99a;--warn:#f0c674;--focus:#8ab4f8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.5}
+main{max-width:1040px;margin:0 auto;padding:16px}
+h1{font-size:1.75rem;margin:.5rem 0}
+h2{font-size:1.25rem;margin:2rem 0 .5rem}
+p{margin:.4rem 0}
+.muted{color:var(--muted)}
+.skip{position:absolute;left:-999px;top:0;background:var(--bg);color:var(--fg);padding:12px 16px;border:2px solid var(--focus)}
+.skip:focus{left:8px;top:8px;z-index:2}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.status{padding:12px 16px;border:2px solid var(--line);border-radius:8px;background:var(--card);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;padding:0;list-style:none;margin:0}
+.card{border:2px solid var(--line);border-radius:8px;padding:12px 16px;background:var(--card)}
+.card .count{font-size:2rem;font-weight:700;line-height:1.1}
+.card .state{font-weight:600}
+.card.bad{border-color:var(--bad)}.card.bad .state{color:var(--bad)}
+.card.ok .state{color:var(--ok)}
+.card.warn{border-color:var(--warn)}.card.warn .state{color:var(--warn)}
+.chip{display:inline-block;padding:2px 10px;border:2px solid var(--line);border-radius:999px;font-weight:700;font-size:.85rem;white-space:nowrap}
+.chip.bad{border-color:var(--bad);color:var(--bad)}
+.chip.ok{border-color:var(--ok);color:var(--ok)}
+.chip.warn{border-color:var(--warn);color:var(--warn)}
+.chip.off{border-style:dashed;color:var(--muted)}
+.box{border:2px solid var(--bad);border-radius:8px;padding:12px 16px;background:var(--card)}
+.box p{margin:.3rem 0}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+td.num,th.num{text-align:right;white-space:nowrap}
+td.nw{white-space:nowrap}
+th{background:var(--card)}
+details{margin:12px 0}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+footer{margin:2rem 0 1rem;color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip To Main Content</a>
+<main id="main">
+<h1>AP Controls Sample Report</h1>
+<p class="muted">Harbourline Supply Co. (a made-up company): the three-way match, the vendor compliance gate and the combined check, from the package&#39;s own sample files.</p>
+<p class="status" id="status" role="status">29 lines checked: 20 matched, 2 partial, 7 exceptions. 6 of 12 vendors held. 1 invoice line would pay a held vendor.</p>
+<h2>Summary</h2>
+<ul class="cards">
+<li class="card ok"><span class="count">20</span> <span class="name">Matched</span><br><span class="state">Clear To Pay</span></li>
+<li class="card warn"><span class="count">2</span> <span class="name">Partial</span><br><span class="state">Waiting</span></li>
+<li class="card bad"><span class="count">7</span> <span class="name">Exceptions</span><br><span class="state">Look Before Paying</span></li>
+<li class="card bad"><span class="count">6</span> <span class="name">Vendors Held</span><br><span class="state">Of 12</span></li>
+<li class="card bad"><span class="count">1</span> <span class="name">Held Payments</span><br><span class="state">996.90</span></li>
+</ul>
+<p class="muted">Quantity tolerance 1 unit, price tolerance 2 cents, insurance warning window 30 days, as of 2026-03-31. Amounts are the report's whole cents shown with two decimals.</p>
+<h2>Exceptions</h2>
+<div class="scroll" role="region" aria-label="Exception lines" tabindex="0"><table>
+<caption class="sr">Exception lines</caption>
+<thead><tr><th scope="col" class="nw">Status</th><th scope="col" class="nw">Invoice</th><th scope="col" class="nw">Vendor</th><th scope="col" class="nw">PO Line</th><th scope="col" class="num">Ordered</th><th scope="col" class="num">Received</th><th scope="col" class="num">Invoiced</th><th scope="col" class="num">Amount</th><th scope="col">Reason</th></tr></thead>
+<tbody>
+<tr><td class="nw"><span class="chip bad"><span aria-hidden="true">✕</span> EXCEPTION</span></td><td class="nw">INV-20017</td><td class="nw">V101</td><td class="nw">PO-5101 line 1</td><td class="num">39</td><td class="num">0</td><td class="num">39</td><td class="num">20,473.83</td><td>invoiced but not received: 39 units invoiced and nothing received</td></tr>
+<tr><td class="nw"><span class="chip bad"><span aria-hidden="true">✕</span> EXCEPTION</span></td><td class="nw">INV-20018</td><td class="nw">V102</td><td class="nw">PO-5102 line 1</td><td class="num">53</td><td class="num">53</td><td class="num">53</td><td class="num">48,517.26</td><td>price 915.42 is 0.03 over the PO price 915.39 per unit (tolerance 0.02)</td></tr>
+<tr><td class="nw"><span class="chip bad"><span aria-hidden="true">✕</span> EXCEPTION</span></td><td class="nw">INV-20019</td><td class="nw">V103</td><td class="nw">PO-5103 line 1</td><td class="num">58</td><td class="num">58</td><td class="num">60</td><td class="num">53,351.40</td><td>quantity over ordered: 60 invoiced in total, 58 ordered (tolerance 1); invoiced more than received: 60 invoiced in total, 58 received (tolerance 1)</td></tr>
+<tr><td class="nw"><span class="chip bad"><span aria-hidden="true">✕</span> EXCEPTION</span></td><td class="nw">INV-20020</td><td class="nw">V104</td><td class="nw">PO-5104 line 1</td><td class="num">8</td><td class="num">8</td><td class="num">8</td><td class="num">1,852.88</td><td>duplicate invoice: INV-20020 for PO PO-5104 line 1 from vendor V104 was already listed, paying it again would pay twice</td></tr>
+<tr><td class="nw"><span class="chip bad"><span aria-hidden="true">✕</span> EXCEPTION</span></td><td class="nw">INV-20021</td><td class="nw">V102</td><td class="nw">PO-9999 line 1</td><td class="num">-</td><td class="num">-</td><td class="num">5</td><td class="num">210.00</td><td>invoice has no PO line: PO PO-9999 line 1 is not in the purchase orders</td></tr>
+<tr><td class="nw"><span class="chip bad"><span aria-hidden="true">✕</span> EXCEPTION</span></td><td class="nw">INV-20022</td><td class="nw">V103</td><td class="nw">PO-5106 line 1</td><td class="num">56</td><td class="num">56</td><td class="num">56</td><td class="num">29,664.88</td><td>unit mismatch: invoiced in EA, ordered in BOX</td></tr>
+<tr><td class="nw"><span class="chip bad"><span aria-hidden="true">✕</span> EXCEPTION</span></td><td class="nw">INV-20023</td><td class="nw">V105</td><td class="nw">PO-5107 line 1</td><td class="num">34</td><td class="num">34</td><td class="num">34</td><td class="num">32,072.88</td><td>PO PO-5107 line 1 is closed, nothing more should be invoiced against it</td></tr>
+</tbody></table></div>
+<h2>Partial Lines</h2>
+<div class="scroll" role="region" aria-label="Partial lines" tabindex="0"><table>
+<caption class="sr">Partial lines</caption>
+<thead><tr><th scope="col" class="nw">Status</th><th scope="col" class="nw">Invoice</th><th scope="col" class="nw">Vendor</th><th scope="col" class="nw">PO Line</th><th scope="col" class="num">Ordered</th><th scope="col" class="num">Received</th><th scope="col" class="num">Invoiced</th><th scope="col" class="num">Amount</th><th scope="col">Reason</th></tr></thead>
+<tbody>
+<tr><td class="nw"><span class="chip warn"><span aria-hidden="true">!</span> PARTIAL</span></td><td class="nw">INV-20024</td><td class="nw">V112</td><td class="nw">PO-5108 line 1</td><td class="num">40</td><td class="num">25</td><td class="num">25</td><td class="num">16,898.75</td><td>partial: 25 of 40 ordered received, 25 invoiced so far</td></tr>
+<tr><td class="nw"><span class="chip warn"><span aria-hidden="true">!</span> PARTIAL</span></td><td class="nw">-</td><td class="nw">V101</td><td class="nw">PO-5109 line 1</td><td class="num">39</td><td class="num">39</td><td class="num">-</td><td class="num">-</td><td>received but not invoiced yet: 39 of 39 ordered received, nothing invoiced</td></tr>
+</tbody></table></div>
+<h2>Vendors Held From Payment</h2>
+<div class="scroll" role="region" aria-label="Held vendors" tabindex="0"><table>
+<caption class="sr">Held vendors</caption>
+<thead><tr><th scope="col" class="nw">Vendor</th><th scope="col">Name</th><th scope="col" class="nw">Insurance Expiry</th><th scope="col" class="nw">Waiver</th><th scope="col">Why Held</th></tr></thead>
+<tbody>
+<tr><td class="nw">V106</td><td>Pinecrest Cable Co.</td><td class="nw">2026-03-19</td><td class="nw">none</td><td>insurance expired on 2026-03-19, 12 days before 2026-03-31; there is no waiver</td></tr>
+<tr><td class="nw">V107</td><td>Brightwater Tools</td><td class="nw">2026-03-31</td><td class="nw">none</td><td>insurance expires on 2026-03-31, today (the warning window is 30 days); there is no waiver</td></tr>
+<tr><td class="nw">V108</td><td>Foxglove Hose and Fitting</td><td class="nw">-</td><td class="nw">none</td><td>insurance expiry date is blank; there is no waiver</td></tr>
+<tr><td class="nw">V109</td><td>Granite Bay Lubricants</td><td class="nw">2026-03-28</td><td class="nw">pending</td><td>insurance expired on 2026-03-28, 3 days before 2026-03-31; the waiver is still pending</td></tr>
+<tr><td class="nw">V110</td><td>Willow Creek Seals</td><td class="nw">2026-12-26</td><td class="nw">none</td><td>already flagged on hold in the vendor list</td></tr>
+<tr><td class="nw">V111</td><td>Stonebridge Valves</td><td class="nw">2026-04-30</td><td class="nw">none</td><td>insurance expires on 2026-04-30, in 30 days (the warning window is 30 days); there is no waiver</td></tr>
+</tbody></table></div>
+<h2>Payments To Held Vendors</h2>
+<div class="scroll" role="region" aria-label="Payments that would go to a held vendor" tabindex="0"><table>
+<caption class="sr">Payments that would go to a held vendor</caption>
+<thead><tr><th scope="col" class="nw">Vendor</th><th scope="col" class="nw">Invoice</th><th scope="col" class="nw">PO Line</th><th scope="col" class="nw">Match Result</th><th scope="col" class="num">Amount</th><th scope="col">Reason</th></tr></thead>
+<tbody>
+<tr><td class="nw">V106 Pinecrest Cable Co.</td><td class="nw">INV-20027</td><td class="nw">PO-5110 line 1</td><td class="nw"><span class="chip ok"><span aria-hidden="true">✓</span> MATCHED</span></td><td class="num">996.90</td><td>pay would go to a held vendor: insurance expired on 2026-03-19, 12 days before 2026-03-31; there is no waiver</td></tr>
+</tbody></table></div>
+<h2>Lines That Matched And Vendors That Are Clear</h2>
+<details><summary>20 matched lines</summary>
+<div class="scroll" role="region" aria-label="Matched lines" tabindex="0"><table>
+<caption class="sr">Matched lines</caption>
+<thead><tr><th scope="col" class="nw">Status</th><th scope="col" class="nw">Invoice</th><th scope="col" class="nw">Vendor</th><th scope="col" class="nw">PO Line</th><th scope="col" class="num">Ordered</th><th scope="col" class="num">Received</th><th scope="col" class="num">Invoiced</th><th scope="col" class="num">Amount</th><th scope="col">Reason</th></tr></thead>
+<tbody>
+<tr><td class="nw"><span class="chip ok"><span aria-hidden="true">✓</span> MATCHED</span></td><td class="nw">INV-20001</td><td class="nw">V103</td><td class="nw">PO-5001 line 1</td><td class="num">40</td><td class="num">40</td><td class="num">40</td><td class="num">5,837.20</td><td>-</td></tr>
+<tr><td class="nw"><span class="chip ok"><span aria-hidden="true">✓</span> MATCHED</span></td><td class="nw">INV-20002</td><td class="nw">V102</td><td class="nw">PO-5001 line 2</td><td class="num">23</td><td class="num">23</td><td class="num">23</td><td class="num">965.31</td><td>-</td></tr>
+<tr><td class="nw"><span class="chip ok"><span aria-hidden="true">✓</span> MATCHED</span></td><td class="nw">INV-20003</td><td class="nw">V101</td><td class="nw">PO-5002 line 1</td><td class="num">14</td><td class="num">14</td><td class="num">14</td><td class="num">2,404.50</td><td>-</td></tr>
+<tr><td class="nw"><span class="chip ok"><span aria-hidden="true">✓</span> MATCHED</span></td><td class="nw">INV-20004</td><td class="nw">V102</td><td class="nw">PO-5002 line 2</td><td class="num">37</td><td class="num">37</td><td class="num">37</td><td class="num">116.18</td><td>-</td></tr>
+<tr><td class="nw"><span class="chip ok"><span aria-hidden="true">✓</span> MATCHED</span></td><td class="nw">INV-20005</td><td class="nw">V102</td><td class="nw">PO-5003 line 1</td><td class="num">58</td><td class="num">58</td><td class="num">58</td><td class="num">51,920.44</td><td>-</td></tr>
+<tr><td class="nw"><span class="chip ok"><span aria-hidden="true">✓</span> MATCHED</span></td><td class="nw">INV-20006</td><td class="nw">V105</td><td class="nw">PO-5003 line 2</td><td class="num">29</td><td class="num">29</td><td class="num">29</td><td class="num">7,928.31</td><td>-</td></tr>
+<tr><td class="nw"><span class="chip ok"><span aria-hidden="true">✓</span> MATCHED</span></td><td class="nw">INV-20007</td><td class="nw">V104</td><td class="nw">PO-5004 line 1</td><td class="num">56</td><td class="num">56</td><td class="num">56</td><td class="num">4,352.88</td><td>-</td></tr>
+<tr><td class="nw"><span class="chip ok"><span aria-hidden="true">✓</span> MATCHED</span></td><td class="nw">INV-20008</td><td class="nw">V101</td><td class="nw">PO-5004 line 2</td><td class="num">47</td><td class="num">47</td><td class="num">47</td><td class="num">17,675.29</td><td>-</td></tr>
+<tr><td class="nw"><span class="chip ok"><span aria-hidden="true">✓</span> MATCHED</span></td><td class="nw">INV-20009</td><td class="nw">V112</td><td class="nw">PO-5005 line 1</td><td class="num">27</td><td class="num">27</td><td class="num">27</td><td class="num">837.81</td><td>-</td></tr>
+<tr><td class="nw"><span class="chip ok"><span aria-hidden="true">✓</span> MATCHED</span></td><td class="nw">INV-20010</td><td class="nw">V112</td><td class="nw">PO-5005 line 2</td><td class="num">52</td><td class="num">52</td><td class="num">52</td><td class="num">13,610.48</td><td>-</td></tr>
+<tr><td class="nw"><span class="chip ok"><span aria-hidden="true">✓</span> MATCHED</span></td><td class="nw">INV-20011</td><td class="nw">V103</td><td class="nw">PO-5006 line 1</td><td class="num">39</td><td class="num">39</td><td class="num">39</td><td class="num">32,230.38</td><td>-</td></tr>
+<tr><td class="nw"><span class="chip ok"><span aria-hidden="true">✓</span> MATCHED</span></td><td class="nw">INV-20012</td><td class="nw">V105</td><td class="nw">PO-5006 line 2</td><td class="num">34</td><td class="num">34</td><td class="num">34</td><td class="num">25,505.78</td><td>-</td></tr>
+<tr><td class="nw"><span class="chip ok"><span aria-hidden="true">✓</span> MATCHED</span></td><td class="nw">INV-20013</td><td class="nw">V105</td><td class="nw">PO-5007 line 1</td><td class="num">59</td><td class="num">59</td><td class="num">59</td><td class="num">20,984.53</td><td>-</td></tr>
+<tr><td class="nw"><span class="chip ok"><span aria-hidden="true">✓</span> MATCHED</span></td><td class="nw">INV-20014</td><td class="nw">V101</td><td class="nw">PO-5007 line 2</td><td class="num">58</td><td class="num">58</td><td class="num">58</td><td class="num">51,080.60</td><td>-</td></tr>
+<tr><td class="nw"><span class="chip ok"><span aria-hidden="true">✓</span> MATCHED</span></td><td class="nw">INV-20015</td><td class="nw">V102</td><td class="nw">PO-5008 line 1</td><td class="num">39</td><td class="num">39</td><td class="num">39</td><td class="num">10,719.93</td><td>-</td></tr>
+<tr><td class="nw"><span class="chip ok"><span aria-hidden="true">✓</span> MATCHED</span></td><td class="nw">INV-20016</td><td class="nw">V112</td><td class="nw">PO-5008 line 2</td><td class="num">59</td><td class="num">59</td><td class="num">59</td><td class="num">34,745.10</td><td>-</td></tr>
+<tr><td class="nw"><span class="chip ok"><span aria-hidden="true">✓</span> MATCHED</span></td><td class="nw">INV-20020</td><td class="nw">V104</td><td class="nw">PO-5104 line 1</td><td class="num">8</td><td class="num">8</td><td class="num">8</td><td class="num">1,852.88</td><td>-</td></tr>
+<tr><td class="nw"><span class="chip ok"><span aria-hidden="true">✓</span> MATCHED</span></td><td class="nw">INV-20025</td><td class="nw">V102</td><td class="nw">PO-5111 line 1</td><td class="num">14</td><td class="num">14</td><td class="num">14</td><td class="num">8,353.24</td><td>price is 0.02 over the PO price, inside the tolerance of 0.02</td></tr>
+<tr><td class="nw"><span class="chip ok"><span aria-hidden="true">✓</span> MATCHED</span></td><td class="nw">INV-20026</td><td class="nw">V103</td><td class="nw">PO-5112 line 1</td><td class="num">20</td><td class="num">20</td><td class="num">21</td><td class="num">6,415.08</td><td>-</td></tr>
+<tr><td class="nw"><span class="chip ok"><span aria-hidden="true">✓</span> MATCHED</span></td><td class="nw">INV-20027</td><td class="nw">V106</td><td class="nw">PO-5110 line 1</td><td class="num">10</td><td class="num">10</td><td class="num">10</td><td class="num">996.90</td><td>-</td></tr>
+</tbody></table></div>
+</details>
+<details><summary>6 clear vendors</summary>
+<div class="scroll" role="region" aria-label="Clear vendors" tabindex="0"><table>
+<caption class="sr">Clear vendors</caption>
+<thead><tr><th scope="col" class="nw">Vendor</th><th scope="col">Name</th><th scope="col" class="nw">Insurance Expiry</th><th scope="col" class="nw">Waiver</th><th scope="col">Notes</th></tr></thead>
+<tbody>
+<tr><td class="nw">V101</td><td>Northfield Bearings Ltd</td><td class="nw">2026-08-30</td><td class="nw">none</td><td>-</td></tr>
+<tr><td class="nw">V102</td><td>Maple Ridge Fasteners</td><td class="nw">2027-01-26</td><td class="nw">none</td><td>-</td></tr>
+<tr><td class="nw">V103</td><td>Cedar Hollow Packaging</td><td class="nw">2026-10-10</td><td class="nw">none</td><td>-</td></tr>
+<tr><td class="nw">V104</td><td>Tidewater Filters</td><td class="nw">2026-05-01</td><td class="nw">none</td><td>-</td></tr>
+<tr><td class="nw">V105</td><td>Lakeshore Gaskets</td><td class="nw">2026-02-19</td><td class="nw">approved</td><td>insurance expired on 2026-02-19, 40 days before 2026-03-31, covered by an approved waiver</td></tr>
+<tr><td class="nw">V112</td><td>Copperfield Hardware</td><td class="nw">2026-09-17</td><td class="nw">none</td><td>-</td></tr>
+</tbody></table></div>
+</details>
+<footer>Made-up data only. Built from the package&#39;s --json output by scripts/build-samples.mjs, not typed.</footer>
+</main>
+</body>
+</html>

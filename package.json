@@ -12,7 +12,8 @@
     "check:names": "node scripts/scan-names.mjs",
     "check:links": "node scripts/check-links.mjs",
     "test": "npx playwright test",
-    "diagrams": "node scripts/render-diagrams.mjs"
+    "diagrams": "node scripts/render-diagrams.mjs",
+    "samples:build": "node scripts/build-samples.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.10.2",
