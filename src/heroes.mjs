@@ -45,6 +45,15 @@ export const HEROES = {
     facts: ['For: a support or operations lead who owns escalation rules', 'Decides: which tier a ticket reaches, and why', 'Stack: React and Vite, installable', 'Privacy: runs in your browser, nothing is sent'],
     caption: 'The real app: rules and a ticket in, a route and its reasons out.',
   },
+  '/apps/claim-finder/': {
+    color: APPS,
+    vid: '/assets/apps/claim-finder',
+    start: [0, 0],
+    alt: 'The real app: several docs pages are pasted in, and the sentences that repeat are listed with the copy that adds a condition.',
+    line: 'Paste several docs pages and see which sentences repeat, and which copy adds a condition the others leave out.',
+    facts: ['For: a docs owner or enablement lead who keeps several guides in step', 'Decides: which repeated sentences have drifted, and where', 'Stack: React and Vite, installable', 'Privacy: runs in your browser, nothing is sent'],
+    caption: 'The real app: pages in, repeated and drifted claims out.',
+  },
   '/training/qa-automation-onboarding/': {
     color: TRAINING,
     line: 'Ten one-hour days take a tester who has never written code to a running Playwright test.',

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repeated Claim Finder | Iqrar Rizvi</title>
+<meta name="description" content="Repeated Claim Finder, from the Enablement section of Iqrar Rizvi's portfolio.">
+<meta property="og:title" content="Repeated Claim Finder | Iqrar Rizvi">
+<meta name="theme-color" content="#0f1115">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%230f766e%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22Arial%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EIR%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to Content</a>
+<header class="site"><div class="hr"><a class="brand big" href="/">Iqrar Rizvi</a>
+<div class="ic" id="icons">
+<button id="showmail" type="button" aria-expanded="false" aria-controls="mailbox" aria-label="Show email address" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></button>
+<a href="https://www.linkedin.com/in/iqrar-rizvi" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V16M8 7.6v.1M12 16v-5.5M12 13c0-1.6 1-2.5 2.3-2.5S16.5 11.4 16.5 13v3"/></svg></a>
+<a href="https://www.instagram.com/iqrar.rizvi.ai/" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></svg></a>
+<a href="https://x.com/iqrar_rizvi_ai" target="_blank" rel="noopener" aria-label="X (opens in a new tab)" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+<a href="https://github.com/rizvihiqrar" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 00-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+<button id="theme" type="button" aria-label="Switch to Dark Mode" title="Switch to Dark Mode"></button>
+</div></div>
+<div class="mailbox" id="mailbox" hidden aria-live="polite">
+<p class="check-why" id="check-why">One quick sum shows my email address and keeps spam bots out.</p>
+<form id="check" class="check" aria-describedby="check-why"><label for="ans" id="q">What is 4 + 3?</label><input id="ans" inputmode="numeric" autocomplete="off" aria-describedby="err"><button class="btn small" type="submit">Verify</button><span id="err" class="err" role="alert"></span></form>
+<div class="reveal" id="reveal" hidden><span class="addr" id="addr"></span><button class="btn small" id="copy" type="button">Copy</button></div>
+</div></header>
+<div class="layout">
+<nav class="rail" id="rail" aria-label="Sections"><a class="item" href="/#about">About Me</a><a class="item" href="/#operations">Operations</a><a class="item" aria-current="true" href="/#enablement">Enablement</a><a class="item" href="/#qa">QA Automation</a><a class="item" href="/#training">Training</a><a class="item" href="/#try">Projects</a><a class="item" href="/#art">Art</a></nav>
+<main id="main" data-sec="apps"><div class="inner"><article class="prose">
+<div class="hero"><div class="hero-text"><p class="crumb"><a class="ap-btn" href="https://iqrar-rizvi.github.io/workbench/#/claim-finder" target="_blank" rel="noopener">Open the App <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p><h1 id="repeated-claim-finder">Repeated Claim Finder</h1><p class="lead">Paste several docs pages and see which sentences repeat, and which copy adds a condition the others leave out.</p><ul class="facts"><li>For: a docs owner or enablement lead who keeps several guides in step</li><li>Decides: which repeated sentences have drifted, and where</li><li>Stack: React and Vite, installable</li><li>Privacy: runs in your browser, nothing is sent</li></ul><p class="note">Built with Claude and reviewed by me. Every example is invented.</p></div></div>
+<section class="card-sec" aria-labelledby="the-problem"><h2 id="the-problem">The Problem</h2>
+<p>The same sentence is often copied onto several docs pages, and over time one copy picks up a condition the others leave out. Readers then get two answers to one question. The Repeated Claim Finder app lists the sentences that appear on more than one page and shows which copy has drifted.</p>
+</section>
+<section class="card-sec" aria-labelledby="how-it-decides"><h2 id="how-it-decides">How It Decides</h2>
+<p>Paste several docs pages into the box. Each page starts with a line such as <code>=== Sign-in guide ===</code>. The page opens on an invented example. Copy Markdown and Download .md give the report. It is read-only: it never edits a page.</p>
+<p>Two sentences are the same claim when their words match after capitals, punctuation and spacing are ignored. Front matter, headings, code and tables are skipped.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table>
+<thead>
+<tr>
+<th>What the page finds</th>
+<th>What the page does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A sentence on more than one page</td>
+<td>It is listed with every page that has it</td>
+</tr>
+<tr>
+<td>A drifted copy</td>
+<td>One page adds a condition word (if, unless, only, after, before, when, once, until, within or except) that the other leaves out, and the page shows what it adds</td>
+</tr>
+<tr>
+<td>Copied word for word</td>
+<td>It is listed as a repeat, with no drift</td>
+</tr>
+<tr>
+<td>Nothing repeated</td>
+<td>The page says so</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Three invented examples:</strong> a reset time that drifted, a sentence copied word for word, and pages with nothing repeated.</li>
+<li><strong>The same rules run elsewhere:</strong> as a read-only check on the Success Enablement Playbook guides in its repository (<code>npm run claims</code>).</li>
+</ul>
+</section>
+<section class="card-sec" aria-labelledby="how-it-was-checked"><h2 id="how-it-was-checked">How It Was Checked</h2>
+<ul class="proof"><li><b>70</b> browser runs for this app</li><li><b>2</b> browsers</li><li><b>3</b> repeats, no flakes</li></ul>
+
+<ul>
+<li><strong>The rules:</strong> tested apart from the page, for the same sentence in different capitals and punctuation, a drifted copy, a copy word for word, and text that must be skipped.</li>
+<li><strong>The screen:</strong> browser tests in Chromium and Firefox paste pages, read the findings, copy and download the report, and reload to find the draft kept.</li>
+<li><strong>Deliberate breaks:</strong> letting a drifted copy count without a condition word, reading code blocks as claims, and counting a sentence twice on one page each made tests fail, and putting them back made them pass again.</li>
+</ul>
+</section>
+<section class="card-sec" aria-labelledby="limits"><h2 id="limits">Limits</h2>
+<p>It compares words, not meaning, so a claim reworded in different words is not found.</p>
+<details><summary>All the limits</summary>
+
+<ul>
+<li>It reads up to 30 pages, 800 sentences, and 60,000 characters a page.</li>
+<li>The examples are invented.</li>
+<li>The pages stay in the browser on that device.</li>
+</ul>
+</details>
+</section>
+
+</article></div></main>
+</div>
+<footer><span>© 2026 Iqrar Rizvi. All rights reserved.</span></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="/assets/page.js"></script>
+</body>
+</html>

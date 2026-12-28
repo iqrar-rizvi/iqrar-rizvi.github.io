@@ -50,6 +50,12 @@ ${R(32, 72, 300, 440, { rx: 14 })}${PILL(56, 96, 'High', 'rd', 90)}${PILL(160, 9
 ${[['Tier 1', 'Rule 1 fits'], ['Tier 2', 'Rule 3 fits'], ['Engineering', 'No rule sends it on']].map(([n, ex], i) => `${R(500, 72 + i * 152, 428, 120, { rx: 14, stroke: i === 2 ? 'var(--t-em)' : 'var(--t-line)', fill: i === 2 ? 'var(--t-em-bg)' : 'none', sw: i === 2 ? 2.5 : 1.5 })}${T(524, 118 + i * 152, n, { size: 32, w: 700 })}${T(524, 160 + i * 152, ex, { size: 22, fill: 'var(--text-3)' })}${i === 2 ? PILL(740, 90 + i * 152, 'Lands here', 'em', 170) : ''}${i < 2 ? `<path d="M714 ${192 + i * 152}v24" stroke="var(--t-line)" stroke-width="3" fill="none"/><path d="M704 ${208 + i * 152}l10 12 10-12" stroke="var(--t-line)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` : ''}`).join('')}
 ${'<path d="M332 292h140" stroke="var(--t-line)" stroke-width="3" stroke-dasharray="6 6" fill="none"/>'}`);
 
+// Repeated Claim Finder: two pages on the left, one drifted claim on the right.
+ART['Repeated Claim Finder'] = () => win('claim-finder · 2 pages', `
+${[['Sign-in guide', 'Reset links work'], ['Account FAQ', 'Reset links work']].map(([n, l], i) => `${R(32, 72 + i * 232, 300, 208, { rx: 14 })}${T(56, 124 + i * 232, n, { size: 28, w: 700 })}${T(56, 176 + i * 232, l, { size: 22, fill: 'var(--text-2)' })}`).join('')}
+${R(500, 72, 428, 440, { rx: 14, stroke: 'var(--t-am)', fill: 'var(--t-am-bg)', sw: 2.5 })}${PILL(524, 96, 'Drifted', 'am', 130)}${T(524, 200, 'Reset links stop working', { size: 30, w: 700 })}${T(524, 250, 'Sign-in guide adds: after 24 hours', { size: 22, fill: 'var(--text-3)' })}${PILL(524, 440, 'Found', 'em', 110)}
+${'<path d="M332 176h140M332 408h140" stroke="var(--t-line)" stroke-width="3" stroke-dasharray="6 6" fill="none"/>'}`);
+
 // 2. Live CI Dashboard: three figures and the runs on main, from content/ci-numbers.json.
 ART['Live CI Dashboard'] = () => {
   const { trend, medianMinutes: med, runs, passPct, flakyJobs, asOf } = CI;

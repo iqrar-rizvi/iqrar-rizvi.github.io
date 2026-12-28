@@ -72,7 +72,7 @@ Two sessions of 30 minutes, held in the week before go-live, with the customer's
 | Session | Who | What they can do afterwards |
 | --- | --- | --- |
 | 1: Everyday work | Everyone | Create a task, assign it, set a reminder, mark it done |
-| 2: Finding things | Leads and the front desk | Make their own saved filters for open and late work, change an assignee, find what is late |
+| 2: Finding things | Everyone who tracks open or late work | Make their own saved filters for open and late work, change an assignee, find what is late |
 
 - Use real tasks from the trial import, not made-up ones.
 - End each session with one task each: "make a task you would have put in the spreadsheet today."
