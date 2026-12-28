@@ -402,7 +402,7 @@ a.card:hover b{color:var(--accent)}
 .card span{display:block;font-size:15px;line-height:1.45;color:var(--text-2)}
 .phbox{display:flex;align-items:center;justify-content:center;height:100%;border:2px dashed var(--border);border-radius:10px;color:var(--text-3);font-weight:500}
 div.card.soon{cursor:default}
-.try{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px}
+.try{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px;align-items:start;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px}
 .try img{width:100%;height:auto;border-radius:10px;border:1px solid var(--border);display:block}
 .try img.d{display:none}
 :root[data-theme=dark] .try img.l{display:none}:root[data-theme=dark] .try img.d{display:block}
@@ -706,13 +706,15 @@ html.dv-on{overflow:hidden}
 main:has(.rg-preview) .card-sec td:first-child{white-space:nowrap}
 .card-sec details summary{cursor:pointer;font-weight:600;color:var(--text)}
 .rg-preview svg.rg-m{display:none}@media(max-width:560px){.rg-preview svg.rg-d{display:none}.rg-preview svg.rg-m{display:block}}
-.try .cats{margin:0 0 18px;padding:0;display:grid;gap:12px}
-.try .cat{display:flex;gap:12px;align-items:baseline}
-.try .cat dt{flex:0 0 76px;color:var(--text-2);font-size:13px;font-weight:500}
-.try .cat dd{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 8px;font-size:14.5px;line-height:1.5}
+.try .cats{margin:0 0 20px;padding:0;display:grid;gap:12px}
+.try .cat{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:baseline}
+.try .cat dt{color:var(--text-2);font-size:13px;font-weight:500}
+.try .cat dd{margin:0;display:flex;flex-wrap:wrap;gap:4px 8px;font-size:14.5px;line-height:1.5}
+.try .cat .it{display:inline-flex;gap:8px;white-space:nowrap}
 .try .cat dd a{color:var(--text);text-decoration:none;font-weight:500;white-space:nowrap}
 .try .cat dd a:hover,.try .cat dd a:focus-visible{color:var(--accent);text-decoration:underline}
-.try .cat .sep{color:var(--text-2)}
+.try .cat .sep{color:var(--text-2);flex-shrink:0}
+.try .cat .it:last-child .sep{display:none}
 .check-why{margin:0 0 8px;font-size:14px;color:var(--text-2)}
 /* Section sub-lines, origin pills and per-card tags (2026-12-24) */
 .sec-hd{display:block;margin-bottom:18px}.sec-hd h2{margin:0 0 6px}
