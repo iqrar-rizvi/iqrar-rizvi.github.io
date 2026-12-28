@@ -232,7 +232,7 @@ test('Workbench shows the whole suite: a one-line summary, a link for each tool 
   await expect(page.locator('#try h3')).toHaveText('Workbench');
   await expect(page.locator('#try .tools-l')).toHaveText('8 interactive QA & ops tools · runs locally, no sign-in');
   await expect(page.locator('#try .cat dt')).toHaveText(['Release', 'Support', 'Ops & AI']);
-  await expect(page.locator('#try .try p')).toHaveText('Turn release notes, tickets, and metrics into checklists, routes, and GO/NO-GO verdicts right in your browser.');
+  await expect(page.locator('#try .try p')).toHaveText('Paste release notes, tickets, or metrics for local verdicts, checklists, and briefs.');
   const chips = page.locator('#try .cat a');
   await expect(chips).toHaveText([/Release Triage/, /Release Gate/, /Release Test Plan/, /Escalation Router/, /Repeated Claim Finder/, /Alert Enrichment/, /Omitted-Step Finder/, /AI Delivery Metrics/]);
   await expect(chips.first()).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/#/release-triage');
