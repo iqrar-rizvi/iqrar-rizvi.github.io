@@ -402,15 +402,16 @@ a.card:hover b{color:var(--accent)}
 .card span{display:block;font-size:15px;line-height:1.45;color:var(--text-2)}
 .phbox{display:flex;align-items:center;justify-content:center;height:100%;border:2px dashed var(--border);border-radius:10px;color:var(--text-3);font-weight:500}
 div.card.soon{cursor:default}
-.try{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:26px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px}
+.try{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:26px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px}
+.try>a{order:2}
 .try img{width:100%;height:auto;border-radius:10px;border:1px solid var(--border);display:block}
 .try img.d{display:none}
 :root[data-theme=dark] .try img.l{display:none}:root[data-theme=dark] .try img.d{display:block}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .try img.l{display:none}:root:not([data-theme=light]) .try img.d{display:block}}
-.try h3{margin:0 0 6px;font-size:22px}.try p{margin:0 0 14px;color:var(--text-2)}
+.try-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:0 0 6px}.try h3{margin:0;font-size:22px}.try p{margin:0 0 14px;color:var(--text-2)}
 .try .go{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 22px;border-radius:999px;background:var(--text);color:var(--page);text-decoration:none;font-weight:500}
 .try .go:hover{opacity:.88}
-@media(max-width:760px){.try{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.try{grid-template-columns:minmax(0,1fr)}.try>a{order:0}}
 .more{margin:12px 0 0;font-size:15px}.more a{color:var(--accent)}
 .totop{position:fixed;right:24px;bottom:90px;z-index:50;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);font:inherit;font-size:14.5px;font-weight:500;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
 .totop.on{opacity:1;visibility:visible}
