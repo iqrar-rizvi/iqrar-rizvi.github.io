@@ -50,6 +50,13 @@ ${R(32, 72, 300, 440, { rx: 14 })}${PILL(56, 96, 'High', 'rd', 90)}${PILL(160, 9
 ${[['Tier 1', 'Rule 1 fits'], ['Tier 2', 'Rule 3 fits'], ['Engineering', 'No rule sends it on']].map(([n, ex], i) => `${R(500, 72 + i * 152, 428, 120, { rx: 14, stroke: i === 2 ? 'var(--t-em)' : 'var(--t-line)', fill: i === 2 ? 'var(--t-em-bg)' : 'none', sw: i === 2 ? 2.5 : 1.5 })}${T(524, 118 + i * 152, n, { size: 32, w: 700 })}${T(524, 160 + i * 152, ex, { size: 22, fill: 'var(--text-3)' })}${i === 2 ? PILL(740, 90 + i * 152, 'Lands here', 'em', 170) : ''}${i < 2 ? `<path d="M714 ${192 + i * 152}v24" stroke="var(--t-line)" stroke-width="3" fill="none"/><path d="M704 ${208 + i * 152}l10 12 10-12" stroke="var(--t-line)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` : ''}`).join('')}
 ${'<path d="M332 292h140" stroke="var(--t-line)" stroke-width="3" stroke-dasharray="6 6" fill="none"/>'}`);
 
+// Omitted-Step Finder: a claim strip on top, then a checklist of three pages, each with a mark for its two steps (a tick, or a dashed box when the step is missing).
+const STEP = (x, y, ok, label) => (ok ? TICK(x + 20, y + 26) + T(x + 50, y + 36, label, { size: 26, fill: 'var(--text-2)' })
+  : `<rect x="${x}" y="${y}" width="200" height="52" rx="10" fill="var(--t-rd-bg)" stroke="var(--t-rd)" stroke-width="2" stroke-dasharray="7 5"/>` + T(x + 100, y + 36, label, { size: 26, w: 600, fill: 'var(--t-rd)', anchor: 'middle' }));
+ART['Omitted-Step Finder'] = () => win('omitted-steps · 1 claim', `
+${R(32, 64, 896, 76, { rx: 14 })}${PILL(52, 83, 'Claim', 'bl', 100)}${T(180, 112, 'When a report can be scheduled', { size: 28, w: 600 })}
+${[['Reports guide', [1, 1]], ['Quick start', [1, 0]], ['Release notes', [0, 0]]].map(([n, [a, b]], i) => `${R(32, 160 + i * 112, 896, 100, { rx: 14, stroke: a && b ? 'var(--t-line)' : 'var(--t-rd)', fill: a && b ? 'none' : 'var(--t-rd-bg)', sw: a && b ? 1.5 : 2 })}${T(60, 222 + i * 112, n, { size: 30, w: 700 })}${STEP(470, 184 + i * 112, a, 'recipients')}${STEP(704, 184 + i * 112, b, 'time zone')}`).join('')}`);
+
 // Alert Enrichment: an alert strip on top, the customer and recent tickets side by side, and the first step along the bottom.
 ART['Alert Enrichment'] = () => win('alert-enrichment · 1 alert', `
 ${R(32, 64, 896, 76, { rx: 14 })}${PILL(52, 83, 'Critical', 'rd', 120)}${T(196, 112, 'Export job failing for acct 1042', { size: 28, w: 600 })}

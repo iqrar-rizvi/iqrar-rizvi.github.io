@@ -20,7 +20,7 @@ test('in dark mode the stat cards, the Workbench box and every tile frame share 
   await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
   const paint = (sel) => page.locator(sel).evaluateAll((l) => l.map((e) => { const s = getComputedStyle(e); return [s.backgroundColor, s.borderTopColor, s.borderTopWidth]; }));
   const all = [...(await paint('.proof li')), ...(await paint('.try')), ...(await paint('.win')), ...(await paint('.shot.thumb'))];
-  expect(all.length).toBe(3 + 1 + 23 + 23);
+  expect(all.length).toBe(3 + 1 + 24 + 24);
   for (const [bg, border, width] of all.filter((p) => p[2] !== '0px')) {
     expect(border).toBe('rgba(255, 255, 255, 0.08)');
     expect(parseFloat(width)).toBeGreaterThan(0.9);

@@ -9,10 +9,11 @@ const APPS = [
   ['escalation-router', 'Escalation Router'],
   ['claim-finder', 'Repeated Claim Finder'],
   ['alert-enrichment', 'Alert Enrichment'],
+  ['omitted-steps', 'Omitted-Step Finder'],
 ];
 const SECTIONS = ['The Problem', 'Who It Is For', 'How It Decides', 'How It Was Checked', 'Limits'];
 // Release Gate says who it is for in the top panel, so it has no card for it.
-const sectionsFor = (slug) => (slug === 'release-gate' || slug === 'release-test-plan' || slug === 'escalation-router' || slug === 'claim-finder' || slug === 'alert-enrichment' ? SECTIONS.filter((s) => s !== 'Who It Is For') : SECTIONS);
+const sectionsFor = (slug) => (slug === 'release-gate' || slug === 'release-test-plan' || slug === 'escalation-router' || slug === 'claim-finder' || slug === 'alert-enrichment' || slug === 'omitted-steps' ? SECTIONS.filter((s) => s !== 'Who It Is For') : SECTIONS);
 
 test('the Workbench panel covers the suite and Release Gate is a tile in Operations, and each opens its detail page or the app', async ({ page }) => {
   await page.goto('/');

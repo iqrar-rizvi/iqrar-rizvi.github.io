@@ -63,6 +63,15 @@ export const HEROES = {
     facts: ['For: a first responder on a support or operations team', 'Decides: who the alert is about, how fast to answer and what to do first', 'Stack: React and Vite, installable', 'Privacy: runs in your browser, nothing is sent'],
     caption: 'The real app: an alert in, the customer and a first step out.',
   },
+  '/apps/omitted-steps/': {
+    color: APPS,
+    vid: '/assets/apps/omitted-steps',
+    start: [0, 0],
+    alt: 'The real app: a claim and the steps it needs are written, docs pages are pasted in, and the pages that leave a step out are listed first with the missing step.',
+    line: 'Write what a docs claim needs, paste your pages and see which pages make the claim but leave a step out.',
+    facts: ['For: a docs owner or enablement lead who keeps several guides in step', 'Decides: which pages promise an outcome without every step it needs', 'Stack: React and Vite, installable', 'Privacy: runs in your browser, nothing is sent'],
+    caption: 'The real app: a claim and pages in, the missing steps out.',
+  },
   '/training/qa-automation-onboarding/': {
     color: TRAINING,
     line: 'Ten one-hour days take a tester who has never written code to a running Playwright test.',
