@@ -50,6 +50,13 @@ ${R(32, 72, 300, 440, { rx: 14 })}${PILL(56, 96, 'High', 'rd', 90)}${PILL(160, 9
 ${[['Tier 1', 'Rule 1 fits'], ['Tier 2', 'Rule 3 fits'], ['Engineering', 'No rule sends it on']].map(([n, ex], i) => `${R(500, 72 + i * 152, 428, 120, { rx: 14, stroke: i === 2 ? 'var(--t-em)' : 'var(--t-line)', fill: i === 2 ? 'var(--t-em-bg)' : 'none', sw: i === 2 ? 2.5 : 1.5 })}${T(524, 118 + i * 152, n, { size: 32, w: 700 })}${T(524, 160 + i * 152, ex, { size: 22, fill: 'var(--text-3)' })}${i === 2 ? PILL(740, 90 + i * 152, 'Lands here', 'em', 170) : ''}${i < 2 ? `<path d="M714 ${192 + i * 152}v24" stroke="var(--t-line)" stroke-width="3" fill="none"/><path d="M704 ${208 + i * 152}l10 12 10-12" stroke="var(--t-line)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` : ''}`).join('')}
 ${'<path d="M332 292h140" stroke="var(--t-line)" stroke-width="3" stroke-dasharray="6 6" fill="none"/>'}`);
 
+// Alert Enrichment: an alert strip on top, the customer and recent tickets side by side, and the first step along the bottom.
+ART['Alert Enrichment'] = () => win('alert-enrichment · 1 alert', `
+${R(32, 64, 896, 76, { rx: 14 })}${PILL(52, 83, 'Critical', 'rd', 120)}${T(196, 112, 'Export job failing for acct 1042', { size: 28, w: 600 })}
+${R(32, 160, 436, 240, { rx: 14 })}${T(56, 212, 'Northwind Dental', { size: 30, w: 700 })}${PILL(56, 244, 'Business', 'am', 130)}${PILL(204, 244, 'Reply in 1 h', 'bl', 170)}
+${R(492, 160, 436, 240, { rx: 14 })}${T(516, 204, 'Recent tickets', { size: 26, w: 700 })}${T(516, 262, 'T-501 Export to PDF fails', { size: 22, fill: 'var(--text-2)' })}${PILL(780, 238, 'Related', 'am', 128, 34)}${T(516, 330, 'T-488 Reminder late', { size: 22, fill: 'var(--text-3)' })}
+${R(32, 420, 896, 92, { rx: 14, stroke: 'var(--t-em)', fill: 'var(--t-em-bg)', sw: 2.5 })}${T(60, 478, 'First step: link to T-501', { size: 30, w: 700 })}`);
+
 // Repeated Claim Finder: two pages on the left, one drifted claim on the right.
 ART['Repeated Claim Finder'] = () => win('claim-finder · 2 pages', `
 ${[['Sign-in guide', 'Reset links work'], ['Account FAQ', 'Reset links work']].map(([n, l], i) => `${R(32, 72 + i * 232, 300, 208, { rx: 14 })}${T(56, 124 + i * 232, n, { size: 28, w: 700 })}${T(56, 176 + i * 232, l, { size: 22, fill: 'var(--text-2)' })}`).join('')}

@@ -54,6 +54,15 @@ export const HEROES = {
     facts: ['For: a docs owner or enablement lead who keeps several guides in step', 'Decides: which repeated sentences have drifted, and where', 'Stack: React and Vite, installable', 'Privacy: runs in your browser, nothing is sent'],
     caption: 'The real app: pages in, repeated and drifted claims out.',
   },
+  '/apps/alert-enrichment/': {
+    color: APPS,
+    vid: '/assets/apps/alert-enrichment',
+    start: [0, 0],
+    alt: 'The real app: an alert is pasted in and, beside it, the customer, their plan and response time, their recent tickets and a first step appear.',
+    line: 'Paste an alert and see who the customer is, their plan and response time, their recent tickets and a first step.',
+    facts: ['For: a first responder on a support or operations team', 'Decides: who the alert is about, how fast to answer and what to do first', 'Stack: React and Vite, installable', 'Privacy: runs in your browser, nothing is sent'],
+    caption: 'The real app: an alert in, the customer and a first step out.',
+  },
   '/training/qa-automation-onboarding/': {
     color: TRAINING,
     line: 'Ten one-hour days take a tester who has never written code to a running Playwright test.',
