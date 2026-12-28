@@ -72,6 +72,15 @@ export const HEROES = {
     facts: ['For: a docs owner or enablement lead who keeps several guides in step', 'Decides: which pages promise an outcome without every step it needs', 'Stack: React and Vite, installable', 'Privacy: runs in your browser, nothing is sent'],
     caption: 'The real app: a claim and pages in, the missing steps out.',
   },
+  '/apps/delivery-metrics/': {
+    color: APPS,
+    vid: '/assets/apps/delivery-metrics',
+    start: [0, 0],
+    alt: 'The real app: a table of finished changes is pasted in and the numbers for AI-assisted and other changes appear side by side, each marked lower, higher or about the same.',
+    line: 'Paste a table of finished changes and see how AI-assisted ones compare with the rest on four plain numbers.',
+    facts: ['For: a team lead or operations manager asked whether AI help is working', 'Decides: how merge time, review rounds, size and quick fixes compare, and whether a group is too small to compare', 'Stack: React and Vite, installable', 'Privacy: runs in your browser, nothing is sent'],
+    caption: 'The real app: finished changes in, numbers side by side out.',
+  },
   '/training/qa-automation-onboarding/': {
     color: TRAINING,
     line: 'Ten one-hour days take a tester who has never written code to a running Playwright test.',

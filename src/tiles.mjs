@@ -57,6 +57,13 @@ ART['Omitted-Step Finder'] = () => win('omitted-steps · 1 claim', `
 ${R(32, 64, 896, 76, { rx: 14 })}${PILL(52, 83, 'Claim', 'bl', 100)}${T(180, 112, 'When a report can be scheduled', { size: 28, w: 600 })}
 ${[['Reports guide', [1, 1]], ['Quick start', [1, 0]], ['Release notes', [0, 0]]].map(([n, [a, b]], i) => `${R(32, 160 + i * 112, 896, 100, { rx: 14, stroke: a && b ? 'var(--t-line)' : 'var(--t-rd)', fill: a && b ? 'none' : 'var(--t-rd-bg)', sw: a && b ? 1.5 : 2 })}${T(60, 222 + i * 112, n, { size: 30, w: 700 })}${STEP(470, 184 + i * 112, a, 'recipients')}${STEP(704, 184 + i * 112, b, 'time zone')}`).join('')}`);
 
+// AI Delivery Metrics: a header strip with two pills, then four metric rows each with two bars of different lengths and their values, and a note along the bottom.
+const BARPILL = (x, y, s, col, w) => { const [bg, fg] = COL[col]; return `<g class="pill"><rect x="${x}" y="${y}" width="${w}" height="38" rx="19" fill="${bg}" stroke="${fg}" stroke-opacity=".55" stroke-width="1.5"/>${T(x + w / 2, y + 27, s, { size: 24, w: 600, fill: fg, anchor: 'middle' })}</g>`; };
+ART['AI Delivery Metrics'] = () => win('delivery-metrics · 12 changes', `
+${R(32, 60, 896, 54, { rx: 14 })}${T(56, 96, 'Median', { size: 26, w: 600, fill: 'var(--text-2)' })}${BARPILL(300, 68, 'AI-assisted', 'bl', 190)}${BARPILL(514, 68, 'Not', 'sl', 100)}
+${[['Days to merge', 400, 218, '5.5', '3'], ['Review rounds', 400, 267, '3', '2'], ['Lines changed', 400, 311, '180', '140'], ['Fixed in 7 days', 329, 400, '70%', '85%']].map(([n, a, b, va, vb], i) => `${R(32, 124 + i * 80, 896, 72, { rx: 14 })}${T(56, 168 + i * 80, n, { size: 26, w: 700 })}<rect x="300" y="${132 + i * 80}" width="${a}" height="24" rx="8" fill="var(--t-bl-bg)" stroke="var(--t-bl)" stroke-width="1.5"/>${T(300 + a + 12, 152 + i * 80, va, { size: 24, w: 600 })}<rect x="300" y="${162 + i * 80}" width="${b}" height="24" rx="8" fill="var(--t-sl-bg)" stroke="var(--t-sl)" stroke-width="1.5"/>${T(300 + b + 12, 182 + i * 80, vb, { size: 24, w: 600, fill: 'var(--text-2)' })}`).join('')}
+${R(32, 452, 896, 62, { rx: 14, stroke: 'var(--t-am)', fill: 'var(--t-am-bg)', sw: 2 })}${T(480, 492, 'Not proof that AI is the cause', { size: 28, w: 700, anchor: 'middle' })}`);
+
 // Alert Enrichment: an alert strip on top, the customer and recent tickets side by side, and the first step along the bottom.
 ART['Alert Enrichment'] = () => win('alert-enrichment · 1 alert', `
 ${R(32, 64, 896, 76, { rx: 14 })}${PILL(52, 83, 'Critical', 'rd', 120)}${T(196, 112, 'Export job failing for acct 1042', { size: 28, w: 600 })}
