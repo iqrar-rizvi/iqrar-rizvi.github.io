@@ -25,7 +25,7 @@ Write the rules as an editable table with the columns At tier, Severity at least
 
 - **The rules:** tested apart from the page, for the boundary of each severity, two rules that both fit, a missing severity or plan, no rule fitting, and a loop between tiers.
 - **The screen:** browser tests in Chromium and Firefox edit the table, enter a ticket, read the route and the reasons, copy and download the record, and reload to find the draft kept.
-- **Deliberate breaks:** letting a later rule win, matching keywords inside a word, and letting a loop run on each made tests fail, and putting them back made them pass again.
+- **Deliberate breaks:** making the severity limit exclusive instead of at least, switching loop detection off, and letting unusable keywords match every ticket each made tests fail, and putting them back made them pass again.
 
 ## Limits
 
