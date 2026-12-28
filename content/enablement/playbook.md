@@ -29,4 +29,8 @@ Nothing publishes by itself: the workflow drafts and assigns, and a person reads
 
 [Your First Safe Import](/enablement/safe-import/) is a practice lesson, linked from the customer migration playbook. It is not a ninth guide: it has seven steps, three practice files with seeded mistakes, an answer key and a quiz, and it is kept beside the guides in the repository.
 
+### Starter Kit
+
+The [Support Knowledge Base Starter](/enablement/knowledge-base/) is a small help centre kept beside the guides: an article template, 8 example articles, an error lookup, an offline search page and a check for missing parts, broken links and old review dates. It is not a ninth guide. The [Enablement Trackers](/enablement/enablement-trackers/) package, from the platform repository, tracks onboarding paths, the month-end close and a process health check.
+
 The full source, tests and workflows are in the [success-enablement-playbook repository](https://github.com/rizvihiqrar/success-enablement-playbook).

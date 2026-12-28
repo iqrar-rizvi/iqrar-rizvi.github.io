@@ -92,6 +92,29 @@ ${R(488, 288, 440, 84, { rx: 14 })}${T(512, 340, 'Held payments', { size: 26, w:
 ${T(32, 424, 'The 12 vendors', { size: 24, fill: 'var(--text-3)' })}${T(928, 424, '6 held, 6 clear', { size: 24, w: 600, fill: 'var(--t-rd)', anchor: 'end' })}
 ${Array.from({ length: 12 }, (_, i) => { const cx = Math.round(54 + i * 77.45); return AP_HELD.includes(i) ? `<circle cx="${cx}" cy="480" r="22" fill="var(--t-rd-bg)" stroke="var(--t-rd)" stroke-width="2"/><path d="M${cx - 8} 472l16 16M${cx + 8} 472l-16 16" fill="none" stroke="var(--t-rd)" stroke-width="3" stroke-linecap="round"/>` : TICK(cx, 480, 'var(--t-em)', 22); }).join('')}`);
 
+// Schema Docs: a table with its sample rows (the private columns show ***), the lint count and the stale-copy count beside it, and the size of the database along the bottom.
+const SD_ROWS = [['id', '1042', 0], ['email', '***', 1], ['postal_code', '***', 1], ['city', 'Toronto', 0]];
+ART['Schema Docs'] = () => win('schema-docs · 12 tables', `
+${R(32, 64, 896, 64, { rx: 14 })}${T(56, 106, 'Spokeline Cycle Works', { size: 28, w: 700 })}${UPILL(708, 76, 'Read only', 'sl', 200)}
+${R(32, 148, 440, 300, { rx: 14 })}${T(56, 198, 'customers', { size: 28, w: 700, mono: true })}
+${SD_ROWS.map(([c, v, m], i) => `${R(56, 218 + i * 56, 392, 46, { rx: 10, fill: m ? 'var(--t-sl-bg)' : 'none', stroke: m ? 'var(--t-sl)' : 'var(--t-line)' })}${T(72, 249 + i * 56, c, { size: 24, fill: 'var(--text-2)' })}${T(432, 249 + i * 56, v, { size: 24, w: m ? 700 : 400, fill: m ? 'var(--t-sl)' : 'var(--text)', anchor: 'end' })}`).join('')}
+${R(488, 148, 440, 140, { rx: 14 })}${T(512, 198, 'Lint findings', { size: 26, w: 600 })}${T(904, 202, '11', { size: 44, w: 700, fill: 'var(--t-rd)', anchor: 'end' })}${T(512, 256, '7 of 7 rules fire', { size: 24, fill: 'var(--text-3)' })}
+${R(488, 308, 440, 140, { rx: 14, stroke: 'var(--t-am)', fill: 'var(--t-am-bg)', sw: 2 })}${T(512, 358, 'Stale copy', { size: 26, w: 600 })}${T(904, 362, '5', { size: 44, w: 700, fill: 'var(--t-am)', anchor: 'end' })}${T(512, 416, 'differences named', { size: 24, fill: 'var(--text-2)' })}
+${T(32, 496, '12 tables, 1 view, 55 columns', { size: 26, w: 600, fill: 'var(--text-2)' })}${T(928, 496, '51 of 55 described', { size: 24, fill: 'var(--text-3)', anchor: 'end' })}`);
+
+// Enablement Trackers: three tracker rows (onboarding with a progress bar, the close with a chain of tasks ending at the sign-off, the health check with its flag) under a 16-problem summary.
+ART['Enablement Trackers'] = () => win('enablement-trackers · 3 trackers', `
+${R(32, 64, 896, 64, { rx: 14 })}${T(56, 106, '16 problems in 3 trackers', { size: 28, w: 700 })}${UPILL(708, 76, 'Read only', 'sl', 200)}
+${R(32, 148, 896, 100, { rx: 14 })}${T(56, 196, 'Onboarding', { size: 30, w: 700 })}${T(56, 232, '7 people, 8 findings', { size: 24, fill: 'var(--text-2)' })}<rect x="520" y="178" width="380" height="26" rx="13" fill="none" stroke="var(--t-line)" stroke-width="1.5"/><rect x="520" y="178" width="129" height="26" rx="13" fill="var(--t-bl-bg)" stroke="var(--t-bl)" stroke-width="1.5"/>${T(520, 234, '34% of steps done', { size: 24, fill: 'var(--text-3)' })}
+${R(32, 264, 896, 100, { rx: 14 })}${T(56, 312, 'Month-end close', { size: 30, w: 700 })}${T(56, 348, 'Sign-off held by 12 tasks', { size: 24, fill: 'var(--text-2)' })}<path d="M538 306h292" stroke="var(--t-line)" stroke-width="3" fill="none"/>${[0, 1, 2, 3, 4].map((i) => `<circle cx="${538 + i * 73}" cy="306" r="17" fill="var(--t-am-bg)" stroke="var(--t-am)" stroke-width="2"/>`).join('')}<circle cx="904" cy="306" r="17" fill="var(--t-rd-bg)" stroke="var(--t-rd)" stroke-width="2" stroke-dasharray="5 4"/>
+${R(32, 380, 896, 100, { rx: 14, stroke: 'var(--t-rd)', fill: 'var(--t-rd-bg)', sw: 2 })}${T(56, 428, 'Health check', { size: 30, w: 700 })}${T(56, 464, '8 of 16 points, 3 no answers', { size: 24, fill: 'var(--text-2)' })}${UPILL(716, 408, 'Flagged', 'rd', 180)}`);
+
+// Support Knowledge Base Starter: a search box holding an error code, the one article it finds, and three of the checks that keep the articles in shape.
+ART['Support Knowledge Base Starter'] = () => win('knowledge-base · 8 articles', `
+${R(32, 64, 896, 72, { rx: 36 })}<circle cx="84" cy="98" r="15" fill="none" stroke="var(--text-3)" stroke-width="3"/><path d="M95 109l14 14" stroke="var(--text-3)" stroke-width="3" fill="none" stroke-linecap="round"/>${T(132, 112, 'E-1002', { size: 30, w: 600, mono: true })}
+${R(32, 156, 896, 144, { rx: 14, stroke: 'var(--t-em)', fill: 'var(--t-em-bg)', sw: 2 })}${T(56, 206, 'Locked Out After Too Many Tries', { size: 30, w: 700 })}${T(56, 246, 'Sign-in · kb-102-account-locked', { size: 24, fill: 'var(--text-3)' })}${T(56, 284, 'The account is locked for 15 minutes', { size: 24, fill: 'var(--text-2)' })}
+${['Every article has its 5 parts', 'Every error leads to an article', 'No review is over 90 days old'].map((l, i) => `${TICK(60, 344 + i * 62)}${T(100, 354 + i * 62, l, { size: 26, fill: 'var(--text-2)' })}`).join('')}${UPILL(688, 476, '9 seeded caught', 'em', 240)}`);
+
 // Alert Enrichment: an alert strip on top, the customer and recent tickets side by side, and the first step along the bottom.
 ART['Alert Enrichment'] = () => win('alert-enrichment · 1 alert', `
 ${R(32, 64, 896, 76, { rx: 14 })}${PILL(52, 83, 'Critical', 'rd', 120)}${T(196, 112, 'Export job failing for acct 1042', { size: 28, w: 600 })}

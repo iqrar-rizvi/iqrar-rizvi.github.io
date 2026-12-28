@@ -175,3 +175,141 @@ test('every playbook page has the same header, and the facts agree', async ({ pa
   // One spelling: practice, never practise, on the playbook pages.
   for (const url of PAGES) { await page.goto(url); expect(await page.locator('main').innerText()).not.toMatch(/practis/i); }
 });
+
+// Enablement Trackers (a platform package) and the Support Knowledge Base Starter (a playbook piece): each has a tile, a page built like the Operations package pages,
+// and a checked-in sample. The numbers must match the package README and TECHNICAL.md and the playbook README.
+const PIECES = [
+  { title: 'Enablement Trackers', url: '/enablement/enablement-trackers/', source: 'qa-automation-platform/tree/main/packages/enablement-trackers', repoLabel: /View Package And Proofs/, sample: '/assets/enablement-trackers/sample/index.html', proof: ['625', '16 of 16', '4 of 4', '42'], rows: 11 },
+  { title: 'Support Knowledge Base Starter', url: '/enablement/knowledge-base/', source: 'success-enablement-playbook/tree/main/playbook/knowledge-base', repoLabel: /View The Guide And Proofs/, sample: '/assets/knowledge-base/sample-search.html', proof: ['60', '159', '9 of 9', '15'], rows: 9 },
+];
+
+for (const p of PIECES) {
+  test(`${p.title} has a tile in Enablement that opens its page`, async ({ page }) => {
+    await page.goto('/');
+    const card = page.locator(`#enablement a.card[href="${p.url}"]`);
+    await expect(card).toHaveCount(1);
+    await expect(card.locator('b')).toContainText(p.title);
+    await card.click();
+    await expect(page).toHaveURL(new RegExp(`${p.url}$`));
+  });
+
+  test(`${p.title}: the page has its four sections, the numbers that match the source, and two buttons that open in a new tab`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.goto(p.url);
+    await expect(page.locator('h1')).toHaveText(p.title);
+    await expect(page.locator('.note')).toHaveText('Built with Claude and reviewed by me. Every example is invented.');
+    expect(await page.locator('article h2').allTextContents()).toEqual(['The Problem', 'How It Decides', 'How It Was Checked', 'Limits']);
+    await expect(page.locator('main')).toHaveAttribute('data-sec', 'enablement');
+    await expect(page.locator('#rail a[aria-current="true"]')).toHaveAttribute('href', '/#enablement');
+    const sample = page.getByRole('link', { name: /Open The Sample Report/ });
+    await expect(sample).toHaveAttribute('href', p.sample);
+    await expect(sample).toHaveAttribute('target', '_blank');
+    await expect(sample).toHaveAttribute('rel', /noopener/);
+    await expect(sample).toContainText('opens in a new tab');
+    const repo = page.getByRole('link', { name: p.repoLabel });
+    await expect(repo).toHaveAttribute('href', new RegExp(`${p.source}$`));
+    await expect(repo).toHaveAttribute('target', '_blank');
+    for (const n of p.proof) await expect(page.locator('.proof')).toContainText(n);
+    await expect(page.locator('main tbody tr')).toHaveCount(p.rows);
+    expect((await page.locator('main').innerText()).toLowerCase()).toContain('seeded');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  });
+
+  for (const scheme of ['light', 'dark']) {
+    test(`${p.url} has no serious accessibility problems (${scheme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+      await page.goto(p.url);
+      const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+      expect(r.violations.flatMap((v) => v.nodes.map((x) => `${v.id}: ${x.html.slice(0, 80)} ${x.any[0]?.message ?? ''}`))).toEqual([]);
+    });
+  }
+}
+
+test('the playbook page lists the Support Knowledge Base Starter and Enablement Trackers once each, beside the practice lesson, and they are not counted as guides', async ({ page }) => {
+  await page.goto('/enablement/playbook/');
+  for (const p of PIECES) await expect(page.locator(`main a[href="${p.url}"]`)).toHaveCount(1);
+  await expect(page.locator('main tbody tr:has(a[href^="/enablement/playbook/"])')).toHaveCount(8);
+});
+
+// The four pages of the Enablement Trackers sample are the package's own checked-in pages (examples/report/), with LF line endings. They link to each other by file name, so the folder must stay together.
+const TRACKERS = [
+  { file: 'index.html', h1: 'Enablement Trackers', status: '16 problems found across 3 trackers.' },
+  { file: 'onboarding.html', h1: 'Onboarding Path And Skills Tracker', status: '7 people, 34% of path steps done on average, 2 people below a skill target, 8 findings.' },
+  { file: 'close.html', h1: 'Month-End Close Checklist', status: 'As of 2027-01-08, business day 7 of the close: 4 of 20 tasks done, 2 tasks overdue, 7 findings.' },
+  { file: 'health.html', h1: 'Process Health Check', status: 'Returns Handling: 8 of 16 points, 3 no answers. Flagged: 3 or more no answers.' },
+];
+
+for (const t of TRACKERS) {
+  const url = `/assets/enablement-trackers/sample/${t.file}`;
+  test(`the Enablement Trackers sample ${t.file} is one self-contained page with the tool's numbers, and its links to the other pages work`, async ({ page, request }) => {
+    const r = await request.get(url);
+    expect(r.status()).toBe(200);
+    const html = await r.text();
+    expect(html).toContain(`<h1>${t.h1}`);
+    expect(html).toContain(`role="status">${t.status}</`);
+    expect(html).not.toMatch(/https?:\/\//);
+    expect(html).not.toMatch(/<(link|img|iframe|form)\b|<script[^>]*\ssrc=/i);
+    expect(html).not.toContain('\r');
+    await page.goto(url);
+    const hrefs = await page.locator('nav a').evaluateAll((l) => l.map((a) => a.getAttribute('href')));
+    expect(hrefs).toEqual(['index.html', 'onboarding.html', 'close.html', 'health.html']);
+    for (const h of hrefs) expect((await request.get(`/assets/enablement-trackers/sample/${h}`)).status(), h).toBe(200);
+  });
+
+  for (const scheme of ['light', 'dark']) {
+    test(`the Enablement Trackers sample ${t.file} has no serious accessibility problems (${scheme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+      await page.goto(url);
+      await page.locator('details').evaluateAll((l) => l.forEach((d) => { d.open = true; }));
+      const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+      expect(r.violations.flatMap((v) => v.nodes.map((x) => `${v.id}: ${x.html.slice(0, 80)} ${x.any[0]?.message ?? ''}`))).toEqual([]);
+    });
+  }
+}
+
+// The knowledge base sample is the playbook's own search page, built into assets/ by scripts/build-samples.mjs. Its only change is that each article link goes to the Markdown on GitHub, in a new tab, because the articles are not copied to this site.
+const KB_PAGE = '/assets/knowledge-base/sample-search.html';
+const KB_ARTICLE = 'https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/knowledge-base/';
+
+test('the knowledge base sample is one self-contained page whose only web address is the article folder on GitHub', async ({ request }) => {
+  const r = await request.get(KB_PAGE);
+  expect(r.status()).toBe(200);
+  const html = await r.text();
+  expect(html).toContain('<title>Tasklane Support Knowledge Base</title>');
+  expect(html.match(/https?:\/\/[^'"\s)<]+/g)).toEqual([KB_ARTICLE]);
+  expect(html).not.toMatch(/<(link|img|iframe)\b|<script[^>]*\ssrc=/i);
+  expect(html).not.toMatch(/innerHTML|document\.write|eval\(/);
+  expect(html).not.toContain('\r');
+  for (const id of ['kb-101-cannot-sign-in', 'kb-108-company-sign-in']) expect(html).toContain(`"id":"${id}"`);
+  expect((html.match(/"id":"kb-1\d\d-/g) || []).length).toBe(8);
+});
+
+test('the knowledge base sample searches by error code and by words, and each result links to its article on GitHub in a new tab', async ({ page }) => {
+  await page.goto(KB_PAGE);
+  await expect(page.locator('#count')).toHaveText('8 Articles');
+  await page.locator('#q').fill('E-1002');
+  await expect(page.locator('#count')).toHaveText('1 Result');
+  const link = page.locator('#results li a');
+  await expect(link).toHaveText('Locked Out After Too Many Tries');
+  await expect(link).toHaveAttribute('href', `${KB_ARTICLE}kb-102-account-locked.md`);
+  await expect(link).toHaveAttribute('target', '_blank');
+  await expect(link).toHaveAttribute('rel', /noopener/);
+  await expect(page.locator('#results .err')).toContainText('The account is locked for 15 minutes');
+  await page.locator('#q').fill('reminder');
+  await expect(page.locator('#count')).toHaveText('2 Results');
+  await page.locator('#q').fill('zzzz');
+  await expect(page.locator('#count')).toHaveText('No Results');
+  await expect(page.locator('#empty')).toBeVisible();
+  await page.locator('#all').click();
+  await expect(page.locator('#count')).toHaveText('8 Articles');
+});
+
+for (const scheme of ['light', 'dark']) {
+  test(`the knowledge base sample has no serious accessibility problems (${scheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+    await page.goto(KB_PAGE);
+    await page.locator('#q').fill('sign');
+    const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+    expect(r.violations.flatMap((v) => v.nodes.map((x) => `${v.id}: ${x.html.slice(0, 80)} ${x.any[0]?.message ?? ''}`))).toEqual([]);
+  });
+}

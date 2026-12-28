@@ -13,6 +13,9 @@ const FIGURES = [
   ['Upload Audit', '/operations/upload-audit/', '8 read-only SQL queries', '8 queries'],
   ['Rollout Gate', '/operations/rollout-gate/', '6 seeded scenarios', '6 seeded scenarios'],
   ['AP Controls', '/operations/ap-controls/', '16 seeded problems', '16 seeded problems'],
+  ['Schema Docs', '/operations/schema-docs/', '11 seeded lint problems', '11 seeded lint problems'],
+  ['Enablement Trackers', '/enablement/enablement-trackers/', '16 seeded problems', '16 seeded problems'],
+  ['Support Knowledge Base Starter', '/enablement/knowledge-base/', '9 seeded mistakes', '9 seeded mistakes'],
   ['Git for New Testers', '/training/git-workflow-guide/', '4 sessions of 30 minutes', '4 sessions'],
   ['Jira for New Testers', '/training/jira-workflow-guide/', '3 sessions of 30 minutes', '3 sessions'],
 ];
@@ -22,7 +25,7 @@ const result = (page, href) => page.locator(`a.card[href="${href}"] > span:not(.
 test('every tile has one short result line under its title', async ({ page }) => {
   await page.goto('/');
   const cards = await page.locator('a.card').evaluateAll((c) => c.map((x) => [x.querySelector('b').textContent.trim(), [...x.children].filter((e) => e.tagName === 'SPAN' && !e.classList.contains('sr-only')).map((e) => e.textContent.trim())]));
-  expect(cards.length).toBe(28);
+  expect(cards.length).toBe(31);
   for (const [title, lines] of cards) {
     expect(lines.length, title).toBe(1);
     expect(lines[0], title).not.toBe('');

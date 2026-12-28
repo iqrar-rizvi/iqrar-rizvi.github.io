@@ -7,6 +7,7 @@ const PAGES = [
   { title: 'Upload Audit', url: '/operations/upload-audit/', pkg: 'upload-audit', sampleLabel: /Open The Sample Dashboard/, sample: '/assets/upload-audit/sample-dashboard.html', proof: ['507', '20 of 20', '43 of 45'], rows: 7 },
   { title: 'Rollout Gate', url: '/operations/rollout-gate/', pkg: 'rollout-gate', sampleLabel: /Open The Sample Report/, sample: '/assets/rollout-gate/sample-report.html', proof: ['494', '6 of 6', '70', '21'], rows: 6 },
   { title: 'AP Controls', url: '/operations/ap-controls/', pkg: 'ap-controls', sampleLabel: /Open The Sample Report/, sample: '/assets/ap-controls/sample-report.html', proof: ['577', '16 of 16', '4 of 4', '50 of 50'], rows: 17 },
+  { title: 'Schema Docs', url: '/operations/schema-docs/', pkg: 'schema-docs', sampleLabel: /Open The Sample Report/, sample: '/assets/schema-docs/sample-dictionary.html', proof: ['716', '16 of 16', '7 of 7', '58'], rows: 7 },
 ];
 
 for (const p of PAGES) {
@@ -59,6 +60,50 @@ test('the sample dashboard is the package file: one self-contained page with 8 q
   expect(html).not.toMatch(/<(link|img|iframe)\b|<script[^>]*\ssrc=/i);
   expect(fs.statSync(new URL('../assets/upload-audit/sample-dashboard.html', import.meta.url)).size).toBeLessThan(40 * 1024);
 });
+
+// The Schema Docs sample is the package's own checked-in data dictionary page (examples/sample/docs/data-dictionary.html), copied with LF line endings.
+// The sample database is a made-up bike repair shop, and the columns on its mask list show *** in place of their values.
+const DICT = '/assets/schema-docs/sample-dictionary.html';
+
+test('the Schema Docs sample is the package page: self-contained, a made-up bike shop, masked columns shown as ***, no script and no web address', async ({ request }) => {
+  const r = await request.get(DICT);
+  expect(r.status()).toBe(200);
+  const html = await r.text();
+  expect(html).toContain('<h1>Data Dictionary: Spokeline Cycle Works</h1>');
+  expect(html).toContain('role="status">12 tables, 1 view, 55 columns, 11 foreign keys and 15 indexes. 51 of 55 columns have a description. Needs A Description: 4 columns and 1 table or view.</');
+  expect((html.match(/\*\*\*/g) || []).length).toBeGreaterThan(10);
+  expect(html).not.toMatch(/https?:\/\//);
+  expect(html).not.toMatch(/<(link|img|iframe|script|form|input)\b/i);
+  expect(html).not.toMatch(/\son[a-z]+=/i);
+  expect(html).not.toContain('\r');
+  expect(html).toMatch(/<html lang="en/);
+  expect(fs.statSync(new URL(`..${DICT}`, import.meta.url)).size).toBeLessThan(40 * 1024);
+});
+
+test('the Schema Docs page says the masked columns show *** and that the sample database is a made-up bike shop', async ({ page }) => {
+  await page.goto('/operations/schema-docs/');
+  const text = await page.locator('main').innerText();
+  expect(text).toContain('show ***');
+  expect(text).toContain('made-up bike repair shop');
+  expect(text).toContain('12 tables and 1 view');
+  expect(text).toContain('11 seeded lint problems');
+  expect(text).toContain('58 fixed bugs');
+});
+
+for (const scheme of ['light', 'dark']) {
+  test(`the Schema Docs sample page has no serious accessibility problems (${scheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+    await page.goto(DICT);
+    await expect(page.locator('h1')).toHaveText('Data Dictionary: Spokeline Cycle Works');
+    await expect(page.locator('[role="status"]')).toHaveCount(1);
+    await page.locator('details').evaluateAll((l) => l.forEach((d) => { d.open = true; }));
+    const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+    expect(r.violations.flatMap((v) => v.nodes.map((x) => `${v.id}: ${x.html.slice(0, 80)} ${x.any[0]?.message ?? ''}`))).toEqual([]);
+    await page.setViewportSize({ width: 390, height: 800 });
+    // A wide table scrolls inside its own box; the page itself must not scroll sideways.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  });
+}
 
 // The two sample reports are built by scripts/build-samples.mjs from the packages' own --json output, so the numbers here are the tool's.
 const REPORTS = [

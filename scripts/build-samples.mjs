@@ -2,8 +2,11 @@
 // so every number in them comes from the tool and none is typed here:
 //   assets/rollout-gate/sample-report.html  from  rollout-gate --scenario <name> --json  (all six seeded scenarios)
 //   assets/ap-controls/sample-report.html   from  ap-controls check ... --json  (the checked-in made-up sample files)
-// Run: npm run samples:build [rollout-gate|ap-controls]   (PLATFORM_DIR points at the qa-automation-platform checkout;
-// the default is the folder next to this repository). The packages exit 1 on purpose when they find something; only exit 2 is an error.
+//   assets/knowledge-base/sample-search.html  from  the playbook's own playbook/knowledge-base/search.html, with its article links pointed at GitHub (see buildKnowledgeBase)
+// The other checked-in samples are plain copies of a package's own pages: assets/enablement-trackers/sample/ (examples/report/) and
+// assets/schema-docs/sample-dictionary.html (examples/sample/docs/data-dictionary.html), both with line endings made LF.
+// Run: npm run samples:build [rollout-gate|ap-controls|knowledge-base]   (PLATFORM_DIR points at the qa-automation-platform checkout and
+// PLAYBOOK_DIR at the success-enablement-playbook checkout; the defaults are the folders next to this repository). The packages exit 1 on purpose when they find something; only exit 2 is an error.
 // Each report is one self-contained page: no network, no script, no web address, light and dark themes, and every value is escaped.
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -12,6 +15,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PLATFORM = process.env.PLATFORM_DIR ? path.resolve(process.env.PLATFORM_DIR) : path.resolve(ROOT, '..', 'qa-automation-platform');
+
+const PLAYBOOK = process.env.PLAYBOOK_DIR ? path.resolve(process.env.PLAYBOOK_DIR) : path.resolve(ROOT, '..', 'success-enablement-playbook');
 
 const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
@@ -224,6 +229,21 @@ function write(rel, html) {
   console.log(`${rel}: ${(Buffer.byteLength(html) / 1024).toFixed(1)} KB`);
 }
 
+// The playbook's search page links each result to a Markdown file beside it (kb-101-....md). Those files are not on this site, so the
+// copy sends each link to the article on GitHub, in a new tab. Nothing else changes: the script is the playbook's own, and the build
+// stops if either line it replaces is not found, so a changed page is noticed rather than copied wrongly.
+const KB_BASE = 'https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/knowledge-base/';
+function buildKnowledgeBase() {
+  let html = fs.readFileSync(path.join(PLAYBOOK, 'playbook', 'knowledge-base', 'search.html'), 'utf8').replace(/\r\n?/g, '\n');
+  const link = "link.setAttribute('href', encodeURIComponent(a.id) + '.md');";
+  const note = 'The articles are in this folder as Markdown files.';
+  if (!html.includes(link) || !html.includes(note)) throw new Error('The playbook search page has changed: update buildKnowledgeBase');
+  html = html.replace(link, () => `link.setAttribute('href', '${KB_BASE}' + encodeURIComponent(a.id) + '.md'); link.setAttribute('target', '_blank'); link.setAttribute('rel', 'noopener noreferrer');`)
+    .replace(note, 'The articles are on GitHub as Markdown files.');
+  write('assets/knowledge-base/sample-search.html', html);
+}
+
 const which = process.argv[2];
 if (!which || which === 'rollout-gate') buildRolloutGate();
 if (!which || which === 'ap-controls') buildApControls();
+if (!which || which === 'knowledge-base') buildKnowledgeBase();
