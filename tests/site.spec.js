@@ -30,7 +30,7 @@ test('the page is all in the HTML: About first, then the four sections, Projects
   await expect(page.locator('h1')).toHaveText('Iqrar Rizvi');
   await expect(page.locator('main section h2')).toHaveText(WORDS);
   await expect(page.locator('#rail a.item')).toHaveText(['About Me', ...WORDS]);
-  await expect(page.locator('a.card')).toHaveCount(25);
+  await expect(page.locator('a.card')).toHaveCount(26);
   await ctx.close();
 });
 
@@ -158,7 +158,7 @@ test('each list item goes to its section, and the heading is not hidden under th
 test('every tile opens the page it names, other sites in a new tab and this site in the same tab, and none is a dead link', async ({ page }) => {
   await page.goto('/');
   const cards = await page.locator('a.card').evaluateAll((l) => l.map((a) => [a.querySelector('b').textContent.replace('(opens in a new tab)', '').trim(), a.getAttribute('href'), a.getAttribute('target')]));
-  expect(cards.length).toBe(25);
+  expect(cards.length).toBe(26);
   for (const [title, href, target] of cards) {
     expect(href, title).toBeTruthy();
     expect(href, title).not.toBe('#');
@@ -250,7 +250,7 @@ test('Workbench shows the whole suite: a one-line summary, a chip for each tool,
 
 test('page stays under the size budget', async () => {
   const total = ['index.html', 'assets/site.css', 'assets/site.js'].reduce((n, f) => n + fs.statSync(f).size, 0);
-  expect(total).toBeLessThan(204 * 1024); // 200 until the Omitted-Step Finder tile (196.9 KB with it); 196 until the Alert Enrichment tile (193.5 KB with it); 192 after the Escalation Router and Repeated Claim Finder tiles; 184 until the Release Test Plan tile and card (about 2 KB) made the twentieth card
+  expect(total).toBeLessThan(208 * 1024); // 204 until the Upload Audit tile (206.2 KB with it, the home page grew by 5.3 KB); 200 until the Omitted-Step Finder tile (196.9 KB with it); 196 until the Alert Enrichment tile (193.5 KB with it); 192 after the Escalation Router and Repeated Claim Finder tiles; 184 until the Release Test Plan tile and card (about 2 KB) made the twentieth card
 });
 
 test('clicking the name goes to the site home page', async ({ page }) => {
@@ -285,7 +285,7 @@ test('no two tiles in Enablement and Operations share a layout, and none is a ro
   // The shapes a tile is drawn with, without its words: two tiles with one layout give the same string.
   const layouts = await page.locator('#enablement a.card, #operations a.card').evaluateAll((cards) => cards.map((c) => [c.getAttribute('href'),
     [...c.querySelectorAll('.shot.thumb svg :is(rect,circle,path)')].map((e) => [e.tagName, e.getAttribute('class'), e.getAttribute('width'), e.getAttribute('height')].join(':')).join()]));
-  expect(layouts.length).toBe(16);
+  expect(layouts.length).toBe(17);
   expect(new Set(layouts.map(([, shapes]) => shapes)).size).toBe(layouts.length);
   // Three rects of one size side by side was the old Release to Knowledge Base ribbon; no tile may use it again.
   const threeBoxes = layouts.filter(([, shapes]) => {

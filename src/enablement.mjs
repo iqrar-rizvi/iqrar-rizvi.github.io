@@ -117,6 +117,18 @@ export function buildEnablement({ rail, favicon, art }) {
     emit(`${PLAYBOOK}changelog/`, 'Changelog', withHead(html, playbookCrumb, `<div class="meta mpills"><ul class="pills">${DEMO}<li>${external(`${REPO}/blob/main/playbook/CHANGELOG.md`, 'View source')}</li></ul></div>`, false) + '');
   }
 
+  // The first safe import lesson: a summary page that links to the lesson in the playbook repository. It is a practice lesson, not a ninth guide, so it is not in the guide table.
+  {
+    const md = read('content/enablement/safe-import.md');
+    const url = '/enablement/safe-import/';
+    const src = `${REPO}/blob/main/playbook/onboarding/safe-import/first-safe-import.md`;
+    const metaLine = `<div class="meta mpills"><ul class="pills">${DEMO}<li>${external(src, 'View source')}</li></ul></div>`;
+    const html = render(md, '', '').replace(/<th>At a Glance<\/th>\s*<th><\/th>/, '<th colspan="2">At a Glance</th>');
+    const prev = { href: `${PLAYBOOK}onboarding/customer-migration-playbook/`, title: 'Customer Migration And Adoption Playbook' };
+    const pager = `<nav class="pager" aria-label="Next and previous guide"><a class="prev" href="${prev.href}">&larr; Previous: ${esc(prev.title)}</a>${external(src, 'Source: GitHub Markdown')}<span></span></nav>`;
+    emit(url, 'Your First Safe Import', withHead(html, playbookCrumb, metaLine) + pager);
+  }
+
   // Playbook index, with the guide table.
   {
     let table = '';

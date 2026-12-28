@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your First Safe Import | Iqrar Rizvi</title>
+<meta name="description" content="Your First Safe Import, from the Enablement section of Iqrar Rizvi's portfolio.">
+<meta property="og:title" content="Your First Safe Import | Iqrar Rizvi">
+<meta name="theme-color" content="#0f1115">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%230f766e%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22Arial%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EIR%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to Content</a>
+<header class="site"><div class="hr"><a class="brand big" href="/">Iqrar Rizvi</a>
+<div class="ic" id="icons">
+<button id="showmail" type="button" aria-expanded="false" aria-controls="mailbox" aria-label="Show email address" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></button>
+<a href="https://www.linkedin.com/in/iqrar-rizvi" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V16M8 7.6v.1M12 16v-5.5M12 13c0-1.6 1-2.5 2.3-2.5S16.5 11.4 16.5 13v3"/></svg></a>
+<a href="https://www.instagram.com/iqrar.rizvi.ai/" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></svg></a>
+<a href="https://x.com/iqrar_rizvi_ai" target="_blank" rel="noopener" aria-label="X (opens in a new tab)" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+<a href="https://github.com/rizvihiqrar" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 00-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+<button id="theme" type="button" aria-label="Switch to Dark Mode" title="Switch to Dark Mode"></button>
+</div></div>
+<div class="mailbox" id="mailbox" hidden aria-live="polite">
+<p class="check-why" id="check-why">One quick sum shows my email address and keeps spam bots out.</p>
+<form id="check" class="check" aria-describedby="check-why"><label for="ans" id="q">What is 4 + 3?</label><input id="ans" inputmode="numeric" autocomplete="off" aria-describedby="err"><button class="btn small" type="submit">Verify</button><span id="err" class="err" role="alert"></span></form>
+<div class="reveal" id="reveal" hidden><span class="addr" id="addr"></span><button class="btn small" id="copy" type="button">Copy</button></div>
+</div></header>
+<div class="layout">
+<nav class="rail" id="rail" aria-label="Sections"><a class="item" href="/#about">About Me</a><a class="item" href="/#operations">Operations</a><a class="item" aria-current="true" href="/#enablement">Enablement</a><a class="item" href="/#qa">QA Automation</a><a class="item" href="/#training">Training</a><a class="item" href="/#try">Projects</a><a class="item" href="/#art">Art</a></nav>
+<main id="main" data-sec="enablement"><div class="inner"><article class="prose">
+<p class="crumb"><a href="/#enablement">Enablement</a> / <a href="/enablement/playbook/">Playbook</a></p><h1 id="your-first-safe-import">Your First Safe Import</h1><p class="lead">A practice lesson for the first time you load a file of many rows into a system: seven small steps, three practice files with seeded mistakes, an answer key and a quiz.</p><div class="meta mpills"><ul class="pills"><li><b>Demo:</b> Tasklane</li><li>Drafted with Claude, reviewed by Iqrar</li><li><a class="ext" href="https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/onboarding/safe-import/first-safe-import.md" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a></li></ul></div>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table>
+<thead>
+<tr>
+<th colspan="2">At a Glance</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Audience</td>
+<td>Someone who has never loaded a file of many rows into a system, such as a list of stock, tasks or customers</td>
+</tr>
+<tr>
+<td>What it teaches</td>
+<td>Seven steps, always in the same order: back up, check the file, dry run, count before, real run, count after, and what to do when it goes wrong</td>
+</tr>
+<tr>
+<td>Practice</td>
+<td>Three files from an invented shop, Harbourlight Supplies, with 7 seeded mistakes (seeded means put in on purpose, so you can find them)</td>
+</tr>
+<tr>
+<td>Checks yourself</td>
+<td>An answer key with the row and the fix for each mistake, and a quiz of 10 questions</td>
+</tr>
+<tr>
+<td>Optional tool</td>
+<td>The import-checks package from the platform repository, which reads the file and writes nothing. Without it, check the file by eye against the column list</td>
+</tr>
+<tr>
+<td>Where it sits</td>
+<td>A practice lesson, linked from the <a href="/enablement/playbook/onboarding/customer-migration-playbook/">customer migration playbook</a>. It is not one of the 8 guides</td>
+</tr>
+</tbody></table></div>
+<section class="card-sec" aria-labelledby="the-problem"><h2 id="the-problem">The Problem</h2>
+<p>A bulk import is fast, and one bad row can load half a batch or charge the wrong order. A new hire is usually told to be careful and then left alone with the file. This lesson turns &quot;be careful&quot; into seven steps, and lets the learner find real mistakes in a safe place first.</p>
+</section>
+<section class="card-sec" aria-labelledby="how-it-works"><h2 id="how-it-works">How It Works</h2>
+<p>The lesson is a guide with practice files, kept in the playbook repository as Markdown.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What you do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. Back Up</td>
+<td>Export what is there now and keep the file you are about to load untouched. No backup, no import</td>
+</tr>
+<tr>
+<td>2. Check The File Against The Column List</td>
+<td>Compare the file with the rule book, one column at a time: names, order, empty values, dates, numbers and repeated ids</td>
+</tr>
+<tr>
+<td>3. Dry Run On A Few Rows</td>
+<td>Load 3 good rows first and check them by eye</td>
+</tr>
+<tr>
+<td>4. Count Before</td>
+<td>Write down the rows in the system, the rows in the file and the number you expect after</td>
+</tr>
+<tr>
+<td>5. Real Run</td>
+<td>Load the whole file and read every message</td>
+</tr>
+<tr>
+<td>6. Count After</td>
+<td>Compare with the number you wrote down, and open the first, the last and one from the middle</td>
+</tr>
+<tr>
+<td>7. When It Goes Wrong</td>
+<td>Stop, write down what you saw, do not run the file again, and call the person you wrote down in step 1</td>
+</tr>
+</tbody></table></div>
+<p>The practice has you run three files through steps 2 and 4, write down each mistake, and compare with the answer key. Then you fix one file in a copy, check that it says 0 problems, and compare it with the clean copy.</p>
+<p><strong><a href="https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/onboarding/safe-import/first-safe-import.md" target="_blank" rel="noopener">Read the lesson on GitHub</a></strong> · <a href="https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/onboarding/safe-import/column-list.md" target="_blank" rel="noopener">Column list</a> · <a href="https://github.com/rizvihiqrar/success-enablement-playbook/tree/main/playbook/onboarding/safe-import/practice-files" target="_blank" rel="noopener">Practice files</a> · <a href="https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/onboarding/safe-import/answer-key.md" target="_blank" rel="noopener">Answer key</a> · <a href="https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/onboarding/safe-import/quiz.md" target="_blank" rel="noopener">Quiz</a></p>
+</section>
+<section class="card-sec" aria-labelledby="how-it-was-checked"><h2 id="how-it-was-checked">How It Was Checked</h2>
+<ul class="proof"><li><b>12</b> new tests for the lesson</li><li><b>99</b> tests in the playbook, all passing</li><li><b>7</b> seeded mistakes, each with its row and fix</li></ul>
+
+<ul>
+<li><strong>The practice files:</strong> a test reads each file the way the import-checks tool does and checks that the rules find exactly the seeded mistakes and nothing else. Another checks that every mistake in the answer key is really in the file at the row it names.</li>
+<li><strong>The clean copies:</strong> each clean copy passes the rules, has the same number of lines as its practice file, and uses the same receipt ids.</li>
+<li><strong>The lesson itself:</strong> tests check that the steps come in order, that the check command is given and says the tool writes nothing, that the quiz has an answer for each question, and that the lesson says seeded, never another word.</li>
+<li><strong>A real run:</strong> the import-checks tool flags 2 problems in each of the first two files (rows 4 and 6 in the first, rows 3 and 5 in the second) and refuses the third file until its header is fixed. With the header fixed, it lists every column of the two empty lines at rows 5 and 6 (10 problems). That matches the 7 seeded mistakes in the answer key, and each clean copy gives 0 problems.</li>
+<li><strong>The omitted-step check:</strong> the playbook script that looks for steps a guide leaves out finds every step of a first import covered.</li>
+</ul>
+</section>
+<section class="card-sec" aria-labelledby="limits"><h2 id="limits">Limits</h2>
+<p>The practice company, files and numbers are invented. It teaches a one-file import into one system. It does not cover a system that has its own import screen, with its own warnings.</p>
+<details><summary>All the limits</summary>
+
+<ul>
+<li>The optional file checker needs Node 24 or newer and the platform repository&#39;s import-checks package.</li>
+<li>The lesson is one practice lesson, so it has no owner table row of its own on the playbook page. Its front matter names the owner, the review date and the product version, as the guides do.</li>
+<li>The column list covers one file layout, a stock receipts upload with five columns.</li>
+</ul>
+</details>
+</section>
+<nav class="pager" aria-label="Next and previous guide"><a class="prev" href="/enablement/playbook/onboarding/customer-migration-playbook/">&larr; Previous: Customer Migration And Adoption Playbook</a><a class="ext" href="https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/onboarding/safe-import/first-safe-import.md" target="_blank" rel="noopener noreferrer">Source: GitHub Markdown <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a><span></span></nav>
+</article></div></main>
+</div>
+<footer><span>© 2026 Iqrar Rizvi. All rights reserved.</span></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="/assets/page.js"></script>
+</body>
+</html>

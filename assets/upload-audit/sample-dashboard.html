@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upload Audit Dashboard</title>
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--fg:#1b1b1f;--muted:#4a4d57;--card:#f3f4f8;--line:#c9ccd6;--accent:#0b57d0;--bad:#b3261e;--ok:#146c2e;--focus:#0b57d0}
+@media (prefers-color-scheme:dark){:root{--bg:#121316;--fg:#ececf1;--muted:#b4b7c4;--card:#1d1f26;--line:#3b3e4a;--accent:#8ab4f8;--bad:#f2b8b5;--ok:#7fd99a;--focus:#8ab4f8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.5}
+main{max-width:1040px;margin:0 auto;padding:16px}
+h1{font-size:1.75rem;margin:.5rem 0}
+h2{font-size:1.25rem;margin:2rem 0 .5rem}
+p{margin:.4rem 0}
+.muted{color:var(--muted)}
+.skip{position:absolute;left:-999px;top:0;background:var(--bg);color:var(--fg);padding:12px 16px;border:2px solid var(--focus)}
+.skip:focus{left:8px;top:8px;z-index:2}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.status{padding:12px 16px;border:2px solid var(--line);border-radius:8px;background:var(--card);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;padding:0;list-style:none;margin:0}
+.card{border:2px solid var(--line);border-radius:8px;padding:12px 16px;background:var(--card)}
+.card .count{font-size:2rem;font-weight:700;line-height:1.1}
+.card .state{font-weight:600}
+.card.flagged{border-style:solid;border-color:var(--bad)}
+.card.flagged .state{color:var(--bad)}
+.card.clear .state{color:var(--ok)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.filters button{min-height:44px;min-width:44px;padding:8px 14px;border:2px solid var(--accent);border-radius:8px;background:transparent;color:var(--fg);font:inherit;cursor:pointer;transition:background-color .15s}
+.filters button[aria-pressed="true"]{background:var(--accent);color:var(--bg);font-weight:700}
+.filters button[aria-pressed="true"]::before{content:"\2713\00a0"}
+.chart{border:2px solid var(--line);border-radius:8px;padding:8px;background:var(--card)}
+.chart .axis{fill:var(--muted);font-size:12px}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .bar{fill:var(--accent)}
+.chart .gap{stroke:var(--bad);stroke-width:2}
+.chart .hatch-bg{fill:var(--card)}
+.chart .hatch-line{stroke:var(--bad);stroke-width:3}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:var(--card)}
+details{margin:12px 0}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+section[hidden]{display:none}
+footer{margin:2rem 0 1rem;color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip To Main Content</a>
+<main id="main">
+<h1>Upload Audit Dashboard</h1>
+<p class="muted">Tasklane Field Services (made-up data), 2026-01-05 to 2026-04-10</p>
+<p class="status" id="status" role="status">8 queries run. 20 problems flagged in 6 of 6 problem checks.</p>
+<h2>Problems By Type</h2>
+<ul class="cards">
+<li class="card flagged"><span class="count">4</span> <span class="name">Closed Order Charges</span><br><span class="state">Flagged</span></li>
+<li class="card flagged"><span class="count">2</span> <span class="name">Cost Drift</span><br><span class="state">Flagged</span></li>
+<li class="card flagged"><span class="count">4</span> <span class="name">Duplicate Lines</span><br><span class="state">Flagged</span></li>
+<li class="card flagged"><span class="count">5</span> <span class="name">Late Entries</span><br><span class="state">Flagged</span></li>
+<li class="card flagged"><span class="count">2</span> <span class="name">Row Count Mismatch</span><br><span class="state">Flagged</span></li>
+<li class="card flagged"><span class="count">3</span> <span class="name">Upload Gaps</span><br><span class="state">Flagged</span></li>
+</ul>
+<h2>Uploads Per Day</h2>
+<div class="chart"><svg viewBox="0 0 960 260" width="100%" role="img" aria-labelledby="chart-title chart-desc" focusable="false">
+<title id="chart-title">Lines uploaded per working day</title>
+<desc id="chart-desc">68 working days, the most lines in one day was 17, 3 days with no upload.</desc>
+<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" class="hatch-bg"/><line x1="0" y1="0" x2="0" y2="6" class="hatch-line"/></pattern></defs>
+<line x1="52" x2="948" y1="216.0" y2="216.0" class="grid"/>
+<text x="46" y="220.0" text-anchor="end" class="axis">0</text>
+<line x1="52" x2="948" y1="112.2" y2="112.2" class="grid"/>
+<text x="46" y="116.2" text-anchor="end" class="axis">9</text>
+<line x1="52" x2="948" y1="20.0" y2="20.0" class="grid"/>
+<text x="46" y="24.0" text-anchor="end" class="axis">17</text>
+<text x="52.0" y="236" class="axis">Jan 2026</text>
+<rect x="52.0" y="146.8" width="11.2" height="69.2" class="bar"><title>2026-01-05: 6 lines</title></rect>
+<rect x="65.2" y="43.1" width="11.2" height="172.9" class="bar"><title>2026-01-06: 15 lines</title></rect>
+<rect x="78.4" y="135.3" width="11.2" height="80.7" class="bar"><title>2026-01-07: 7 lines</title></rect>
+<rect x="91.5" y="112.2" width="11.2" height="103.8" class="bar"><title>2026-01-08: 9 lines</title></rect>
+<rect x="104.7" y="77.6" width="11.2" height="138.4" class="bar"><title>2026-01-09: 12 lines</title></rect>
+<rect x="117.9" y="135.3" width="11.2" height="80.7" class="bar"><title>2026-01-12: 7 lines</title></rect>
+<rect x="131.1" y="20.0" width="11.2" height="196.0" class="bar"><title>2026-01-13: 17 lines</title></rect>
+<rect x="144.2" y="66.1" width="11.2" height="149.9" class="bar"><title>2026-01-14: 13 lines</title></rect>
+<rect x="157.4" y="77.6" width="11.2" height="138.4" class="bar"><title>2026-01-15: 12 lines</title></rect>
+<rect x="170.6" y="146.8" width="11.2" height="69.2" class="bar"><title>2026-01-16: 6 lines</title></rect>
+<rect x="183.8" y="158.4" width="11.2" height="57.6" class="bar"><title>2026-01-19: 5 lines</title></rect>
+<rect x="196.9" y="112.2" width="11.2" height="103.8" class="bar"><title>2026-01-20: 9 lines</title></rect>
+<rect x="210.1" y="100.7" width="11.2" height="115.3" class="bar"><title>2026-01-21: 10 lines</title></rect>
+<rect x="223.3" y="180.7" width="11.2" height="35.3" fill="url(#hatch)" class="gap"><title>2026-01-22: no upload</title></rect>
+<rect x="236.5" y="100.7" width="11.2" height="115.3" class="bar"><title>2026-01-23: 10 lines</title></rect>
+<rect x="249.6" y="89.2" width="11.2" height="126.8" class="bar"><title>2026-01-26: 11 lines</title></rect>
+<rect x="262.8" y="89.2" width="11.2" height="126.8" class="bar"><title>2026-01-27: 11 lines</title></rect>
+<rect x="276.0" y="135.3" width="11.2" height="80.7" class="bar"><title>2026-01-28: 7 lines</title></rect>
+<rect x="289.2" y="146.8" width="11.2" height="69.2" class="bar"><title>2026-01-29: 6 lines</title></rect>
+<rect x="302.4" y="77.6" width="11.2" height="138.4" class="bar"><title>2026-01-30: 12 lines</title></rect>
+<text x="315.5" y="236" class="axis">Feb 2026</text>
+<rect x="315.5" y="112.2" width="11.2" height="103.8" class="bar"><title>2026-02-02: 9 lines</title></rect>
+<rect x="328.7" y="100.7" width="11.2" height="115.3" class="bar"><title>2026-02-03: 10 lines</title></rect>
+<rect x="341.9" y="100.7" width="11.2" height="115.3" class="bar"><title>2026-02-04: 10 lines</title></rect>
+<rect x="355.1" y="135.3" width="11.2" height="80.7" class="bar"><title>2026-02-05: 7 lines</title></rect>
+<rect x="368.2" y="100.7" width="11.2" height="115.3" class="bar"><title>2026-02-06: 10 lines</title></rect>
+<rect x="381.4" y="146.8" width="11.2" height="69.2" class="bar"><title>2026-02-09: 6 lines</title></rect>
+<rect x="394.6" y="146.8" width="11.2" height="69.2" class="bar"><title>2026-02-10: 6 lines</title></rect>
+<rect x="407.8" y="123.8" width="11.2" height="92.2" class="bar"><title>2026-02-11: 8 lines</title></rect>
+<rect x="420.9" y="112.2" width="11.2" height="103.8" class="bar"><title>2026-02-12: 9 lines</title></rect>
+<rect x="434.1" y="43.1" width="11.2" height="172.9" class="bar"><title>2026-02-13: 15 lines</title></rect>
+<rect x="447.3" y="77.6" width="11.2" height="138.4" class="bar"><title>2026-02-17: 12 lines</title></rect>
+<rect x="460.5" y="66.1" width="11.2" height="149.9" class="bar"><title>2026-02-18: 13 lines</title></rect>
+<rect x="473.6" y="123.8" width="11.2" height="92.2" class="bar"><title>2026-02-19: 8 lines</title></rect>
+<rect x="486.8" y="54.6" width="11.2" height="161.4" class="bar"><title>2026-02-20: 14 lines</title></rect>
+<rect x="500.0" y="135.3" width="11.2" height="80.7" class="bar"><title>2026-02-23: 7 lines</title></rect>
+<rect x="513.2" y="123.8" width="11.2" height="92.2" class="bar"><title>2026-02-24: 8 lines</title></rect>
+<rect x="526.4" y="123.8" width="11.2" height="92.2" class="bar"><title>2026-02-25: 8 lines</title></rect>
+<rect x="539.5" y="180.7" width="11.2" height="35.3" fill="url(#hatch)" class="gap"><title>2026-02-26: no upload</title></rect>
+<rect x="552.7" y="54.6" width="11.2" height="161.4" class="bar"><title>2026-02-27: 14 lines</title></rect>
+<text x="565.9" y="236" class="axis">Mar 2026</text>
+<rect x="565.9" y="146.8" width="11.2" height="69.2" class="bar"><title>2026-03-02: 6 lines</title></rect>
+<rect x="579.1" y="100.7" width="11.2" height="115.3" class="bar"><title>2026-03-03: 10 lines</title></rect>
+<rect x="592.2" y="100.7" width="11.2" height="115.3" class="bar"><title>2026-03-04: 10 lines</title></rect>
+<rect x="605.4" y="112.2" width="11.2" height="103.8" class="bar"><title>2026-03-05: 9 lines</title></rect>
+<rect x="618.6" y="135.3" width="11.2" height="80.7" class="bar"><title>2026-03-06: 7 lines</title></rect>
+<rect x="631.8" y="181.4" width="11.2" height="34.6" class="bar"><title>2026-03-09: 3 lines</title></rect>
+<rect x="644.9" y="112.2" width="11.2" height="103.8" class="bar"><title>2026-03-10: 9 lines</title></rect>
+<rect x="658.1" y="135.3" width="11.2" height="80.7" class="bar"><title>2026-03-11: 7 lines</title></rect>
+<rect x="671.3" y="158.4" width="11.2" height="57.6" class="bar"><title>2026-03-12: 5 lines</title></rect>
+<rect x="684.5" y="158.4" width="11.2" height="57.6" class="bar"><title>2026-03-13: 5 lines</title></rect>
+<rect x="697.6" y="123.8" width="11.2" height="92.2" class="bar"><title>2026-03-16: 8 lines</title></rect>
+<rect x="710.8" y="54.6" width="11.2" height="161.4" class="bar"><title>2026-03-17: 14 lines</title></rect>
+<rect x="724.0" y="123.8" width="11.2" height="92.2" class="bar"><title>2026-03-18: 8 lines</title></rect>
+<rect x="737.2" y="180.7" width="11.2" height="35.3" fill="url(#hatch)" class="gap"><title>2026-03-19: no upload</title></rect>
+<rect x="750.4" y="77.6" width="11.2" height="138.4" class="bar"><title>2026-03-20: 12 lines</title></rect>
+<rect x="763.5" y="158.4" width="11.2" height="57.6" class="bar"><title>2026-03-23: 5 lines</title></rect>
+<rect x="776.7" y="89.2" width="11.2" height="126.8" class="bar"><title>2026-03-24: 11 lines</title></rect>
+<rect x="789.9" y="135.3" width="11.2" height="80.7" class="bar"><title>2026-03-25: 7 lines</title></rect>
+<rect x="803.1" y="100.7" width="11.2" height="115.3" class="bar"><title>2026-03-26: 10 lines</title></rect>
+<rect x="816.2" y="169.9" width="11.2" height="46.1" class="bar"><title>2026-03-27: 4 lines</title></rect>
+<rect x="829.4" y="77.6" width="11.2" height="138.4" class="bar"><title>2026-03-30: 12 lines</title></rect>
+<rect x="842.6" y="135.3" width="11.2" height="80.7" class="bar"><title>2026-03-31: 7 lines</title></rect>
+<text x="855.8" y="236" class="axis">Apr 2026</text>
+<rect x="855.8" y="146.8" width="11.2" height="69.2" class="bar"><title>2026-04-01: 6 lines</title></rect>
+<rect x="868.9" y="135.3" width="11.2" height="80.7" class="bar"><title>2026-04-02: 7 lines</title></rect>
+<rect x="882.1" y="146.8" width="11.2" height="69.2" class="bar"><title>2026-04-06: 6 lines</title></rect>
+<rect x="895.3" y="66.1" width="11.2" height="149.9" class="bar"><title>2026-04-07: 13 lines</title></rect>
+<rect x="908.5" y="123.8" width="11.2" height="92.2" class="bar"><title>2026-04-08: 8 lines</title></rect>
+<rect x="921.6" y="146.8" width="11.2" height="69.2" class="bar"><title>2026-04-09: 6 lines</title></rect>
+<rect x="934.8" y="100.7" width="11.2" height="115.3" class="bar"><title>2026-04-10: 10 lines</title></rect>
+<text x="52" y="254" class="axis">Solid bar: lines uploaded that day. Hatched bar: no upload that working day.</text>
+</svg></div>
+<p>Working days with no upload (3): 2026-01-22, 2026-02-26, 2026-03-19.</p>
+<details><summary>Show The Numbers Behind The Chart</summary>
+<div class="scroll" role="region" aria-label="Lines uploaded per working day" tabindex="0"><table><thead><tr><th scope="col">day</th><th scope="col">files</th><th scope="col">lines</th><th scope="col">amount_cents</th><th scope="col">cost_cents</th></tr></thead><tbody>
+<tr><td>2026-01-05</td><td>1</td><td>6</td><td>138320</td><td>100130</td></tr>
+<tr><td>2026-01-06</td><td>1</td><td>15</td><td>281330</td><td>201680</td></tr>
+<tr><td>2026-01-07</td><td>1</td><td>7</td><td>402780</td><td>285869</td></tr>
+<tr><td>2026-01-08</td><td>1</td><td>9</td><td>142870</td><td>102130</td></tr>
+<tr><td>2026-01-09</td><td>1</td><td>12</td><td>527240</td><td>379474</td></tr>
+<tr><td>2026-01-12</td><td>1</td><td>7</td><td>199430</td><td>144269</td></tr>
+<tr><td>2026-01-13</td><td>1</td><td>17</td><td>421330</td><td>300097</td></tr>
+<tr><td>2026-01-14</td><td>1</td><td>13</td><td>257460</td><td>182320</td></tr>
+<tr><td>2026-01-15</td><td>1</td><td>12</td><td>340620</td><td>245588</td></tr>
+<tr><td>2026-01-16</td><td>1</td><td>6</td><td>116200</td><td>82660</td></tr>
+<tr><td>2026-01-19</td><td>1</td><td>5</td><td>70560</td><td>50809</td></tr>
+<tr><td>2026-01-20</td><td>1</td><td>9</td><td>133770</td><td>96594</td></tr>
+<tr><td>2026-01-21</td><td>1</td><td>10</td><td>221900</td><td>157223</td></tr>
+<tr><td>2026-01-22</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>2026-01-23</td><td>1</td><td>10</td><td>311290</td><td>224736</td></tr>
+<tr><td>2026-01-26</td><td>1</td><td>11</td><td>249620</td><td>178987</td></tr>
+<tr><td>2026-01-27</td><td>1</td><td>11</td><td>263130</td><td>187981</td></tr>
+<tr><td>2026-01-28</td><td>1</td><td>7</td><td>140210</td><td>100099</td></tr>
+<tr><td>2026-01-29</td><td>1</td><td>6</td><td>137480</td><td>98371</td></tr>
+<tr><td>2026-01-30</td><td>1</td><td>12</td><td>176610</td><td>126300</td></tr>
+<tr><td>2026-02-02</td><td>1</td><td>9</td><td>293720</td><td>209690</td></tr>
+<tr><td>2026-02-03</td><td>1</td><td>10</td><td>366800</td><td>261525</td></tr>
+<tr><td>2026-02-04</td><td>1</td><td>10</td><td>213150</td><td>153554</td></tr>
+<tr><td>2026-02-05</td><td>1</td><td>7</td><td>198730</td><td>142826</td></tr>
+<tr><td>2026-02-06</td><td>1</td><td>10</td><td>238840</td><td>172082</td></tr>
+<tr><td>2026-02-09</td><td>1</td><td>6</td><td>79240</td><td>55480</td></tr>
+<tr><td>2026-02-10</td><td>1</td><td>6</td><td>271320</td><td>194943</td></tr>
+<tr><td>2026-02-11</td><td>1</td><td>8</td><td>167440</td><td>120294</td></tr>
+<tr><td>2026-02-12</td><td>1</td><td>9</td><td>197540</td><td>140192</td></tr>
+<tr><td>2026-02-13</td><td>1</td><td>15</td><td>500780</td><td>353033</td></tr>
+<tr><td>2026-02-17</td><td>1</td><td>12</td><td>258510</td><td>184025</td></tr>
+<tr><td>2026-02-18</td><td>1</td><td>13</td><td>364490</td><td>260799</td></tr>
+<tr><td>2026-02-19</td><td>1</td><td>8</td><td>94150</td><td>67526</td></tr>
+<tr><td>2026-02-20</td><td>1</td><td>14</td><td>269640</td><td>191475</td></tr>
+<tr><td>2026-02-23</td><td>1</td><td>7</td><td>146230</td><td>104804</td></tr>
+<tr><td>2026-02-24</td><td>1</td><td>8</td><td>84420</td><td>59831</td></tr>
+<tr><td>2026-02-25</td><td>1</td><td>8</td><td>148820</td><td>104500</td></tr>
+<tr><td>2026-02-26</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>2026-02-27</td><td>1</td><td>14</td><td>174020</td><td>124818</td></tr>
+<tr><td>2026-03-02</td><td>1</td><td>6</td><td>76090</td><td>58888</td></tr>
+<tr><td>2026-03-03</td><td>1</td><td>10</td><td>364350</td><td>259962</td></tr>
+<tr><td>2026-03-04</td><td>1</td><td>10</td><td>234850</td><td>169492</td></tr>
+<tr><td>2026-03-05</td><td>1</td><td>9</td><td>133490</td><td>96840</td></tr>
+<tr><td>2026-03-06</td><td>1</td><td>7</td><td>199640</td><td>144702</td></tr>
+<tr><td>2026-03-09</td><td>1</td><td>3</td><td>92960</td><td>70856</td></tr>
+<tr><td>2026-03-10</td><td>1</td><td>9</td><td>85120</td><td>67751</td></tr>
+<tr><td>2026-03-11</td><td>1</td><td>7</td><td>193480</td><td>145071</td></tr>
+<tr><td>2026-03-12</td><td>1</td><td>5</td><td>119140</td><td>84162</td></tr>
+<tr><td>2026-03-13</td><td>1</td><td>5</td><td>50750</td><td>39984</td></tr>
+<tr><td>2026-03-16</td><td>1</td><td>8</td><td>242760</td><td>175927</td></tr>
+<tr><td>2026-03-17</td><td>1</td><td>14</td><td>393820</td><td>283284</td></tr>
+<tr><td>2026-03-18</td><td>1</td><td>8</td><td>264180</td><td>191753</td></tr>
+<tr><td>2026-03-19</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>2026-03-20</td><td>1</td><td>12</td><td>241570</td><td>185382</td></tr>
+<tr><td>2026-03-23</td><td>1</td><td>5</td><td>199920</td><td>142408</td></tr>
+<tr><td>2026-03-24</td><td>1</td><td>11</td><td>373520</td><td>277009</td></tr>
+<tr><td>2026-03-25</td><td>1</td><td>7</td><td>266000</td><td>191056</td></tr>
+<tr><td>2026-03-26</td><td>1</td><td>10</td><td>367220</td><td>261107</td></tr>
+<tr><td>2026-03-27</td><td>1</td><td>4</td><td>107940</td><td>82704</td></tr>
+<tr><td>2026-03-30</td><td>1</td><td>12</td><td>358960</td><td>263877</td></tr>
+<tr><td>2026-03-31</td><td>1</td><td>7</td><td>157010</td><td>109871</td></tr>
+<tr><td>2026-04-01</td><td>1</td><td>6</td><td>104300</td><td>73690</td></tr>
+<tr><td>2026-04-02</td><td>1</td><td>7</td><td>246680</td><td>175477</td></tr>
+<tr><td>2026-04-06</td><td>1</td><td>6</td><td>203630</td><td>146124</td></tr>
+<tr><td>2026-04-07</td><td>1</td><td>13</td><td>440860</td><td>314576</td></tr>
+<tr><td>2026-04-08</td><td>1</td><td>8</td><td>51940</td><td>36923</td></tr>
+<tr><td>2026-04-09</td><td>1</td><td>6</td><td>139370</td><td>99960</td></tr>
+<tr><td>2026-04-10</td><td>1</td><td>10</td><td>358330</td><td>253543</td></tr>
+</tbody></table></div>
+</details>
+<h2>Flagged Rows</h2>
+<div class="filters" id="filters" role="group" aria-label="Filter flagged rows by problem type"></div>
+<section id="closed-order-charges" data-problem="1" data-title="Closed Order Charges" data-count="4" aria-labelledby="h-closed-order-charges">
+<h3 id="h-closed-order-charges">Closed Order Charges (4)</h3>
+<p><strong>Finds:</strong> Lines entered after their work order was closed.</p>
+<p><strong>Why it matters:</strong> A closed order has been invoiced or signed off, so a new charge on it is either missed billing or a change nobody approved.</p>
+<div class="scroll" role="region" aria-label="Closed Order Charges rows" tabindex="0"><table><thead><tr><th scope="col">ref</th><th scope="col">line_id</th><th scope="col">work_order_id</th><th scope="col">closed_at</th><th scope="col">entered_at</th><th scope="col">part_code</th><th scope="col">amount_cents</th></tr></thead><tbody>
+<tr><td>105</td><td>105</td><td>WO-1048</td><td>2026-01-17 09:00:00</td><td>2026-01-19 10:00:14</td><td>BLT-V</td><td>2660</td></tr>
+<tr><td>132</td><td>132</td><td>WO-1055</td><td>2026-01-21 09:00:00</td><td>2026-01-23 10:33:00</td><td>BLT-V</td><td>2660</td></tr>
+<tr><td>225</td><td>225</td><td>WO-1108</td><td>2026-02-05 09:00:00</td><td>2026-02-06 10:22:33</td><td>CON-30</td><td>5040</td></tr>
+<tr><td>363</td><td>363</td><td>WO-1173</td><td>2026-02-28 09:00:00</td><td>2026-03-02 10:18:40</td><td>AF-16</td><td>2030</td></tr>
+</tbody></table></div>
+</section>
+<section id="cost-drift" data-problem="1" data-title="Cost Drift" data-count="2" aria-labelledby="h-cost-drift">
+<h3 id="h-cost-drift">Cost Drift (2)</h3>
+<p><strong>Finds:</strong> Parts whose average unit cost in a month is more than 10 percent over the catalogue baseline.</p>
+<p><strong>Why it matters:</strong> A cost that creeps up unnoticed eats the margin on every job that uses the part.</p>
+<div class="scroll" role="region" aria-label="Cost Drift rows" tabindex="0"><table><thead><tr><th scope="col">ref</th><th scope="col">part_code</th><th scope="col">month</th><th scope="col">baseline_cost_cents</th><th scope="col">avg_unit_cost_cents</th><th scope="col">percent_over_baseline</th><th scope="col">lines</th></tr></thead><tbody>
+<tr><td>CAP-45 2026-03</td><td>CAP-45</td><td>2026-03</td><td>2800</td><td>3538</td><td>26.3</td><td>16</td></tr>
+<tr><td>REF-R4 2026-03</td><td>REF-R4</td><td>2026-03</td><td>4200</td><td>5251</td><td>25</td><td>14</td></tr>
+</tbody></table></div>
+</section>
+<section id="duplicate-lines" data-problem="1" data-title="Duplicate Lines" data-count="4" aria-labelledby="h-duplicate-lines">
+<h3 id="h-duplicate-lines">Duplicate Lines (4)</h3>
+<p><strong>Finds:</strong> Groups of lines that match on work order, part, quantity, amount, cost and the exact time entered.</p>
+<p><strong>Why it matters:</strong> The same line sent in twice (a re-sent file, a double click) is charged twice and inflates both revenue and cost.</p>
+<div class="scroll" role="region" aria-label="Duplicate Lines rows" tabindex="0"><table><thead><tr><th scope="col">ref</th><th scope="col">work_order_id</th><th scope="col">part_code</th><th scope="col">qty</th><th scope="col">amount_cents</th><th scope="col">cost_cents</th><th scope="col">entered_at</th><th scope="col">copies</th><th scope="col">uploads_used</th></tr></thead><tbody>
+<tr><td>72,73</td><td>WO-1032</td><td>CON-30</td><td>1</td><td>5040</td><td>3651</td><td>2026-01-13 15:53:19</td><td>2</td><td>1</td></tr>
+<tr><td>116,117</td><td>WO-1056</td><td>LAB-HR</td><td>1</td><td>13300</td><td>9423</td><td>2026-01-20 15:39:15</td><td>2</td><td>1</td></tr>
+<tr><td>184,186</td><td>WO-1092</td><td>LAB-HR</td><td>4</td><td>53200</td><td>37926</td><td>2026-01-30 16:32:28</td><td>2</td><td>2</td></tr>
+<tr><td>286,288</td><td>WO-1142</td><td>AF-16</td><td>3</td><td>6090</td><td>4260</td><td>2026-02-17 15:06:48</td><td>2</td><td>2</td></tr>
+</tbody></table></div>
+</section>
+<section id="late-entries" data-problem="1" data-title="Late Entries" data-count="5" aria-labelledby="h-late-entries">
+<h3 id="h-late-entries">Late Entries (5)</h3>
+<p><strong>Finds:</strong> Lines typed in more than 5 days after their work order&#39;s work date.</p>
+<p><strong>Why it matters:</strong> Work that is entered late is billed late and is often a guess from memory, so the amounts deserve a second look.</p>
+<div class="scroll" role="region" aria-label="Late Entries rows" tabindex="0"><table><thead><tr><th scope="col">ref</th><th scope="col">line_id</th><th scope="col">work_order_id</th><th scope="col">work_date</th><th scope="col">entered_on</th><th scope="col">days_late</th><th scope="col">part_code</th><th scope="col">amount_cents</th></tr></thead><tbody>
+<tr><td>126</td><td>126</td><td>WO-1027</td><td>2026-01-12</td><td>2026-01-21</td><td>9</td><td>TST-24</td><td>9660</td></tr>
+<tr><td>211</td><td>211</td><td>WO-1047</td><td>2026-01-16</td><td>2026-02-04</td><td>19</td><td>IGN-HS</td><td>7560</td></tr>
+<tr><td>296</td><td>296</td><td>WO-1087</td><td>2026-01-29</td><td>2026-02-18</td><td>20</td><td>PMP-CD</td><td>10920</td></tr>
+<tr><td>304</td><td>304</td><td>WO-1127</td><td>2026-02-10</td><td>2026-02-19</td><td>9</td><td>CON-30</td><td>5040</td></tr>
+<tr><td>436</td><td>436</td><td>WO-1167</td><td>2026-02-25</td><td>2026-03-16</td><td>19</td><td>TST-24</td><td>9660</td></tr>
+</tbody></table></div>
+</section>
+<section id="row-count-mismatch" data-problem="1" data-title="Row Count Mismatch" data-count="2" aria-labelledby="h-row-count-mismatch">
+<h3 id="h-row-count-mismatch">Row Count Mismatch (2)</h3>
+<p><strong>Finds:</strong> Uploads whose recorded row count is not the number of lines that arrived.</p>
+<p><strong>Why it matters:</strong> A file that says 40 rows and delivers 38 lost lines on the way in (or gained some), and nothing else will say so.</p>
+<div class="scroll" role="region" aria-label="Row Count Mismatch rows" tabindex="0"><table><thead><tr><th scope="col">ref</th><th scope="col">upload_id</th><th scope="col">file_name</th><th scope="col">declared_rows</th><th scope="col">actual_rows</th><th scope="col">difference</th></tr></thead><tbody>
+<tr><td>lines-20260218.csv</td><td>31</td><td>lines-20260218.csv</td><td>15</td><td>13</td><td>-2</td></tr>
+<tr><td>lines-20260224.csv</td><td>35</td><td>lines-20260224.csv</td><td>7</td><td>8</td><td>1</td></tr>
+</tbody></table></div>
+</section>
+<section id="upload-gaps" data-problem="1" data-title="Upload Gaps" data-count="3" aria-labelledby="h-upload-gaps">
+<h3 id="h-upload-gaps">Upload Gaps (3)</h3>
+<p><strong>Finds:</strong> Working days between the first and the last upload that have no upload at all.</p>
+<p><strong>Why it matters:</strong> A missing day means that day&#39;s work lines never reached the books, so revenue and cost are understated until someone notices.</p>
+<div class="scroll" role="region" aria-label="Upload Gaps rows" tabindex="0"><table><thead><tr><th scope="col">ref</th><th scope="col">day</th><th scope="col">weekday</th></tr></thead><tbody>
+<tr><td>2026-01-22</td><td>2026-01-22</td><td>Thursday</td></tr>
+<tr><td>2026-02-26</td><td>2026-02-26</td><td>Thursday</td></tr>
+<tr><td>2026-03-19</td><td>2026-03-19</td><td>Thursday</td></tr>
+</tbody></table></div>
+</section>
+<h2>Usage By Uploader</h2>
+<p>For each upload account, how many files and lines it sent and when it last sent one.</p>
+<div class="scroll" role="region" aria-label="Usage By Uploader" tabindex="0"><table><thead><tr><th scope="col">uploaded_by</th><th scope="col">files</th><th scope="col">lines</th><th scope="col">last_upload</th></tr></thead><tbody>
+<tr><td>dispatch-a</td><td>21</td><td>188</td><td>2026-04-10 18:15:21</td></tr>
+<tr><td>dispatch-b</td><td>19</td><td>177</td><td>2026-04-08 18:29:30</td></tr>
+<tr><td>night-batch</td><td>25</td><td>219</td><td>2026-04-09 18:23:04</td></tr>
+</tbody></table></div>
+<footer>Made from the CSV files of <code>upload-audit run</code>. Read-only: nothing here changes the database.</footer>
+</main>
+<script>
+(function () {
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section[data-problem]'));
+  var host = document.getElementById('filters');
+  var status = document.getElementById('status');
+  if (!host || !status || sections.length === 0) return;
+  var original = status.textContent;
+  var buttons = [];
+  function show(name) {
+    sections.forEach(function (s) { s.hidden = name !== 'all' && s.id !== name; });
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-name') === name)); });
+    if (name === 'all') { status.textContent = original; return; }
+    var s = document.getElementById(name);
+    status.textContent = 'Showing ' + s.getAttribute('data-title') + ': ' + s.getAttribute('data-count') + ' flagged.';
+  }
+  function add(name, label) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('data-name', name);
+    b.textContent = label;
+    b.addEventListener('click', function () { show(name); });
+    host.appendChild(b);
+    buttons.push(b);
+  }
+  add('all', 'Show All');
+  sections.forEach(function (s) { add(s.id, s.getAttribute('data-title') + ' (' + s.getAttribute('data-count') + ')'); });
+  show('all');
+})();
+</script>
+</body>
+</html>

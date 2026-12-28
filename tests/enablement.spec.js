@@ -11,14 +11,15 @@ const GUIDES = [
   '/enablement/playbook/troubleshooting/reminders-not-arriving/',
   '/enablement/playbook/troubleshooting/web-troubleshooting-for-support/',
 ];
-const PAGES = ['/enablement/playbook/', '/enablement/playbook/changelog/', '/enablement/release-to-kb/', ...GUIDES];
+const LESSON = '/enablement/safe-import/';
+const PAGES = ['/enablement/playbook/', '/enablement/playbook/changelog/', '/enablement/release-to-kb/', LESSON, ...GUIDES];
 
 for (const url of PAGES) {
   test(`${url} has the note, one heading and no sideways scroll at 390px`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 800 });
     await page.goto(url);
     await expect(page.locator('h1')).toHaveCount(1);
-    if (GUIDES.includes(url) || url.endsWith('/changelog/')) {
+    if (GUIDES.includes(url) || url === LESSON || url.endsWith('/changelog/')) {
       // One compact row: the demo product and the drafting note are two of its pills, and no sentence is left at the top or foot.
       await expect(page.locator('.note, .fine')).toHaveCount(0);
       await expect(page.locator('.prose > .meta .pills')).toContainText('Demo: Tasklane');
@@ -54,6 +55,20 @@ test('the playbook page lists every guide with owner, review date and version', 
   for (const g of GUIDES) await expect(page.locator(`main a[href="${g}"]`)).toHaveCount(1);
   await expect(page.locator('main tbody tr:has(a[href^="/enablement/playbook/"])')).toHaveCount(8);
   await expect(page.locator('main tbody tr:has(a[href^="/enablement/playbook/"])').first()).toContainText('Tasklane 4.');
+});
+
+test('Your First Safe Import is a practice lesson: linked from the migration playbook and the playbook page, with the At a Glance table and the repository guide, and not counted as a guide', async ({ page }) => {
+  await page.goto('/enablement/playbook/onboarding/customer-migration-playbook/');
+  await page.locator('main a[href="/enablement/safe-import/"]').click();
+  await expect(page).toHaveURL(/\/enablement\/safe-import\/$/);
+  await expect(page.locator('h1')).toHaveText('Your First Safe Import');
+  await expect(page.locator('th[colspan="2"]')).toHaveText('At a Glance');
+  await expect(page.locator('main a.ext[href$="/playbook/onboarding/safe-import/first-safe-import.md"]').first()).toHaveAttribute('target', '_blank');
+  await expect(page.locator('main .proof')).toContainText('12');
+  await expect(page.locator('main .proof')).toContainText('99');
+  await page.goto('/enablement/playbook/');
+  await expect(page.locator('main a[href="/enablement/safe-import/"]')).toHaveCount(1);
+  await expect(page.locator('main tbody tr:has(a[href^="/enablement/playbook/"])')).toHaveCount(8);
 });
 
 test('guide pages show their details, link to other guides on this site, and link to the source', async ({ page }) => {

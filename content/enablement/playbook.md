@@ -25,4 +25,8 @@ Nothing publishes by itself: the workflow drafts and assigns, and a person reads
 
 {{GUIDES}}
 
+### Practice Lesson
+
+[Your First Safe Import](/enablement/safe-import/) is a practice lesson, linked from the customer migration playbook. It is not a ninth guide: it has seven steps, three practice files with seeded mistakes, an answer key and a quiz, and it is kept beside the guides in the repository.
+
 The full source, tests and workflows are in the [success-enablement-playbook repository](https://github.com/rizvihiqrar/success-enablement-playbook).

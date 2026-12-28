@@ -65,6 +65,8 @@ The import is assisted: the success owner sends the cleaned file (a CSV with the
 
 Keep the exported file for 90 days in case someone asks where an old item went.
 
+New to imports? Practice first with [your first safe import](/enablement/safe-import/).
+
 ## Training Plan
 
 Two sessions of 30 minutes, held in the week before go-live, with the customer's own tasks on screen.

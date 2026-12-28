@@ -70,7 +70,7 @@ test('the top panels do not take their padding from the home page', async ({ pag
 test('every tile on the home page is a drawing with the same shape, and the Workbench picture is there', async ({ request, page }) => {
   await page.goto('/');
   const shapes = await page.locator('a.card .shot.thumb').evaluateAll((l) => l.map((e) => Math.round((e.getBoundingClientRect().width / e.getBoundingClientRect().height) * 100)));
-  expect(shapes.length).toBe(25);
+  expect(shapes.length).toBe(26);
   expect(new Set(shapes).size).toBe(1);
   for (const src of ['/assets/tiles/workbench-light.svg', '/assets/tiles/workbench-dark.svg']) {
     const r = await request.get(src);

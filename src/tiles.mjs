@@ -64,6 +64,15 @@ ${R(32, 60, 896, 54, { rx: 14 })}${T(56, 96, 'Median', { size: 26, w: 600, fill:
 ${[['Days to merge', 400, 218, '5.5', '3'], ['Review rounds', 400, 267, '3', '2'], ['Lines changed', 400, 311, '180', '140'], ['Fixed in 7 days', 329, 400, '70%', '85%']].map(([n, a, b, va, vb], i) => `${R(32, 124 + i * 80, 896, 72, { rx: 14 })}${T(56, 168 + i * 80, n, { size: 26, w: 700 })}<rect x="300" y="${132 + i * 80}" width="${a}" height="24" rx="8" fill="var(--t-bl-bg)" stroke="var(--t-bl)" stroke-width="1.5"/>${T(300 + a + 12, 152 + i * 80, va, { size: 24, w: 600 })}<rect x="300" y="${162 + i * 80}" width="${b}" height="24" rx="8" fill="var(--t-sl-bg)" stroke="var(--t-sl)" stroke-width="1.5"/>${T(300 + b + 12, 182 + i * 80, vb, { size: 24, w: 600, fill: 'var(--text-2)' })}`).join('')}
 ${R(32, 452, 896, 62, { rx: 14, stroke: 'var(--t-am)', fill: 'var(--t-am-bg)', sw: 2 })}${T(480, 492, 'Not proof that AI is the cause', { size: 28, w: 700, anchor: 'middle' })}`);
 
+// Upload Audit: a summary strip, the six problem checks with their seeded counts, and a bar for each of 24 days (a dashed stub where nothing was uploaded).
+const UPILL = (x, y, s, col, w) => { const [bg, fg] = COL[col]; return `<g class="pill"><rect x="${x}" y="${y}" width="${w}" height="40" rx="20" fill="${bg}" stroke="${fg}" stroke-opacity=".55" stroke-width="1.5"/>${T(x + w / 2, y + 28, s, { size: 24, w: 600, fill: fg, anchor: 'middle' })}</g>`; };
+const UA_DAYS = [30, 46, 38, 54, 62, 42, 50, 58, 34, 48, 0, 56, 44, 52, 40, 60, 36, 0, 46, 54, 42, 50, 0, 58];
+ART['Upload Audit'] = () => win('upload-audit · 68 working days', `
+${R(32, 64, 896, 64, { rx: 14 })}${T(56, 106, '20 problems in 6 checks', { size: 28, w: 700 })}${UPILL(708, 76, 'Read only', 'sl', 200)}
+${[['Upload Gaps', 3], ['Late Entries', 5], ['Duplicate Lines', 4], ['Cost Drift', 2], ['Closed Order Charges', 4], ['Row Count Mismatch', 2]].map(([n, c], i) => `${R(32 + (i % 2) * 456, 144 + Math.floor(i / 2) * 84, 440, 72, { rx: 12 })}${T(56 + (i % 2) * 456, 190 + Math.floor(i / 2) * 84, n, { size: 26, w: 600 })}${T(448 + (i % 2) * 456, 192 + Math.floor(i / 2) * 84, String(c), { size: 32, w: 700, fill: 'var(--t-rd)', anchor: 'end' })}`).join('')}
+${T(32, 424, 'Uploads per day', { size: 24, fill: 'var(--text-3)' })}${T(928, 424, '3 days with no upload', { size: 24, w: 600, fill: 'var(--t-rd)', anchor: 'end' })}
+${UA_DAYS.map((h, i) => (h ? `<rect x="${32 + i * 37}" y="${512 - h}" width="26" height="${h}" rx="5" fill="var(--t-bl-bg)" stroke="var(--t-bl)" stroke-width="1.5"/>` : `<rect x="${32 + i * 37}" y="${496}" width="26" height="16" rx="5" fill="none" stroke="var(--t-rd)" stroke-width="2" stroke-dasharray="5 4"/>`)).join('')}`);
+
 // Alert Enrichment: an alert strip on top, the customer and recent tickets side by side, and the first step along the bottom.
 ART['Alert Enrichment'] = () => win('alert-enrichment · 1 alert', `
 ${R(32, 64, 896, 76, { rx: 14 })}${PILL(52, 83, 'Critical', 'rd', 120)}${T(196, 112, 'Export job failing for acct 1042', { size: 28, w: 600 })}
