@@ -44,6 +44,12 @@ ART['Release Test Plan'] = () => win('release-test-plan · sample notes', `
 ${R(32, 72, 300, 440, { rx: 14 })}${PILL(56, 96, 'release notes', 'sl', 190)}${['Fixed login timeout', 'Export now adds PDF', 'Billing tax rounding', 'Removed old report'].map((l, i) => T(56, 196 + i * 62, '• ' + l, { size: 22, fill: 'var(--text-2)' })).join('')}
 ${[['Login', '1 check', 'Fix: repeat the steps'], ['Export', '3 checks', 'New: every format'], ['Billing', '2 checks', 'Change: old and new']].map(([n, c, ex], i) => `${R(356, 72 + i * 152, 572, 128, { rx: 14 })}${TICK(404, 136 + i * 152)}${T(448, 126 + i * 152, n, { size: 32, w: 700 })}${T(448, 168 + i * 152, ex, { size: 22, fill: 'var(--text-3)' })}${PILL(752, 90 + i * 152, c, 'em', 150)}`).join('')}`);
 
+// Escalation Router: a ticket on the left, the route through three tiers on the right.
+ART['Escalation Router'] = () => win('escalation-router · sample ticket', `
+${R(32, 72, 300, 440, { rx: 14 })}${PILL(56, 96, 'High', 'rd', 90)}${PILL(160, 96, 'Business', 'am', 150)}${["Login fails for", "every user on", "the team account"].map((l, i) => T(56, 216 + i * 44, l, { size: 24, fill: 'var(--text-2)' })).join('')}
+${[['Tier 1', 'Rule 1 fits'], ['Tier 2', 'Rule 3 fits'], ['Engineering', 'No rule sends it on']].map(([n, ex], i) => `${R(500, 72 + i * 152, 428, 120, { rx: 14, stroke: i === 2 ? 'var(--t-em)' : 'var(--t-line)', fill: i === 2 ? 'var(--t-em-bg)' : 'none', sw: i === 2 ? 2.5 : 1.5 })}${T(524, 118 + i * 152, n, { size: 32, w: 700 })}${T(524, 160 + i * 152, ex, { size: 22, fill: 'var(--text-3)' })}${i === 2 ? PILL(740, 90 + i * 152, 'Lands here', 'em', 170) : ''}${i < 2 ? `<path d="M714 ${192 + i * 152}v24" stroke="var(--t-line)" stroke-width="3" fill="none"/><path d="M704 ${208 + i * 152}l10 12 10-12" stroke="var(--t-line)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` : ''}`).join('')}
+${'<path d="M332 292h140" stroke="var(--t-line)" stroke-width="3" stroke-dasharray="6 6" fill="none"/>'}`);
+
 // 2. Live CI Dashboard: three figures and the runs on main, from content/ci-numbers.json.
 ART['Live CI Dashboard'] = () => {
   const { trend, medianMinutes: med, runs, passPct, flakyJobs, asOf } = CI;

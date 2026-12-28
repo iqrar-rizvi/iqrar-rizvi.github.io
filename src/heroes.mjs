@@ -36,6 +36,15 @@ export const HEROES = {
     facts: ['For: a QA, release or support lead planning regression testing', 'Decides: which areas to test, and what to check in each', 'Stack: React and Vite, installable', 'Privacy: runs in your browser, nothing is sent'],
     caption: 'The real app: release notes in, a checklist by area out.',
   },
+  '/apps/escalation-router/': {
+    color: APPS,
+    vid: '/assets/apps/escalation-router',
+    start: [0, 0],
+    alt: 'The real app: routing rules are written as a table, a ticket is entered and the route appears as a diagram with the reason for each step.',
+    line: 'Write the routing rules, enter a ticket and see where it goes, which rule decided, and which other rules also fit.',
+    facts: ['For: a support or operations lead who owns escalation rules', 'Decides: which tier a ticket reaches, and why', 'Stack: React and Vite, installable', 'Privacy: runs in your browser, nothing is sent'],
+    caption: 'The real app: rules and a ticket in, a route and its reasons out.',
+  },
   '/training/qa-automation-onboarding/': {
     color: TRAINING,
     line: 'Ten one-hour days take a tester who has never written code to a running Playwright test.',

@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 
 const CI = JSON.parse(fs.readFileSync(new URL('../content/ci-numbers.json', import.meta.url), 'utf8'));
-const TILES = ['Release Gate', 'Release Test Plan', 'Live CI Dashboard', 'Program Management Pages', 'One Change, Three Readers', 'QA Automation Onboarding', 'Triage Simulator', 'Automation Platform', 'Success Enablement Playbook', 'Data Validation Suite'];
+const TILES = ['Release Gate', 'Release Test Plan', 'Escalation Router', 'Live CI Dashboard', 'Program Management Pages', 'One Change, Three Readers', 'QA Automation Onboarding', 'Triage Simulator', 'Automation Platform', 'Success Enablement Playbook', 'Data Validation Suite'];
 const card = (page, title) => page.locator('a.card', { has: page.locator('b', { hasText: title }) }).first();
 
 test('the CI numbers file agrees with itself', () => {
@@ -32,7 +32,7 @@ test('each tile has its title and line above a 16:9 window, and every window is 
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
   const shapes = await page.locator('a.card .shot.thumb').evaluateAll((l) => l.map((e) => { const r = e.getBoundingClientRect(); return Math.round((r.width / r.height) * 100) / 100; }));
-  expect(shapes).toHaveLength(20);
+  expect(shapes).toHaveLength(21);
   for (const s of shapes) expect(s).toBeCloseTo(16 / 9, 1);
   for (const title of TILES) {
     const c = card(page, title);

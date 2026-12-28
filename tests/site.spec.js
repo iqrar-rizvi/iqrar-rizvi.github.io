@@ -30,7 +30,7 @@ test('the page is all in the HTML: About first, then the four sections, Projects
   await expect(page.locator('h1')).toHaveText('Iqrar Rizvi');
   await expect(page.locator('main section h2')).toHaveText(WORDS);
   await expect(page.locator('#rail a.item')).toHaveText(['About Me', ...WORDS]);
-  await expect(page.locator('a.card')).toHaveCount(20);
+  await expect(page.locator('a.card')).toHaveCount(21);
   await ctx.close();
 });
 
@@ -158,7 +158,7 @@ test('each list item goes to its section, and the heading is not hidden under th
 test('every tile opens the page it names, other sites in a new tab and this site in the same tab, and none is a dead link', async ({ page }) => {
   await page.goto('/');
   const cards = await page.locator('a.card').evaluateAll((l) => l.map((a) => [a.querySelector('b').textContent.replace('(opens in a new tab)', '').trim(), a.getAttribute('href'), a.getAttribute('target')]));
-  expect(cards.length).toBe(20);
+  expect(cards.length).toBe(21);
   for (const [title, href, target] of cards) {
     expect(href, title).toBeTruthy();
     expect(href, title).not.toBe('#');
@@ -232,10 +232,11 @@ test('Workbench shows the whole suite: a one-line summary, a chip for each tool,
   await expect(page.locator('#try h3')).toHaveText('Workbench');
   await expect(page.locator('#try .try p')).toHaveText('Browser-based QA and enablement tools. No sign-in, runs locally.');
   const chips = page.locator('#try .chips a');
-  await expect(chips).toHaveText([/Release Triage/, /Release Gate/, /Release Test Plan/]);
+  await expect(chips).toHaveText([/Release Triage/, /Release Gate/, /Release Test Plan/, /Escalation Router/]);
   await expect(chips.first()).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/#/release-triage');
   await expect(chips.nth(1)).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/#/release-gate');
-  await expect(chips.last()).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/#/release-test-plan');
+  await expect(chips.nth(2)).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/#/release-test-plan');
+  await expect(chips.last()).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/#/escalation-router');
   const go = page.locator('#try a.go');
   await expect(go).toContainText('Open Workbench');
   await expect(go).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/');
@@ -280,7 +281,7 @@ test('no two tiles in Enablement and Operations share a layout, and none is a ro
   // The shapes a tile is drawn with, without its words: two tiles with one layout give the same string.
   const layouts = await page.locator('#enablement a.card, #operations a.card').evaluateAll((cards) => cards.map((c) => [c.getAttribute('href'),
     [...c.querySelectorAll('.shot.thumb svg :is(rect,circle,path)')].map((e) => [e.tagName, e.getAttribute('class'), e.getAttribute('width'), e.getAttribute('height')].join(':')).join()]));
-  expect(layouts.length).toBe(11);
+  expect(layouts.length).toBe(12);
   expect(new Set(layouts.map(([, shapes]) => shapes)).size).toBe(layouts.length);
   // Three rects of one size side by side was the old Release to Knowledge Base ribbon; no tile may use it again.
   const threeBoxes = layouts.filter(([, shapes]) => {
