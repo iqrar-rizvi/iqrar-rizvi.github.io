@@ -64,18 +64,33 @@ test('the sample dashboard is the package file: one self-contained page with 8 q
 // The Upload Audit sample follows the look of the CI dashboard (header band, summary tiles, pills, rounded tables) in this site's palette.
 const UA = '/assets/upload-audit/sample-dashboard.html';
 
-test('the Upload Audit sample has the dashboard look: header band, six flagged tiles with a word, pills, the hatched gap bars and the Read only note', async ({ page }) => {
+test('the Upload Audit sample has the dashboard look: top bar, Watch banner, five stat cards, Needs Attention chips, chart and bars side by side, one card per problem', async ({ page }) => {
   await page.goto(UA);
   await expect(page.locator('header.topbar')).toContainText('Read Only');
+  await expect(page.locator('header.topbar a')).toHaveAttribute('href', '../../operations/upload-audit/');
   await expect(page.locator('h1')).toHaveText('Upload Audit Dashboard');
-  expect(await page.locator('h2').allTextContents()).toEqual(['Problems By Type', 'Uploads Per Day', 'Flagged Rows', 'Usage By Uploader']);
-  const tiles = page.locator('.tiles .tile');
-  await expect(tiles).toHaveCount(6);
-  for (const t of await tiles.locator('.badge').allTextContents()) expect(t).toContain('Flagged');
+  expect(await page.locator('h2').allTextContents()).toEqual(['Uploads Per Day', 'Problems By Type', 'Flagged Rows', 'Usage By Uploader']);
+  await expect(page.locator('#status')).toContainText('Watch:');
+  await expect(page.locator('#status')).toContainText('8 queries run. 20 problems flagged in 6 of 6 problem checks. 3 working days with no upload.');
+  // Five stat cards: every one carries a word (Complete, Flagged, Needs A Look), and the numbers come from the page data.
+  const stats = page.locator('.stats .stat');
+  await expect(stats).toHaveCount(5);
+  expect(await stats.locator('.value').allTextContents()).toEqual(['8', '20', '6 of 6', '3', '584']);
+  for (const t of await stats.locator('.pill').allTextContents()) expect(t).toMatch(/Complete|Flagged|Needs A Look/);
+  await expect(page.locator('.stat.warn')).toHaveCount(3);
+  // The side card has one proportional bar per problem type, with the number as text.
+  const rows = page.locator('.bars .bar-row');
+  await expect(rows).toHaveCount(6);
+  expect(await rows.locator('.val').allTextContents()).toEqual(['4', '2', '4', '5', '2', '3']);
+  const sideBySide = await page.evaluate(() => { const [a, b] = [...document.querySelectorAll('.two > .card')].map((e) => e.getBoundingClientRect()); return b.left >= a.right - 1 && Math.abs(a.top - b.top) < 4; });
+  expect(sideBySide).toBe(true);
   expect(await page.locator('.chart rect.bar').count() + await page.locator('.chart rect.gap').count()).toBe(68);
   await expect(page.locator('.chart rect.gap')).toHaveCount(3);
+  await expect(page.locator('.chart line.avg')).toHaveCount(1);
+  await expect(page.locator('.chart .avg-lbl')).toHaveText('8.6 avg');
+  await expect(page.locator('section[data-problem]')).toHaveCount(6);
   await expect(page.locator('footer')).toContainText('Read-only');
-  // Filter pills: at least 44px, one pressed at a time, and a pick hides the other problem tables.
+  // Chips: at least 44px, one pressed at a time, and a pick hides the other problem cards.
   const pills = page.locator('#filters button');
   await expect(pills).toHaveCount(7);
   for (const h of await pills.evaluateAll((l) => l.map((e) => e.getBoundingClientRect().height))) expect(h).toBeGreaterThanOrEqual(44);
@@ -85,8 +100,12 @@ test('the Upload Audit sample has the dashboard look: header band, six flagged t
   await expect(page.locator('#status')).toContainText('Showing Cost Drift: 2 flagged.');
   await pills.nth(0).click();
   await expect(page.locator('section[data-problem]:visible')).toHaveCount(6);
+  await expect(page.locator('#status')).toContainText('3 working days with no upload.');
+  // Narrow screens: the two columns stack and nothing scrolls sideways outside the table wrappers.
   await page.setViewportSize({ width: 390, height: 800 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  const stacked = await page.evaluate(() => { const [a, b] = [...document.querySelectorAll('.two > .card')].map((e) => e.getBoundingClientRect()); return b.top >= a.bottom - 1; });
+  expect(stacked).toBe(true);
 });
 
 for (const scheme of ['light', 'dark']) {
