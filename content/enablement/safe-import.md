@@ -1,12 +1,12 @@
 # Your First Safe Import
 
-A practice lesson for the first time you load a file of many rows into a system: seven small steps, three practice files with seeded mistakes, an answer key and a quiz.
+A practice lesson for the first time you load a file of many rows into a system: seven small steps, three practice files with built-in mistakes, an answer key and a quiz.
 
 | At a Glance | |
 |---|---|
 | Audience | Someone who has never loaded a file of many rows into a system, such as a list of stock, tasks or customers |
 | What it teaches | Seven steps, always in the same order: back up, check the file, dry run, count before, real run, count after, and what to do when it goes wrong |
-| Practice | Three files from an invented shop, Harbourlight Supplies, with 7 seeded mistakes (seeded means put in on purpose, so you can find them) |
+| Practice | Three files from a mock shop, Harbourlight Supplies, with 7 built-in mistakes (built-in means put in on purpose, so you can find them) |
 | Checks yourself | An answer key with the row and the fix for each mistake, and a quiz of 10 questions |
 | Optional tool | The import-checks package from the platform repository, which reads the file and writes nothing. Without it, check the file by eye against the column list |
 | Where it sits | A practice lesson, linked from the [customer migration playbook](/enablement/playbook/onboarding/customer-migration-playbook/). It is not one of the 8 guides |
@@ -35,17 +35,17 @@ The practice has you run three files through steps 2 and 4, write down each mist
 
 ## How It Was Checked
 
-<ul class="proof"><li><b>12</b> new tests for the lesson</li><li><b>99</b> tests in the playbook, all passing</li><li><b>7</b> seeded mistakes, each with its row and fix</li></ul>
+<ul class="proof"><li><b>12</b> new tests for the lesson</li><li><b>99</b> tests in the playbook, all passing</li><li><b>7</b> built-in mistakes, each with its row and fix</li></ul>
 
-- **The practice files:** a test reads each file the way the import-checks tool does and checks that the rules find exactly the seeded mistakes and nothing else. Another checks that every mistake in the answer key is really in the file at the row it names.
+- **The practice files:** a test reads each file the way the import-checks tool does and checks that the rules find exactly the built-in mistakes and nothing else. Another checks that every mistake in the answer key is really in the file at the row it names.
 - **The clean copies:** each clean copy passes the rules, has the same number of lines as its practice file, and uses the same receipt ids.
-- **The lesson itself:** tests check that the steps come in order, that the check command is given and says the tool writes nothing, that the quiz has an answer for each question, and that the lesson says seeded, never another word.
-- **A real run:** the import-checks tool flags 2 problems in each of the first two files (rows 4 and 6 in the first, rows 3 and 5 in the second) and refuses the third file until its header is fixed. With the header fixed, it lists every column of the two empty lines at rows 5 and 6 (10 problems). That matches the 7 seeded mistakes in the answer key, and each clean copy gives 0 problems.
+- **The lesson itself:** tests check that the steps come in order, that the check command is given and says the tool writes nothing, that the quiz has an answer for each question, and that the lesson says built-in, never another word.
+- **A real run:** the import-checks tool flags 2 problems in each of the first two files (rows 4 and 6 in the first, rows 3 and 5 in the second) and refuses the third file until its header is fixed. With the header fixed, it lists every column of the two empty lines at rows 5 and 6 (10 problems). That matches the 7 built-in mistakes in the answer key, and each clean copy gives 0 problems.
 - **The omitted-step check:** the playbook script that looks for steps a guide leaves out finds every step of a first import covered.
 
 ## Limits
 
-The practice company, files and numbers are invented. It teaches a one-file import into one system. It does not cover a system that has its own import screen, with its own warnings.
+The practice company, files and numbers are illustrative. It teaches a one-file import into one system. It does not cover a system that has its own import screen, with its own warnings.
 
 <details><summary>All the limits</summary>
 

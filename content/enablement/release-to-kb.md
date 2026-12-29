@@ -27,7 +27,7 @@ If a section is deleted or left empty in the pull request, the issue says so and
 ```
 
 </div></details>
-<details class="ds-fold"><summary><b>Example Review Issue</b><span>opened for a made-up pull request about saved filters</span></summary><div class="ds-in">
+<details class="ds-fold"><summary><b>Example Review Issue</b><span>opened for a mock pull request about saved filters</span></summary><div class="ds-in">
 
 ```markdown
 {{file:example-issue.md}}

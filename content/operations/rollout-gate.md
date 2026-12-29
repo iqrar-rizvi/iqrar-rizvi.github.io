@@ -6,7 +6,7 @@ A new version is not shown to everyone at once. It goes to 5 percent of the user
 
 ## How It Decides
 
-Each stage of the rollout (5, 25, 50 and 100 percent of the traffic) is checked against four gates: the error rate, the share of slow requests, the p95 time and any number you name, such as timeouts. The page opens on a made-up service, Lantern Freight Tracking API, release 2.8.0, with 6 seeded scenarios. The sample report linked at the top of this page is one real run of all 6: a copy of what the package prints, with the stage table of the error spike.
+Each stage of the rollout (5, 25, 50 and 100 percent of the traffic) is checked against four gates: the error rate, the share of slow requests, the p95 time and any number you name, such as timeouts. The page opens on a mock service, Lantern Freight Tracking API, release 2.8.0, with 6 built-in scenarios. The sample report linked at the top of this page is one real run of all 6: a copy of what the package prints, with the stage table of the error spike.
 
 | Check, in order | Decision | In the demo |
 |---|---|---|
@@ -22,26 +22,26 @@ Each stage of the rollout (5, 25, 50 and 100 percent of the traffic) is checked 
 - **A rollback is final:** it records the stage, the gate, what was seen against the limit, and that traffic on the new version is back to 0 percent. Later stages are not reached, and clean numbers for them are ignored and counted, so nobody is told a rolled-back release is fine.
 - **Stages go in order:** they must go up and end at 100 percent, and a stage cannot be skipped.
 - **Exit codes:** 0 when the rollout completed, 1 when it was rolled back or is on hold, 2 when the input is bad. The demo exits 1 on purpose, because it finds rollbacks and a hold.
-- **Input and output:** it reads the numbers from a JSON or CSV file with one row for each stage, or makes them with a seeded simulator. It prints a table, or JSON for another tool.
+- **Input and output:** it reads the numbers from a JSON or CSV file with one row for each stage, or makes them with a built-in simulator. It prints a table, or JSON for another tool.
 
 ## How It Was Checked
 
-<ul class="proof"><li><b>494</b> tests, run three times with no failure</li><li><b>6 of 6</b> seeded scenarios match what the engine decides</li><li><b>70</b> boundary tests, one at the limit and one over</li><li><b>21</b> deliberate breaks, each failing 1 to 59 tests</li></ul>
+<ul class="proof"><li><b>494</b> tests, run three times with no failure</li><li><b>6 of 6</b> built-in scenarios match what the engine decides</li><li><b>70</b> boundary tests, one at the limit and one over</li><li><b>21</b> deliberate breaks, each failing 1 to 59 tests</li></ul>
 
-- **The seeded scenarios:** 6 scenarios are written down in a file with the expected outcome and a decision for every stage. A test runs the engine on each one and fails when they disagree. They cover a clean rollout, an error spike at 25 percent, slow requests at 50 percent, too little traffic at 5 percent, a value exactly at its limit and then one over, and clean numbers after a rollback that do not undo it.
+- **The built-in scenarios:** 6 scenarios are written down in a file with the expected outcome and a decision for every stage. A test runs the engine on each one and fails when they disagree. They cover a clean rollout, an error spike at 25 percent, slow requests at 50 percent, too little traffic at 5 percent, a value exactly at its limit and then one over, and clean numbers after a rollback that do not undo it.
 - **The boundary tests:** 70 tests try 35 combinations of requests and limit, once exactly at the limit (not a breach) and once one over (a breach).
 - **Deliberate breaks:** 21 fixed bugs were put back one at a time, and each made between 1 and 59 tests fail.
 - **A pure engine:** the engine does no network and no file access, so the same inputs always give the same answer.
 
 ## Limits
 
-It decides and records. It does not shift traffic, roll anything back itself, read metrics from a monitoring system or compare with the previous version: you give it the numbers, and wiring its record to a real rollback is the pipeline's job. A breach is a number above a limit, not a significance test. The sample report is a saved copy of one run on a made-up service, with invented data.
+It decides and records. It does not shift traffic, roll anything back itself, read metrics from a monitoring system or compare with the previous version: you give it the numbers, and wiring its record to a real rollback is the pipeline's job. A breach is a number above a limit, not a significance test. The sample report is a saved copy of one run on a mock service, with mock data.
 
 <details><summary>All the limits</summary>
 
 - A simulated stage can have up to 1,000,000 requests at 100 percent.
 - Gates take numbers only, not expressions.
 - Names for your own numbers use letters, digits and underscores, and start with a letter.
-- All names and numbers are invented.
+- All names and numbers are illustrative.
 
 </details>

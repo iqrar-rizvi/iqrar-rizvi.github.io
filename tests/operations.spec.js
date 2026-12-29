@@ -24,7 +24,7 @@ for (const p of PAGES) {
     await page.setViewportSize({ width: 390, height: 800 });
     await page.goto(p.url);
     await expect(page.locator('h1')).toHaveText(p.title);
-    await expect(page.locator('.note')).toHaveText('Built with Claude and reviewed by me. Every example is invented.');
+    await expect(page.locator('.note')).toHaveText('Built with Claude and reviewed by me. Every example is illustrative.');
     expect(await page.locator('article h2').allTextContents()).toEqual(['The Problem', 'How It Decides', 'How It Was Checked', 'Limits']);
     await expect(page.locator('main')).toHaveAttribute('data-sec', 'operations');
     await expect(page.locator('#rail a[aria-current="true"]')).toHaveAttribute('href', '/#operations');
@@ -62,10 +62,10 @@ test('the sample dashboard is the package file: one self-contained page with 8 q
 });
 
 // The Schema Docs sample is the package's own checked-in data dictionary page (examples/sample/docs/data-dictionary.html), copied with LF line endings.
-// The sample database is a made-up bike repair shop, and the columns on its mask list show *** in place of their values.
+// The sample database is a mock bike repair shop, and the columns on its mask list show *** in place of their values.
 const DICT = '/assets/schema-docs/sample-dictionary.html';
 
-test('the Schema Docs sample is the package page: self-contained, a made-up bike shop, masked columns shown as ***, no script and no web address', async ({ request }) => {
+test('the Schema Docs sample is the package page: self-contained, a mock bike shop, masked columns shown as ***, no script and no web address', async ({ request }) => {
   const r = await request.get(DICT);
   expect(r.status()).toBe(200);
   const html = await r.text();
@@ -80,13 +80,13 @@ test('the Schema Docs sample is the package page: self-contained, a made-up bike
   expect(fs.statSync(new URL(`..${DICT}`, import.meta.url)).size).toBeLessThan(40 * 1024);
 });
 
-test('the Schema Docs page says the masked columns show *** and that the sample database is a made-up bike shop', async ({ page }) => {
+test('the Schema Docs page says the masked columns show *** and that the sample database is a mock bike shop', async ({ page }) => {
   await page.goto('/operations/schema-docs/');
   const text = await page.locator('main').innerText();
   expect(text).toContain('show ***');
-  expect(text).toContain('made-up bike repair shop');
+  expect(text).toContain('mock bike repair shop');
   expect(text).toContain('12 tables and 1 view');
-  expect(text).toContain('11 seeded lint problems');
+  expect(text).toContain('11 built-in lint problems');
   expect(text).toContain('58 fixed bugs');
 });
 

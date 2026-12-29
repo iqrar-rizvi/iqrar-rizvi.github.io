@@ -1,7 +1,7 @@
 # Git for New Testers: Full Version
 <!-- site:blurb: Four sessions, design choices, and learning checks. -->
 
-The longer version of the course page: who it is for, the choices behind it, the four sessions and how learning was checked. All names, files and numbers in the practice project are made up.
+The longer version of the course page: who it is for, the choices behind it, the four sessions and how learning was checked. All names, files and numbers in the practice project are illustrative.
 
 ## Who It Is For
 
@@ -9,7 +9,7 @@ Testers, analysts and support staff who open a shared project but have never use
 
 ## The Practice Project
 
-Every learner clones the same made-up project, `harbourline-tests`. The trainer prepares it in a private GitHub repository before the course and gives each learner its address. It holds a README, a `tests/` folder with `login.spec.ts`, and a second branch that changes the same line of that file, which session 4 pulls in to make a conflict. The project itself is not published in this portfolio. Because everyone starts from the same files, a trainer can predict each result and spot a wrong one at a glance. Nothing in it is real, and a learner cannot harm anything by breaking it.
+Every learner clones the same mock project, `harbourline-tests`. The trainer prepares it in a private GitHub repository before the course and gives each learner its address. It holds a README, a `tests/` folder with `login.spec.ts`, and a second branch that changes the same line of that file, which session 4 pulls in to make a conflict. The project itself is not published in this portfolio. Because everyone starts from the same files, a trainer can predict each result and spot a wrong one at a glance. Nothing in it is real, and a learner cannot harm anything by breaking it.
 
 Two things are set up before session 1: the three one-time `git config` lines on the course page, and GitHub sign-in. The first push asks for a sign-in, and in session 3 the trainer sits beside each learner for it.
 
@@ -37,7 +37,7 @@ Two things are set up before session 1: the three one-time `git config` lines on
 - **After session 4:** the eight-question quiz on the course page, with each answer and its reason hidden until you open it. Six or more means ready for a real project.
 - **A month later:** one question, "have you used this since?"
 
-No learner results are published here. The figures that would belong in this section (quiz scores, how many learners finished) do not exist yet, and I would rather say so than invent them.
+No learner results are published here. The figures that would belong in this section (quiz scores, how many learners finished) do not exist yet, and I would rather say so than show placeholder numbers.
 
 ## Materials
 

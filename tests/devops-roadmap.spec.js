@@ -11,7 +11,7 @@ const PIECES = Object.entries(N.packages);
 test('the roadmap page lists the ten steps in order, nine built with a link and a count, and the cloud lab as planned', async ({ page }) => {
   await page.goto(PAGE);
   await expect(page.locator('h1')).toHaveText('Free DevOps Toolchain Roadmap');
-  await expect(page.locator('.note')).toHaveText('Built with Claude and reviewed by me. Every example is invented.');
+  await expect(page.locator('.note')).toHaveText('Built with Claude and reviewed by me. Every example is illustrative.');
   expect(await page.locator('article h2').allTextContents()).toEqual(['The Idea', 'The Learning Order', 'How It Was Checked', 'Limits']);
   await expect(page.locator('main')).toHaveAttribute('data-sec', 'operations');
   await expect(page.locator('#rail a[aria-current="true"]')).toHaveAttribute('href', '/#operations');

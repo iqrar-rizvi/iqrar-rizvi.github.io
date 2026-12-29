@@ -30,12 +30,12 @@
 <div class="layout">
 <nav class="rail" id="rail" aria-label="Sections"><a class="item" href="/#about">About Me</a><a class="item" href="/#operations">Operations</a><a class="item" aria-current="true" href="/#enablement">Enablement</a><a class="item" href="/#qa">QA Automation</a><a class="item" href="/#training">Training</a><a class="item" href="/#try">Projects</a><a class="item" href="/#art">Art</a></nav>
 <main id="main" data-sec="enablement"><div class="inner"><article class="prose">
-<p class="crumb"><a class="ap-btn" href="/assets/enablement-trackers/sample/index.html" target="_blank" rel="noopener">Open The Sample Report <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a> <a class="ap-btn ap-alt" href="https://github.com/rizvihiqrar/qa-automation-platform/tree/main/packages/enablement-trackers" target="_blank" rel="noopener">View Package And Proofs <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p><h1 id="enablement-trackers">Enablement Trackers</h1><p class="note">Built with Claude and reviewed by me. Every example is invented.</p>
+<p class="crumb"><a class="ap-btn" href="/assets/enablement-trackers/sample/index.html" target="_blank" rel="noopener">Open The Sample Report <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a> <a class="ap-btn ap-alt" href="https://github.com/rizvihiqrar/qa-automation-platform/tree/main/packages/enablement-trackers" target="_blank" rel="noopener">View Package And Proofs <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p><h1 id="enablement-trackers">Enablement Trackers</h1><p class="note">Built with Claude and reviewed by me. Every example is illustrative.</p>
 <section class="card-sec" aria-labelledby="the-problem"><h2 id="the-problem">The Problem</h2>
 <p>A team lead should be able to answer three questions without opening five spreadsheets: who is stuck, what is late, and what is blocking us. In practice the answers sit in a learning-path sheet, a skills sheet, a close checklist and a review form, and they change with whoever reads them. The <a href="https://github.com/rizvihiqrar/qa-automation-platform/tree/main/packages/enablement-trackers" target="_blank" rel="noopener">enablement-trackers package</a> reads small plain files and answers all three the same way every time: an onboarding and skills tracker, a month-end close checklist and an eight-question process health check. It is for enablement leads, finance operations teams and anyone who runs a process with owners and due dates.</p>
 </section>
 <section class="card-sec" aria-labelledby="how-it-decides"><h2 id="how-it-decides">How It Decides</h2>
-<p>The pages open on a made-up company, Tamarack Row Goods: 3 roles, 7 people, 17 onboarding steps, 20 close tasks and 8 health questions. It has 16 seeded problems and 4 boundary cases that must stay clean. The sample report linked at the top of this page is the package&#39;s own checked-in output: an index and one page for each tracker, with the as-of date 2027-01-08.</p>
+<p>The pages open on a mock company, Tamarack Row Goods: 3 roles, 7 people, 17 onboarding steps, 20 close tasks and 8 health questions. It has 16 built-in problems and 4 boundary cases that must stay clean. The sample report linked at the top of this page is the package&#39;s own checked-in output: an index and one page for each tracker, with the as-of date 2027-01-08.</p>
 <div class="tablewrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table>
 <thead>
 <tr>
@@ -118,14 +118,14 @@
 <li><strong>What blocks the close:</strong> starting at the final sign-off, it walks the dependencies and keeps every unfinished task it reaches. In the demo, 12 unfinished tasks hold up the sign-off, and the longest chain runs through 6 tasks, starting with C-07, which is already late. Tasks that can start now are listed on their own.</li>
 <li><strong>Business days are explicit:</strong> weekends and the holidays in the calendar file are skipped, and every task shows its due date next to its business day number. The as-of date is always given and never taken from the clock, so the same files give the same answer on any day.</li>
 <li><strong>Scores:</strong> yes is 2 points, sometimes is 1 and no is 0, so the top score is 16. Each no answer shows what it means and one next step.</li>
-<li><strong>Exit codes:</strong> 0 when clean, 1 when problems or flags are found, 2 when the input is bad. The demo exits 1 on purpose, because it finds the seeded problems.</li>
+<li><strong>Exit codes:</strong> 0 when clean, 1 when problems or flags are found, 2 when the input is bad. The demo exits 1 on purpose, because it finds the built-in problems.</li>
 </ul>
 </section>
 <section class="card-sec" aria-labelledby="how-it-was-checked"><h2 id="how-it-was-checked">How It Was Checked</h2>
-<ul class="proof"><li><b>625</b> tests, run three times with no failure</li><li><b>16 of 16</b> seeded problems found, none extra</li><li><b>4 of 4</b> boundary cases kept clean</li><li><b>42</b> deliberate breaks, each failing tests</li></ul>
+<ul class="proof"><li><b>625</b> tests, run three times with no failure</li><li><b>16 of 16</b> built-in problems found, none extra</li><li><b>4 of 4</b> boundary cases kept clean</li><li><b>42</b> deliberate breaks, each failing tests</li></ul>
 
 <ul>
-<li><strong>The seeded problems:</strong> the 16 problems and 4 boundary cases are listed in a file, and a test checks that the checks find exactly those and nothing else, for the default seed and 4 other seeds. The seed changes names and row order, never the problems.</li>
+<li><strong>The built-in problems:</strong> the 16 problems and 4 boundary cases are listed in a file, and a test checks that the checks find exactly those and nothing else, for the default seed and 4 other seeds. The seed changes names and row order, never the problems.</li>
 <li><strong>Deliberate breaks:</strong> 42 fixed bugs were put back one at a time, and every one made tests fail on the first run. Examples are counting an exact skill match as a gap, treating Saturday as a business day, and forgetting to escape a less-than sign.</li>
 <li><strong>The pages:</strong> tests check that every count matches the report, that markup in a task name shows as text and never runs, that no page has a web address, and that the checked-in pages match what the package builds, byte for byte.</li>
 <li><strong>Read only:</strong> it never changes an input file and writes nothing unless you give it an output folder. A bad file stops the whole run with exit 2, because a half-read file would look like a clean one.</li>
@@ -133,7 +133,7 @@
 </ul>
 </section>
 <section class="card-sec" aria-labelledby="limits"><h2 id="limits">Limits</h2>
-<p>It reads and reports. It does not send reminders, assign owners or change a plan, and it does not connect to a learning system, a ledger or a calendar: you give it the files. The checks are the ones listed above, so a plan can pass them and still be a poor plan. The sample report is a saved copy of one run on a made-up company, with invented people, steps and tasks.</p>
+<p>It reads and reports. It does not send reminders, assign owners or change a plan, and it does not connect to a learning system, a ledger or a calendar: you give it the files. The checks are the ones listed above, so a plan can pass them and still be a poor plan. The sample report is a saved copy of one run on a mock company, with mock people, steps and tasks.</p>
 <details><summary>All the limits</summary>
 
 <ul>
@@ -142,7 +142,7 @@
 <li>A text field holds up to 200 characters, and an input file up to 5,000,000 bytes.</li>
 <li>Unknown fields in a file are refused, so a typo never passes silently.</li>
 <li>If a blocking task is part of a circular dependency, the chain is left empty and the page says to fix the circular dependency first.</li>
-<li>All names and numbers are invented.</li>
+<li>All names and numbers are illustrative.</li>
 </ul>
 </details>
 </section>

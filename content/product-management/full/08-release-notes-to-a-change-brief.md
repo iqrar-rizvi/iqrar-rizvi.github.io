@@ -1,6 +1,6 @@
 # Changes to Release Notes: Full Version
 
-The longer version of the case study: the rule, the brief, the sample changes and the limits. Every change, date and name here is made up to show the idea; none comes from a real project or employer.
+The longer version of the case study: the rule, the brief, the sample changes and the limits. Every change, date and name here is illustrative, there to show the idea; none comes from a real project or employer.
 
 ## The Question
 
@@ -37,7 +37,7 @@ Who to ask
 
 ## Six Sample Changes
 
-These are made up, for the release of an imaginary booking app.
+These are illustrative, for the release of an imaginary booking app.
 
 | Sample change | Kind | Customer must act? | Where it goes | Why |
 |---|---|---|---|---|

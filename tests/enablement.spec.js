@@ -197,7 +197,7 @@ for (const p of PIECES) {
     await page.setViewportSize({ width: 390, height: 800 });
     await page.goto(p.url);
     await expect(page.locator('h1')).toHaveText(p.title);
-    await expect(page.locator('.note')).toHaveText('Built with Claude and reviewed by me. Every example is invented.');
+    await expect(page.locator('.note')).toHaveText('Built with Claude and reviewed by me. Every example is illustrative.');
     expect(await page.locator('article h2').allTextContents()).toEqual(['The Problem', 'How It Decides', 'How It Was Checked', 'Limits']);
     await expect(page.locator('main')).toHaveAttribute('data-sec', 'enablement');
     await expect(page.locator('#rail a[aria-current="true"]')).toHaveAttribute('href', '/#enablement');
@@ -211,7 +211,7 @@ for (const p of PIECES) {
     await expect(repo).toHaveAttribute('target', '_blank');
     for (const n of p.proof) await expect(page.locator('.proof')).toContainText(n);
     await expect(page.locator('main tbody tr')).toHaveCount(p.rows);
-    expect((await page.locator('main').innerText()).toLowerCase()).toContain('seeded');
+    expect((await page.locator('main').innerText()).toLowerCase()).toContain('built-in');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   });
 

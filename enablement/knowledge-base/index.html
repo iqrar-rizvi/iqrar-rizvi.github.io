@@ -30,9 +30,9 @@
 <div class="layout">
 <nav class="rail" id="rail" aria-label="Sections"><a class="item" href="/#about">About Me</a><a class="item" href="/#operations">Operations</a><a class="item" aria-current="true" href="/#enablement">Enablement</a><a class="item" href="/#qa">QA Automation</a><a class="item" href="/#training">Training</a><a class="item" href="/#try">Projects</a><a class="item" href="/#art">Art</a></nav>
 <main id="main" data-sec="enablement"><div class="inner"><article class="prose">
-<p class="crumb"><a class="ap-btn" href="/assets/knowledge-base/sample-search.html" target="_blank" rel="noopener">Open The Sample Report <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a> <a class="ap-btn ap-alt" href="https://github.com/rizvihiqrar/success-enablement-playbook/tree/main/playbook/knowledge-base" target="_blank" rel="noopener">View The Guide And Proofs <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p><h1 id="support-knowledge-base-starter">Support Knowledge Base Starter</h1><p class="note">Built with Claude and reviewed by me. Every example is invented.</p>
+<p class="crumb"><a class="ap-btn" href="/assets/knowledge-base/sample-search.html" target="_blank" rel="noopener">Open The Sample Report <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a> <a class="ap-btn ap-alt" href="https://github.com/rizvihiqrar/success-enablement-playbook/tree/main/playbook/knowledge-base" target="_blank" rel="noopener">View The Guide And Proofs <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p><h1 id="support-knowledge-base-starter">Support Knowledge Base Starter</h1><p class="note">Built with Claude and reviewed by me. Every example is illustrative.</p>
 <section class="card-sec" aria-labelledby="the-problem"><h2 id="the-problem">The Problem</h2>
-<p>A support person with a customer waiting has the words on the customer&#39;s screen, not the name of an article. A help centre that cannot be searched by those words, or whose articles quietly go stale, sends people back to asking a colleague. The <a href="https://github.com/rizvihiqrar/success-enablement-playbook/tree/main/playbook/knowledge-base" target="_blank" rel="noopener">support knowledge base starter</a> in the playbook repository is a small help centre for the made-up product Tasklane: an article template, 8 example articles, an error-to-fix lookup of 15 rows, a search page that works offline, and a check that fails when an article is incomplete or out of date. It is for support leads and enablement owners who need a first help centre they can trust.</p>
+<p>A support person with a customer waiting has the words on the customer&#39;s screen, not the name of an article. A help centre that cannot be searched by those words, or whose articles quietly go stale, sends people back to asking a colleague. The <a href="https://github.com/rizvihiqrar/success-enablement-playbook/tree/main/playbook/knowledge-base" target="_blank" rel="noopener">support knowledge base starter</a> in the playbook repository is a small help centre for the mock product Tasklane: an article template, 8 example articles, an error-to-fix lookup of 15 rows, a search page that works offline, and a check that fails when an article is incomplete or out of date. It is for support leads and enablement owners who need a first help centre they can trust.</p>
 </section>
 <section class="card-sec" aria-labelledby="how-it-decides"><h2 id="how-it-decides">How It Decides</h2>
 <p>Each article has a title, product area, last reviewed date and owner, then five sections: Symptom, Cause, Fix, If That Does Not Work and Related Articles. The lookup file maps the text or code on a customer&#39;s screen, such as E-1002, to one article. The sample report linked at the top of this page is the checked-in search page itself: type a word or an error code and it lists the matching articles. Its article links open the Markdown source on GitHub in a new tab, because the articles are not copied to this site. The knowledge base check (<code>npm run kb</code>) reads the folder and finds 9 kinds of mistake:</p>
@@ -41,7 +41,7 @@
 <tr>
 <th>Check</th>
 <th>Finds</th>
-<th>Seeded mistake</th>
+<th>Built-in mistake</th>
 </tr>
 </thead>
 <tbody><tr>
@@ -96,20 +96,20 @@
 <li><strong>Exit codes:</strong> 0 when clean, 1 when it finds problems, 2 when its input is bad.</li>
 <li><strong>Read only:</strong> it reads the folder and writes nothing.</li>
 </ul>
-<p>Read the starter on GitHub: <a href="https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/knowledge-base/article-template.md" target="_blank" rel="noopener">article template</a> · <a href="https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/knowledge-base/error-lookup.csv" target="_blank" rel="noopener">error lookup</a> · <a href="https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/knowledge-base/kb-101-cannot-sign-in.md" target="_blank" rel="noopener">first article</a> · <a href="https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/scripts/kb-check.js" target="_blank" rel="noopener">the check</a> · <a href="https://github.com/rizvihiqrar/success-enablement-playbook/tree/main/tests/fixtures/kb-bad" target="_blank" rel="noopener">seeded mistakes</a></p>
+<p>Read the starter on GitHub: <a href="https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/knowledge-base/article-template.md" target="_blank" rel="noopener">article template</a> · <a href="https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/knowledge-base/error-lookup.csv" target="_blank" rel="noopener">error lookup</a> · <a href="https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/knowledge-base/kb-101-cannot-sign-in.md" target="_blank" rel="noopener">first article</a> · <a href="https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/scripts/kb-check.js" target="_blank" rel="noopener">the check</a> · <a href="https://github.com/rizvihiqrar/success-enablement-playbook/tree/main/tests/fixtures/kb-bad" target="_blank" rel="noopener">built-in mistakes</a></p>
 </section>
 <section class="card-sec" aria-labelledby="how-it-was-checked"><h2 id="how-it-was-checked">How It Was Checked</h2>
-<ul class="proof"><li><b>60</b> new tests for the knowledge base</li><li><b>159</b> tests in the playbook, all passing</li><li><b>9 of 9</b> seeded mistakes found, none extra</li><li><b>8</b> articles and <b>15</b> lookup rows, 0 problems</li></ul>
+<ul class="proof"><li><b>60</b> new tests for the knowledge base</li><li><b>159</b> tests in the playbook, all passing</li><li><b>9 of 9</b> built-in mistakes found, none extra</li><li><b>8</b> articles and <b>15</b> lookup rows, 0 problems</li></ul>
 
 <ul>
-<li><strong>The seeded mistakes:</strong> a folder of invented articles holds 9 seeded mistakes, one of each kind above, with an answer list. A test checks that the check finds exactly those and nothing else, and that the one good article beside them is left alone.</li>
+<li><strong>The built-in mistakes:</strong> a folder of mock articles holds 9 built-in mistakes, one of each kind above, with an answer list. A test checks that the check finds exactly those and nothing else, and that the one good article beside them is left alone.</li>
 <li><strong>The real articles:</strong> the 8 example articles and the lookup pass the check with 0 problems, and every article is in at least one lookup row.</li>
 <li><strong>The search page:</strong> tests check that it is built from the articles and the lookup, that a lookup row for a missing article is left out with a warning, and that nothing from an article can run as script.</li>
 <li><strong>The link reader:</strong> it finds links written as <code>[text](file.md)</code> and images written as <code>![alt](file.svg)</code> on one line, and it ignores links inside code.</li>
 </ul>
 </section>
 <section class="card-sec" aria-labelledby="limits"><h2 id="limits">Limits</h2>
-<p>It is a starter, not a help centre platform. The check finds missing parts, broken links and old dates, not a wrong or unclear answer: a person still reads each article. The search is a plain word match in one page, with no ranking by how often an article is opened. The articles, product and error codes are invented, and the search page here is a saved copy with only its article links changed.</p>
+<p>It is a starter, not a help centre platform. The check finds missing parts, broken links and old dates, not a wrong or unclear answer: a person still reads each article. The search is a plain word match in one page, with no ranking by how often an article is opened. The articles, product and error codes are mock, and the search page here is a saved copy with only its article links changed.</p>
 <details><summary>All the limits</summary>
 
 <ul>

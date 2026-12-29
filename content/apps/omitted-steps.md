@@ -6,7 +6,7 @@ Docs promise an outcome on several pages, such as a listing or a scheduled repor
 
 ## How It Decides
 
-Write a small claims list, then paste your docs pages. Each page starts with a line such as `=== Quick start ===`. The claims list is plain text lines for a made-up product, Tasklane:
+Write a small claims list, then paste your docs pages. Each page starts with a line such as `=== Quick start ===`. The claims list is plain text lines for a mock product, Tasklane:
 
 ```
 When: a report can be scheduled
@@ -14,7 +14,7 @@ Needs: choose a recipient list
 Needs: set the time zone
 ```
 
-The page opens on an invented example. Copy Markdown and Download .md give the report. It is read-only: it never edits a page.
+The page opens on an illustrative example. Copy Markdown and Download .md give the report. It is read-only: it never edits a page.
 
 A page makes the claim when one line of it has every word of the When line. It covers a step when one line of it has every word of the Needs line, or when it links to a page that does (one link hop). Small words (the, must, should and so on) are ignored, and a word matches the same word with an ordinary ending (s, es, d, ed, ing, er, ers) when the shorter one has 4 or more letters (state and states, list and listing). So user is not username, and time is not timeout.
 
@@ -25,7 +25,7 @@ A page makes the claim when one line of it has every word of the When line. It c
 | Every step covered | The page says so |
 | No page makes the claim | The page says so |
 
-- **Three invented examples:** a gap, all steps covered with one covered by a link, and no page that makes the claim.
+- **Three illustrative examples:** a gap, all steps covered with one covered by a link, and no page that makes the claim.
 - **The same check runs elsewhere:** as a script on the Success Enablement Playbook guides in its repository (`npm run omitted`). It never fails CI; `--strict` fails on a gap.
 
 ## How It Was Checked
@@ -45,7 +45,7 @@ It checks words on a line, not meaning, so a page can use the words and still no
 
 - Links are followed one hop and are matched to a page by its name or file name.
 - It reads up to 30 pages of 60,000 characters each, 20 claims, and 10 steps for each claim.
-- The examples are invented.
+- The examples are illustrative.
 - The pages and claims stay in the browser on that device.
 
 </details>

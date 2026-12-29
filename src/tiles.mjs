@@ -65,7 +65,7 @@ ${R(32, 60, 896, 54, { rx: 14 })}${T(56, 96, 'Median', { size: 26, w: 600, fill:
 ${[['Days to merge', 400, 218, '5.5', '3'], ['Review rounds', 400, 267, '3', '2'], ['Lines changed', 400, 311, '180', '140'], ['Fixed in 7 days', 329, 400, '70%', '85%']].map(([n, a, b, va, vb], i) => `${R(32, 124 + i * 80, 896, 72, { rx: 14 })}${T(56, 168 + i * 80, n, { size: 26, w: 700 })}<rect x="300" y="${132 + i * 80}" width="${a}" height="24" rx="8" fill="var(--t-bl-bg)" stroke="var(--t-bl)" stroke-width="1.5"/>${T(300 + a + 12, 152 + i * 80, va, { size: 24, w: 600 })}<rect x="300" y="${162 + i * 80}" width="${b}" height="24" rx="8" fill="var(--t-sl-bg)" stroke="var(--t-sl)" stroke-width="1.5"/>${T(300 + b + 12, 182 + i * 80, vb, { size: 24, w: 600, fill: 'var(--text-2)' })}`).join('')}
 ${R(32, 452, 896, 62, { rx: 14, stroke: 'var(--t-am)', fill: 'var(--t-am-bg)', sw: 2 })}${T(480, 492, 'Not proof that AI is the cause', { size: 28, w: 700, anchor: 'middle' })}`);
 
-// Upload Audit: a summary strip, the six problem checks with their seeded counts, and a bar for each of 24 days (a dashed stub where nothing was uploaded).
+// Upload Audit: a summary strip, the six problem checks with their built-in counts, and a bar for each of 24 days (a dashed stub where nothing was uploaded).
 const UPILL = (x, y, s, col, w) => { const [bg, fg] = COL[col]; return `<g class="pill"><rect x="${x}" y="${y}" width="${w}" height="40" rx="20" fill="${bg}" stroke="${fg}" stroke-opacity=".55" stroke-width="1.5"/>${T(x + w / 2, y + 28, s, { size: 24, w: 600, fill: fg, anchor: 'middle' })}</g>`; };
 const UA_DAYS = [30, 46, 38, 54, 62, 42, 50, 58, 34, 48, 0, 56, 44, 52, 40, 60, 36, 0, 46, 54, 42, 50, 0, 58];
 ART['Upload Audit'] = () => win('upload-audit · 68 working days', `
@@ -79,14 +79,14 @@ const RG_STAGES = [['5%', 'Continue', 110, 'em'], ['25%', 'Rollback', 160, 'rd']
 // The stage that rolled back keeps a heavy outline; the two never reached are dashed, faint and grey, and say so in words.
 ART['Rollout Gate'] = () => win('rollout-gate · 4 stages', `
 ${R(32, 64, 896, 64, { rx: 14 })}${T(56, 106, 'Error spike at 25%', { size: 28, w: 700 })}${UPILL(708, 76, 'Rolled back', 'rd', 200)}
-${T(32, 176, '6 seeded scenarios, 4 gates', { size: 26, fill: 'var(--text-2)' })}
+${T(32, 176, '6 built-in scenarios, 4 gates', { size: 26, fill: 'var(--text-2)' })}
 ${RG_STAGES.map(([p, d, h, col], i) => `<g${col ? '' : ' opacity=".55"'}><rect x="${32 + i * 228}" y="${460 - h}" width="212" height="${h}" rx="14" fill="${col ? `var(--t-${col}-bg)` : 'none'}" stroke="${col ? `var(--t-${col})` : 'var(--t-line2)'}" stroke-width="${col === 'rd' ? 3 : col ? 2 : 1.5}"${col ? '' : ' stroke-dasharray="7 6"'}/>${T(52 + i * 228, 506 - h, p, { size: 32, w: col ? 700 : 500, fill: col ? 'var(--text)' : 'var(--text-3)' })}${T(52 + i * 228, 548 - h, d, { size: 24, w: col ? 600 : 400, fill: col ? `var(--t-${col})` : 'var(--text-3)' })}</g>`).join('')}
 ${T(32, 504, 'New version back to 0% of traffic', { size: 26, w: 600, fill: 'var(--t-rd)' })}`);
 
 // AP Controls: 29 invoice lines in three segments (matched, partial, exception), the vendors held and the payments to them, and a dot for each of 12 vendors (a tick for clear, a cross for held).
 const AP_HELD = [5, 6, 7, 8, 9, 10];
 ART['AP Controls'] = () => win('ap-controls · 29 lines', `
-${R(32, 64, 896, 64, { rx: 14 })}${T(56, 106, '16 seeded problems found', { size: 28, w: 700 })}${UPILL(708, 76, 'Read only', 'sl', 200)}
+${R(32, 64, 896, 64, { rx: 14 })}${T(56, 106, '16 built-in problems found', { size: 28, w: 700 })}${UPILL(708, 76, 'Read only', 'sl', 200)}
 ${[[32, 607, 'em', '20'], [647, 61, 'am', '2'], [716, 212, 'rd', '7']].map(([x, w, c, n]) => `<rect x="${x}" y="148" width="${w}" height="52" rx="12" fill="var(--t-${c}-bg)" stroke="var(--t-${c})" stroke-width="2"/>${T(x + w / 2, 184, n, { size: 28, w: 700, fill: `var(--t-${c})`, anchor: 'middle' })}`).join('')}
 ${T(32, 238, '20 matched', { size: 24, w: 600, fill: 'var(--t-em)' })}${T(647, 238, '2 partial', { size: 24, w: 600, fill: 'var(--t-am)' })}${T(928, 238, '7 exceptions', { size: 24, w: 600, fill: 'var(--t-rd)', anchor: 'end' })}${T(32, 268, 'of 29 invoice lines', { size: 22, fill: 'var(--text-3)' })}
 ${R(32, 288, 440, 84, { rx: 14 })}${T(56, 340, 'Vendors held', { size: 26, w: 600 })}${T(448, 342, '6 of 12', { size: 36, w: 700, fill: 'var(--t-rd)', anchor: 'end' })}
@@ -115,7 +115,7 @@ ${R(32, 380, 896, 100, { rx: 14, stroke: 'var(--t-rd)', fill: 'var(--t-rd-bg)', 
 ART['Support Knowledge Base Starter'] = () => win('knowledge-base · 8 articles', `
 ${R(32, 64, 896, 72, { rx: 36 })}<circle cx="84" cy="98" r="15" fill="none" stroke="var(--text-3)" stroke-width="3"/><path d="M95 109l14 14" stroke="var(--text-3)" stroke-width="3" fill="none" stroke-linecap="round"/>${T(132, 112, 'E-1002', { size: 30, w: 600, mono: true })}
 ${R(32, 156, 896, 144, { rx: 14, stroke: 'var(--t-em)', fill: 'var(--t-em-bg)', sw: 2 })}${T(56, 206, 'Locked Out After Too Many Tries', { size: 30, w: 700 })}${T(56, 246, 'Sign-in · kb-102-account-locked', { size: 24, fill: 'var(--text-3)' })}${T(56, 284, 'The account is locked for 15 minutes', { size: 24, fill: 'var(--text-2)' })}
-${['Every article has its 5 parts', 'Every error leads to an article', 'No review is over 90 days old'].map((l, i) => `${TICK(60, 344 + i * 62)}${T(100, 354 + i * 62, l, { size: 26, fill: 'var(--text-2)' })}`).join('')}${UPILL(688, 476, '9 seeded caught', 'em', 240)}`);
+${['Every article has its 5 parts', 'Every error leads to an article', 'No review is over 90 days old'].map((l, i) => `${TICK(60, 344 + i * 62)}${T(100, 354 + i * 62, l, { size: 26, fill: 'var(--text-2)' })}`).join('')}${UPILL(688, 476, '9 built-in caught', 'em', 240)}`);
 
 // Alert Enrichment: an alert strip on top, the customer and recent tickets side by side, and the first step along the bottom.
 ART['Alert Enrichment'] = () => win('alert-enrichment · 1 alert', `
@@ -158,7 +158,7 @@ ${T(X0, 496, `#${trend[0].n}`, { size: 22, fill: 'var(--text-3)' })}${T(56, 246,
 ART['Program Management Pages'] = () => win('docs/program-management', `
 ${R(32, 72, 896, 52, { fill: 'var(--t-bar)', rx: 12 })}${T(60, 106, '3 documents', { size: 22, w: 600, fill: 'var(--text-2)' })}${T(500, 106, 'Check', { size: 22, w: 600, fill: 'var(--text-2)' })}${T(900, 106, 'Result', { size: 22, w: 600, fill: 'var(--text-2)', anchor: 'end' })}
 ${[['Statement of work', 'Scope', 'sl'], ['Document review', 'Redlines', 'bl'], ['Feedback themes', 'Themes', 'am']].map(([n, tag, c], i) => `${R(32, 140 + i * 96, 896, 84, { rx: 12 })}${T(60, 192 + i * 96, n, { size: 30, w: 600 })}${PILL(500, 163 + i * 96, tag, c, 150)}${PILL(740, 163 + i * 96, 'checked ✓', 'em', 164)}`).join('')}
-${T(32, 484, 'Seeded problems, then found', { size: 22, fill: 'var(--text-3)' })}${PILL(694, 458, '5 of 5 caught', 'em', 234, 44)}`);
+${T(32, 484, 'Built-in problems, then found', { size: 22, fill: 'var(--text-3)' })}${PILL(694, 458, '5 of 5 caught', 'em', 234, 44)}`);
 
 // 4. One Change, Three Readers: one note, three views.
 ART['One Change, Three Readers'] = () => win('reminder-snooze.md', `
@@ -230,11 +230,11 @@ const DA_ROWS = [['Retail Sales', '41 unbalanced orders, then 0', 'Mock', 'sl'],
 ART['Data Analysis Portfolio'] = () => win('data-analysis-portfolio', `
 ${DA_ROWS.map(([n, proof, d, c], i) => `${R(32, 72 + i * 63, 896, 52, { rx: 11 })}${T(52, 106 + i * 63, n, { size: 24, w: 600 })}${T(268, 106 + i * 63, proof, { size: 22, fill: 'var(--text-2)' })}${PILL(782, 79 + i * 63, d, c, 128, 38)}`).join('')}`);
 
-// Data Validation Suite (the Applecroft page): three groups of checks, each shown failing on the raw records and passing after the repair. 2 + 2 + 1 = the 5 seeded faults; the 10 rules are on the Applecroft page.
+// Data Validation Suite (the Applecroft page): three groups of checks, each shown failing on the raw records and passing after the repair. 2 + 2 + 1 = the 5 built-in faults; the 10 rules are on the Applecroft page.
 ART['Data Validation Suite'] = () => win('applecroft-checks · 10 rules', `
 ${R(32, 72, 896, 52, { fill: 'var(--t-bar)', rx: 12 })}${T(60, 106, '10 rules', { size: 22, w: 600, fill: 'var(--text-2)' })}${T(500, 106, 'Before', { size: 22, w: 600, fill: 'var(--text-2)' })}${T(900, 106, 'After', { size: 22, w: 600, fill: 'var(--text-2)', anchor: 'end' })}
 ${[['Schema & types', '2 failed'], ['Referential keys', '2 failed'], ['Date & null bounds', '1 failed']].map(([n, bad], i) => `${R(32, 140 + i * 96, 896, 84, { rx: 12 })}${T(60, 192 + i * 96, n, { size: 30, w: 600 })}${PILL(500, 163 + i * 96, bad, 'rd', 150)}${T(695, 193 + i * 96, '→', { size: 28, fill: 'var(--text-3)', anchor: 'middle' })}${PILL(740, 163 + i * 96, 'pass', 'em', 164)}`).join('')}
-${T(32, 484, '5 seeded faults', { size: 22, fill: 'var(--text-3)' })}${T(670, 484, '5 role views · 5 SOPs', { size: 22, fill: 'var(--text-3)', anchor: 'end' })}${PILL(694, 458, '10/10 pass', 'em', 234, 44)}`);
+${T(32, 484, '5 built-in faults', { size: 22, fill: 'var(--text-3)' })}${T(670, 484, '5 role views · 5 SOPs', { size: 22, fill: 'var(--text-3)', anchor: 'end' })}${PILL(694, 458, '10/10 pass', 'em', 234, 44)}`);
 
 // 10. Organizing Ideas: one stacked bar for the whole list (built, then the rest by size). Numbers come from ideas-numbers.json.
 ART['Organizing Ideas'] = () => {

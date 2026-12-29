@@ -1,7 +1,7 @@
 // Builds the two checked-in sample reports on the Operations pages from the real JSON output of the platform packages,
 // so every number in them comes from the tool and none is typed here:
-//   assets/rollout-gate/sample-report.html  from  rollout-gate --scenario <name> --json  (all six seeded scenarios)
-//   assets/ap-controls/sample-report.html   from  ap-controls check ... --json  (the checked-in made-up sample files)
+//   assets/rollout-gate/sample-report.html  from  rollout-gate --scenario <name> --json  (all six built-in scenarios)
+//   assets/ap-controls/sample-report.html   from  ap-controls check ... --json  (the checked-in mock sample files)
 //   assets/knowledge-base/sample-search.html  from  the playbook's own playbook/knowledge-base/search.html, with its article links pointed at GitHub (see buildKnowledgeBase)
 // The other checked-in samples are plain copies of a package's own pages: assets/enablement-trackers/sample/ (examples/report/) and
 // assets/schema-docs/sample-dictionary.html (examples/sample/docs/data-dictionary.html), both with line endings made LF.
@@ -135,7 +135,7 @@ function buildRolloutGate() {
   const n = (o) => runs.filter((r) => r.result.outcome === o).length;
   const { service, release } = shown.result;
   const status = `${plural(runs.length, 'scenario')} run. ${n('completed')} completed, ${n('held')} held, ${n('rolled-back')} rolled back.`;
-  const summary = table('The six seeded scenarios', [['Scenario', 'nw'], ['What It Shows', ''], ['Outcome', 'nw'], ['Where', 'nw'], ['New Version Traffic', 'num']],
+  const summary = table('The six built-in scenarios', [['Scenario', 'nw'], ['What It Shows', ''], ['Outcome', 'nw'], ['Where', 'nw'], ['New Version Traffic', 'num']],
     runs.map((r) => [`<code>${esc(r.name)}</code>`, esc(r.about), outcomeChip(r.result.outcome), esc(where(r.result)), `${esc(r.result.trafficNewVersion)}%`]));
   const rb = shown.result.rollback;
   const rollback = `<div class="box">
@@ -159,9 +159,9 @@ ${rollback}
 ${others}`;
   const html = page({
     title: 'Rollout Gate Sample Report',
-    sub: `${service}, release ${release} (a made-up service). Every number below is the package's own output for its seeded scenarios.`,
+    sub: `${service}, release ${release} (a mock service). Every number below is the package's own output for its built-in scenarios.`,
     status, body,
-    footer: 'Made-up data only. Built from the package\'s --json output by scripts/build-samples.mjs, not typed.',
+    footer: 'Mock data only. Built from the package\'s --json output by scripts/build-samples.mjs, not typed.',
   }).replace('</style>', `${SR}\n</style>`);
   write('assets/rollout-gate/sample-report.html', html);
 }
@@ -215,9 +215,9 @@ ${table('Clear vendors', [['Vendor', 'nw'], ['Name', ''], ['Insurance Expiry', '
 </details>`;
   const html = page({
     title: 'AP Controls Sample Report',
-    sub: 'Harbourline Supply Co. (a made-up company): the three-way match, the vendor compliance gate and the combined check, from the package\'s own sample files.',
+    sub: 'Harbourline Supply Co. (a mock company): the three-way match, the vendor compliance gate and the combined check, from the package\'s own sample files.',
     status, body,
-    footer: 'Made-up data only. Built from the package\'s --json output by scripts/build-samples.mjs, not typed.',
+    footer: 'Mock data only. Built from the package\'s --json output by scripts/build-samples.mjs, not typed.',
   }).replace('</style>', `${SR}\n</style>`);
   write('assets/ap-controls/sample-report.html', html);
 }

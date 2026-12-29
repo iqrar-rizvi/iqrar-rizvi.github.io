@@ -10,7 +10,7 @@ tile: Customer migration
 
 Use this when a customer team is moving its work into Tasklane from something else, such as shared spreadsheets, a chat channel or an older to-do tool. The goal is a move that nobody has to redo: the right work is copied over, everyone knows what changes on day one, and 90 days later the team is still using Tasklane.
 
-The example customer is **Birchfield Dental**, an invented group of six clinics that tracks front-desk and lab tasks in one shared spreadsheet and a group chat.
+The example customer is **Birchfield Dental**, a mock group of six clinics that tracks front-desk and lab tasks in one shared spreadsheet and a group chat.
 
 ## Who Does What
 
@@ -76,7 +76,7 @@ Two sessions of 30 minutes, held in the week before go-live, with the customer's
 | 1: Everyday work | Everyone | Create a task, assign it, set a reminder, mark it done |
 | 2: Finding things | Everyone who tracks open or late work | Make their own saved filters for open and late work, change an assignee, find what is late |
 
-- Use real tasks from the trial import, not made-up ones.
+- Use real tasks from the trial import, not mock ones.
 - End each session with one task each: "make a task you would have put in the spreadsheet today."
 - Send a one-page cheat sheet the same day: the actions in the two tables above and who to ask for help.
 

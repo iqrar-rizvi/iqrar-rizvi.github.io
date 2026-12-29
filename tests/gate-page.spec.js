@@ -62,7 +62,7 @@ test('the copy is short: no Who It Is For card, two sentences in The Problem, th
   await expect(bullets).toHaveCount(3);
   await expect(page.locator('section[aria-labelledby="limits"] details')).toHaveCount(1);
   await expect(page.locator('section[aria-labelledby="limits"] details')).not.toHaveAttribute('open', '');
-  await expect(page.locator('main')).toContainText('Every example is invented');
+  await expect(page.locator('main')).toContainText('Every example is illustrative');
 });
 
 test('the checks table keeps each check name on one line, and the proof numbers sit under How It Was Checked', async ({ page }) => {
@@ -74,5 +74,5 @@ test('the checks table keeps each check name on one line, and the proof numbers 
   const pills = await page.locator('ul.proof li').allInnerTexts();
   const radius = await page.locator('ul.proof li').first().evaluate((e) => getComputedStyle(e).borderTopLeftRadius);
   expect(radius, 'rounded rectangles, not full pills').toBe('8px');
-  expect(pills.map((p) => p.replace(/\s+/g, ' '))).toEqual(['213 package tests', '23/23 seeded plan faults found', '16/16 seeded note faults found', '20 runs in the drift baseline']);
+  expect(pills.map((p) => p.replace(/\s+/g, ' '))).toEqual(['213 package tests', '23/23 built-in plan faults found', '16/16 built-in note faults found', '20 runs in the drift baseline']);
 });

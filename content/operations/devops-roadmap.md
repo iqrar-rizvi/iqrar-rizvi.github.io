@@ -2,7 +2,7 @@
 
 ## The Idea
 
-Ten free tools, in the order I would learn them, each with one piece of work that proves it. Every proof piece is a package in one repository, run by the same CI, on a made-up service called Desk Queue. No paid account is needed for nine of the ten.
+Ten free tools, in the order I would learn them, each with one piece of work that proves it. Every proof piece is a package in one repository, run by the same CI, on a mock service called Desk Queue. No paid account is needed for nine of the ten.
 
 <ul class="proof"><li><b>{{devops.built}}</b> proof pieces built and merged</li><li><b>{{devops.total}}</b> checks across them, run in CI</li><li><b>1</b> step still planned: the free-tier cloud lab</li></ul>
 
@@ -12,9 +12,9 @@ Each step uses the one before it: the Linux checks inspect the machine the conta
 
 | Step | Tool | Proof piece | Checks | What it proves |
 |---|---|---|---:|---|
-| 1 | Linux | [linux-drill](https://github.com/rizvihiqrar/qa-automation-platform/tree/main/packages/linux-drill) | {{devops.linux-drill}} | Thirteen pass or fail checks on a practice machine snapshot find its 8 seeded faults in disk, logs, services and permissions. |
+| 1 | Linux | [linux-drill](https://github.com/rizvihiqrar/qa-automation-platform/tree/main/packages/linux-drill) | {{devops.linux-drill}} | Thirteen pass or fail checks on a practice machine snapshot find its 8 built-in faults in disk, logs, services and permissions. |
 | 2 | Git and GitHub | [git-habits](https://github.com/rizvihiqrar/qa-automation-platform/tree/main/packages/git-habits) | {{devops.git-habits}} | Templates plus an audit of 14 habits, 6 read from a repository and 8 from branch protection, so a weak setting is named. |
-| 3 | Python | [python-ops-toolkit](https://github.com/rizvihiqrar/qa-automation-platform/tree/main/packages/python-ops-toolkit) | {{devops.python-ops-toolkit}} | Plain Python tools read a web log and a CSV file and write a report, and find the 3 and 8 seeded problems. |
+| 3 | Python | [python-ops-toolkit](https://github.com/rizvihiqrar/qa-automation-platform/tree/main/packages/python-ops-toolkit) | {{devops.python-ops-toolkit}} | Plain Python tools read a web log and a CSV file and write a report, and find the 3 and 8 built-in problems. |
 | 4 | Docker | [docker-packaging](https://github.com/rizvihiqrar/qa-automation-platform/tree/main/packages/docker-packaging) | {{devops.docker-packaging}} | A small service runs as a non-root image with a health check, 9 Dockerfile rules are checked, and tests build and run the real image. |
 | 5 | GitHub Actions | [release-pipeline](https://github.com/rizvihiqrar/qa-automation-platform/tree/main/packages/release-pipeline) | {{devops.release-pipeline}} | A release pipeline builds, tests and scans, and deploys only when the Release Gate says go for exactly that build; 7 workflow rules are checked. |
 | 6 | Kubernetes | [kubernetes-starter](https://github.com/rizvihiqrar/qa-automation-platform/tree/main/packages/kubernetes-starter) | {{devops.kubernetes-starter}} | The same service runs on a local kind cluster, with 11 manifest rules checked and tests that run it for real. |
@@ -31,4 +31,4 @@ Each step uses the one before it: the Linux checks inspect the machine the conta
 
 ## Limits
 
-The GitOps proof is a simulation of the Argo CD loop that compares a Git folder with a real kind cluster, reports drift and heals it. It does not run Argo CD, and the Argo CD file in the package is only checked by tests. The cloud lab is not built yet. Everything runs on a made-up service and made-up data, so it shows the habits and the checks, not a production system.
+The GitOps proof is a simulation of the Argo CD loop that compares a Git folder with a real kind cluster, reports drift and heals it. It does not run Argo CD, and the Argo CD file in the package is only checked by tests. The cloud lab is not built yet. Everything runs on a mock service and mock data, so it shows the habits and the checks, not a production system.

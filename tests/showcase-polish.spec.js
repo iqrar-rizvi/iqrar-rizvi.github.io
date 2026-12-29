@@ -140,9 +140,17 @@ test('Upload Audit: How It Was Checked appears once, the table is fully inside i
   const [wrap, last] = await Promise.all([page.locator('.tablewrap').first().boundingBox(), page.locator('.tablewrap tbody tr').last().boundingBox()]);
   expect(last.y + last.height).toBeLessThanOrEqual(wrap.y + wrap.height + 1);
   const text = await page.locator('section[aria-labelledby="limits"] details').textContent();
-  expect(text).not.toContain('All names, parts and amounts are invented');
-  await expect(page.locator('section.card-sec[aria-labelledby="limits"]')).toContainText('invented data');
+  expect(text).not.toContain('All names, parts and amounts are illustrative');
+  await expect(page.locator('section.card-sec[aria-labelledby="limits"]')).toContainText('mock data');
   for (const w of ['Upload Gaps', 'Late Entries', 'Duplicate Lines', 'Cost Drift', 'Closed Order Charges', 'memory']) expect(text).toContain(w);
   await expect(page.locator('li:has-text("readOnly: false") code')).toHaveText('readOnly: false');
   await expect(page.locator('.meta-strip')).toContainText('read only');
+});
+
+test('no page says made up, made-up, invented or seeded in its visible text', async ({ page }) => {
+  for (const url of ['/', '/apps/release-test-plan/', '/operations/upload-audit/', '/enablement/knowledge-base/', '/product-management/triaging-tickets/']) {
+    await page.goto(url);
+    const text = await page.locator('body').innerText();
+    expect(text, url).not.toMatch(/made[- ]up|invented|seeded|planted/i);
+  }
 });

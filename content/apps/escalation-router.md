@@ -6,7 +6,7 @@ When a ticket is escalated, the rules for where it goes live in a document that 
 
 ## How It Decides
 
-Write the rules as a table, enter a ticket, and the route appears as a diagram with a reason under each step, starting from an invented example. Copy Markdown and Download .md give a routing record.
+Write the rules as a table, enter a ticket, and the route appears as a diagram with a reason under each step, starting from an illustrative example. Copy Markdown and Download .md give a routing record.
 
 | What happens | What the page does |
 |---|---|
@@ -19,7 +19,7 @@ Write the rules as a table, enter a ticket, and the route appears as a diagram w
 - **The ticket:** its text, a severity (Low, Medium, High, Critical, or Not Set), a plan (Free, Standard, Business, or Not Set), and the tier it starts at.
 - **Problems in the Rules:** a list that reports a rule with nowhere to send, a rule hidden by an earlier rule, and a possible loop written into the rules.
 - **Keywords match the start of a word:** and they work in any language, so a keyword such as refund also finds refunds.
-- **Three invented examples:** each shows a different case, and the rules are yours to edit.
+- **Three illustrative examples:** each shows a different case, and the rules are yours to edit.
 
 ## How It Was Checked
 
@@ -31,7 +31,7 @@ Write the rules as a table, enter a ticket, and the route appears as a diagram w
 
 ## Limits
 
-It routes by words, severity, plan, and tier only, and the examples are invented.
+It routes by words, severity, plan, and tier only, and the examples are illustrative.
 
 <details><summary>All the limits <span class="count">2</span></summary>
 

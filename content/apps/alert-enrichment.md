@@ -6,7 +6,7 @@ When an alert arrives, the first responder has to look up the customer, their pl
 
 ## How It Decides
 
-Paste the alert and the page reads it against two small tables you edit. It opens on an invented example for a made-up product, Tasklane. Copy Markdown and Download .md give the enriched alert.
+Paste the alert and the page reads it against two small tables you edit. It opens on an illustrative example for a mock product, Tasklane. Copy Markdown and Download .md give the enriched alert.
 
 | What the page finds | What the page does |
 |---|---|
@@ -17,7 +17,7 @@ Paste the alert and the page reads it against two small tables you edit. It open
 | The first step | The first rule that fits: link to a related open ticket; reopen or link a related closed one; check for a wider problem when 3 or more tickets are open; the standard queue for a Free plan when the alert is stated as low or medium; otherwise the guide for this kind of alert |
 
 - **The two tables:** customers (account number, name, plan, response hours) and tickets (ref, account, subject, days ago, status).
-- **Three invented examples:** each shows a different case, and both tables are yours to edit.
+- **Three illustrative examples:** each shows a different case, and both tables are yours to edit.
 
 ## How It Was Checked
 
@@ -29,7 +29,7 @@ Paste the alert and the page reads it against two small tables you edit. It open
 
 ## Limits
 
-It looks things up in the two tables you give it, and it does not read a real alert system or ticket system. The examples are invented.
+It looks things up in the two tables you give it, and it does not read a real alert system or ticket system. The examples are illustrative.
 
 <details><summary>All the limits <span class="count">2</span></summary>
 

@@ -30,7 +30,7 @@
 <div class="layout">
 <nav class="rail" id="rail" aria-label="Sections"><a class="item" href="/#about">About Me</a><a class="item" href="/#operations">Operations</a><a class="item" aria-current="true" href="/#enablement">Enablement</a><a class="item" href="/#qa">QA Automation</a><a class="item" href="/#training">Training</a><a class="item" href="/#try">Projects</a><a class="item" href="/#art">Art</a></nav>
 <main id="main" data-sec="enablement"><div class="inner"><article class="prose">
-<p class="crumb"><a href="/#enablement">Enablement</a> / <a href="/enablement/playbook/">Playbook</a></p><h1 id="your-first-safe-import">Your First Safe Import</h1><p class="lead">A practice lesson for the first time you load a file of many rows into a system: seven small steps, three practice files with seeded mistakes, an answer key and a quiz.</p><div class="meta mpills"><ul class="pills"><li><b>Demo:</b> Tasklane</li><li>Drafted with Claude, reviewed by Iqrar</li><li><a class="ext" href="https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/onboarding/safe-import/first-safe-import.md" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a></li></ul></div>
+<p class="crumb"><a href="/#enablement">Enablement</a> / <a href="/enablement/playbook/">Playbook</a></p><h1 id="your-first-safe-import">Your First Safe Import</h1><p class="lead">A practice lesson for the first time you load a file of many rows into a system: seven small steps, three practice files with built-in mistakes, an answer key and a quiz.</p><div class="meta mpills"><ul class="pills"><li><b>Demo:</b> Tasklane</li><li>Drafted with Claude, reviewed by Iqrar</li><li><a class="ext" href="https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/onboarding/safe-import/first-safe-import.md" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a></li></ul></div>
 <div class="tablewrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table>
 <thead>
 <tr>
@@ -47,7 +47,7 @@
 </tr>
 <tr>
 <td>Practice</td>
-<td>Three files from an invented shop, Harbourlight Supplies, with 7 seeded mistakes (seeded means put in on purpose, so you can find them)</td>
+<td>Three files from a mock shop, Harbourlight Supplies, with 7 built-in mistakes (built-in means put in on purpose, so you can find them)</td>
 </tr>
 <tr>
 <td>Checks yourself</td>
@@ -107,18 +107,18 @@
 <p><strong><a href="https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/onboarding/safe-import/first-safe-import.md" target="_blank" rel="noopener">Read the lesson on GitHub</a></strong> · <a href="https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/onboarding/safe-import/column-list.md" target="_blank" rel="noopener">Column list</a> · <a href="https://github.com/rizvihiqrar/success-enablement-playbook/tree/main/playbook/onboarding/safe-import/practice-files" target="_blank" rel="noopener">Practice files</a> · <a href="https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/onboarding/safe-import/answer-key.md" target="_blank" rel="noopener">Answer key</a> · <a href="https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/onboarding/safe-import/quiz.md" target="_blank" rel="noopener">Quiz</a></p>
 </section>
 <section class="card-sec" aria-labelledby="how-it-was-checked"><h2 id="how-it-was-checked">How It Was Checked</h2>
-<ul class="proof"><li><b>12</b> new tests for the lesson</li><li><b>99</b> tests in the playbook, all passing</li><li><b>7</b> seeded mistakes, each with its row and fix</li></ul>
+<ul class="proof"><li><b>12</b> new tests for the lesson</li><li><b>99</b> tests in the playbook, all passing</li><li><b>7</b> built-in mistakes, each with its row and fix</li></ul>
 
 <ul>
-<li><strong>The practice files:</strong> a test reads each file the way the import-checks tool does and checks that the rules find exactly the seeded mistakes and nothing else. Another checks that every mistake in the answer key is really in the file at the row it names.</li>
+<li><strong>The practice files:</strong> a test reads each file the way the import-checks tool does and checks that the rules find exactly the built-in mistakes and nothing else. Another checks that every mistake in the answer key is really in the file at the row it names.</li>
 <li><strong>The clean copies:</strong> each clean copy passes the rules, has the same number of lines as its practice file, and uses the same receipt ids.</li>
-<li><strong>The lesson itself:</strong> tests check that the steps come in order, that the check command is given and says the tool writes nothing, that the quiz has an answer for each question, and that the lesson says seeded, never another word.</li>
-<li><strong>A real run:</strong> the import-checks tool flags 2 problems in each of the first two files (rows 4 and 6 in the first, rows 3 and 5 in the second) and refuses the third file until its header is fixed. With the header fixed, it lists every column of the two empty lines at rows 5 and 6 (10 problems). That matches the 7 seeded mistakes in the answer key, and each clean copy gives 0 problems.</li>
+<li><strong>The lesson itself:</strong> tests check that the steps come in order, that the check command is given and says the tool writes nothing, that the quiz has an answer for each question, and that the lesson says built-in, never another word.</li>
+<li><strong>A real run:</strong> the import-checks tool flags 2 problems in each of the first two files (rows 4 and 6 in the first, rows 3 and 5 in the second) and refuses the third file until its header is fixed. With the header fixed, it lists every column of the two empty lines at rows 5 and 6 (10 problems). That matches the 7 built-in mistakes in the answer key, and each clean copy gives 0 problems.</li>
 <li><strong>The omitted-step check:</strong> the playbook script that looks for steps a guide leaves out finds every step of a first import covered.</li>
 </ul>
 </section>
 <section class="card-sec" aria-labelledby="limits"><h2 id="limits">Limits</h2>
-<p>The practice company, files and numbers are invented. It teaches a one-file import into one system. It does not cover a system that has its own import screen, with its own warnings.</p>
+<p>The practice company, files and numbers are illustrative. It teaches a one-file import into one system. It does not cover a system that has its own import screen, with its own warnings.</p>
 <details><summary>All the limits</summary>
 
 <ul>

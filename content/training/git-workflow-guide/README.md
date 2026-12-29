@@ -32,7 +32,7 @@ A tester copies a test file, edits it and emails it back. A teammate edits the s
 
 - **Taught one idea per session,** in this order: save points, branches, sharing, and conflicts.
 - **Kept to eight commands,** the only ones a tester needs to send a change for review.
-- **Used one made-up project,** `harbourline-tests`, so every learner types the same files and sees the same results.
+- **Used one mock project,** `harbourline-tests`, so every learner types the same files and sees the same results.
 - **Ended each session by doing:** a commit, a branch, a pull request, a fixed conflict.
 - **Wrote a quiz** that checks the habit, not the vocabulary.
 
@@ -43,7 +43,7 @@ Give me the Git commands in order, and say what each one does in everyday words.
 
 ## The Result
 
-No learner data is published here, so I make no claim about how well it worked. What exists is a complete two-hour plan, an eight-command cheat sheet and an eight-question quiz, all on a made-up project. Below, the answer to the prompt above, as a learner sees it in session 3.
+No learner data is published here, so I make no claim about how well it worked. What exists is a complete two-hour plan, an eight-command cheat sheet and an eight-question quiz, all on a mock project. Below, the answer to the prompt above, as a learner sees it in session 3.
 
 <!-- site:run branch -->
 
@@ -60,7 +60,7 @@ Next: open a pull request on GitHub
 
 <!-- /site:run -->
 
-An example of the idea, not a recording of a real learner. The branch name and commit code are made up.
+An example of the idea, not a recording of a real learner. The branch name and commit code are illustrative.
 
 ## What I Would Change
 

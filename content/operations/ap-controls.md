@@ -6,7 +6,7 @@ Before an invoice is paid, someone should be able to say that three things agree
 
 ## How It Decides
 
-The match lines up purchase order lines, receipts and invoice lines by PO number and line, and sorts every invoice line into matched, partial or exception, with the reason in words and the amounts in cents. The gate reads the vendor list and an as-of date. Run together, they also list the invoice lines that would pay a held vendor. The page opens on a made-up company, Harbourline Supply Co., with 16 seeded problems and 4 boundary cases. The sample report linked at the top of this page is one real run on that data: 20 matched, 2 partial and 7 exceptions in 29 lines, 6 of 12 vendors held, and 1 invoice line that would pay a held vendor.
+The match lines up purchase order lines, receipts and invoice lines by PO number and line, and sorts every invoice line into matched, partial or exception, with the reason in words and the amounts in cents. The gate reads the vendor list and an as-of date. Run together, they also list the invoice lines that would pay a held vendor. The page opens on a mock company, Harbourline Supply Co., with 16 built-in problems and 4 boundary cases. The sample report linked at the top of this page is one real run on that data: 20 matched, 2 partial and 7 exceptions in 29 lines, 6 of 12 vendors held, and 1 invoice line that would pay a held vendor.
 
 Each invoice line is judged in file order, and every reason that applies is listed. The first two rules stop the check for that line.
 
@@ -40,21 +40,21 @@ The vendor gate holds a vendor when any one of these applies:
 - **Combined check:** every invoice line whose vendor is held is flagged, matched or not, and so is a vendor that is not on the list at all.
 - **Whole cents:** money is whole cents and quantities are whole units, so there is no rounding error. A price with a third decimal, a sign or a currency symbol is refused.
 - **It only reads:** it never changes an input file and writes nothing unless you give it an output folder. Spreadsheet formulas in names are defused in the CSV files it writes.
-- **Exit codes:** 0 when clean, 1 when exceptions or holds are found, 2 when the input is bad. An empty file, a missing column or a bad number stops the run, so a half-read file never looks like a clean one. The demo exits 1 on purpose, because it finds the seeded problems.
+- **Exit codes:** 0 when clean, 1 when exceptions or holds are found, 2 when the input is bad. An empty file, a missing column or a bad number stops the run, so a half-read file never looks like a clean one. The demo exits 1 on purpose, because it finds the built-in problems.
 - **The as-of date is required:** today's date would make the same files give different answers on different days.
 
 ## How It Was Checked
 
-<ul class="proof"><li><b>577</b> tests, run three times with no failure</li><li><b>16 of 16</b> seeded problems found, 0 extra</li><li><b>4 of 4</b> boundary cases kept clean</li><li><b>50 of 50</b> deliberate breaks failed a test at once</li></ul>
+<ul class="proof"><li><b>577</b> tests, run three times with no failure</li><li><b>16 of 16</b> built-in problems found, 0 extra</li><li><b>4 of 4</b> boundary cases kept clean</li><li><b>50 of 50</b> deliberate breaks failed a test at once</li></ul>
 
-- **The seeded problems:** the 16 problems are written down in a list, and a test fails if the generator and the list disagree. Another test checks that the checks find exactly the seeded problems and nothing else, for the default seed and 4 others.
+- **The built-in problems:** the 16 problems are written down in a list, and a test fails if the generator and the list disagree. Another test checks that the checks find exactly the built-in problems and nothing else, for the default seed and 4 others.
 - **The boundary cases:** 4 cases must stay clean: a price exactly 2 cents over with a 2 cent tolerance, one more unit invoiced with a tolerance of 1, insurance expiring in 31 days (one day outside the window), and expired insurance covered by an approved waiver.
 - **Deliberate breaks:** 50 bugs were put in one at a time, such as a limit counted as over when it was exactly at the limit, a blank date not held, formulas not defused and the as-of date not checked. All 50 made tests fail at once. The first pass found 3 that did not at first, and a test was added or enlarged for each.
 - **Reading files:** tests cover a byte order mark, CRLF line ends, quoted commas, blank lines, columns in any order, and a refused file names its row and column.
 
 ## Limits
 
-It does not pay, hold or release anything, and it sends no alerts: it reads files and reports. It takes whole-unit quantities and one currency, with no tax, freight, discount or credit-note lines. Invoices are judged in file order, so the same lines in another order can change which of several invoices is the partial one. The sample report is a saved copy of one run, on a made-up company with invented data.
+It does not pay, hold or release anything, and it sends no alerts: it reads files and reports. It takes whole-unit quantities and one currency, with no tax, freight, discount or credit-note lines. Invoices are judged in file order, so the same lines in another order can change which of several invoices is the partial one. The sample report is a saved copy of one run, on a mock company with mock data.
 
 <details><summary>All the limits</summary>
 
@@ -65,7 +65,7 @@ It does not pay, hold or release anything, and it sends no alerts: it reads file
 - The gate reads the insurance date as given and cannot tell whether a certificate is genuine.
 - The vendor on an invoice is compared with the PO vendor and the vendor list by id only, not by name.
 - It reads whole files into memory, which is fine for a nightly extract and not for millions of lines.
-- It does not copy any real system's tables, field names, reports or messages: the file layouts are invented for this package.
-- All names, parts and amounts are invented.
+- It does not copy any real system's tables, field names, reports or messages: the file layouts are illustrative, made for this package.
+- All names, parts and amounts are illustrative.
 
 </details>

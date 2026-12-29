@@ -5,7 +5,7 @@
 import { pageShell, render, read, write, esc } from './pages.mjs';
 import { metaStrip } from './heroes.mjs';
 
-export const NOTE_PACKAGE = 'Built with Claude and reviewed by me. Every example is invented.';
+export const NOTE_PACKAGE = 'Built with Claude and reviewed by me. Every example is illustrative.';
 const SECTIONS = {
   operations: { label: 'Operations', anchor: 'operations' },
   enablement: { label: 'Enablement', anchor: 'enablement' },

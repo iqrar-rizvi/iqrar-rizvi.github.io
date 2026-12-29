@@ -1,7 +1,7 @@
 # Jira for New Testers: Full Version
 <!-- site:blurb: Three sessions, design choices, and learning checks. -->
 
-The longer version of the course page: who it is for, the choices behind it, the three sessions and how learning was checked. All names, tickets and numbers in the practice project are made up.
+The longer version of the course page: who it is for, the choices behind it, the three sessions and how learning was checked. All names, tickets and numbers in the practice project are illustrative.
 
 ## Who It Is For
 
@@ -9,7 +9,7 @@ Testers, analysts and support staff who are about to work in a team's Jira but h
 
 ## The Practice Project
 
-Every learner is invited to the same made-up Jira project, Harbourline, key HBL. The trainer sets it up before the course in a free Jira account. It holds ten sample tickets: four bugs in the login page, three in the booking page, two questions waiting for an answer and one ticket that is stuck. The six statuses on the course page are added as a custom workflow. The project is not published in this portfolio. Because everyone sees the same tickets, a trainer can predict each result and spot a wrong one at a glance. Nothing in it is real, and a learner cannot harm anything by breaking it.
+Every learner is invited to the same mock Jira project, Harbourline, key HBL. The trainer sets it up before the course in a free Jira account. It holds ten sample tickets: four bugs in the login page, three in the booking page, two questions waiting for an answer and one ticket that is stuck. The six statuses on the course page are added as a custom workflow. The project is not published in this portfolio. Because everyone sees the same tickets, a trainer can predict each result and spot a wrong one at a glance. Nothing in it is real, and a learner cannot harm anything by breaking it.
 
 ## Design Decisions
 
@@ -33,7 +33,7 @@ Every learner is invited to the same made-up Jira project, Harbourline, key HBL.
 - **After session 3:** the six-question quiz on the course page, with each answer and its reason hidden until you open it. Five or more means ready for a real project.
 - **A month later:** one question, "have you written a ticket since?"
 
-No learner results are published here. The figures that would belong in this section (quiz scores, how many learners finished) do not exist yet, and I would rather say so than invent them.
+No learner results are published here. The figures that would belong in this section (quiz scores, how many learners finished) do not exist yet, and I would rather say so than show placeholder numbers.
 
 ## Materials
 

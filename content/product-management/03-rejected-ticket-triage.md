@@ -26,7 +26,7 @@ Here is a rejected ticket and its acceptance criteria.
 
 ## The Result
 
-This is a rule, not a measured result: I have no data on how it changed a team, and the tickets below are made up. Pick one of six sample tickets to see where it goes. Three go back to the developer and three go to the owner. The question never asks who is at fault, only where the sentence is missing.
+This is a rule, not a measured result: I have no data on how it changed a team, and the tickets below are illustrative. Pick one of six sample tickets to see where it goes. Three go back to the developer and three go to the owner. The question never asks who is at fault, only where the sentence is missing.
 
 <!-- site:scope -->
 

@@ -7,7 +7,7 @@ import { withHero } from './heroes.mjs';
 import { gatePreview } from './tiles.mjs';
 
 export const APP_HOST = 'https://iqrar-rizvi.github.io/workbench/#/';
-export const NOTE_APP = 'Built with Claude and reviewed by me. Every example is invented.';
+export const NOTE_APP = 'Built with Claude and reviewed by me. Every example is illustrative.';
 // Release Triage is in the Projects panel on the home page; Release Gate is a tile under Operations.
 const SECS = { 'release-triage': { label: 'Projects', anchor: 'try', key: 'apps' }, 'release-gate': { label: 'Operations', anchor: 'operations', key: 'apps' }, 'release-test-plan': { label: 'Operations', anchor: 'operations', key: 'apps' }, 'escalation-router': { label: 'Operations', anchor: 'operations', key: 'apps' }, 'claim-finder': { label: 'Enablement', anchor: 'enablement', key: 'apps' }, 'omitted-steps': { label: 'Enablement', anchor: 'enablement', key: 'apps' }, 'alert-enrichment': { label: 'Operations', anchor: 'operations', key: 'apps' }, 'delivery-metrics': { label: 'Operations', anchor: 'operations', key: 'apps' } };
 

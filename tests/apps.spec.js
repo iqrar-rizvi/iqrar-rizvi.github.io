@@ -35,7 +35,7 @@ for (const [slug, title] of APPS) {
     await page.goto(url);
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('h1')).toHaveText(title);
-    await expect(page.locator('.note')).toHaveText('Built with Claude and reviewed by me. Every example is invented.');
+    await expect(page.locator('.note')).toHaveText('Built with Claude and reviewed by me. Every example is illustrative.');
     await expect(page.locator('.hero .hero-text > h1 + .lead + .crumb + .meta-strip')).toHaveCount(1);
     await expect(page.locator('.hero-art')).toHaveCount(0);
     await expect(page.locator('.hero .meta-strip dt')).toHaveText(['Audience', 'Output', 'Stack', 'Privacy']);

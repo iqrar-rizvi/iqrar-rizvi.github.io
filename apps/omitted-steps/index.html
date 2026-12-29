@@ -30,15 +30,15 @@
 <div class="layout">
 <nav class="rail" id="rail" aria-label="Sections"><a class="item" href="/#about">About Me</a><a class="item" href="/#operations">Operations</a><a class="item" aria-current="true" href="/#enablement">Enablement</a><a class="item" href="/#qa">QA Automation</a><a class="item" href="/#training">Training</a><a class="item" href="/#try">Projects</a><a class="item" href="/#art">Art</a></nav>
 <main id="main" data-sec="apps"><div class="inner"><article class="prose">
-<div class="hero"><div class="hero-text"><h1 id="omitted-step-finder">Omitted-Step Finder</h1><p class="lead">Write what a docs claim needs, paste your pages and see which pages make the claim but leave a step out.</p><p class="crumb"><a class="ap-btn" href="https://iqrar-rizvi.github.io/workbench/#/omitted-steps" target="_blank" rel="noopener">Open the App <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p><dl class="meta-strip"><div><dt>Audience</dt><dd>a docs owner or enablement lead who keeps several guides in step</dd></div><div><dt>Output</dt><dd>which pages promise an outcome without every step it needs</dd></div><div><dt>Stack</dt><dd>React and Vite, installable</dd></div><div><dt>Privacy</dt><dd><span class="badge">Local only</span> runs in your browser, nothing is sent</dd></div></dl><p class="note">Built with Claude and reviewed by me. Every example is invented.</p></div></div>
+<div class="hero"><div class="hero-text"><h1 id="omitted-step-finder">Omitted-Step Finder</h1><p class="lead">Write what a docs claim needs, paste your pages and see which pages make the claim but leave a step out.</p><p class="crumb"><a class="ap-btn" href="https://iqrar-rizvi.github.io/workbench/#/omitted-steps" target="_blank" rel="noopener">Open the App <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p><dl class="meta-strip"><div><dt>Audience</dt><dd>a docs owner or enablement lead who keeps several guides in step</dd></div><div><dt>Output</dt><dd>which pages promise an outcome without every step it needs</dd></div><div><dt>Stack</dt><dd>React and Vite, installable</dd></div><div><dt>Privacy</dt><dd><span class="badge">Local only</span> runs in your browser, nothing is sent</dd></div></dl><p class="note">Built with Claude and reviewed by me. Every example is illustrative.</p></div></div>
 <section class="card-sec" aria-labelledby="the-problem"><h2 id="the-problem">The Problem</h2>
 <p>Docs promise an outcome on several pages, such as a listing or a scheduled report, but a page can leave out a step that outcome needs. Readers follow that page and it fails. The Omitted-Step Finder app lists the pages that make a claim without one of the steps it needs, and names the step.</p>
 </section>
 <section class="card-sec" aria-labelledby="how-it-decides"><h2 id="how-it-decides">How It Decides</h2>
-<p>Write a small claims list, then paste your docs pages. Each page starts with a line such as <code>=== Quick start ===</code>. The claims list is plain text lines for a made-up product, Tasklane:</p>
+<p>Write a small claims list, then paste your docs pages. Each page starts with a line such as <code>=== Quick start ===</code>. The claims list is plain text lines for a mock product, Tasklane:</p>
 <pre tabindex="0"><code>When: a report can be scheduled
 Needs: choose a recipient list
-Needs: set the time zone</code></pre><p>The page opens on an invented example. Copy Markdown and Download .md give the report. It is read-only: it never edits a page.</p>
+Needs: set the time zone</code></pre><p>The page opens on an illustrative example. Copy Markdown and Download .md give the report. It is read-only: it never edits a page.</p>
 <p>A page makes the claim when one line of it has every word of the When line. It covers a step when one line of it has every word of the Needs line, or when it links to a page that does (one link hop). Small words (the, must, should and so on) are ignored, and a word matches the same word with an ordinary ending (s, es, d, ed, ing, er, ers) when the shorter one has 4 or more letters (state and states, list and listing). So user is not username, and time is not timeout.</p>
 <div class="tablewrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table>
 <thead>
@@ -65,7 +65,7 @@ Needs: set the time zone</code></pre><p>The page opens on an invented example. C
 </tr>
 </tbody></table></div>
 <ul>
-<li><strong>Three invented examples:</strong> a gap, all steps covered with one covered by a link, and no page that makes the claim.</li>
+<li><strong>Three illustrative examples:</strong> a gap, all steps covered with one covered by a link, and no page that makes the claim.</li>
 <li><strong>The same check runs elsewhere:</strong> as a script on the Success Enablement Playbook guides in its repository (<code>npm run omitted</code>). It never fails CI; <code>--strict</code> fails on a gap.</li>
 </ul>
 </section>
@@ -86,7 +86,7 @@ Needs: set the time zone</code></pre><p>The page opens on an invented example. C
 <ul>
 <li>Links are followed one hop and are matched to a page by its name or file name.</li>
 <li>It reads up to 30 pages of 60,000 characters each, 20 claims, and 10 steps for each claim.</li>
-<li>The examples are invented.</li>
+<li>The examples are illustrative.</li>
 <li>The pages and claims stay in the browser on that device.</li>
 </ul>
 </details>

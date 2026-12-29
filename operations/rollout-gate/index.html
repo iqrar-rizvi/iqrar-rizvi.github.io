@@ -30,12 +30,12 @@
 <div class="layout">
 <nav class="rail" id="rail" aria-label="Sections"><a class="item" href="/#about">About Me</a><a class="item" aria-current="true" href="/#operations">Operations</a><a class="item" href="/#enablement">Enablement</a><a class="item" href="/#qa">QA Automation</a><a class="item" href="/#training">Training</a><a class="item" href="/#try">Projects</a><a class="item" href="/#art">Art</a></nav>
 <main id="main" data-sec="operations"><div class="inner"><article class="prose">
-<p class="crumb"><a class="ap-btn" href="/assets/rollout-gate/sample-report.html" target="_blank" rel="noopener">Open The Sample Report <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a> <a class="ap-btn ap-alt" href="https://github.com/rizvihiqrar/qa-automation-platform/tree/main/packages/rollout-gate" target="_blank" rel="noopener">View Package And Proofs <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p><h1 id="rollout-gate">Rollout Gate</h1><p class="note">Built with Claude and reviewed by me. Every example is invented.</p>
+<p class="crumb"><a class="ap-btn" href="/assets/rollout-gate/sample-report.html" target="_blank" rel="noopener">Open The Sample Report <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a> <a class="ap-btn ap-alt" href="https://github.com/rizvihiqrar/qa-automation-platform/tree/main/packages/rollout-gate" target="_blank" rel="noopener">View Package And Proofs <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p><h1 id="rollout-gate">Rollout Gate</h1><p class="note">Built with Claude and reviewed by me. Every example is illustrative.</p>
 <section class="card-sec" aria-labelledby="the-problem"><h2 id="the-problem">The Problem</h2>
 <p>A new version is not shown to everyone at once. It goes to 5 percent of the users, then 25, then 50, then all, and at each step someone has to decide whether to go on. Left to judgment on the day, the answer changes with who is looking and how tired they are. The <a href="https://github.com/rizvihiqrar/qa-automation-platform/tree/main/packages/rollout-gate" target="_blank" rel="noopener">rollout-gate package</a> makes that decision from the numbers, the same way every time, and writes the reason down: CONTINUE, HOLD or ROLLBACK. It is for release managers, support leads and anyone who signs off a release.</p>
 </section>
 <section class="card-sec" aria-labelledby="how-it-decides"><h2 id="how-it-decides">How It Decides</h2>
-<p>Each stage of the rollout (5, 25, 50 and 100 percent of the traffic) is checked against four gates: the error rate, the share of slow requests, the p95 time and any number you name, such as timeouts. The page opens on a made-up service, Lantern Freight Tracking API, release 2.8.0, with 6 seeded scenarios. The sample report linked at the top of this page is one real run of all 6: a copy of what the package prints, with the stage table of the error spike.</p>
+<p>Each stage of the rollout (5, 25, 50 and 100 percent of the traffic) is checked against four gates: the error rate, the share of slow requests, the p95 time and any number you name, such as timeouts. The page opens on a mock service, Lantern Freight Tracking API, release 2.8.0, with 6 built-in scenarios. The sample report linked at the top of this page is one real run of all 6: a copy of what the package prints, with the stage table of the error spike.</p>
 <div class="tablewrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table>
 <thead>
 <tr>
@@ -81,28 +81,28 @@
 <li><strong>A rollback is final:</strong> it records the stage, the gate, what was seen against the limit, and that traffic on the new version is back to 0 percent. Later stages are not reached, and clean numbers for them are ignored and counted, so nobody is told a rolled-back release is fine.</li>
 <li><strong>Stages go in order:</strong> they must go up and end at 100 percent, and a stage cannot be skipped.</li>
 <li><strong>Exit codes:</strong> 0 when the rollout completed, 1 when it was rolled back or is on hold, 2 when the input is bad. The demo exits 1 on purpose, because it finds rollbacks and a hold.</li>
-<li><strong>Input and output:</strong> it reads the numbers from a JSON or CSV file with one row for each stage, or makes them with a seeded simulator. It prints a table, or JSON for another tool.</li>
+<li><strong>Input and output:</strong> it reads the numbers from a JSON or CSV file with one row for each stage, or makes them with a built-in simulator. It prints a table, or JSON for another tool.</li>
 </ul>
 </section>
 <section class="card-sec" aria-labelledby="how-it-was-checked"><h2 id="how-it-was-checked">How It Was Checked</h2>
-<ul class="proof"><li><b>494</b> tests, run three times with no failure</li><li><b>6 of 6</b> seeded scenarios match what the engine decides</li><li><b>70</b> boundary tests, one at the limit and one over</li><li><b>21</b> deliberate breaks, each failing 1 to 59 tests</li></ul>
+<ul class="proof"><li><b>494</b> tests, run three times with no failure</li><li><b>6 of 6</b> built-in scenarios match what the engine decides</li><li><b>70</b> boundary tests, one at the limit and one over</li><li><b>21</b> deliberate breaks, each failing 1 to 59 tests</li></ul>
 
 <ul>
-<li><strong>The seeded scenarios:</strong> 6 scenarios are written down in a file with the expected outcome and a decision for every stage. A test runs the engine on each one and fails when they disagree. They cover a clean rollout, an error spike at 25 percent, slow requests at 50 percent, too little traffic at 5 percent, a value exactly at its limit and then one over, and clean numbers after a rollback that do not undo it.</li>
+<li><strong>The built-in scenarios:</strong> 6 scenarios are written down in a file with the expected outcome and a decision for every stage. A test runs the engine on each one and fails when they disagree. They cover a clean rollout, an error spike at 25 percent, slow requests at 50 percent, too little traffic at 5 percent, a value exactly at its limit and then one over, and clean numbers after a rollback that do not undo it.</li>
 <li><strong>The boundary tests:</strong> 70 tests try 35 combinations of requests and limit, once exactly at the limit (not a breach) and once one over (a breach).</li>
 <li><strong>Deliberate breaks:</strong> 21 fixed bugs were put back one at a time, and each made between 1 and 59 tests fail.</li>
 <li><strong>A pure engine:</strong> the engine does no network and no file access, so the same inputs always give the same answer.</li>
 </ul>
 </section>
 <section class="card-sec" aria-labelledby="limits"><h2 id="limits">Limits</h2>
-<p>It decides and records. It does not shift traffic, roll anything back itself, read metrics from a monitoring system or compare with the previous version: you give it the numbers, and wiring its record to a real rollback is the pipeline&#39;s job. A breach is a number above a limit, not a significance test. The sample report is a saved copy of one run on a made-up service, with invented data.</p>
+<p>It decides and records. It does not shift traffic, roll anything back itself, read metrics from a monitoring system or compare with the previous version: you give it the numbers, and wiring its record to a real rollback is the pipeline&#39;s job. A breach is a number above a limit, not a significance test. The sample report is a saved copy of one run on a mock service, with mock data.</p>
 <details><summary>All the limits</summary>
 
 <ul>
 <li>A simulated stage can have up to 1,000,000 requests at 100 percent.</li>
 <li>Gates take numbers only, not expressions.</li>
 <li>Names for your own numbers use letters, digits and underscores, and start with a letter.</li>
-<li>All names and numbers are invented.</li>
+<li>All names and numbers are illustrative.</li>
 </ul>
 </details>
 </section>

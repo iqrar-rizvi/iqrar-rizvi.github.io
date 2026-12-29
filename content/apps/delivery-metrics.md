@@ -6,7 +6,7 @@ Teams that start using AI help are soon asked "is it working?", and the answer u
 
 ## How It Decides
 
-Paste a table of finished changes, one row each, with a header row and commas or tabs between columns. It opens on an invented example for a made-up product, Tasklane. Copy Markdown and Download .md give the table.
+Paste a table of finished changes, one row each, with a header row and commas or tabs between columns. It opens on an illustrative example for a mock product, Tasklane. Copy Markdown and Download .md give the table.
 
 | What the page finds | What the page does |
 |---|---|
@@ -17,7 +17,7 @@ Paste a table of finished changes, one row each, with a header row and commas or
 
 - **The columns:** the change, AI-assisted (yes or no), days to merge, review rounds, lines changed, and fixed within 7 days (yes or no).
 - **The numbers:** for each group, the count of changes, the median days to merge, review rounds, and lines changed, and the share fixed within 7 days. Each gets a plain word: Lower, Higher, or About the same (within 10%).
-- **Three invented examples:** AI-assisted changes slower to merge but fixed less often, about the same, and too few AI-assisted changes to compare.
+- **Three illustrative examples:** AI-assisted changes slower to merge but fixed less often, about the same, and too few AI-assisted changes to compare.
 
 ## How It Was Checked
 
@@ -29,7 +29,7 @@ Paste a table of finished changes, one row each, with a header row and commas or
 
 ## Limits
 
-It reads the table you paste and does not connect to GitHub or any tracker. The yes or no for AI help is yours to mark, because the page cannot tell which changes used AI. The examples are invented.
+It reads the table you paste and does not connect to GitHub or any tracker. The yes or no for AI help is yours to mark, because the page cannot tell which changes used AI. The examples are illustrative.
 
 <details><summary>All the limits <span class="count">4</span></summary>
 

@@ -30,12 +30,12 @@
 <div class="layout">
 <nav class="rail" id="rail" aria-label="Sections"><a class="item" href="/#about">About Me</a><a class="item" aria-current="true" href="/#operations">Operations</a><a class="item" href="/#enablement">Enablement</a><a class="item" href="/#qa">QA Automation</a><a class="item" href="/#training">Training</a><a class="item" href="/#try">Projects</a><a class="item" href="/#art">Art</a></nav>
 <main id="main" data-sec="operations"><div class="inner"><article class="prose">
-<p class="crumb"><a class="ap-btn" href="/assets/ap-controls/sample-report.html" target="_blank" rel="noopener">Open The Sample Report <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a> <a class="ap-btn ap-alt" href="https://github.com/rizvihiqrar/qa-automation-platform/tree/main/packages/ap-controls" target="_blank" rel="noopener">View Package And Proofs <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p><h1 id="ap-controls">AP Controls</h1><p class="note">Built with Claude and reviewed by me. Every example is invented.</p>
+<p class="crumb"><a class="ap-btn" href="/assets/ap-controls/sample-report.html" target="_blank" rel="noopener">Open The Sample Report <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a> <a class="ap-btn ap-alt" href="https://github.com/rizvihiqrar/qa-automation-platform/tree/main/packages/ap-controls" target="_blank" rel="noopener">View Package And Proofs <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p><h1 id="ap-controls">AP Controls</h1><p class="note">Built with Claude and reviewed by me. Every example is illustrative.</p>
 <section class="card-sec" aria-labelledby="the-problem"><h2 id="the-problem">The Problem</h2>
 <p>Before an invoice is paid, someone should be able to say that three things agree: what was ordered, what arrived and what the vendor billed. And the vendor should have valid insurance or a waiver. Done by eye, a double invoice or a vendor with lapsed insurance is paid before anyone notices. The <a href="https://github.com/rizvihiqrar/qa-automation-platform/tree/main/packages/ap-controls" target="_blank" rel="noopener">ap-controls package</a> is two read-only checks on plain CSV files: a three-way match of purchase orders, receipts and invoices, and a vendor compliance gate that says who must be held from payment. It is for finance operations, accounts payable and anyone who has to answer &quot;is it safe to pay this?&quot;.</p>
 </section>
 <section class="card-sec" aria-labelledby="how-it-decides"><h2 id="how-it-decides">How It Decides</h2>
-<p>The match lines up purchase order lines, receipts and invoice lines by PO number and line, and sorts every invoice line into matched, partial or exception, with the reason in words and the amounts in cents. The gate reads the vendor list and an as-of date. Run together, they also list the invoice lines that would pay a held vendor. The page opens on a made-up company, Harbourline Supply Co., with 16 seeded problems and 4 boundary cases. The sample report linked at the top of this page is one real run on that data: 20 matched, 2 partial and 7 exceptions in 29 lines, 6 of 12 vendors held, and 1 invoice line that would pay a held vendor.</p>
+<p>The match lines up purchase order lines, receipts and invoice lines by PO number and line, and sorts every invoice line into matched, partial or exception, with the reason in words and the amounts in cents. The gate reads the vendor list and an as-of date. Run together, they also list the invoice lines that would pay a held vendor. The page opens on a mock company, Harbourline Supply Co., with 16 built-in problems and 4 boundary cases. The sample report linked at the top of this page is one real run on that data: 20 matched, 2 partial and 7 exceptions in 29 lines, 6 of 12 vendors held, and 1 invoice line that would pay a held vendor.</p>
 <p>Each invoice line is judged in file order, and every reason that applies is listed. The first two rules stop the check for that line.</p>
 <div class="tablewrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table>
 <thead>
@@ -128,22 +128,22 @@
 <li><strong>Combined check:</strong> every invoice line whose vendor is held is flagged, matched or not, and so is a vendor that is not on the list at all.</li>
 <li><strong>Whole cents:</strong> money is whole cents and quantities are whole units, so there is no rounding error. A price with a third decimal, a sign or a currency symbol is refused.</li>
 <li><strong>It only reads:</strong> it never changes an input file and writes nothing unless you give it an output folder. Spreadsheet formulas in names are defused in the CSV files it writes.</li>
-<li><strong>Exit codes:</strong> 0 when clean, 1 when exceptions or holds are found, 2 when the input is bad. An empty file, a missing column or a bad number stops the run, so a half-read file never looks like a clean one. The demo exits 1 on purpose, because it finds the seeded problems.</li>
+<li><strong>Exit codes:</strong> 0 when clean, 1 when exceptions or holds are found, 2 when the input is bad. An empty file, a missing column or a bad number stops the run, so a half-read file never looks like a clean one. The demo exits 1 on purpose, because it finds the built-in problems.</li>
 <li><strong>The as-of date is required:</strong> today&#39;s date would make the same files give different answers on different days.</li>
 </ul>
 </section>
 <section class="card-sec" aria-labelledby="how-it-was-checked"><h2 id="how-it-was-checked">How It Was Checked</h2>
-<ul class="proof"><li><b>577</b> tests, run three times with no failure</li><li><b>16 of 16</b> seeded problems found, 0 extra</li><li><b>4 of 4</b> boundary cases kept clean</li><li><b>50 of 50</b> deliberate breaks failed a test at once</li></ul>
+<ul class="proof"><li><b>577</b> tests, run three times with no failure</li><li><b>16 of 16</b> built-in problems found, 0 extra</li><li><b>4 of 4</b> boundary cases kept clean</li><li><b>50 of 50</b> deliberate breaks failed a test at once</li></ul>
 
 <ul>
-<li><strong>The seeded problems:</strong> the 16 problems are written down in a list, and a test fails if the generator and the list disagree. Another test checks that the checks find exactly the seeded problems and nothing else, for the default seed and 4 others.</li>
+<li><strong>The built-in problems:</strong> the 16 problems are written down in a list, and a test fails if the generator and the list disagree. Another test checks that the checks find exactly the built-in problems and nothing else, for the default seed and 4 others.</li>
 <li><strong>The boundary cases:</strong> 4 cases must stay clean: a price exactly 2 cents over with a 2 cent tolerance, one more unit invoiced with a tolerance of 1, insurance expiring in 31 days (one day outside the window), and expired insurance covered by an approved waiver.</li>
 <li><strong>Deliberate breaks:</strong> 50 bugs were put in one at a time, such as a limit counted as over when it was exactly at the limit, a blank date not held, formulas not defused and the as-of date not checked. All 50 made tests fail at once. The first pass found 3 that did not at first, and a test was added or enlarged for each.</li>
 <li><strong>Reading files:</strong> tests cover a byte order mark, CRLF line ends, quoted commas, blank lines, columns in any order, and a refused file names its row and column.</li>
 </ul>
 </section>
 <section class="card-sec" aria-labelledby="limits"><h2 id="limits">Limits</h2>
-<p>It does not pay, hold or release anything, and it sends no alerts: it reads files and reports. It takes whole-unit quantities and one currency, with no tax, freight, discount or credit-note lines. Invoices are judged in file order, so the same lines in another order can change which of several invoices is the partial one. The sample report is a saved copy of one run, on a made-up company with invented data.</p>
+<p>It does not pay, hold or release anything, and it sends no alerts: it reads files and reports. It takes whole-unit quantities and one currency, with no tax, freight, discount or credit-note lines. Invoices are judged in file order, so the same lines in another order can change which of several invoices is the partial one. The sample report is a saved copy of one run, on a mock company with mock data.</p>
 <details><summary>All the limits</summary>
 
 <ul>
@@ -154,8 +154,8 @@
 <li>The gate reads the insurance date as given and cannot tell whether a certificate is genuine.</li>
 <li>The vendor on an invoice is compared with the PO vendor and the vendor list by id only, not by name.</li>
 <li>It reads whole files into memory, which is fine for a nightly extract and not for millions of lines.</li>
-<li>It does not copy any real system&#39;s tables, field names, reports or messages: the file layouts are invented for this package.</li>
-<li>All names, parts and amounts are invented.</li>
+<li>It does not copy any real system&#39;s tables, field names, reports or messages: the file layouts are illustrative, made for this package.</li>
+<li>All names, parts and amounts are illustrative.</li>
 </ul>
 </details>
 </section>

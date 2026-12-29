@@ -6,7 +6,7 @@ A data dictionary is only useful while it is true, and most go stale the week af
 
 ## How It Decides
 
-It opens the database read-only and writes one Markdown file and one self-contained page: every table and column with its type, keys, indexes and relationships, a few sample rows, and a one-line description for each table and column. The sample report linked at the top of this page is that page for a made-up bike repair shop, Spokeline Cycle Works: 12 tables and 1 view, 55 columns and 11 foreign keys. The sample database is invented, and its sample rows are invented too. Columns on the mask list show `***` in place of their values, and so does a masked column that is empty, so the dictionary does not hint at who has no email. A lint reads the schema and the descriptions with 7 rules, and the demo has 11 seeded lint problems:
+It opens the database read-only and writes one Markdown file and one self-contained page: every table and column with its type, keys, indexes and relationships, a few sample rows, and a one-line description for each table and column. The sample report linked at the top of this page is that page for a mock bike repair shop, Spokeline Cycle Works: 12 tables and 1 view, 55 columns and 11 foreign keys. The sample database is mock, and its sample rows are mock too. Columns on the mask list show `***` in place of their values, and so does a masked column that is empty, so the dictionary does not hint at who has no email. A lint reads the schema and the descriptions with 7 rules, and the demo has 11 built-in lint problems:
 
 | Rule | Finds | In the demo |
 |---|---|---|
@@ -21,13 +21,13 @@ It opens the database read-only and writes one Markdown file and one self-contai
 - **The docs-up-to-date check:** it regenerates the dictionary in memory and compares it with the checked-in copy byte for byte. It forgives only the line ending, and it names each difference: a renamed column, an added table, a removed index, a changed type, a description that is now missing. In the demo, the stale copy has 5 differences.
 - **Seven look-alikes stay clean:** a foreign key covered by the first column of a composite primary key, a two-column key covered by a two-column index, a key to its own table, a composite key, a view with no primary key, a masked email column and a table without a row id are not reported.
 - **Same layout every time:** no dates and no row counts, so the file only changes when the structure or a description changes.
-- **Exit codes:** 0 when clean, 1 when lint finds something or the dictionary is out of date, 2 when the input is bad. The demo exits 1 on purpose, because it finds the seeded problems.
+- **Exit codes:** 0 when clean, 1 when lint finds something or the dictionary is out of date, 2 when the input is bad. The demo exits 1 on purpose, because it finds the built-in problems.
 
 ## How It Was Checked
 
-<ul class="proof"><li><b>716</b> tests, run three times with no failure</li><li><b>16 of 16</b> seeded problems found, none extra</li><li><b>7 of 7</b> lint rules fire in the demo</li><li><b>58</b> deliberate breaks, 55 caught at once</li></ul>
+<ul class="proof"><li><b>716</b> tests, run three times with no failure</li><li><b>16 of 16</b> built-in problems found, none extra</li><li><b>7 of 7</b> lint rules fire in the demo</li><li><b>58</b> deliberate breaks, 55 caught at once</li></ul>
 
-- **The seeded problems:** 11 lint problems and 5 stale differences are listed in a file with the key the tool prints, and a test fails if the checks find anything else or miss one. There is one more test for each rule and each kind of difference.
+- **The built-in problems:** 11 lint problems and 5 stale differences are listed in a file with the key the tool prints, and a test fails if the checks find anything else or miss one. There is one more test for each rule and each kind of difference.
 - **Read only, shown by tests:** an insert, update, delete, drop, create, alter, pragma and vacuum all fail on the database handle, and the file is byte for byte the same afterwards. It queries only the built-in catalogue and never runs SQL that a user wrote.
 - **Masking:** masked values are replaced as each row is read, so the real value is never held in a report and cannot reach a file, the JSON or an error.
 - **Deliberate breaks:** 58 fixed bugs were put back one at a time. 55 made tests fail at once, and 3 needed a better test or a different bug, which were added. All 58 are now caught.
@@ -35,7 +35,7 @@ It opens the database read-only and writes one Markdown file and one self-contai
 
 ## Limits
 
-It reads SQLite only, the main schema only, and it never changes the database. The check cannot tell a rename from a remove plus an add, except for a column whose other cells are all equal. Masking is the mask list only: the lint's list of sensitive words is short and English, so it is a prompt to look, not a privacy guarantee. It does not guess descriptions, count rows or run in a browser, and the page has no search. The sample report is a saved copy of one run on a made-up bike shop, with invented data.
+It reads SQLite only, the main schema only, and it never changes the database. The check cannot tell a rename from a remove plus an add, except for a column whose other cells are all equal. Masking is the mask list only: the lint's list of sensitive words is short and English, so it is a prompt to look, not a privacy guarantee. It does not guess descriptions, count rows or run in a browser, and the page has no search. The sample report is a saved copy of one run on a mock bike shop, with mock data.
 
 <details><summary>All the limits</summary>
 
@@ -43,6 +43,6 @@ It reads SQLite only, the main schema only, and it never changes the database. T
 - Descriptions are matched the way SQLite matches names, so `Customers` describes `customers`, and a renamed table needs its description renamed.
 - A text sample is cut at 40 characters by default and says so. It is cut by characters, not by display width.
 - The settings file holds the mask list, the number of sample rows (0 to 50) and the cut length, and it refuses an unknown setting.
-- All names and numbers are invented.
+- All names and numbers are illustrative.
 
 </details>

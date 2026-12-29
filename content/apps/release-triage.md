@@ -31,5 +31,5 @@ The kind of change is read from the summary's words, and the first match wins: r
 ## Limits
 
 - It follows simple rules and plain words. It does not read a release the way a person would, and it never writes the notes for you.
-- The examples are invented, and so is the product in them.
+- The examples are illustrative, and so is the product in them.
 - The draft stays in the browser on that device. The copy buttons need the browser to allow clipboard access, and say so if it does not.

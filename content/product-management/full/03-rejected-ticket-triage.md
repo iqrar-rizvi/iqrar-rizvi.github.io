@@ -1,6 +1,6 @@
 # Triaging Tickets: Full Version
 
-The longer version of the case study: the rule, the flow, the sample tickets and the limits. Every ticket, name and number here is made up to show the idea; none comes from a real project or employer.
+The longer version of the case study: the rule, the flow, the sample tickets and the limits. Every ticket, name and number here is illustrative, there to show the idea; none comes from a real project or employer.
 
 ## The Question
 
@@ -31,7 +31,7 @@ flowchart TD
 
 ## Six Sample Tickets
 
-These are made up, for a report export feature in an imaginary app.
+These are illustrative, for a report export feature in an imaginary app.
 
 | Sample ticket | Who sent it back | Criteria say it? | Label | Why |
 |---|---|---|---|---|

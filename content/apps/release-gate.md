@@ -20,7 +20,7 @@ Type the results and the verdict updates as you type. The page opens on a worked
 
 ## How It Was Checked
 
-<ul class="proof"><li><b>213</b> package tests</li><li><b>23/23</b> seeded plan faults found</li><li><b>16/16</b> seeded note faults found</li><li><b>20</b> runs in the drift baseline</li></ul>
+<ul class="proof"><li><b>213</b> package tests</li><li><b>23/23</b> built-in plan faults found</li><li><b>16/16</b> built-in note faults found</li><li><b>20</b> runs in the drift baseline</li></ul>
 
 The app is checked in four ways, and the package behind it has the numbers above.
 
@@ -31,12 +31,12 @@ The app is checked in four ways, and the package behind it has the numbers above
 
 ## Limits
 
-The examples are invented, and the app judges only the three checks above.
+The examples are illustrative, and the app judges only the three checks above.
 
 <details><summary>All the limits</summary>
 
 - It judges only the three checks listed. It does not run any tests, and it does not read a CI system.
-- The examples are invented, and so is the product in them.
+- The examples are illustrative, and so is the product in them.
 - The results stay in the browser on that device. Copy Markdown needs the browser to allow clipboard access, and says so if it does not.
 
 </details>

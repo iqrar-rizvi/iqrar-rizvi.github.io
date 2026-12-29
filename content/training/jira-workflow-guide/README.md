@@ -11,7 +11,7 @@
 
 ## Getting Started
 
-First, make a [free Atlassian account](https://www.atlassian.com/software/jira/free): Jira needs one to accept the invitation. Before session 1, the trainer sets up a practice project in Jira called Harbourline (key HBL) and invites each learner. It is made up: a login page, a booking page and ten sample tickets. Learners need only a browser.
+First, make a [free Atlassian account](https://www.atlassian.com/software/jira/free): Jira needs one to accept the invitation. Before session 1, the trainer sets up a practice project in Jira called Harbourline (key HBL) and invites each learner. It is a mock project: a login page, a booking page and ten sample tickets. Learners need only a browser.
 
 ## The Problem
 
@@ -21,7 +21,7 @@ A tester writes "login broken" and moves the ticket along. The developer asks wh
 
 - **Taught the workflow as a relay:** six statuses, and one owner for each.
 - **Gave every ticket six parts:** a short summary, steps, the result you expected, the result you got, a severity and evidence.
-- **Used one made-up project,** Harbourline, so every learner sees the same tickets.
+- **Used one mock project,** Harbourline, so every learner sees the same tickets.
 - **Ended each session by doing:** a ticket written, a ticket moved, a search saved.
 - **Wrote a quiz** about whose turn it is, not about screen names.
 
@@ -33,7 +33,7 @@ the expected result, the actual result and a severity with one reason.
 
 ## The Result
 
-No learner data is published here, so I make no claim about how well it worked. What exists is a complete 90-minute plan, a status table and a six-question quiz, all on a made-up project. Below, the ticket the prompt above produces from a learner's notes.
+No learner data is published here, so I make no claim about how well it worked. What exists is a complete 90-minute plan, a status table and a six-question quiz, all on a mock project. Below, the ticket the prompt above produces from a learner's notes.
 
 <!-- site:run ticket -->
 
@@ -51,7 +51,7 @@ Evidence: screen recording attached
 
 <!-- /site:run -->
 
-An example of the idea, not a real ticket. The key, page and details are made up.
+An example of the idea, not a real ticket. The key, page and details are illustrative.
 
 ## What I Would Change
 

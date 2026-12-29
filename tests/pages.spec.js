@@ -9,7 +9,7 @@ for (const url of PAGES) {
     await page.setViewportSize({ width: 390, height: 800 });
     await page.goto(url);
     await expect(page.locator('h1')).toHaveCount(1);
-    // These two studies use made-up examples, so their note claims no project data.
+    // These two studies use illustrative examples, so their note claims no project data.
     await expect(page.locator('.note')).toHaveText(/changes-to-release-notes|triaging-tickets/.test(url) ? 'Drafted with Claude and reviewed by me.' : 'Drafted with Claude from my own project data, and reviewed by me.');
     // The full version keeps its illustration; the short version's top is text only.
     // Organizing Ideas leads with its pipeline, not a picture.

@@ -27,7 +27,7 @@ Here are the release notes for Harbourline 2.4. Write a one-page change brief fo
 
 ## The Result
 
-This is a rule, not a measured result: I have no data on how it changed support emails, and the changes below are made up. Pick one of six changes in an imaginary release to see where it goes. Two need the customer to act, three get one line and one stays in the release notes. The question never asks how big the change is, only whether the reader has to do something.
+This is a rule, not a measured result: I have no data on how it changed support emails, and the changes below are illustrative. Pick one of six changes in an imaginary release to see where it goes. Two need the customer to act, three get one line and one stays in the release notes. The question never asks how big the change is, only whether the reader has to do something.
 
 <!-- site:scope -->
 

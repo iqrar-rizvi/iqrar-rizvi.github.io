@@ -6,7 +6,7 @@ After a release, someone has to decide what to retest, and a new line in the not
 
 ## How It Decides
 
-Paste the release notes and the plan updates as you type, starting from an invented example. Copy Markdown and Download .md give the plan as a short document for a ticket or a chat.
+Paste the release notes and the plan updates as you type, starting from an illustrative example. Copy Markdown and Download .md give the plan as a short document for a ticket or a chat.
 
 | Part of the notes | What the plan does with it |
 |---|---|
@@ -29,7 +29,7 @@ Paste the release notes and the plan updates as you type, starting from an inven
 
 ## Limits
 
-The examples are invented, and the app reads only the notes it is given.
+The examples are illustrative, and the app reads only the notes it is given.
 
 <details><summary>All the limits <span class="count">3</span></summary>
 
