@@ -29,7 +29,7 @@ Read the starter on GitHub: [article template](https://github.com/rizvihiqrar/su
 
 ## How It Was Checked
 
-<ul class="proof"><li class="k-app i-flask"><b>60</b> new tests for the knowledge base</li><li class="k-all i-suite"><b>159</b> tests in the playbook, all passing</li><li class="k-ok i-target"><b>9 of 9</b> built-in mistakes found, none extra</li><li class="k-ok i-list"><b>8</b> articles and <b>15</b> lookup rows, 0 problems</li></ul>
+<ul class="proof"><li class="k-app i-flask"><b>60</b> new tests for the knowledge base</li><li class="k-all i-suite"><b>159</b> tests in the playbook, all passing</li><li class="k-ok i-target"><b>9 of 9</b> built-in mistakes found, none extra</li><li class="k-ok i-list"><b>0</b> problems in the 8 articles and 15 lookup rows</li></ul>
 
 - **The built-in mistakes:** a folder of mock articles holds 9 built-in mistakes, one of each kind above, with an answer list. A test checks that the check finds exactly those and nothing else, and that the one good article beside them is left alone.
 - **The real articles:** the 8 example articles and the lookup pass the check with 0 problems, and every article is in at least one lookup row.

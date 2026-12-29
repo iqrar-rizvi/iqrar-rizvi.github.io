@@ -20,7 +20,7 @@ test('in dark mode the stat cards, the Workbench box and every tile frame share 
   await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
   const paint = (sel) => page.locator(sel).evaluateAll((l) => l.map((e) => { const s = getComputedStyle(e); return [s.backgroundColor, s.borderTopColor, s.borderTopWidth]; }));
   const all = [...(await paint('.proof li')), ...(await paint('.try')), ...(await paint('.win')), ...(await paint('.shot.thumb'))];
-  expect(all.length).toBe(3 + 1 + 34 + 33);
+  expect(all.length).toBe(3 + 1 + 33 + 33);
   for (const [bg, border, width] of all.filter((p) => p[2] !== '0px')) {
     expect(border).toBe('rgba(255, 255, 255, 0.08)');
     expect(parseFloat(width)).toBeGreaterThan(0.9);
@@ -51,12 +51,12 @@ test('hover and focus cues are quick, and stand still for people who ask for red
   expect(moved === 'none' || moved === 'matrix(1, 0, 0, 1, 0, 0)').toBe(true);
 });
 
-test('the Tools row lists twenty-eight tools under the About text', async ({ page }) => {
+test('the Tools row lists thirty-six tools under the About text', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#about .tools li')).toHaveText(['Playwright', 'Cucumber', 'pytest', 'TypeScript', 'JavaScript', 'Python', 'SQL', 'GraphQL', 'Postman', 'Pact', 'k6', 'axe', 'Testcontainers', 'Checkly', 'Jira', 'TestRail', 'Git', 'GitHub Actions', 'GitLab CI', 'Docker', 'Claude Code', 'Cypress', 'Apache JMeter', 'Node.js', 'React', 'PostgreSQL', 'Sentry', 'OpenTelemetry']);
+  await expect(page.locator('#about .tools li')).toHaveText(['Python', 'TypeScript', 'JavaScript', 'Node.js', 'React', 'SQL', 'DuckDB', 'Playwright', 'Cypress', 'Cucumber', 'pytest', 'Pact', 'Testcontainers', 'GraphQL', 'Postman', 'k6', 'Apache JMeter', 'axe', 'Checkly', 'GitHub Actions', 'GitLab CI', 'Docker', 'Terraform', 'Kubernetes', 'Linux', 'PostgreSQL', 'Prometheus', 'Grafana', 'Sentry', 'OpenTelemetry', 'Langfuse', 'Git', 'Jira', 'TestRail', 'Claude Code', 'Excel']);
 });
 
-test('the Tools are four rows by purpose, each running from the left edge to the right edge, and the About text has one short closing sentence', async ({ page }) => {
+test('the Tools are six rows by purpose, each running from the left edge to the right edge, and the About text has one short closing sentence', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/');
   const rows = await page.locator('#about ul.tools').evaluateAll((l) => l.map((u) => {
@@ -64,7 +64,7 @@ test('the Tools are four rows by purpose, each running from the left edge to the
     const chips = [...u.children].map((c) => c.getBoundingClientRect());
     return { n: chips.length, left: Math.abs(Math.round(chips[0].left - box.left)), right: Math.abs(Math.round(box.right - chips[chips.length - 1].right)), lines: new Set(chips.map((c) => Math.round(c.top))).size };
   }));
-  expect(rows).toEqual([1, 2, 3, 4].map(() => ({ n: 7, left: 0, right: 0, lines: 1 })));
+  expect(rows).toEqual([7, 6, 6, 6, 6, 5].map((n) => ({ n, left: 0, right: 0, lines: 1 })));
   await expect(page.locator('#about > .lead, #about p.lead').last()).toHaveText('Across 7+ years, I’ve turned recurring friction into repeatable systems, clear guides, and reliable checks.');
   expect(await page.locator('#about p.lead').count()).toBe(2);
 });
@@ -108,7 +108,7 @@ test('on a phone a Tools chip left alone on a line is not stretched across it', 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   const widths = await page.locator('#about .tools li').evaluateAll((l) => l.map((c) => Math.round(c.getBoundingClientRect().width)));
-  expect(widths).toHaveLength(28);
+  expect(widths).toHaveLength(36);
   expect(Math.max(...widths)).toBeLessThan(200);
 });
 

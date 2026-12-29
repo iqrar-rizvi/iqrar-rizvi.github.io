@@ -57,11 +57,7 @@ const ROWS = [
 
 const PLACEHOLDER = '<div class="card soon"><div class="win"><div class="shot"><div class="phbox">Coming soon</div></div></div><b>Customer success piece</b><span>Placeholder until it is built</span></div>';
 
-// A companion for a row that would end on one lonely tile: not a link, a plain summary built from the three course lines above it (10 x 1 hour, 4 x 30 minutes, 3 x 30 minutes).
-const COURSE_HOURS = [['QA Automation Onboarding', 10], ['Git for New Testers', 2], ['Jira for New Testers', 1.5]];
-const EXTRA = {
-  training: `<div class="card path"><b>The Three Courses Together</b><span>${COURSE_HOURS.length} courses, ${COURSE_HOURS.reduce((n, [, h]) => n + h, 0)} hours in all</span><div class="win"><div class="shot path-shot"><ol>${COURSE_HOURS.map(([n, h]) => `<li><span class="pn">${esc(n)}</span><span class="ph">${h} ${h === 1 ? 'hour' : 'hours'}</span><i style="width:${Math.round((h / 10) * 100)}%" aria-hidden="true"></i></li>`).join('')}</ol></div></div></div>`,
-};
+const EXTRA = {};
 
 // thumbFor(title) returns the drawing for a card, as an SVG string.
 export function buildHome(P, thumbFor) {

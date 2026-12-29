@@ -55,17 +55,17 @@ test('the AI Product Plan is linked from the Organizing Ideas page', async ({ pa
   await expect(page.locator('a[href="https://github.com/rizvihiqrar/product-portfolio/tree/main/ai-pm-plan"]')).toHaveCount(1);
 });
 
-test('the last row of Operations and of Training ends on a pair, not a single tile', async ({ page }) => {
+test('the last row of Operations ends on a pair, not a single tile', async ({ page }) => {
   for (const width of [1440, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
-    for (const id of ['operations', 'training']) {
+    for (const id of ['operations']) {
       const boxes = await page.locator(`#${id} .cards > .card`).evaluateAll((l) => l.map((e) => Math.round(e.getBoundingClientRect().top)));
       expect(boxes.length % 2, `${id} at ${width}px has an even number of tiles`).toBe(0);
       expect(boxes.at(-1) - boxes.at(-2), `${id} last two tiles share a row`).toBeLessThanOrEqual(1);
     }
   }
-  await expect(page.locator('#training .card.path li')).toHaveCount(3);
+  await expect(page.locator('#training .card.path')).toHaveCount(0);
 });
 
 test('AP Controls labels its three bars, Rollout Gate fades the stages it never reached, Organizing Ideas says it is a planning tracker', async ({ page }) => {

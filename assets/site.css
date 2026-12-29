@@ -723,14 +723,6 @@ main:has(.rg-preview) .card-sec td:first-child{white-space:nowrap}
 .tools-l{display:block;margin:-2px 0 8px;color:var(--text-2)}
 .proof-note{margin:0 0 14px;font-size:14px;color:var(--text-2)}
 /* Polish pass: the closing tile of Training gets a companion so the last row is a pair; the Workbench list keeps its rows apart */
-div.card.path .win{background:var(--card)}
-.path-shot{aspect-ratio:16/9;display:flex;align-items:center;padding:0 22px}
-.path-shot ol{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:16px}
-.path-shot li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:6px;align-items:baseline}
-.path-shot .pn{font-size:15px;font-weight:600;color:var(--text)}
-.path-shot .ph{font-size:15px;font-variant-numeric:tabular-nums;color:var(--text-2)}
-.path-shot i{grid-column:1/-1;height:8px;border-radius:4px;background:var(--accent);opacity:.8;display:block;min-width:8px}
-.card.path .view{display:none}
 .try .cats{gap:18px}
 .try .cat dd{row-gap:8px}
 /* Detail pages: title, line, buttons, then a two-row facts strip; a proof strip that stays level; Limits drawers with a count */
@@ -770,7 +762,7 @@ div.card.path .win{background:var(--card)}
 :root{--pf-app:#a94d2b;--pf-all:#1d4ed8;--pf-ok:#15803d;--pf-watch:#8a5700;--pf-bar-all:#3b82f6;--pf-bar-ok:#16a34a;--pf-bar-watch:#d97706}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--pf-app:#d97757;--pf-all:#7db4ff;--pf-ok:#4ade80;--pf-watch:#fbbf24;--pf-bar-ok:#4ade80;--pf-bar-watch:#fbbf24}}
 :root[data-theme=dark]{--pf-app:#d97757;--pf-all:#7db4ff;--pf-ok:#4ade80;--pf-watch:#fbbf24;--pf-bar-ok:#4ade80;--pf-bar-watch:#fbbf24}
-.prose ul.proof li{--c:var(--text-2);--n:var(--text);position:relative;gap:6px;border:1px solid var(--dg-bd);border-top:3px solid var(--c);border-radius:8px}
+.prose ul.proof li{--c:color-mix(in srgb,var(--pf-app) 45%,var(--dg-bd));--n:var(--text);position:relative;gap:6px;border:1px solid var(--dg-bd);border-top:3px solid var(--c);border-radius:8px}
 .prose ul.proof li.k-app,.prose ul.proof li:first-child{--c:var(--pf-app);--n:var(--pf-app)}
 .prose ul.proof li.k-all{--c:var(--pf-all);--n:var(--pf-all)}.prose ul.proof li.k-ok{--c:var(--pf-ok);--n:var(--pf-ok)}.prose ul.proof li.k-watch{--c:var(--pf-watch);--n:var(--pf-watch)}
 .prose ul.proof li b{color:var(--n);font-size:30px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
