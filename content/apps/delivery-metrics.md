@@ -2,13 +2,11 @@
 
 ## The Problem
 
-Teams that start using AI help are soon asked "is it working?", and the answer usually comes from feelings. Four plain numbers from changes that are already merged give a fair first look. The AI Delivery Metrics app compares the changes marked as AI-assisted with the others, side by side.
+Teams that start using AI help are soon asked "is it working?", and the answer usually comes from feelings. This app compares merged changes marked as AI-assisted with the others on four plain numbers.
 
 ## How It Decides
 
-Paste a table of finished changes, one row each, with a header row. Columns can be separated by commas or tabs: the change, whether it was AI-assisted (yes or no), days to merge, review rounds, lines changed, and whether it was fixed within 7 days (yes or no). The page opens on an invented example for a made-up product, Tasklane. Copy Markdown and Download .md give the table.
-
-For each group it shows how many changes there are, the middle (median) days to merge, review rounds and lines changed, and the share fixed within 7 days. Each number gets a plain word: Lower, Higher, or About the same (within 10%).
+Paste a table of finished changes, one row each, with a header row and commas or tabs between columns. It opens on an invented example for a made-up product, Tasklane. Copy Markdown and Download .md give the table.
 
 | What the page finds | What the page does |
 |---|---|
@@ -17,6 +15,8 @@ For each group it shows how many changes there are, the middle (median) days to 
 | A row with an unreadable yes or no, or an unreadable number | Ignored, and the rows ignored are counted |
 | The cause | Never claimed. The note says these numbers describe the changes you pasted and do not show why they differ |
 
+- **The columns:** the change, AI-assisted (yes or no), days to merge, review rounds, lines changed, and fixed within 7 days (yes or no).
+- **The numbers:** for each group, the count of changes, the median days to merge, review rounds, and lines changed, and the share fixed within 7 days. Each gets a plain word: Lower, Higher, or About the same (within 10%).
 - **Three invented examples:** AI-assisted changes slower to merge but fixed less often, about the same, and too few AI-assisted changes to compare.
 
 ## How It Was Checked
@@ -29,14 +29,13 @@ For each group it shows how many changes there are, the middle (median) days to 
 
 ## Limits
 
-It reads the table you paste. It does not connect to GitHub or any tracker. The yes or no for AI help is yours to mark, because the page cannot tell which changes used AI.
+It reads the table you paste and does not connect to GitHub or any tracker. The yes or no for AI help is yours to mark, because the page cannot tell which changes used AI. The examples are invented.
 
-<details><summary>All the limits</summary>
+<details><summary>All the limits <span class="count">4</span></summary>
 
 - It reads up to 500 rows and uses the median, so one very slow change does not move the numbers.
 - Small groups are not compared.
 - Commas inside a cell are not supported, and columns such as Reverted or Failed are not used.
-- The examples are invented.
 - The table stays in the browser on that device.
 
 </details>

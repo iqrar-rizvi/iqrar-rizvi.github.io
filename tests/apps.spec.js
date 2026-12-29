@@ -36,9 +36,10 @@ for (const [slug, title] of APPS) {
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('h1')).toHaveText(title);
     await expect(page.locator('.note')).toHaveText('Built with Claude and reviewed by me. Every example is invented.');
-    await expect(page.locator('.hero .hero-text > .crumb + h1')).toHaveCount(1);
+    await expect(page.locator('.hero .hero-text > h1 + .lead + .crumb + .meta-strip')).toHaveCount(1);
     await expect(page.locator('.hero-art')).toHaveCount(0);
-    await expect(page.locator('.hero .facts li')).toHaveText([/^For: /, /^Decides: /, /^Stack: /, /^Privacy: /]);
+    await expect(page.locator('.hero .meta-strip dt')).toHaveText(['Audience', 'Output', 'Stack', 'Privacy']);
+    await expect(page.locator('.hero .meta-strip .badge')).toHaveText('Local only');
     const open = page.getByRole('link', { name: /Open the App/ });
     await expect(open).toHaveAttribute('href', `https://iqrar-rizvi.github.io/workbench/#/${slug}`);
     await expect(open).toHaveAttribute('target', '_blank');

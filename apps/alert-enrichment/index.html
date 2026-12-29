@@ -30,12 +30,12 @@
 <div class="layout">
 <nav class="rail" id="rail" aria-label="Sections"><a class="item" href="/#about">About Me</a><a class="item" aria-current="true" href="/#operations">Operations</a><a class="item" href="/#enablement">Enablement</a><a class="item" href="/#qa">QA Automation</a><a class="item" href="/#training">Training</a><a class="item" href="/#try">Projects</a><a class="item" href="/#art">Art</a></nav>
 <main id="main" data-sec="apps"><div class="inner"><article class="prose">
-<div class="hero"><div class="hero-text"><p class="crumb"><a class="ap-btn" href="https://iqrar-rizvi.github.io/workbench/#/alert-enrichment" target="_blank" rel="noopener">Open the App <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p><h1 id="alert-enrichment">Alert Enrichment</h1><p class="lead">Paste an alert and see who the customer is, their plan and response time, their recent tickets and a first step.</p><ul class="facts"><li>For: a first responder on a support or operations team</li><li>Decides: who the alert is about, how fast to answer and what to do first</li><li>Stack: React and Vite, installable</li><li>Privacy: runs in your browser, nothing is sent</li></ul><p class="note">Built with Claude and reviewed by me. Every example is invented.</p></div></div>
+<div class="hero"><div class="hero-text"><h1 id="alert-enrichment">Alert Enrichment</h1><p class="lead">Paste an alert and see who the customer is, their plan and response time, their recent tickets and a first step.</p><p class="crumb"><a class="ap-btn" href="https://iqrar-rizvi.github.io/workbench/#/alert-enrichment" target="_blank" rel="noopener">Open the App <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p><dl class="meta-strip"><div><dt>Audience</dt><dd>a first responder on a support or operations team</dd></div><div><dt>Output</dt><dd>who the alert is about, how fast to answer and what to do first</dd></div><div><dt>Stack</dt><dd>React and Vite, installable</dd></div><div><dt>Privacy</dt><dd><span class="badge">Local only</span> runs in your browser, nothing is sent</dd></div></dl><p class="note">Built with Claude and reviewed by me. Every example is invented.</p></div></div>
 <section class="card-sec" aria-labelledby="the-problem"><h2 id="the-problem">The Problem</h2>
-<p>When an alert arrives, the first responder has to look up who the customer is, what plan they are on and what they have already reported, before doing anything. The Alert Enrichment app does that lookup: paste an alert and see, beside it, the customer, their plan and response time, their recent tickets, and a first step.</p>
+<p>When an alert arrives, the first responder has to look up the customer, their plan, and what they have already reported before doing anything. This app does that lookup: paste an alert and see the customer, plan, response time, recent tickets, and a first step.</p>
 </section>
 <section class="card-sec" aria-labelledby="how-it-decides"><h2 id="how-it-decides">How It Decides</h2>
-<p>Paste the alert. The page reads it against two small tables you edit: customers (account number, name, plan, response hours) and tickets (ref, account, subject, days ago, status). It opens on an invented example for a made-up product, Tasklane. Copy Markdown and Download .md give the enriched alert.</p>
+<p>Paste the alert and the page reads it against two small tables you edit. It opens on an invented example for a made-up product, Tasklane. Copy Markdown and Download .md give the enriched alert.</p>
 <div class="tablewrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table>
 <thead>
 <tr>
@@ -45,11 +45,11 @@
 </thead>
 <tbody><tr>
 <td>The customer</td>
-<td>Found by account number with its label first (acct 1042, #1042), then by name. A bare number like &quot;500 errors&quot; is never read as an account. Two customers that fit are both listed and nothing is guessed. No match is said plainly and nothing is added</td>
+<td>By account number with its label first (acct 1042, #1042), then by name. A bare number like &quot;500 errors&quot; is never an account. Two matches are both listed, and no match is said plainly</td>
 </tr>
 <tr>
 <td>The severity</td>
-<td>Read where it is written as a label: [CRITICAL], High:, severity: low, sev1 to sev4, p1 to p4. Ordinary words like &quot;low disk space&quot; do not count. If the alert does not state one, the page says so</td>
+<td>Read where it is written as a label: [CRITICAL], High:, severity: low, sev1 to sev4, p1 to p4. Ordinary words like &quot;low disk space&quot; do not count, and an alert with no stated severity is said to have none</td>
 </tr>
 <tr>
 <td>The response time</td>
@@ -65,6 +65,7 @@
 </tr>
 </tbody></table></div>
 <ul>
+<li><strong>The two tables:</strong> customers (account number, name, plan, response hours) and tickets (ref, account, subject, days ago, status).</li>
 <li><strong>Three invented examples:</strong> each shows a different case, and both tables are yours to edit.</li>
 </ul>
 </section>
@@ -78,12 +79,11 @@
 </ul>
 </section>
 <section class="card-sec" aria-labelledby="limits"><h2 id="limits">Limits</h2>
-<p>It looks things up in the two tables you give it. It does not read a real alert system or ticket system.</p>
-<details><summary>All the limits</summary>
+<p>It looks things up in the two tables you give it, and it does not read a real alert system or ticket system. The examples are invented.</p>
+<details><summary>All the limits <span class="count">2</span></summary>
 
 <ul>
-<li>It reads up to 30 customers, 60 tickets and 2,000 characters of alert.</li>
-<li>The examples are invented.</li>
+<li>It reads up to 30 customers, 60 tickets, and 2,000 characters of alert.</li>
 <li>The tables and the alert stay in the browser on that device.</li>
 </ul>
 </details>

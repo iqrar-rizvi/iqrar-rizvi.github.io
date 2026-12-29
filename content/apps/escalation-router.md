@@ -2,11 +2,11 @@
 
 ## The Problem
 
-When a support ticket is escalated, the rules for where it goes live in a document, and two people can read them two ways. The Escalation Router app tests those rules: you write them as a table, enter a ticket, and see the route and why each step happened.
+When a ticket is escalated, the rules for where it goes live in a document that two people can read two ways. This app tests the rules: write them as a table, enter a ticket, and see the route and why.
 
 ## How It Decides
 
-Write the rules as an editable table with the columns At tier, Severity at least, Plan, Keywords and Send to. Then enter a ticket: its text, a severity (Low, Medium, High, Critical or Not Set), a plan (Free, Standard, Business or Not Set) and the tier it starts at. The route appears as a diagram, with a reason under each step. The page opens on an invented example. Copy Markdown and Download .md give a routing record.
+Write the rules as a table, enter a ticket, and the route appears as a diagram with a reason under each step, starting from an invented example. Copy Markdown and Download .md give a routing record.
 
 | What happens | What the page does |
 |---|---|
@@ -15,6 +15,8 @@ Write the rules as an editable table with the columns At tier, Severity at least
 | The ticket has no severity or plan | It cannot fit a rule that needs one, and the page says so |
 | No rule fits | The ticket stays at the starting tier |
 
+- **The rules table:** the columns are At tier, Severity at least, Plan, Keywords, and Send to.
+- **The ticket:** its text, a severity (Low, Medium, High, Critical, or Not Set), a plan (Free, Standard, Business, or Not Set), and the tier it starts at.
 - **Problems in the Rules:** a list that reports a rule with nowhere to send, a rule hidden by an earlier rule, and a possible loop written into the rules.
 - **Keywords match the start of a word:** and they work in any language, so a keyword such as refund also finds refunds.
 - **Three invented examples:** each shows a different case, and the rules are yours to edit.
@@ -29,9 +31,9 @@ Write the rules as an editable table with the columns At tier, Severity at least
 
 ## Limits
 
-It routes by words, severity, plan and tier only, and the examples are invented.
+It routes by words, severity, plan, and tier only, and the examples are invented.
 
-<details><summary>All the limits</summary>
+<details><summary>All the limits <span class="count">2</span></summary>
 
 - It does not read a real ticket system, and it does not move any ticket. It shows where your rules would send one.
 - The rules and the ticket stay in the browser on that device. Copy Markdown needs the browser to allow clipboard access, and says so if it does not.

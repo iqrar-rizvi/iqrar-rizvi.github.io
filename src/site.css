@@ -733,3 +733,25 @@ div.card.path .win{background:var(--card)}
 .card.path .view{display:none}
 .try .cats{gap:18px}
 .try .cat dd{row-gap:8px}
+/* Detail pages: title, line, buttons, then a two-row facts strip; a proof strip that stays level; Limits drawers with a count */
+.prose .hero-text .crumb{margin:18px 0 0}
+.prose .hero-text .crumb+.meta-strip{margin-top:20px}
+.meta-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--border)}
+.meta-strip>div{min-width:0}
+.meta-strip dt{font-size:13px;font-weight:500;color:var(--text-3);margin:0}
+.meta-strip dd{margin:2px 0 0;font-size:15px;line-height:1.45;color:var(--text-2)}
+.meta-strip .badge{display:inline-block;margin-right:6px;padding:1px 10px;border:1px solid var(--border);border-radius:999px;background:var(--card);color:var(--text);font-size:13px;font-weight:600;white-space:nowrap}
+.prose .hero-text .meta-strip+.note{margin:14px 0 0}
+@media(max-width:560px){.meta-strip{grid-template-columns:minmax(0,1fr)}}
+.prose ul.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.prose ul.proof:has(li:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+.prose ul.proof li{display:flex;flex-direction:column;justify-content:flex-start;gap:2px;min-height:84px;padding:12px 14px;background:var(--page);line-height:1.4}
+.prose ul.proof b{font-size:26px;font-weight:700;line-height:1.15;color:var(--text)}
+@media(max-width:1099px){.prose ul.proof{grid-template-columns:repeat(2,minmax(0,1fr))}.prose ul.proof:has(li:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.prose ul.proof,.prose ul.proof:has(li:nth-child(3):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.prose ul.proof:has(li:nth-child(3):last-child) li:last-child{grid-column:1/-1;min-height:0}.prose ul.proof li{min-height:76px}}
+.card-sec summary .count{display:inline-block;margin-left:8px;min-width:22px;padding:0 8px;border:1px solid var(--border);border-radius:999px;font-size:13px;font-weight:600;line-height:20px;text-align:center;color:var(--text-2);font-variant-numeric:tabular-nums}
+.card-sec details ul{margin:10px 0 0}
+.card-sec details li+li{margin-top:8px}
+.card-sec details li>b:first-child{color:var(--text)}
+.card-sec .tablewrap{overflow-x:auto;overflow-y:hidden}
+
