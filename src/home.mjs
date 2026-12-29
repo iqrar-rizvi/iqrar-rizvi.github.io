@@ -18,6 +18,7 @@ const ROWS = [
     ['AP Controls', null, '29 lines, 16 seeded problems found'],
     ['Schema Docs', null, '11 seeded lint problems, 5 stale differences'],
     ['Free DevOps Toolchain', null, `${DEVOPS.built} packages, ${DEVOPS.total.toLocaleString('en-US')} checks, one learning order`],
+    ['Data Analysis Portfolio', null, '7 projects, 63 tests, data marked on each'],
     ['Live CI Dashboard', null, 'Live pass, fail and flaky counts'],
     ['Organizing Ideas', null, fillIdeas('{{ideas.done}} of {{ideas.active}} ideas built, by size')],
     ['Testing Decisions', null, '75% fewer live-site runs, chosen by risk'],
@@ -56,6 +57,12 @@ const ROWS = [
 
 const PLACEHOLDER = '<div class="card soon"><div class="win"><div class="shot"><div class="phbox">Coming soon</div></div></div><b>Customer success piece</b><span>Placeholder until it is built</span></div>';
 
+// A companion for a row that would end on one lonely tile: not a link, a plain summary built from the three course lines above it (10 x 1 hour, 4 x 30 minutes, 3 x 30 minutes).
+const COURSE_HOURS = [['QA Automation Onboarding', 10], ['Git for New Testers', 2], ['Jira for New Testers', 1.5]];
+const EXTRA = {
+  training: `<div class="card path"><b>The Three Courses Together</b><span>${COURSE_HOURS.length} courses, ${COURSE_HOURS.reduce((n, [, h]) => n + h, 0)} hours in all</span><div class="win"><div class="shot path-shot"><ol>${COURSE_HOURS.map(([n, h]) => `<li><span class="pn">${esc(n)}</span><span class="ph">${h} ${h === 1 ? 'hour' : 'hours'}</span><i style="width:${Math.round((h / 10) * 100)}%" aria-hidden="true"></i></li>`).join('')}</ol></div></div></div>`,
+};
+
 // thumbFor(title) returns the drawing for a card, as an SVG string.
 export function buildHome(P, thumbFor) {
   const find = (t) => {
@@ -81,7 +88,7 @@ export function buildHome(P, thumbFor) {
 <div class="try"><a href="${HUB}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="l" src="/assets/tiles/workbench-light.svg" alt="Workbench: a sidebar listing Triage, Gate, Test Plan and Escalation plus five more tools, beside a Release Gate verdict of NO-GO for version 2.4.0" width="1000" height="780"><img class="d" src="/assets/tiles/workbench-dark.svg" alt="Workbench: a sidebar listing Triage, Gate, Test Plan and Escalation plus five more tools, beside a Release Gate verdict of NO-GO for version 2.4.0" width="1000" height="780"></a><div><h3>Workbench</h3><small class="tools-l">9 interactive QA &amp; ops tools · runs locally, no sign-in</small><p>Paste release notes, tickets, or metrics for local verdicts, checklists, and briefs.</p><dl class="cats"><div class="cat"><dt>Release</dt><dd><span class="it"><a href="${HUB}#/story-readiness" target="_blank" rel="noopener">Story Readiness<span class="sr-only"> (opens in a new tab)</span></a><span class="sep" aria-hidden="true">·</span></span><span class="it"><a href="${HUB}#/release-triage" target="_blank" rel="noopener">Release Triage<span class="sr-only"> (opens in a new tab)</span></a><span class="sep" aria-hidden="true">·</span></span><span class="it"><a href="${HUB}#/release-gate" target="_blank" rel="noopener">Release Gate<span class="sr-only"> (opens in a new tab)</span></a><span class="sep" aria-hidden="true">·</span></span><span class="it"><a href="${HUB}#/release-test-plan" target="_blank" rel="noopener">Release Test Plan<span class="sr-only"> (opens in a new tab)</span></a></span></dd></div><div class="cat"><dt>Support</dt><dd><span class="it"><a href="${HUB}#/escalation-router" target="_blank" rel="noopener">Escalation Router<span class="sr-only"> (opens in a new tab)</span></a><span class="sep" aria-hidden="true">·</span></span><span class="it"><a href="${HUB}#/claim-finder" target="_blank" rel="noopener">Repeated Claim Finder<span class="sr-only"> (opens in a new tab)</span></a></span></dd></div><div class="cat"><dt>Ops &amp; AI</dt><dd><span class="it"><a href="${HUB}#/alert-enrichment" target="_blank" rel="noopener">Alert Enrichment<span class="sr-only"> (opens in a new tab)</span></a><span class="sep" aria-hidden="true">·</span></span><span class="it"><a href="${HUB}#/omitted-steps" target="_blank" rel="noopener">Omitted-Step Finder<span class="sr-only"> (opens in a new tab)</span></a><span class="sep" aria-hidden="true">·</span></span><span class="it"><a href="${HUB}#/delivery-metrics" target="_blank" rel="noopener">AI Delivery Metrics<span class="sr-only"> (opens in a new tab)</span></a></span></dd></div></dl><a class="go" href="${HUB}" target="_blank" rel="noopener">Open Workbench <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div></div></section>`;
 
   // Order down the page (changed 2026-12-27, the focus is enablement and operations): Operations, Enablement, QA Automation, Training, then Projects, then Art (side projects) last.
-  const parts = ROWS.map((r) => section(r.id, r.title, r.cards.length ? r.cards.map(card(r.color)).join('\n') : PLACEHOLDER, subLine(r.sub, r.origin)));
+  const parts = ROWS.map((r) => section(r.id, r.title, r.cards.length ? r.cards.map(card(r.color)).join('\n') + (EXTRA[r.id] ? '\n' + EXTRA[r.id] : '') : PLACEHOLDER, subLine(r.sub, r.origin)));
   const at = ROWS.findIndex((r) => r.id === 'art');
   parts.splice(at, 0, tryIt);
   return { sections: parts.join('\n\n') };

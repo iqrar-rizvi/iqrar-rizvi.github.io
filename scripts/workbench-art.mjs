@@ -25,9 +25,9 @@ function draw(c) {
 <rect x="0.75" y="0.75" width="${W - 1.5}" height="${H - 1.5}" rx="14" fill="${c.page}" stroke="${c.hair}" stroke-width="1.5"/>
 <path d="M0 15a15 15 0 0 1 15-15h${W - 30}a15 15 0 0 1 15 15v39H0z" fill="${c.bar}"/><line x1="0" y1="54" x2="${W}" y2="54" stroke="${c.hair}"/>
 <circle cx="32" cy="27" r="8" fill="#ff5f57"/><circle cx="58" cy="27" r="8" fill="#febc2e"/><circle cx="84" cy="27" r="8" fill="#28c840"/>
-<text x="${W / 2}" y="34" text-anchor="middle" font-size="24" font-weight="500" fill="${c.mute}" font-family="${MONO}">workbench · 8 local tools</text>
+<text x="${W / 2}" y="34" text-anchor="middle" font-size="24" font-weight="500" fill="${c.mute}" font-family="${MONO}">workbench · 9 local tools</text>
 <path d="M1 55h${SB - 1}v${H - 55 - 15}a14 14 0 0 1-14 14H15a14 14 0 0 1-14-14z" fill="${c.side}"/><line x1="${SB}" y1="55" x2="${SB}" y2="${H - 2}" stroke="${c.hair}"/>
-<text x="36" y="116" font-size="22" font-weight="700" fill="${c.mute}" letter-spacing="1.5">TOOLS (8)</text>
+<text x="36" y="116" font-size="22" font-weight="700" fill="${c.mute}" letter-spacing="1.5">TOOLS (9)</text>
 ${side}${more}
 <text x="${X}" y="126" font-size="46" font-weight="700" fill="${c.text}">Release Gate</text>
 <text x="${X}" y="166" font-size="24" fill="${c.mute}">Can this release ship, and why not?</text>

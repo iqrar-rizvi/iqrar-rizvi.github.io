@@ -63,6 +63,8 @@ removed  {{ideas.notes}} notes and {{ideas.merged}} duplicates
 - **Give every idea an ID and a size the day it is written,** to close the gap in the 13 unnumbered sections.
 - **Re-check Medium sizes on build day:** the Medium total was sized from titles, so it will shrink.
 
+**Related:** the [AI Product Plan](https://github.com/rizvihiqrar/product-portfolio/tree/main/ai-pm-plan) (folder `ai-pm-plan` in the product-portfolio repo) is another plan on a made-up product, with requirements, wireframes, a prototype and an evaluation, each checked by a test.
+
 <!-- site:fold -->
 
 [Read the full version](full/01-prioritizing-the-ideas-plan.md)

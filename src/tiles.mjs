@@ -76,18 +76,19 @@ ${UA_DAYS.map((h, i) => (h ? `<rect x="${32 + i * 37}" y="${512 - h}" width="26"
 
 // Rollout Gate: the error-spike scenario as a staircase of four stages (5, 25, 50, 100 percent). The first passes, the second rolls back, the last two are not reached (dashed).
 const RG_STAGES = [['5%', 'Continue', 110, 'em'], ['25%', 'Rollback', 160, 'rd'], ['50%', 'Not reached', 210, null], ['100%', 'Not reached', 260, null]];
+// The stage that rolled back keeps a heavy outline; the two never reached are dashed, faint and grey, and say so in words.
 ART['Rollout Gate'] = () => win('rollout-gate · 4 stages', `
 ${R(32, 64, 896, 64, { rx: 14 })}${T(56, 106, 'Error spike at 25%', { size: 28, w: 700 })}${UPILL(708, 76, 'Rolled back', 'rd', 200)}
 ${T(32, 176, '6 seeded scenarios, 4 gates', { size: 26, fill: 'var(--text-2)' })}
-${RG_STAGES.map(([p, d, h, col], i) => `<rect x="${32 + i * 228}" y="${460 - h}" width="212" height="${h}" rx="14" fill="${col ? `var(--t-${col}-bg)` : 'none'}" stroke="${col ? `var(--t-${col})` : 'var(--t-line)'}" stroke-width="${col ? 2 : 1.5}"${col ? '' : ' stroke-dasharray="7 6"'}/>${T(52 + i * 228, 506 - h, p, { size: 32, w: 700 })}${T(52 + i * 228, 548 - h, d, { size: 24, w: 600, fill: col ? `var(--t-${col})` : 'var(--text-2)' })}`).join('')}
+${RG_STAGES.map(([p, d, h, col], i) => `<g${col ? '' : ' opacity=".55"'}><rect x="${32 + i * 228}" y="${460 - h}" width="212" height="${h}" rx="14" fill="${col ? `var(--t-${col}-bg)` : 'none'}" stroke="${col ? `var(--t-${col})` : 'var(--t-line2)'}" stroke-width="${col === 'rd' ? 3 : col ? 2 : 1.5}"${col ? '' : ' stroke-dasharray="7 6"'}/>${T(52 + i * 228, 506 - h, p, { size: 32, w: col ? 700 : 500, fill: col ? 'var(--text)' : 'var(--text-3)' })}${T(52 + i * 228, 548 - h, d, { size: 24, w: col ? 600 : 400, fill: col ? `var(--t-${col})` : 'var(--text-3)' })}</g>`).join('')}
 ${T(32, 504, 'New version back to 0% of traffic', { size: 26, w: 600, fill: 'var(--t-rd)' })}`);
 
 // AP Controls: 29 invoice lines in three segments (matched, partial, exception), the vendors held and the payments to them, and a dot for each of 12 vendors (a tick for clear, a cross for held).
 const AP_HELD = [5, 6, 7, 8, 9, 10];
 ART['AP Controls'] = () => win('ap-controls · 29 lines', `
 ${R(32, 64, 896, 64, { rx: 14 })}${T(56, 106, '16 seeded problems found', { size: 28, w: 700 })}${UPILL(708, 76, 'Read only', 'sl', 200)}
-${[[32, 607, 'em'], [647, 61, 'am'], [716, 212, 'rd']].map(([x, w, c]) => `<rect x="${x}" y="148" width="${w}" height="52" rx="12" fill="var(--t-${c}-bg)" stroke="var(--t-${c})" stroke-width="2"/>`).join('')}
-${T(32, 250, '20 matched', { size: 26, w: 600, fill: 'var(--t-em)' })}${T(300, 250, '2 partial', { size: 26, w: 600, fill: 'var(--t-am)' })}${T(500, 250, '7 exceptions', { size: 26, w: 600, fill: 'var(--t-rd)' })}
+${[[32, 607, 'em', '20'], [647, 61, 'am', '2'], [716, 212, 'rd', '7']].map(([x, w, c, n]) => `<rect x="${x}" y="148" width="${w}" height="52" rx="12" fill="var(--t-${c}-bg)" stroke="var(--t-${c})" stroke-width="2"/>${T(x + w / 2, 184, n, { size: 28, w: 700, fill: `var(--t-${c})`, anchor: 'middle' })}`).join('')}
+${T(32, 238, '20 matched', { size: 24, w: 600, fill: 'var(--t-em)' })}${T(647, 238, '2 partial', { size: 24, w: 600, fill: 'var(--t-am)' })}${T(928, 238, '7 exceptions', { size: 24, w: 600, fill: 'var(--t-rd)', anchor: 'end' })}${T(32, 268, 'of 29 invoice lines', { size: 22, fill: 'var(--text-3)' })}
 ${R(32, 288, 440, 84, { rx: 14 })}${T(56, 340, 'Vendors held', { size: 26, w: 600 })}${T(448, 342, '6 of 12', { size: 36, w: 700, fill: 'var(--t-rd)', anchor: 'end' })}
 ${R(488, 288, 440, 84, { rx: 14 })}${T(512, 340, 'Held payments', { size: 26, w: 600 })}${T(904, 342, '1', { size: 36, w: 700, fill: 'var(--t-rd)', anchor: 'end' })}
 ${T(32, 424, 'The 12 vendors', { size: 24, fill: 'var(--text-3)' })}${T(928, 424, '6 held, 6 clear', { size: 24, w: 600, fill: 'var(--t-rd)', anchor: 'end' })}
@@ -183,7 +184,7 @@ ${R(32, 360, 896, 152, { rx: 14 })}${PILL(56, 384, '✓ Right', 'em', 130)}${T(5
 // 7. Automation Platform: a short test and its result.
 ART['Automation Platform'] = () => win('login.spec.ts', `
 ${R(32, 72, 584, 440, { fill: 'var(--page)', rx: 14 })}${["test('sign in', async ({ page }) => {", "  await page.goto('/login');", "  await expect(page).toHaveURL('/');", '});'].map((l, i) => `${T(56, 130 + i * 56, String(i + 1), { size: 22, fill: 'var(--text-3)', mono: true })}${T(96, 130 + i * 56, l, { size: 22, mono: true, fill: i === 2 ? 'var(--t-em)' : 'var(--text)' })}`).join('')}
-${R(640, 72, 288, 440, { rx: 14 })}${T(668, 120, 'Result', { size: 22, w: 600, fill: 'var(--text-2)' })}${T(668, 196, '✓ 1 passed', { size: 40, w: 700, fill: 'var(--t-em)' })}${T(668, 256, 'npx playwright test', { size: 22, mono: true, fill: 'var(--text-2)' })}${T(668, 314, '0 failed · 0 flaky', { size: 22, fill: 'var(--text-2)' })}${PILL(668, 440, `${CI.packages} packages in CI`, 'bl', 240)}`);
+${R(640, 72, 288, 440, { rx: 14 })}${T(668, 120, 'Result', { size: 22, w: 600, fill: 'var(--text-2)' })}${T(668, 196, '✓ 1 passed', { size: 40, w: 700, fill: 'var(--t-em)' })}${T(668, 256, 'npx playwright test', { size: 22, mono: true, fill: 'var(--text-2)' })}${T(668, 314, '0 failed · 0 flaky', { size: 22, fill: 'var(--text-2)' })}<path d="M652 372H916" stroke="var(--t-line)" stroke-width="1.5"/>${T(668, 416, 'Same run on every push', { size: 22, fill: 'var(--text-2)' })}${PILL(668, 440, `${CI.packages} packages in CI`, 'bl', 240)}`);
 
 // 8. Success Enablement Playbook: the four most recently reviewed guides, read from the guide files so the picture cannot go stale.
 const PLAYBOOK_DIR = new URL('../content/enablement/playbook/', import.meta.url);
@@ -194,14 +195,18 @@ export const PLAYBOOK_GUIDES = guideFiles().map((f) => {
   if (!fm) throw new Error(`${f.pathname}: a guide needs front matter (owner, last_reviewed, applies_to)`);
   const get = (k) => (fm.match(new RegExp('^' + k + ': (.+)$', 'm')) || [])[1];
   for (const k of ['owner', 'last_reviewed', 'applies_to']) if (!get(k)) throw new Error(`${f.pathname}: missing ${k}`);
-  return { title: get('tile') || text.match(/^# (.+)$/m)[1], owner: get('owner'), reviewed: get('last_reviewed'), version: get('applies_to').replace('Tasklane ', '') };
+  return { title: get('tile') || text.match(/^# (.+)$/m)[1], owner: get('owner'), reviewed: get('last_reviewed'), area: f.pathname.split('/').slice(-2)[0].replace(/-/g, ' '), version: get('applies_to').replace('Tasklane ', '') };
 });
 const NEWEST = [...PLAYBOOK_GUIDES].sort((a, b) => b.reviewed.localeCompare(a.reviewed) || a.title.localeCompare(b.title)).slice(0, 4);
 // Title Case words after the first become lower case; acronyms and names such as SSO stay as written.
 const SENTENCE = (t) => t.replace(/\b([A-Z])([a-z]+)\b/g, (m, a, b, i) => (i === 0 ? m : a.toLowerCase() + b));
+// Owner as initials plus a short name ("I. Rizvi"), and the review date as "27 Dec", so the cells stay narrow and the rows read apart.
+const initials = (n) => n.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+const short = (n) => { const w = n.split(/\s+/); return w.length > 1 ? `${w[0][0]}. ${w[w.length - 1]}` : n; };
+const compactDate = (d) => { const [, m, day] = d.split('-').map(Number); return `${day} ${MONTHS[m - 1]}`; };
 ART['Success Enablement Playbook'] = () => win(`playbook/ · ${PLAYBOOK_GUIDES.length} guides`, `
-${R(32, 72, 896, 52, { fill: 'var(--t-bar)', rx: 12 })}${T(60, 106, 'Newest guides', { size: 21, w: 600, fill: 'var(--text-2)' })}${T(500, 106, 'Owner', { size: 21, w: 600, fill: 'var(--text-2)' })}${T(660, 106, 'Last reviewed', { size: 21, w: 600, fill: 'var(--text-2)' })}${T(902, 106, 'Version', { size: 21, w: 600, fill: 'var(--text-2)', anchor: 'end' })}
-${NEWEST.map((g, i) => `${R(32, 136 + i * 74, 896, 62, { rx: 11 })}${T(60, 177 + i * 74, SENTENCE(g.title), { size: 26, w: 600 })}${T(500, 177 + i * 74, g.owner, { size: 22, fill: 'var(--text-2)' })}${T(660, 177 + i * 74, g.reviewed, { size: 22, mono: true, fill: 'var(--text-2)' })}${PILL(822, 148 + i * 74, g.version, 'sl', 90)}`).join('')}
+${R(32, 72, 896, 52, { fill: 'var(--t-bar)', rx: 12 })}${T(60, 106, 'Newest guides', { size: 21, w: 600, fill: 'var(--text-2)' })}${T(500, 106, 'Owner', { size: 21, w: 600, fill: 'var(--text-2)' })}${T(680, 106, 'Last reviewed', { size: 21, w: 600, fill: 'var(--text-2)' })}${T(902, 106, 'Version', { size: 21, w: 600, fill: 'var(--text-2)', anchor: 'end' })}
+${NEWEST.map((g, i) => `${R(32, 136 + i * 74, 896, 62, { rx: 11 })}${T(60, 165 + i * 74, SENTENCE(g.title), { size: 24, w: 600 })}${T(60, 191 + i * 74, g.area[0].toUpperCase() + g.area.slice(1), { size: 22, fill: 'var(--text-3)' })}<circle cx="520" cy="${167 + i * 74}" r="19" fill="var(--t-bl-bg)" stroke="var(--t-bl)" stroke-width="1.5"/>${T(520, 174 + i * 74, initials(g.owner), { size: 22, w: 700, fill: 'var(--t-bl)', anchor: 'middle' })}${T(552, 175 + i * 74, short(g.owner), { size: 22, fill: 'var(--text-2)' })}${T(680, 175 + i * 74, compactDate(g.reviewed), { size: 22, mono: true, fill: 'var(--text-2)' })}${PILL(822, 148 + i * 74, g.version, 'sl', 90)}`).join('')}
 ${R(32, 442, 896, 70, { fill: 'var(--t-em-bg)', stroke: 'var(--t-em)', rx: 12 })}${T(480, 487, 'Owner approves every change', { size: 26, w: 600, fill: 'var(--t-em)', anchor: 'middle' })}`);
 
 
@@ -220,6 +225,12 @@ ${T(32, 116, 'Linux', { size: 26, w: 700 })}${T(928, 116, 'GitOps', { size: 26, 
 ${Array.from({ length: 10 }, (_, i) => { const h = 60 + i * 26, x = 32 + i * 90, built = i < 9; return `<rect x="${x}" y="${470 - h}" width="82" height="${h}" rx="12" fill="${built ? 'var(--t-em-bg)' : 'none'}" stroke="${built ? 'var(--t-em)' : 'var(--t-line)'}" stroke-width="${built ? 2 : 1.5}"${built ? '' : ' stroke-dasharray="7 6"'}/>${T(x + 41, 470 - h + 40, String(i + 1), { size: 28, w: 700, fill: built ? 'var(--t-em)' : 'var(--text-3)', anchor: 'middle' })}`; }).join('')}
 ${T(32, 508, `${DEVOPS.built} packages built, ${DEVOPS.total.toLocaleString('en-US')} checks`, { size: 24, w: 600, fill: 'var(--text-2)' })}${T(928, 508, 'Step 10 planned', { size: 24, w: 600, fill: 'var(--text-3)', anchor: 'end' })}`);
 
+// Data Analysis Portfolio: seven projects, each with one proof figure and a pill that says whether its data is made up, generated or public (the retention row shows no figure, because that project is being re-run).
+const DA_ROWS = [['Retail Sales', '41 unbalanced orders, then 0', 'Made up', 'sl'], ['Funnel', '10.90% view to purchase', 'Made up', 'sl'], ['A/B Test', '-0.83 points, p = 0.0013', 'Generated', 'am'], ['Retention', 'Monthly repeat buyers', 'Public', 'bl'], ['Exec Dashboard', '28 of 28 figures match', 'Made up', 'sl'], ['Citi Bike', '49,217 trips, 89 stations', 'Public', 'bl'], ['NYC Taxi', 'DuckDB 10 to 17 times faster', 'Public', 'bl']];
+ART['Data Analysis Portfolio'] = () => win('data-analysis-portfolio · 63 tests', `
+${T(32, 98, '7 projects', { size: 28, w: 700 })}${T(928, 98, '63 tests · data marked on each', { size: 24, w: 600, fill: 'var(--text-2)', anchor: 'end' })}
+${DA_ROWS.map(([n, proof, d, c], i) => `${R(32, 116 + i * 55, 896, 48, { rx: 11 })}${T(52, 148 + i * 55, n, { size: 24, w: 600 })}${T(268, 148 + i * 55, proof, { size: 22, fill: 'var(--text-2)' })}${PILL(782, 121 + i * 55, d, c, 128, 38)}`).join('')}`);
+
 // Data Validation Suite (the Applecroft page): three groups of checks, each shown failing on the raw records and passing after the repair. 2 + 2 + 1 = the 5 seeded faults; the 10 rules are on the Applecroft page.
 ART['Data Validation Suite'] = () => win('applecroft-checks · 10 rules', `
 ${R(32, 72, 896, 52, { fill: 'var(--t-bar)', rx: 12 })}${T(60, 106, '10 rules', { size: 22, w: 600, fill: 'var(--text-2)' })}${T(500, 106, 'Before', { size: 22, w: 600, fill: 'var(--text-2)' })}${T(900, 106, 'After', { size: 22, w: 600, fill: 'var(--text-2)', anchor: 'end' })}
@@ -232,10 +243,10 @@ ART['Organizing Ideas'] = () => {
   const parts = [['Built', done, 'em'], ['S', small, 'bl'], ['M', medium, 'am'], ['L', large, 'rd']];
   let x = 32;
   const segs = parts.map(([, n, c], i) => { const w = i === 3 ? 32 + W - x : Math.round((n / active) * W); const r = '<rect class="seg" x="' + x + '" y="196" width="' + w + '" height="64" fill="' + COL[c][1] + '" fill-opacity="' + (i === 0 ? 0.85 : 0.55) + '"/>'; x += w; return r; });
-  return win('ideas plan', T(32, 140, String(done), { size: 84, w: 800 }) + T(32 + String(done).length * 50 + 24, 140, 'of ' + active + ' ideas built', { size: 34, fill: 'var(--text-2)' }) + PILL(790, 96, pct + '%', 'em', 138, 44) +
+  return win('ideas plan · backlog', T(32, 140, String(done), { size: 84, w: 800 }) + T(32 + String(done).length * 50 + 24, 140, 'of ' + active + ' ideas built', { size: 34, fill: 'var(--text-2)' }) + PILL(790, 96, pct + '%', 'em', 138, 44) +
     '<clipPath id="ideas-bar"><rect x="32" y="196" width="' + W + '" height="64" rx="14"/></clipPath><g clip-path="url(#ideas-bar)">' + segs.join('') + '</g>' + R(32, 196, W, 64, { rx: 14, stroke: 'var(--t-line2)', sw: 2 }) +
     parts.map(([k, n, c], i) => '<circle cx="' + (52 + i * 224) + '" cy="332" r="9" fill="' + COL[c][1] + '"/>' + T(74 + i * 224, 342, k + '  ' + n, { size: 30, w: 700 })).join('') +
-    T(32, 410, done + ' built · ' + (active - done) + ' queued', { size: 28, w: 600, fill: 'var(--text-2)' }) + T(32, 470, 'Queued ideas are sorted small, medium, large', { size: 22, fill: 'var(--text-3)' }));
+    T(32, 410, done + ' built · ' + (active - done) + ' queued', { size: 28, w: 600, fill: 'var(--text-2)' }) + T(32, 470, 'Planning tracker: the queue is sorted small, medium, large', { size: 22, fill: 'var(--text-3)' }));
 };
 
 // 11. Testing Decisions: where the test time goes when it is chosen by risk.
