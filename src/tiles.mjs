@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import { IDEAS } from './ideas.mjs';
 
+import { DEVOPS } from './devops.mjs';
 const CI = JSON.parse(fs.readFileSync(new URL('../content/ci-numbers.json', import.meta.url), 'utf8'));
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const CI_NUMBERS = CI;
@@ -212,6 +213,12 @@ ART['Release-to-Knowledge-Base Workflow'] = () => win('release-to-kb · sample c
   R(572, 150, 332, 72, { fill: 'var(--page)', rx: 10 }) + R(592, 170, 32, 32, { rx: 7, stroke: 'var(--text-3)', sw: 2 }) + T(640, 195, 'Check the export guide', { size: 22 }) +
   T(572, 276, 'Owner', { size: 22, fill: 'var(--text-3)' }) + PILL(572, 292, 'Guide owner', 'am', 196) + T(572, 372, 'Due with the release', { size: 22, fill: 'var(--text-2)' }) +
   R(262, 436, 436, 76, { stroke: 'var(--text-2)', rx: 38, sw: 2 }) + TICK(316, 474) + T(362, 484, 'Owner notified', { size: 30, w: 700 }));
+
+// Free DevOps Toolchain: nine steps as a staircase (Linux up to GitOps) with the tenth, the cloud lab, dashed because it is only planned.
+ART['Free DevOps Toolchain'] = () => win('devops-roadmap · learning order', `
+${T(32, 116, 'Linux', { size: 26, w: 700 })}${T(928, 116, 'GitOps', { size: 26, w: 700, anchor: 'end' })}
+${Array.from({ length: 10 }, (_, i) => { const h = 60 + i * 26, x = 32 + i * 90, built = i < 9; return `<rect x="${x}" y="${470 - h}" width="82" height="${h}" rx="12" fill="${built ? 'var(--t-em-bg)' : 'none'}" stroke="${built ? 'var(--t-em)' : 'var(--t-line)'}" stroke-width="${built ? 2 : 1.5}"${built ? '' : ' stroke-dasharray="7 6"'}/>${T(x + 41, 470 - h + 40, String(i + 1), { size: 28, w: 700, fill: built ? 'var(--t-em)' : 'var(--text-3)', anchor: 'middle' })}`; }).join('')}
+${T(32, 508, `${DEVOPS.built} packages built, ${DEVOPS.total.toLocaleString('en-US')} checks`, { size: 24, w: 600, fill: 'var(--text-2)' })}${T(928, 508, 'Step 10 planned', { size: 24, w: 600, fill: 'var(--text-3)', anchor: 'end' })}`);
 
 // Data Validation Suite (the Applecroft page): three groups of checks, each shown failing on the raw records and passing after the repair. 2 + 2 + 1 = the 5 seeded faults; the 10 rules are on the Applecroft page.
 ART['Data Validation Suite'] = () => win('applecroft-checks · 10 rules', `

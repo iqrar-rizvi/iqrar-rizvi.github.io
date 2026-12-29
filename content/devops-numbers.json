@@ -1,0 +1,15 @@
+{
+  "built": 9,
+  "total": 1044,
+  "packages": {
+    "linux-drill": 146,
+    "git-habits": 186,
+    "python-ops-toolkit": 186,
+    "docker-packaging": 84,
+    "release-pipeline": 135,
+    "kubernetes-starter": 94,
+    "terraform-stack": 76,
+    "monitoring-pack": 72,
+    "gitops-demo": 65
+  }
+}

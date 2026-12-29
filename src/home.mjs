@@ -3,6 +3,7 @@
 import { esc } from './pages.mjs';
 import { PLAYBOOK_GUIDES } from './tiles.mjs';
 import { fillIdeas } from './ideas.mjs';
+import { DEVOPS } from './devops.mjs';
 
 // [card title in data.js, title shown (when different), result line (when the card has none)]
 const ROWS = [
@@ -16,6 +17,7 @@ const ROWS = [
     ['Rollout Gate', null, '6 seeded scenarios, 4 gates, rollback is final'],
     ['AP Controls', null, '29 lines, 16 seeded problems found'],
     ['Schema Docs', null, '11 seeded lint problems, 5 stale differences'],
+    ['Free DevOps Toolchain', null, `${DEVOPS.built} packages, ${DEVOPS.total.toLocaleString('en-US')} checks, one learning order`],
     ['Live CI Dashboard', null, 'Live pass, fail and flaky counts'],
     ['Organizing Ideas', null, fillIdeas('{{ideas.done}} of {{ideas.active}} ideas built, by size')],
     ['Testing Decisions', null, '75% fewer live-site runs, chosen by risk'],

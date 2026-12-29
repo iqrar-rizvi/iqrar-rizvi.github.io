@@ -21,6 +21,8 @@ const PACKAGES = [
   { area: 'enablement', slug: 'knowledge-base', sample: '/assets/knowledge-base/sample-search.html', sampleLabel: 'Open The Sample Report', repoLabel: 'View The Guide And Proofs', repo: `${PLAYBOOK}knowledge-base` },
 ];
 
+import { fillDevops } from './devops.mjs';
+
 export function buildOperations({ rail, favicon }) {
   const made = [];
   for (const p of PACKAGES) {
@@ -29,7 +31,7 @@ export function buildOperations({ rail, favicon }) {
       .replace(/href="#/g, 'href="/#')
       .replace(`<a class="item" href="/#${SEC.anchor}"`, `<a class="item" aria-current="true" href="/#${SEC.anchor}"`);
     const url = `/${p.area}/${p.slug}/`;
-    const md = read(`content/${p.area}/${p.slug}.md`);
+    const md = fillDevops(read(`content/${p.area}/${p.slug}.md`));
     const title = md.match(/^# (.+)$/m)[1];
     const body = render(md);
     const h1 = body.match(/<h1[^>]*>[\s\S]*?<\/h1>/)[0];
