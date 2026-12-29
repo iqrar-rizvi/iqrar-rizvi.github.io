@@ -18,7 +18,7 @@ function draw(c) {
     const y = 150 + i * 66;
     return `${on ? `<rect x="0" y="${y}" width="${SB}" height="56" fill="${c.accent}" fill-opacity="0.14"/><rect x="0" y="${y}" width="5" height="56" fill="${c.accent}"/>` : ''}<circle cx="36" cy="${y + 28}" r="5.5" fill="${on ? c.accent : c.mute}" fill-opacity="${on ? 1 : 0.7}"/><text x="58" y="${y + 36}" font-size="26" font-weight="${on ? 700 : 500}" fill="${on ? c.accent : c.text}">${name}</text>`;
   }).join('');
-  const more = `<text x="58" y="${150 + 4 * 66 + 36}" font-size="26" font-weight="500" fill="${c.mute}">+ 4 more</text>`;
+  const more = `<text x="58" y="${150 + 4 * 66 + 36}" font-size="26" font-weight="500" fill="${c.mute}">+ 5 more</text>`;
   const gate = (y, name, res, color) => `<line x1="${X}" y1="${y}" x2="${R}" y2="${y}" stroke="${c.hair}"/><text x="${X}" y="${y + 42}" font-size="30" font-weight="700" fill="${c.text}">${name}</text><rect x="${R - 112}" y="${y + 12}" width="112" height="40" rx="20" fill="none" stroke="${color}" stroke-width="2"/><text x="${R - 56}" y="${y + 40}" text-anchor="middle" font-size="22" font-weight="700" fill="${color}">${res}</text>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="${F}">
 <rect width="${W}" height="${H}" fill="${c.page}"/>
