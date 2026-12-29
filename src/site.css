@@ -755,3 +755,37 @@ div.card.path .win{background:var(--card)}
 .card-sec details li>b:first-child{color:var(--text)}
 .card-sec .tablewrap{overflow-x:auto;overflow-y:hidden}
 
+/* App pages and card-section pages, one family with Organizing Ideas (2026-12-29): At a Glance card, proof strip with a lead tile and a share bar, + / minus drawers, short bold-lead bullets */
+.prose .hero-text .meta-strip{margin:20px 0 0;padding:0;gap:0;border:1px solid var(--dg-bd);border-radius:12px 12px 0 0;background:var(--dg-bg);overflow:hidden}
+.prose .hero-text .meta-strip>div{padding:14px 18px}
+.prose .hero-text .meta-strip>div:nth-child(even){border-left:1px solid var(--dg-bd)}
+.prose .hero-text .meta-strip>div:nth-child(n+3){border-top:1px solid var(--dg-bd)}
+.prose .hero-text .meta-strip dt{font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--pill)}
+.prose .hero-text .meta-strip dd{margin-top:4px;color:var(--text-2)}
+.prose .hero-text .meta-strip .badge{display:inline-flex;align-items:center;gap:6px;border-color:var(--dg-bd2);background:var(--page)}
+.prose .hero-text .meta-strip .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--success)}
+.prose .hero-text .meta-strip+.note{margin:0;padding:10px 18px;border:1px solid var(--dg-bd);border-top:0;border-radius:0 0 12px 12px;background:var(--dg-bg);font-size:13.5px;color:var(--text-3)}
+@media(max-width:560px){.prose .hero-text .meta-strip>div:nth-child(even){border-left:0}.prose .hero-text .meta-strip>div:nth-child(n+2){border-top:1px solid var(--dg-bd)}}
+.prose ul.proof li{border:1px solid var(--dg-bd);border-top:3px solid var(--dg-bd2);border-radius:8px}
+.prose ul.proof li:first-child{border-top-color:var(--pill)}
+.prose ul.proof li:first-child b{font-size:34px;color:var(--pill)}
+.proof-share{margin:0 0 18px;display:grid;gap:10px}
+.proof-share .fn-bar{display:flex;gap:2px;height:12px;border-radius:6px;overflow:hidden}
+.proof-share .fn-bar i,.proof-share .fn-key i{display:block;background:var(--k);flex-basis:0}
+.fz-a{--k:var(--pill)}.fz-r{--k:var(--dg-bd3)}
+.prose .proof-share .fn-key{list-style:none;margin:0;padding:0;display:flex;gap:8px 28px;flex-wrap:wrap;font-size:15px;color:var(--text-2)}
+.proof-share .fn-key li{display:flex;align-items:center;gap:7px;margin:0;padding:0}.proof-share .fn-key li::before{display:none}
+.proof-share .fn-key i{flex:none;width:10px;height:10px;border-radius:50%}.proof-share .fn-key b{color:var(--text)}.proof-share .fn-key small{color:var(--text-3);font-size:13px}
+.card-sec details:not(.ds-fold){background:var(--page);border:1px solid var(--border);border-radius:12px;margin-top:12px}
+.card-sec details:not(.ds-fold)>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:44px;padding:10px 16px;cursor:pointer}
+.card-sec details:not(.ds-fold)>summary::-webkit-details-marker{display:none}
+.card-sec details:not(.ds-fold)>summary::before{content:"+";font-weight:700;color:var(--pill);width:1ch;flex:none}
+.card-sec details[open]:not(.ds-fold)>summary::before{content:"\2212"}
+.card-sec details:not(.ds-fold)>summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:12px}
+.card-sec details:not(.ds-fold)>ul,.card-sec details:not(.ds-fold)>p{margin:0;padding:0 16px 14px}
+.card-sec ul:not(.proof):not(.fn-key):not(.pills):not(.facts){list-style:none;padding-left:0}
+.card-sec ul:not(.proof):not(.fn-key):not(.pills):not(.facts)>li{position:relative;padding-left:20px}
+.card-sec ul:not(.proof):not(.fn-key):not(.pills):not(.facts)>li::before{content:"";position:absolute;left:3px;top:.7em;width:7px;height:7px;border-radius:2px;background:var(--pill)}
+.card-sec ul:not(.proof):not(.fn-key):not(.pills):not(.facts)>li+li{margin-top:10px}
+.card-sec li>strong:first-child,.card-sec li>b:first-child{color:var(--text)}
+.card-sec details:not(.ds-fold)>ul:not(.proof):not(.fn-key):not(.pills):not(.facts){padding:0 16px 14px}

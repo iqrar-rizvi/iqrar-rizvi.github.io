@@ -154,3 +154,46 @@ test('no page says made up, made-up, invented or seeded in its visible text', as
     expect(text, url).not.toMatch(/made[- ]up|invented|seeded|planted/i);
   }
 });
+
+test('every All the limits drawer uses the coral + and minus, not the browser triangle, and works from the keyboard', async ({ page }) => {
+  for (const url of ['/apps/release-test-plan/', '/apps/escalation-router/', '/operations/upload-audit/', '/enablement/enablement-trackers/']) {
+    await page.goto(url);
+    const sum = page.locator('.card-sec details:not(.ds-fold) > summary').first();
+    await expect(sum, url).toBeVisible();
+    const st = await sum.evaluate((e) => ({ list: getComputedStyle(e).listStyleType, before: getComputedStyle(e, '::before').content, color: getComputedStyle(e, '::before').color, h: e.getBoundingClientRect().height }));
+    expect(st.list, url).toBe('none');
+    expect(st.before, url).toBe('"+"');
+    expect(st.color, url).not.toBe(await sum.evaluate((e) => getComputedStyle(e).color));
+    expect(st.h, url).toBeGreaterThanOrEqual(44);
+    await sum.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.card-sec details[open]').first()).toBeVisible();
+    expect(await sum.evaluate((e) => getComputedStyle(e, '::before').content), url).toBe('"\u2212"');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.card-sec details[open]')).toHaveCount(0);
+  }
+});
+
+test('Release Test Plan: the facts are one At a Glance card with a footer line, and the proof strip has a lead tile and a share bar with a legend', async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/apps/release-test-plan/');
+    const strip = page.locator('.hero .meta-strip');
+    const note = page.locator('.hero .meta-strip + .note');
+    const [a, b] = await Promise.all([strip.boundingBox(), note.boundingBox()]);
+    expect(Math.abs(a.x - b.x), 'card and footer line up').toBeLessThanOrEqual(1);
+    expect(Math.abs(a.x + a.width - (b.x + b.width))).toBeLessThanOrEqual(1);
+    expect(await strip.evaluate((e) => getComputedStyle(e).borderTopLeftRadius)).toBe('12px');
+    // The Local only badge keeps its words (a dot is not the only cue).
+    await expect(page.locator('.meta-strip .badge')).toHaveText('Local only');
+    // The first proof tile is the lead: bigger number, coral accent.
+    const sizes = await page.locator('ul.proof li b').evaluateAll((l) => l.map((e) => parseFloat(getComputedStyle(e).fontSize)));
+    expect(sizes[0]).toBeGreaterThan(sizes[1]);
+    // The share bar is hidden from screen readers; its legend says the same in words.
+    await expect(page.locator('.proof-share .fn-bar')).toHaveAttribute('aria-hidden', 'true');
+    await expect(page.locator('.proof-share .fn-key')).toContainText('70 this app19% of the suite');
+    await expect(page.locator('.proof-share .fn-key')).toContainText('296 rest of the full suite81%');
+    const hasScroll = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
+    expect(hasScroll, 'no sideways scroll at ' + width).toBe(false);
+  }
+});
