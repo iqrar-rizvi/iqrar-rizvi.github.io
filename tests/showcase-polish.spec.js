@@ -5,18 +5,49 @@ import fs from 'node:fs';
 const CI = JSON.parse(fs.readFileSync(new URL('../content/ci-numbers.json', import.meta.url), 'utf8'));
 const card = (page, title) => page.locator('a.card', { has: page.locator('b', { hasText: title }) }).first();
 
-test('the Data Analysis Portfolio tile opens the repo in a new tab and marks each project as made up, generated or public', async ({ page }) => {
+test('the Data Analysis Portfolio tile opens the repo in a new tab and marks each project as mock, generated or public', async ({ page }) => {
   await page.goto('/');
   const c = card(page, 'Data Analysis Portfolio');
   await expect(c).toHaveAttribute('href', 'https://github.com/rizvihiqrar/data-analysis-portfolio');
   await expect(c).toHaveAttribute('target', '_blank');
   const svg = c.locator('svg');
-  await expect(svg.locator('g.pill text', { hasText: 'Made up' })).toHaveCount(3);
+  await expect(svg.locator('g.pill text', { hasText: 'Mock' })).toHaveCount(3);
   await expect(svg.locator('g.pill text', { hasText: 'Generated' })).toHaveCount(1);
   await expect(svg.locator('g.pill text', { hasText: 'Public' })).toHaveCount(3);
-  await expect(svg.locator('text', { hasText: '63 tests' })).not.toHaveCount(0);
-  // The retention project's figure is being changed, so the tile quotes none for it.
+  // One header: the card line says 7 projects, 66 tests; the picture does not repeat either.
+  await expect(c.locator('> span')).toHaveText('7 projects · 66 tests · provenance tagged');
+  await expect(svg.locator('text', { hasText: /\d+ tests|7 projects/ })).toHaveCount(0);
+  const rows = ['Retail Sales', 'Funnel', 'A/B Test', 'Retention', 'Exec Dashboard', 'Citi Bike', 'NYC Taxi'];
+  for (const r of rows) await expect(svg.locator('text', { hasText: new RegExp('^' + r + '$') })).toHaveCount(1);
+  // The A/B row says the change is small beside its p value.
+  await expect(svg.locator('text', { hasText: 'p = 0.0013, small change' })).toHaveCount(1);
+  // The retention project's figure is not quoted on the tile.
   await expect(svg.locator('text', { hasText: '19.9' })).toHaveCount(0);
+});
+
+test('no highlight box sits behind any word of the Data Analysis Portfolio tile, in light and dark', async ({ page }) => {
+  await page.goto('/');
+  const c = card(page, 'Data Analysis Portfolio');
+  for (const theme of ['dark', 'light']) {
+    await page.emulateMedia({ colorScheme: theme });
+    await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
+    const bad = await c.evaluate((el) => {
+      const out = [];
+      const clear = (v) => v === 'rgba(0, 0, 0, 0)' || v === 'transparent';
+      for (const n of [el, ...el.querySelectorAll('*')]) {
+        const cs = getComputedStyle(n);
+        if (n.tagName.toLowerCase() === 'mark') out.push('mark element');
+        if (['b', 'span'].includes(n.tagName.toLowerCase()) && !clear(cs.backgroundColor)) out.push(n.tagName + ' ' + cs.backgroundColor);
+        if (n.tagName.toLowerCase() === 'text' && (cs.stroke !== 'none' && cs.paintOrder.startsWith('stroke'))) out.push('text outline');
+        if (!clear(cs.backgroundImage === 'none' ? 'transparent' : 'x') && n.tagName.toLowerCase() !== 'a') out.push('image ' + n.tagName);
+      }
+      return out;
+    });
+    expect(bad, 'highlight on the tile in ' + theme).toEqual([]);
+  }
+  // No site rule paints a ::highlight or a mark anywhere.
+  const css = await page.evaluate(() => [...document.styleSheets].flatMap((s) => [...s.cssRules].map((r) => r.cssText)).join('\n'));
+  expect(css).not.toMatch(/::highlight|(^|[\s,}])mark\s*[{,]/);
 });
 
 test('the AI Product Plan is linked from the Organizing Ideas page', async ({ page }) => {

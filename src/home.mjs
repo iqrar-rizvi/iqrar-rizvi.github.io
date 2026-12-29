@@ -18,7 +18,7 @@ const ROWS = [
     ['AP Controls', null, '29 lines, 16 seeded problems found'],
     ['Schema Docs', null, '11 seeded lint problems, 5 stale differences'],
     ['Free DevOps Toolchain', null, `${DEVOPS.built} packages, ${DEVOPS.total.toLocaleString('en-US')} checks, one learning order`],
-    ['Data Analysis Portfolio', null, '7 projects, 63 tests, data marked on each'],
+    ['Data Analysis Portfolio', null, '7 projects · 66 tests · provenance tagged'],
     ['Live CI Dashboard', null, 'Live pass, fail and flaky counts'],
     ['Organizing Ideas', null, fillIdeas('{{ideas.done}} of {{ideas.active}} ideas built, by size')],
     ['Testing Decisions', null, '75% fewer live-site runs, chosen by risk'],
