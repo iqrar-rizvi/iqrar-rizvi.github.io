@@ -98,7 +98,9 @@ test('the Organizing Ideas tile shows the tracker numbers, with the size bar in 
   expect(w).toHaveLength(4);
   const total = w.reduce((a, b) => a + b, 0);
   [IDEAS.done, IDEAS.small, IDEAS.medium, IDEAS.large].forEach((n, i) => expect(w[i] / total, 'segment ' + i).toBeCloseTo(n / IDEAS.active, 2));
-  await expect(svg.locator('text', { hasText: `${IDEAS.done} built · ${IDEAS.active - IDEAS.done} queued` })).toHaveCount(1);
+  await expect(svg.locator('text', { hasText: `${IDEAS.done} built · ${IDEAS.active - IDEAS.done} queued · ${IDEAS.pct}% done` })).toHaveCount(1);
+  // The percentage is plain text after the queued number, not a small pill, and reads at 14px or more at 390px.
+  await expect(svg.locator('g.pill')).toHaveCount(0);
 });
 
 test('the Git tile draws a branch and a merged PR, and Jira a ticket with its status', async ({ page }) => {

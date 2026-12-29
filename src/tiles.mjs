@@ -242,10 +242,10 @@ ART['Organizing Ideas'] = () => {
   const parts = [['Built', done, 'em'], ['S', small, 'bl'], ['M', medium, 'am'], ['L', large, 'rd']];
   let x = 32;
   const segs = parts.map(([, n, c], i) => { const w = i === 3 ? 32 + W - x : Math.round((n / active) * W); const r = '<rect class="seg" x="' + x + '" y="196" width="' + w + '" height="64" fill="' + COL[c][1] + '" fill-opacity="' + (i === 0 ? 0.85 : 0.55) + '"/>'; x += w; return r; });
-  return win('ideas plan · backlog', T(32, 140, String(done), { size: 84, w: 800 }) + T(32 + String(done).length * 50 + 24, 140, 'of ' + active + ' ideas built', { size: 34, fill: 'var(--text-2)' }) + PILL(790, 96, pct + '%', 'em', 138, 44) +
+  return win('ideas plan · backlog', T(32, 140, String(done), { size: 84, w: 800 }) + T(32 + String(done).length * 50 + 24, 140, 'of ' + active + ' ideas built', { size: 34, fill: 'var(--text-2)' }) +
     '<clipPath id="ideas-bar"><rect x="32" y="196" width="' + W + '" height="64" rx="14"/></clipPath><g clip-path="url(#ideas-bar)">' + segs.join('') + '</g>' + R(32, 196, W, 64, { rx: 14, stroke: 'var(--t-line2)', sw: 2 }) +
     parts.map(([k, n, c], i) => '<circle cx="' + (52 + i * 224) + '" cy="332" r="9" fill="' + COL[c][1] + '"/>' + T(74 + i * 224, 342, k + '  ' + n, { size: 30, w: 700 })).join('') +
-    T(32, 410, done + ' built · ' + (active - done) + ' queued', { size: 28, w: 600, fill: 'var(--text-2)' }) + T(32, 470, 'Planning tracker: the queue is sorted small, medium, large', { size: 22, fill: 'var(--text-3)' }));
+    '<text x="32" y="414" font-size="32" font-weight="600" fill="var(--text-2)">' + done + ' built · ' + (active - done) + ' queued · <tspan font-weight="800" fill="var(--text)">' + pct + '% done</tspan></text>' + T(32, 470, 'Planning tracker: the queue is sorted small, medium, large', { size: 22, fill: 'var(--text-3)' }));
 };
 
 // 11. Testing Decisions: where the test time goes when it is chosen by risk.
