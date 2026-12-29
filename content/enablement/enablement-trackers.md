@@ -31,7 +31,7 @@ The pages open on a mock company, Tamarack Row Goods: 3 roles, 7 people, 17 onbo
 
 ## How It Was Checked
 
-<ul class="proof"><li><b>625</b> tests, run three times with no failure</li><li><b>16 of 16</b> built-in problems found, none extra</li><li><b>4 of 4</b> boundary cases kept clean</li><li><b>42</b> deliberate breaks, each failing tests</li></ul>
+<ul class="proof"><li class="k-app i-flask"><b>625</b> tests, run three times with no failure</li><li class="k-ok i-target"><b>16 of 16</b> built-in problems found, none extra</li><li class="k-ok i-shield"><b>4 of 4</b> boundary cases kept clean</li><li class="k-ok i-bolt"><b>42</b> deliberate breaks, each failing tests</li></ul>
 
 - **The built-in problems:** the 16 problems and 4 boundary cases are listed in a file, and a test checks that the checks find exactly those and nothing else, for the default seed and 4 other seeds. The seed changes names and row order, never the problems.
 - **Deliberate breaks:** 42 fixed bugs were put back one at a time, and every one made tests fail on the first run. Examples are counting an exact skill match as a gap, treating Saturday as a business day, and forgetting to escape a less-than sign.

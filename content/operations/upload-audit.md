@@ -25,7 +25,8 @@ The pack is 8 read-only SQL queries: 6 problem checks and 2 usage summaries. A r
 
 ## How It Was Checked
 
-<ul class="proof"><li><b>507</b> tests, run three times with no failure</li><li><b>20 of 20</b> built-in problems found, 0 extra</li><li><b>0</b> findings on the clean database</li><li><b>43 of 45</b> deliberate breaks failed a test at once</li></ul>
+<ul class="proof"><li class="k-app i-flask"><b>507</b> tests, run three times with no failure</li><li class="k-ok i-target"><b>20 of 20</b> built-in problems found, 0 extra</li><li class="k-ok i-shield"><b>0</b> findings on the clean database</li><li class="k-watch i-bolt"><b>43 of 45</b> deliberate breaks failed a test at once</li></ul>
+<div class="proof-share"><div class="fn-bar" aria-hidden="true"><i class="fz-g" style="flex:43"></i><i class="fz-w" style="flex:2"></i></div><div class="pf-scale" aria-hidden="true"><span>0</span><span>45 deliberate breaks</span></div><ul class="fn-key"><li><i class="fz-g" aria-hidden="true"></i><b>43</b> failed a test at once<small>96% of the breaks</small></li><li><i class="fz-w" aria-hidden="true"></i><b>2</b> first passed, now caught<small>4%</small></li></ul></div>
 
 - **The built-in problems:** the 20 problems are written down in a list, and a test fails if the generator and the list disagree. One test for each query checks that it finds exactly the built-in problems and nothing on a clean database built from the same seed.
 - **The safety rules:** tests try 8 writes on the read-only connection (insert, update, delete, drop table, create table, alter table, create index, and pragma) and each one fails. The database file is byte for byte the same afterwards.

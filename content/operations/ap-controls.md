@@ -45,7 +45,7 @@ The vendor gate holds a vendor when any one of these applies:
 
 ## How It Was Checked
 
-<ul class="proof"><li><b>577</b> tests, run three times with no failure</li><li><b>16 of 16</b> built-in problems found, 0 extra</li><li><b>4 of 4</b> boundary cases kept clean</li><li><b>50 of 50</b> deliberate breaks failed a test at once</li></ul>
+<ul class="proof"><li class="k-app i-flask"><b>577</b> tests, run three times with no failure</li><li class="k-ok i-target"><b>16 of 16</b> built-in problems found, 0 extra</li><li class="k-ok i-shield"><b>4 of 4</b> boundary cases kept clean</li><li class="k-ok i-bolt"><b>50 of 50</b> deliberate breaks failed a test at once</li></ul>
 
 - **The built-in problems:** the 16 problems are written down in a list, and a test fails if the generator and the list disagree. Another test checks that the checks find exactly the built-in problems and nothing else, for the default seed and 4 others.
 - **The boundary cases:** 4 cases must stay clean: a price exactly 2 cents over with a 2 cent tolerance, one more unit invoiced with a tolerance of 1, insurance expiring in 31 days (one day outside the window), and expired insurance covered by an approved waiver.

@@ -35,7 +35,7 @@ The practice has you run three files through steps 2 and 4, write down each mist
 
 ## How It Was Checked
 
-<ul class="proof"><li><b>12</b> new tests for the lesson</li><li><b>99</b> tests in the playbook, all passing</li><li><b>7</b> built-in mistakes, each with its row and fix</li></ul>
+<ul class="proof"><li class="k-app i-flask"><b>12</b> new tests for the lesson</li><li class="k-all i-suite"><b>99</b> tests in the playbook, all passing</li><li class="i-target"><b>7</b> built-in mistakes, each with its row and fix</li></ul>
 
 - **The practice files:** a test reads each file the way the import-checks tool does and checks that the rules find exactly the built-in mistakes and nothing else. Another checks that every mistake in the answer key is really in the file at the row it names.
 - **The clean copies:** each clean copy passes the rules, has the same number of lines as its practice file, and uses the same receipt ids.

@@ -23,7 +23,7 @@ Write the rules as a table, enter a ticket, and the route appears as a diagram w
 
 ## How It Was Checked
 
-<ul class="proof"><li><b>86</b> browser runs for this app</li><li><b>2</b> browsers</li><li><b>3</b> repeats, no flakes</li></ul>
+<ul class="proof"><li class="k-app i-run"><b>86</b> browser runs for this app</li><li class="i-browser"><b>2</b> browsers</li><li class="k-ok i-check"><b>3</b> repeats, no flakes</li></ul>
 
 - **The rules:** tested apart from the page, for the boundary of each severity, two rules that both fit, a missing severity or plan, no rule fitting, and a loop between tiers.
 - **The screen:** browser tests in Chromium and Firefox edit the table, enter a ticket, read the route and the reasons, copy and download the record, and reload to find the draft kept.

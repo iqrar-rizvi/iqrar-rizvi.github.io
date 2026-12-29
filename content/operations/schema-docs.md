@@ -25,7 +25,8 @@ It opens the database read-only and writes one Markdown file and one self-contai
 
 ## How It Was Checked
 
-<ul class="proof"><li><b>716</b> tests, run three times with no failure</li><li><b>16 of 16</b> built-in problems found, none extra</li><li><b>7 of 7</b> lint rules fire in the demo</li><li><b>58</b> deliberate breaks, 55 caught at once</li></ul>
+<ul class="proof"><li class="k-app i-flask"><b>716</b> tests, run three times with no failure</li><li class="k-ok i-target"><b>16 of 16</b> built-in problems found, none extra</li><li class="k-ok i-list"><b>7 of 7</b> lint rules fire in the demo</li><li class="k-watch i-bolt"><b>58</b> deliberate breaks, 55 caught at once</li></ul>
+<div class="proof-share"><div class="fn-bar" aria-hidden="true"><i class="fz-g" style="flex:55"></i><i class="fz-w" style="flex:3"></i></div><div class="pf-scale" aria-hidden="true"><span>0</span><span>58 deliberate breaks</span></div><ul class="fn-key"><li><i class="fz-g" aria-hidden="true"></i><b>55</b> failed a test at once<small>95% of the breaks</small></li><li><i class="fz-w" aria-hidden="true"></i><b>3</b> first passed, now caught<small>5%</small></li></ul></div>
 
 - **The built-in problems:** 11 lint problems and 5 stale differences are listed in a file with the key the tool prints, and a test fails if the checks find anything else or miss one. There is one more test for each rule and each kind of difference.
 - **Read only, shown by tests:** an insert, update, delete, drop, create, alter, pragma and vacuum all fail on the database handle, and the file is byte for byte the same afterwards. It queries only the built-in catalogue and never runs SQL that a user wrote.

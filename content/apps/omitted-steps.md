@@ -30,7 +30,7 @@ A page makes the claim when one line of it has every word of the When line. It c
 
 ## How It Was Checked
 
-<ul class="proof"><li><b>76</b> browser runs for this app</li><li><b>2</b> browsers</li><li><b>3</b> repeats, no flakes</li></ul>
+<ul class="proof"><li class="k-app i-run"><b>76</b> browser runs for this app</li><li class="i-browser"><b>2</b> browsers</li><li class="k-ok i-check"><b>3</b> repeats, no flakes</li></ul>
 
 - **The rules:** tested apart from the page, for a page that makes the claim, a step on one line, a step covered by a link, words that start another, and small words that are ignored.
 - **The screen:** browser tests in Chromium and Firefox write a claim, paste pages, read the findings, copy and download the report, and reload to find the draft kept.

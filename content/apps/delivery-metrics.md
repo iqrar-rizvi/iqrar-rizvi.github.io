@@ -21,7 +21,7 @@ Paste a table of finished changes, one row each, with a header row and commas or
 
 ## How It Was Checked
 
-<ul class="proof"><li><b>64</b> browser runs for this app</li><li><b>2</b> browsers</li><li><b>3</b> repeats, no flakes</li></ul>
+<ul class="proof"><li class="k-app i-run"><b>64</b> browser runs for this app</li><li class="i-browser"><b>2</b> browsers</li><li class="k-ok i-check"><b>3</b> repeats, no flakes</li></ul>
 
 - **The rules:** tested apart from the page, for the median, the share fixed in 7 days, the 10% band, the group of fewer than 5, header names matched by words, and rows that are ignored and counted.
 - **The screen:** browser tests in Chromium and Firefox paste a table, read the numbers and their words, copy and download the table, and try the three examples.

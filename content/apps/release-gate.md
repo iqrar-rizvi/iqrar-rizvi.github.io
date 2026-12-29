@@ -20,7 +20,7 @@ Type the results and the verdict updates as you type. The page opens on a worked
 
 ## How It Was Checked
 
-<ul class="proof"><li><b>213</b> package tests</li><li><b>23/23</b> built-in plan faults found</li><li><b>16/16</b> built-in note faults found</li><li><b>20</b> runs in the drift baseline</li></ul>
+<ul class="proof"><li class="k-app i-flask"><b>213</b> package tests</li><li class="k-ok i-target"><b>23/23</b> built-in plan faults found</li><li class="k-ok i-target"><b>16/16</b> built-in note faults found</li><li class="i-repeat"><b>20</b> runs in the drift baseline</li></ul>
 
 The app is checked in four ways, and the package behind it has the numbers above.
 

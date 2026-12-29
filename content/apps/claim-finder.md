@@ -22,7 +22,7 @@ Two sentences are the same claim when their words match after capitals, punctuat
 
 ## How It Was Checked
 
-<ul class="proof"><li><b>70</b> browser runs for this app</li><li><b>2</b> browsers</li><li><b>3</b> repeats, no flakes</li></ul>
+<ul class="proof"><li class="k-app i-run"><b>70</b> browser runs for this app</li><li class="i-browser"><b>2</b> browsers</li><li class="k-ok i-check"><b>3</b> repeats, no flakes</li></ul>
 
 - **The rules:** tested apart from the page, for the same sentence in different capitals and punctuation, a drifted copy, a copy word for word, and text that must be skipped.
 - **The screen:** browser tests in Chromium and Firefox paste pages, read the findings, copy and download the report, and reload to find the draft kept.

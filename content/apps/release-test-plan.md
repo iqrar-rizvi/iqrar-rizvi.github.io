@@ -20,8 +20,8 @@ Paste the release notes and the plan updates as you type, starting from an illus
 
 ## How It Was Checked
 
-<ul class="proof"><li><b>70</b> browser runs for this app</li><li><b>366</b> runs in the full suite</li><li><b>2</b> browsers</li><li><b>3</b> repeats, no flakes</li></ul>
-<div class="proof-share"><div class="fn-bar" aria-hidden="true"><i class="fz-a" style="flex:70"></i><i class="fz-r" style="flex:296"></i></div><ul class="fn-key"><li><i class="fz-a" aria-hidden="true"></i><b>70</b> this app<small>19% of the suite</small></li><li><i class="fz-r" aria-hidden="true"></i><b>296</b> rest of the full suite<small>81%</small></li></ul></div>
+<ul class="proof"><li class="k-app i-run"><b>70</b> browser runs for this app</li><li class="k-all i-suite"><b>366</b> browser runs in the full suite</li><li class="i-browser"><b>2</b> browsers used</li><li class="k-ok i-check"><b>3</b> repeats each, no flakes</li></ul>
+<div class="proof-share"><div class="fn-bar" aria-hidden="true"><i class="fz-a" style="flex:70"></i><i class="fz-r" style="flex:296"></i></div><div class="pf-scale" aria-hidden="true"><span>0</span><span>366 runs in total</span></div><ul class="fn-key"><li><i class="fz-a" aria-hidden="true"></i><b>70</b> this app<small>19% of the suite</small></li><li><i class="fz-r" aria-hidden="true"></i><b>296</b> rest of the full suite<small>81%</small></li></ul></div>
 
 - **The rules:** tested apart from the page, for each heading, each kind of change, unmatched lines, odd headings, and whole-word matching, including accented letters.
 - **The screen:** browser tests in Chromium and Firefox paste notes, edit the areas, tick checks, copy and download the plan, undo, clear, and reload to find the draft kept.

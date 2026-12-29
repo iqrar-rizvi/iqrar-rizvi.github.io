@@ -21,7 +21,7 @@ Paste the alert and the page reads it against two small tables you edit. It open
 
 ## How It Was Checked
 
-<ul class="proof"><li><b>96</b> browser runs for this app</li><li><b>2</b> browsers</li><li><b>3</b> repeats, no flakes</li></ul>
+<ul class="proof"><li class="k-app i-run"><b>96</b> browser runs for this app</li><li class="i-browser"><b>2</b> browsers</li><li class="k-ok i-check"><b>3</b> repeats, no flakes</li></ul>
 
 - **The rules:** tested apart from the page, for the customer found by number and by name, two customers that fit, no match, each way a severity is written, a severity that is not stated, the window for recent tickets, and each first step.
 - **The screen:** browser tests in Chromium and Firefox paste an alert, edit the tables, read the result, copy and download the enriched alert, and reload to find the draft kept.

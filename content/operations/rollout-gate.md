@@ -26,7 +26,7 @@ Each stage of the rollout (5, 25, 50 and 100 percent of the traffic) is checked 
 
 ## How It Was Checked
 
-<ul class="proof"><li><b>494</b> tests, run three times with no failure</li><li><b>6 of 6</b> built-in scenarios match what the engine decides</li><li><b>70</b> boundary tests, one at the limit and one over</li><li><b>21</b> deliberate breaks, each failing 1 to 59 tests</li></ul>
+<ul class="proof"><li class="k-app i-flask"><b>494</b> tests, run three times with no failure</li><li class="k-ok i-target"><b>6 of 6</b> built-in scenarios match what the engine decides</li><li class="i-shield"><b>70</b> boundary tests, one at the limit and one over</li><li class="k-ok i-bolt"><b>21</b> deliberate breaks, each failing 1 to 59 tests</li></ul>
 
 - **The built-in scenarios:** 6 scenarios are written down in a file with the expected outcome and a decision for every stage. A test runs the engine on each one and fails when they disagree. They cover a clean rollout, an error spike at 25 percent, slow requests at 50 percent, too little traffic at 5 percent, a value exactly at its limit and then one over, and clean numbers after a rollback that do not undo it.
 - **The boundary tests:** 70 tests try 35 combinations of requests and limit, once exactly at the limit (not a breach) and once one over (a breach).

@@ -4,7 +4,7 @@
 
 Ten free tools, in the order I would learn them, each with one piece of work that proves it. Every proof piece is a package in one repository, run by the same CI, on a mock service called Desk Queue. No paid account is needed for nine of the ten.
 
-<ul class="proof"><li><b>{{devops.built}}</b> proof pieces built and merged</li><li><b>{{devops.total}}</b> checks across them, run in CI</li><li><b>1</b> step still planned: the free-tier cloud lab</li></ul>
+<ul class="proof"><li class="k-app i-check"><b>{{devops.built}}</b> proof pieces built and merged</li><li class="k-all i-suite"><b>{{devops.total}}</b> checks across them, run in CI</li><li class="i-list"><b>1</b> step still planned: the free-tier cloud lab</li></ul>
 
 ## The Learning Order
 
