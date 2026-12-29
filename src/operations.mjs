@@ -16,6 +16,7 @@ const PACKAGES = [
   { area: 'operations', slug: 'rollout-gate', sample: '/assets/rollout-gate/sample-report.html', sampleLabel: 'Open The Sample Report', repo: `${PLATFORM}rollout-gate` },
   { area: 'operations', slug: 'ap-controls', sample: '/assets/ap-controls/sample-report.html', sampleLabel: 'Open The Sample Report', repo: `${PLATFORM}ap-controls` },
   { area: 'operations', slug: 'schema-docs', sample: '/assets/schema-docs/sample-dictionary.html', sampleLabel: 'Open The Sample Report', repo: `${PLATFORM}schema-docs` },
+  { area: 'operations', slug: 'devops-roadmap', repoLabel: 'View The Packages On GitHub', repo: PLATFORM.replace('/packages/', '/packages') },
   { area: 'enablement', slug: 'enablement-trackers', sample: '/assets/enablement-trackers/sample/index.html', sampleLabel: 'Open The Sample Report', repo: `${PLATFORM}enablement-trackers` },
   { area: 'enablement', slug: 'knowledge-base', sample: '/assets/knowledge-base/sample-search.html', sampleLabel: 'Open The Sample Report', repoLabel: 'View The Guide And Proofs', repo: `${PLAYBOOK}knowledge-base` },
 ];
@@ -33,7 +34,7 @@ export function buildOperations({ rail, favicon }) {
     const body = render(md);
     const h1 = body.match(/<h1[^>]*>[\s\S]*?<\/h1>/)[0];
     const hint = '<span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>';
-    const crumb = `<p class="crumb"><a class="ap-btn" href="${p.sample}" target="_blank" rel="noopener">${esc(p.sampleLabel)} ${hint}</a> <a class="ap-btn ap-alt" href="${p.repo}" target="_blank" rel="noopener">${esc(p.repoLabel || 'View Package And Proofs')} ${hint}</a></p>`;
+    const crumb = `<p class="crumb">${p.sample ? `<a class="ap-btn" href="${p.sample}" target="_blank" rel="noopener">${esc(p.sampleLabel)} ${hint}</a> ` : ''}<a class="ap-btn${p.sample ? ' ap-alt' : ''}" href="${p.repo}" target="_blank" rel="noopener">${esc(p.repoLabel || 'View Package And Proofs')} ${hint}</a></p>`;
     const article = body.replace(h1, () => `${crumb}${h1}<p class="note">${esc(NOTE_PACKAGE)}</p>`);
     write(`.${url}index.html`, pageShell({ title, rail: pageRail, favicon, article, sec: SEC }));
     made.push({ url, title, section: p.area });
