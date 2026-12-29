@@ -784,8 +784,6 @@ div.card.path .win{background:var(--card)}
 .proof-share .fn-bar{display:flex;gap:3px;height:16px;border-radius:0;overflow:visible;background:none}
 .proof-share .fn-bar i{display:block;flex-basis:0;min-width:12px;background:var(--k);border-radius:8px}
 .fz-a{--k:var(--pf-app)}.fz-r{--k:var(--pf-bar-all)}.fz-g{--k:var(--pf-bar-ok)}.fz-w{--k:var(--pf-bar-watch)}
-.pf-scale{display:flex;justify-content:space-between;font-size:13px;line-height:1;color:var(--text-3);font-variant-numeric:tabular-nums}
-.pf-scale span{padding-top:8px;position:relative}.pf-scale span::before{content:"";position:absolute;top:0;width:1px;height:6px;background:var(--dg-bd3)}.pf-scale span:first-child::before{left:6px}.pf-scale span:last-child::before{right:6px}.pf-scale span:first-child{padding-left:2px}.pf-scale span:last-child{padding-right:2px}
 .prose .proof-share .fn-key{list-style:none;margin:6px 0 0;padding:0;display:flex;gap:10px 32px;flex-wrap:wrap;font-size:17px;line-height:1.3;color:var(--text)}
 .proof-share .fn-key li{display:flex;align-items:center;flex-wrap:wrap;gap:4px 9px;margin:0;padding:0}.proof-share .fn-key li::before{display:none}
 .proof-share .fn-key i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--k)}.proof-share .fn-key b{color:var(--text);font-size:20px;font-variant-numeric:tabular-nums}
@@ -803,3 +801,10 @@ div.card.path .win{background:var(--card)}
 .card-sec ul:not(.proof):not(.fn-key):not(.pills):not(.facts)>li+li{margin-top:10px}
 .card-sec li>strong:first-child,.card-sec li>b:first-child{color:var(--text)}
 .card-sec details:not(.ds-fold)>ul:not(.proof):not(.fn-key):not(.pills):not(.facts){padding:0 16px 14px}
+/* proof share: no tile icons, legend directly under the bar, no dots (numbers and percentage pills carry the segment colour), total at legend size */
+.prose ul.proof li[class*=i-]::before,.prose ul.proof li[class*=i-]::after{display:none}
+.proof-share .pf-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 32px;margin-top:10px}
+.proof-share .pf-row .fn-key{margin:0}
+.proof-share .fn-key i{display:none}
+.proof-share .fn-key li{--lc:var(--text)}.proof-share .fn-key li:has(i.fz-a){--lc:var(--pf-app)}.proof-share .fn-key li:has(i.fz-r){--lc:var(--pf-all)}.proof-share .fn-key li:has(i.fz-g){--lc:var(--pf-ok)}.proof-share .fn-key li:has(i.fz-w){--lc:var(--pf-watch)}.proof-share .fn-key li b{color:var(--lc)}.proof-share .fn-key li small{color:color-mix(in srgb,var(--lc) 62%,var(--text));border-color:var(--lc);background:color-mix(in srgb,var(--lc) 9%,transparent);font-weight:600}
+.prose .proof-share .pf-total{margin:0;font-size:17px;line-height:1.3;color:var(--text)}.proof-share .pf-total b{font-size:20px;font-variant-numeric:tabular-nums;color:var(--text)}

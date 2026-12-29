@@ -201,15 +201,14 @@ test('Release Test Plan: the facts are one At a Glance card with a footer line, 
 // Proof visuals (added 2026-12-29): colour carries meaning (coral this app or package, blue the wider suite, green clean or passing, amber something to watch), and the words and numbers always stay visible.
 const PROOF_PAGES = ['/apps/release-test-plan/', '/apps/release-gate/', '/apps/escalation-router/', '/apps/alert-enrichment/', '/apps/delivery-metrics/', '/operations/upload-audit/', '/operations/schema-docs/', '/operations/ap-controls/', '/operations/rollout-gate/'];
 for (const scheme of ['dark', 'light']) {
-  test(`every Operations proof tile has an icon chip, a coloured top accent and a readable lead number (${scheme})`, async ({ page }) => {
+  test(`every Operations proof tile has a coloured top accent and no icon and a readable lead number (${scheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme });
     await page.setViewportSize({ width: 1280, height: 900 });
     for (const url of PROOF_PAGES) {
       await page.goto(url);
-      const tiles = await page.locator('ul.proof li').evaluateAll((l) => l.map((e) => ({ text: e.innerText.trim(), icon: /\bi-\w+/.test(e.className), top: getComputedStyle(e).borderTopColor, num: getComputedStyle(e.querySelector('b')).fontSize, chip: getComputedStyle(e, '::before').width })));
+      const tiles = await page.locator('ul.proof li').evaluateAll((l) => l.map((e) => ({ text: e.innerText.trim(), icon: /\bi-\w+/.test(e.className), top: getComputedStyle(e).borderTopColor, num: getComputedStyle(e.querySelector('b')).fontSize, chipDisplay: getComputedStyle(e, '::before').display })));
       for (const t of tiles) {
-        expect(t.icon, `${url} "${t.text}" has an icon class`).toBe(true);
-        expect(t.chip, `${url} icon chip`).toBe('32px');
+        expect(t.chipDisplay, `${url} "${t.text}" shows no icon chip`).toBe('none');
         expect(/\d/.test(t.text), `${url} the number is in words, not colour alone`).toBe(true);
       }
       expect(parseFloat(tiles[0].num), `${url} lead number larger`).toBeGreaterThan(parseFloat(tiles[1].num));
@@ -217,18 +216,24 @@ for (const scheme of ['dark', 'light']) {
   });
 }
 
-test('Release Test Plan: the share bar is coral and blue, the legend dots match the segments, and the legend text is 14px or more', async ({ page }) => {
+test('Release Test Plan: the share bar is coral and blue, the legend has no dots (the numbers carry the colour), the total sits at legend size, and the legend text is 15px or more', async ({ page }) => {
   for (const width of [1440, 1280, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/apps/release-test-plan/');
     const seg = await page.locator('.proof-share .fn-bar i').evaluateAll((l) => l.map((e) => [getComputedStyle(e).backgroundColor, getComputedStyle(e).borderTopLeftRadius, e.getBoundingClientRect().height]));
-    const dots = await page.locator('.proof-share .fn-key i').evaluateAll((l) => l.map((e) => getComputedStyle(e).backgroundColor));
-    expect(seg.map((s) => s[0]), 'legend dots match the segments').toEqual(dots);
+    const dots = await page.locator('.proof-share .fn-key i').evaluateAll((l) => l.map((e) => getComputedStyle(e).display));
+    expect(dots, 'no legend dots').toEqual(['none', 'none']);
+    const nums = await page.locator('.proof-share .fn-key b').evaluateAll((l) => l.map((e) => getComputedStyle(e).color));
+    expect(nums[0], 'legend numbers carry the segment colours').not.toBe(nums[1]);
+    const totalSize = await page.locator('.proof-share .pf-total').evaluate((e) => parseFloat(getComputedStyle(e).fontSize));
+    const legendSize = await page.locator('.proof-share .fn-key li').first().evaluate((e) => parseFloat(getComputedStyle(e).fontSize));
+    expect(totalSize, 'total at legend size').toBe(legendSize);
+    await expect(page.locator('.proof-share .pf-scale')).toHaveCount(0);
     expect(seg[0][0]).not.toBe(seg[1][0]);
     for (const s of seg) { expect(parseFloat(s[1]), 'rounded segments').toBeGreaterThanOrEqual(8); expect(s[2]).toBeGreaterThanOrEqual(16); }
     const sizes = await page.locator('.proof-share .fn-key li, .proof-share .fn-key small, .proof-share .fn-key b').evaluateAll((l) => l.map((e) => parseFloat(getComputedStyle(e).fontSize)));
     expect(Math.min(...sizes), `legend text at ${width}px`).toBeGreaterThanOrEqual(15);
-    await expect(page.locator('.proof-share .pf-scale')).toContainText('366 runs in total');
+    await expect(page.locator('.proof-share .pf-total')).toContainText('366 runs in total');
     // The segments are in proportion to the counts.
     const w = await page.locator('.proof-share .fn-bar i').evaluateAll((l) => l.map((e) => e.getBoundingClientRect().width));
     expect(w[0] / (w[0] + w[1])).toBeCloseTo(70 / 366, 1);
