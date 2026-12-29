@@ -61,6 +61,44 @@ test('the sample dashboard is the package file: one self-contained page with 8 q
   expect(fs.statSync(new URL('../assets/upload-audit/sample-dashboard.html', import.meta.url)).size).toBeLessThan(40 * 1024);
 });
 
+// The Upload Audit sample follows the look of the CI dashboard (header band, summary tiles, pills, rounded tables) in this site's palette.
+const UA = '/assets/upload-audit/sample-dashboard.html';
+
+test('the Upload Audit sample has the dashboard look: header band, six flagged tiles with a word, pills, the hatched gap bars and the Read only note', async ({ page }) => {
+  await page.goto(UA);
+  await expect(page.locator('header.topbar')).toContainText('Read Only');
+  await expect(page.locator('h1')).toHaveText('Upload Audit Dashboard');
+  expect(await page.locator('h2').allTextContents()).toEqual(['Problems By Type', 'Uploads Per Day', 'Flagged Rows', 'Usage By Uploader']);
+  const tiles = page.locator('.tiles .tile');
+  await expect(tiles).toHaveCount(6);
+  for (const t of await tiles.locator('.badge').allTextContents()) expect(t).toContain('Flagged');
+  expect(await page.locator('.chart rect.bar').count() + await page.locator('.chart rect.gap').count()).toBe(68);
+  await expect(page.locator('.chart rect.gap')).toHaveCount(3);
+  await expect(page.locator('footer')).toContainText('Read-only');
+  // Filter pills: at least 44px, one pressed at a time, and a pick hides the other problem tables.
+  const pills = page.locator('#filters button');
+  await expect(pills).toHaveCount(7);
+  for (const h of await pills.evaluateAll((l) => l.map((e) => e.getBoundingClientRect().height))) expect(h).toBeGreaterThanOrEqual(44);
+  await pills.nth(2).click();
+  await expect(pills.nth(2)).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('section[data-problem]:visible')).toHaveCount(1);
+  await expect(page.locator('#status')).toContainText('Showing Cost Drift: 2 flagged.');
+  await pills.nth(0).click();
+  await expect(page.locator('section[data-problem]:visible')).toHaveCount(6);
+  await page.setViewportSize({ width: 390, height: 800 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+for (const scheme of ['light', 'dark']) {
+  test(`the Upload Audit sample has no serious accessibility problems (${scheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+    await page.goto(UA);
+    await page.locator('details').evaluateAll((l) => l.forEach((d) => { d.open = true; }));
+    const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+    expect(r.violations.flatMap((v) => v.nodes.map((x) => `${v.id}: ${x.html.slice(0, 80)} ${x.any[0]?.message ?? ''}`))).toEqual([]);
+  });
+}
+
 // The Schema Docs sample is the package's own checked-in data dictionary page (examples/sample/docs/data-dictionary.html), copied with LF line endings.
 // The sample database is a mock bike repair shop, and the columns on its mask list show *** in place of their values.
 const DICT = '/assets/schema-docs/sample-dictionary.html';

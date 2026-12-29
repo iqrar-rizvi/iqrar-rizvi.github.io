@@ -5,62 +5,79 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Upload Audit Dashboard</title>
 <style>
-:root{color-scheme:light dark;--bg:#ffffff;--fg:#1b1b1f;--muted:#4a4d57;--card:#f3f4f8;--line:#c9ccd6;--accent:#0b57d0;--bad:#b3261e;--ok:#146c2e;--focus:#0b57d0}
-@media (prefers-color-scheme:dark){:root{--bg:#121316;--fg:#ececf1;--muted:#b4b7c4;--card:#1d1f26;--line:#3b3e4a;--accent:#8ab4f8;--bad:#f2b8b5;--ok:#7fd99a;--focus:#8ab4f8}}
+:root{color-scheme:light dark;--page:#f7f7f5;--surface:#ffffff;--fg:#15181d;--muted:#4b5160;--faint:#5f6573;--grid:#e3e3dd;--axis:#c3c4bd;--ring:rgba(21,24,29,.14);--accent:#A94D2B;--series:#2a6fc9;--series-soft:#d6e4f8;--bad:#b3261e;--ok:#146c2e;--focus:#A94D2B;--shadow:rgba(0,0,0,.12)}
+@media (prefers-color-scheme:dark){:root{--page:#0e1013;--surface:#15181d;--fg:#f0efec;--muted:#c3c2b7;--faint:#a8a7a0;--grid:#262b33;--axis:#353b45;--ring:rgba(255,255,255,.12);--accent:#d97757;--series:#5b9cf0;--series-soft:#1d3552;--bad:#ff8f86;--ok:#4ade80;--focus:#d97757;--shadow:rgba(0,0,0,.5)}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.5}
-main{max-width:1040px;margin:0 auto;padding:16px}
-h1{font-size:1.75rem;margin:.5rem 0}
-h2{font-size:1.25rem;margin:2rem 0 .5rem}
+body{margin:0;background:var(--page);color:var(--fg);font-family:Roboto,"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.5}
+main{max-width:1200px;margin:0 auto;padding:24px 24px 48px}
+h1{font-size:24px;line-height:1.25;margin:0 0 4px}
+h2{font-size:16px;margin:28px 0 8px}
+h3{font-size:15px;margin:0 0 6px}
 p{margin:.4rem 0}
+code{font-size:.9em}
 .muted{color:var(--muted)}
-.skip{position:absolute;left:-999px;top:0;background:var(--bg);color:var(--fg);padding:12px 16px;border:2px solid var(--focus)}
+.topbar{background:var(--surface);border-bottom:1px solid var(--grid);box-shadow:inset 0 -3px 0 var(--accent)}
+.topbar-in{max-width:1200px;margin:0 auto;padding:12px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;font-size:14px;color:var(--muted)}
+.crumbs .sep{margin:0 8px;color:var(--faint)}
+.crumbs strong{color:var(--fg)}
+.tag{display:inline-flex;align-items:center;font-size:12px;line-height:1;padding:6px 10px;border-radius:999px;border:1px solid var(--ring);color:var(--muted)}
+.skip{position:absolute;left:-999px;top:0;background:var(--surface);color:var(--fg);padding:12px 16px;border:2px solid var(--focus)}
 .skip:focus{left:8px;top:8px;z-index:2}
 a:focus-visible,button:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.status{padding:12px 16px;border:2px solid var(--line);border-radius:8px;background:var(--card);font-weight:600}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;padding:0;list-style:none;margin:0}
-.card{border:2px solid var(--line);border-radius:8px;padding:12px 16px;background:var(--card)}
-.card .count{font-size:2rem;font-weight:700;line-height:1.1}
-.card .state{font-weight:600}
-.card.flagged{border-style:solid;border-color:var(--bad)}
-.card.flagged .state{color:var(--bad)}
-.card.clear .state{color:var(--ok)}
+.banner{display:flex;gap:10px;align-items:baseline;margin:16px 0;padding:10px 14px;border-radius:10px;font-size:14px;font-weight:500;background:color-mix(in srgb,var(--bad) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--bad) 50%,var(--ring))}
+.icon{flex:none;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--bad);color:var(--surface);font-size:11px;font-weight:700;transform:translateY(2px)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;padding:0;list-style:none;margin:0}
+.tile{background:var(--surface);border-radius:12px;box-shadow:0 0 0 1px var(--ring);padding:16px}
+.tile .name{display:block;color:var(--muted);font-size:14px}
+.tile .count{display:block;font-size:32px;font-weight:600;line-height:1.2;margin-top:4px;font-variant-numeric:tabular-nums}
+.badge{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:12px;line-height:1;padding:5px 9px;border-radius:999px;border:1px solid var(--ring);color:var(--fg)}
+.tile.flagged{box-shadow:0 0 0 1px color-mix(in srgb,var(--bad) 55%,var(--ring))}
+.tile.flagged .badge{border-color:color-mix(in srgb,var(--bad) 55%,var(--ring));background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
+.tile.flagged .count{color:var(--bad)}
+.tile.clear .badge{border-color:color-mix(in srgb,var(--ok) 55%,var(--ring));background:color-mix(in srgb,var(--ok) 12%,var(--surface))}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.filters button{min-height:44px;min-width:44px;padding:8px 14px;border:2px solid var(--accent);border-radius:8px;background:transparent;color:var(--fg);font:inherit;cursor:pointer;transition:background-color .15s}
-.filters button[aria-pressed="true"]{background:var(--accent);color:var(--bg);font-weight:700}
+.filters button{min-height:44px;min-width:44px;padding:8px 16px;border:1px solid var(--ring);border-radius:999px;background:var(--surface);color:var(--muted);font:inherit;font-size:14px;cursor:pointer;transition:background-color .15s,border-color .15s}
+.filters button:hover{color:var(--fg);border-color:var(--axis)}
+.filters button[aria-pressed="true"]{color:var(--fg);font-weight:600;border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
 .filters button[aria-pressed="true"]::before{content:"\2713\00a0"}
-.chart{border:2px solid var(--line);border-radius:8px;padding:8px;background:var(--card)}
-.chart .axis{fill:var(--muted);font-size:12px}
-.chart .grid{stroke:var(--line);stroke-width:1}
-.chart .bar{fill:var(--accent)}
+.chart{background:var(--surface);border-radius:12px;box-shadow:0 0 0 1px var(--ring);padding:12px 16px}
+.chart svg{display:block;overflow:visible}
+.chart .axis{fill:var(--faint);font-size:12px}
+.chart .grid{stroke:var(--grid);stroke-width:1}
+.chart .bar{fill:var(--series)}
 .chart .gap{stroke:var(--bad);stroke-width:2}
-.chart .hatch-bg{fill:var(--card)}
+.chart .hatch-bg{fill:var(--surface)}
 .chart .hatch-line{stroke:var(--bad);stroke-width:3}
-.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
-table{border-collapse:collapse;width:100%;font-size:.9rem}
-th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
-th{background:var(--card)}
+.scroll{overflow-x:auto;background:var(--surface);border-radius:12px;box-shadow:0 0 0 1px var(--ring)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--grid);white-space:nowrap;font-variant-numeric:tabular-nums}
+th{color:var(--muted);font-weight:600}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:color-mix(in srgb,var(--series) 8%,var(--surface))}
+section[data-problem]{margin:16px 0 24px}
 details{margin:12px 0}
-summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--muted);font-size:14px;font-weight:600}
 section[hidden]{display:none}
-footer{margin:2rem 0 1rem;color:var(--muted);font-size:.9rem}
+footer{margin:2rem 0 1rem;color:var(--muted);font-size:14px}
+@media (max-width:520px){main,.topbar-in{padding-left:16px;padding-right:16px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip To Main Content</a>
+<header class="topbar"><div class="topbar-in"><nav class="crumbs" aria-label="You are here"><strong>Iqrar Rizvi</strong><span class="sep" aria-hidden="true">/</span><span>Operations</span><span class="sep" aria-hidden="true">/</span><span aria-current="page">Upload Audit Sample Dashboard</span></nav><span class="tag">Read Only &middot; Mock Data</span></div></header>
 <main id="main">
 <h1>Upload Audit Dashboard</h1>
 <p class="muted">Tasklane Field Services (mock data), 2026-01-05 to 2026-04-10</p>
-<p class="status" id="status" role="status">8 queries run. 20 problems flagged in 6 of 6 problem checks.</p>
+<p class="banner" id="status" role="status"><span class="icon" aria-hidden="true">!</span><span id="status-text">8 queries run. 20 problems flagged in 6 of 6 problem checks.</span></p>
 <h2>Problems By Type</h2>
-<ul class="cards">
-<li class="card flagged"><span class="count">4</span> <span class="name">Closed Order Charges</span><br><span class="state">Flagged</span></li>
-<li class="card flagged"><span class="count">2</span> <span class="name">Cost Drift</span><br><span class="state">Flagged</span></li>
-<li class="card flagged"><span class="count">4</span> <span class="name">Duplicate Lines</span><br><span class="state">Flagged</span></li>
-<li class="card flagged"><span class="count">5</span> <span class="name">Late Entries</span><br><span class="state">Flagged</span></li>
-<li class="card flagged"><span class="count">2</span> <span class="name">Row Count Mismatch</span><br><span class="state">Flagged</span></li>
-<li class="card flagged"><span class="count">3</span> <span class="name">Upload Gaps</span><br><span class="state">Flagged</span></li>
+<ul class="tiles">
+<li class="tile flagged"><span class="name">Closed Order Charges</span><span class="count">4</span><span class="badge"><span aria-hidden="true">!</span> Flagged</span></li>
+<li class="tile flagged"><span class="name">Cost Drift</span><span class="count">2</span><span class="badge"><span aria-hidden="true">!</span> Flagged</span></li>
+<li class="tile flagged"><span class="name">Duplicate Lines</span><span class="count">4</span><span class="badge"><span aria-hidden="true">!</span> Flagged</span></li>
+<li class="tile flagged"><span class="name">Late Entries</span><span class="count">5</span><span class="badge"><span aria-hidden="true">!</span> Flagged</span></li>
+<li class="tile flagged"><span class="name">Row Count Mismatch</span><span class="count">2</span><span class="badge"><span aria-hidden="true">!</span> Flagged</span></li>
+<li class="tile flagged"><span class="name">Upload Gaps</span><span class="count">3</span><span class="badge"><span aria-hidden="true">!</span> Flagged</span></li>
 </ul>
 <h2>Uploads Per Day</h2>
 <div class="chart"><svg viewBox="0 0 960 260" width="100%" role="img" aria-labelledby="chart-title chart-desc" focusable="false">
@@ -297,7 +314,7 @@ footer{margin:2rem 0 1rem;color:var(--muted);font-size:.9rem}
 (function () {
   var sections = Array.prototype.slice.call(document.querySelectorAll('section[data-problem]'));
   var host = document.getElementById('filters');
-  var status = document.getElementById('status');
+  var status = document.getElementById('status-text');
   if (!host || !status || sections.length === 0) return;
   var original = status.textContent;
   var buttons = [];
