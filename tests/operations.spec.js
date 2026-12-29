@@ -58,7 +58,7 @@ test('the sample dashboard is the package file: one self-contained page with 8 q
   expect(html).toContain('8 queries run. 20 problems flagged in 6 of 6 problem checks.');
   expect(html).not.toMatch(/https?:\/\//);
   expect(html).not.toMatch(/<(link|img|iframe)\b|<script[^>]*\ssrc=/i);
-  expect(fs.statSync(new URL('../assets/upload-audit/sample-dashboard.html', import.meta.url)).size).toBeLessThan(40 * 1024);
+  expect(fs.statSync(new URL('../assets/upload-audit/sample-dashboard.html', import.meta.url)).size).toBeLessThan(56 * 1024); // 40 KB before the shared look (about 9 KB of CSS) and the heatmap
 });
 
 // The Upload Audit sample follows the look of the CI dashboard (header band, summary tiles, pills, rounded tables) in this site's palette.
@@ -67,7 +67,7 @@ const UA = '/assets/upload-audit/sample-dashboard.html';
 test('the Upload Audit sample has the dashboard look: top bar, Watch banner, five stat cards, Needs Attention chips, chart and bars side by side, one card per problem', async ({ page }) => {
   await page.goto(UA);
   await expect(page.locator('header.topbar')).toContainText('Read Only');
-  await expect(page.locator('header.topbar a')).toHaveAttribute('href', '../../operations/upload-audit/');
+  await expect(page.locator('header.topbar a.tb')).toHaveAttribute('href', '../../operations/upload-audit/');
   await expect(page.locator('h1')).toHaveText('Upload Audit Dashboard');
   expect(await page.locator('h2').allTextContents()).toEqual(['Uploads Per Day', 'Problems By Type', 'Flagged Rows', 'Usage By Uploader']);
   await expect(page.locator('#status')).toContainText('Watch:');
@@ -84,10 +84,15 @@ test('the Upload Audit sample has the dashboard look: top bar, Watch banner, fiv
   expect(await rows.locator('.val').allTextContents()).toEqual(['4', '2', '4', '5', '2', '3']);
   const sideBySide = await page.evaluate(() => { const [a, b] = [...document.querySelectorAll('.two > .card')].map((e) => e.getBoundingClientRect()); return b.left >= a.right - 1 && Math.abs(a.top - b.top) < 4; });
   expect(sideBySide).toBe(true);
-  expect(await page.locator('.chart rect.bar').count() + await page.locator('.chart rect.gap').count()).toBe(68);
-  await expect(page.locator('.chart rect.gap')).toHaveCount(3);
-  await expect(page.locator('.chart line.avg')).toHaveCount(1);
-  await expect(page.locator('.chart .avg-lbl')).toHaveText('8.6 avg');
+  // The calendar heatmap: 14 weeks by Monday to Friday, 68 working days plus 2 holidays that are not working days, 3 hatched no-upload days.
+  await expect(page.locator('.hm .wk')).toHaveCount(14);
+  await expect(page.locator('.hm .cell')).toHaveCount(70);
+  await expect(page.locator('.hm .cell.off')).toHaveCount(2);
+  await expect(page.locator('.hm .cell.none')).toHaveCount(3);
+  expect(await page.locator('.hm .cell.none').evaluateAll((l) => l.map((e) => e.getAttribute('aria-label')))).toEqual(['2026-01-22 Thursday: no upload', '2026-02-26 Thursday: no upload', '2026-03-19 Thursday: no upload']);
+  await expect(page.locator('.hm .cell[aria-label="2026-01-13 Tuesday: 17 lines"]')).toHaveAttribute('title', '2026-01-13 Tuesday: 17 lines');
+  await expect(page.locator('.hmwrap .legend li')).toHaveCount(6);
+  await expect(page.locator('#h-chart ~ .sub').last()).toContainText('Average 8.6 lines a working day. Most in one day: 17, on 2026-01-13.');
   await expect(page.locator('section[data-problem]')).toHaveCount(6);
   await expect(page.locator('footer')).toContainText('Read-only');
   // Chips: at least 44px, one pressed at a time, and a pick hides the other problem cards.
@@ -106,6 +111,10 @@ test('the Upload Audit sample has the dashboard look: top bar, Watch banner, fiv
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   const stacked = await page.evaluate(() => { const [a, b] = [...document.querySelectorAll('.two > .card')].map((e) => e.getBoundingClientRect()); return b.top >= a.bottom - 1; });
   expect(stacked).toBe(true);
+  // At 390px the heatmap turns so each row is a week; it still has no sideways scroll of its own.
+  const rotated = await page.evaluate(() => { const [a, b] = [...document.querySelectorAll('.wk')].map((e) => e.getBoundingClientRect()); return b.top >= a.bottom - 1; });
+  expect(rotated).toBe(true);
+  expect(await page.evaluate(() => { const h = document.querySelector('.hmwrap'); return h.scrollWidth <= h.clientWidth; })).toBe(true);
 });
 
 for (const scheme of ['light', 'dark']) {
@@ -122,7 +131,7 @@ for (const scheme of ['light', 'dark']) {
 // The sample database is a mock bike repair shop, and the columns on its mask list show *** in place of their values.
 const DICT = '/assets/schema-docs/sample-dictionary.html';
 
-test('the Schema Docs sample is the package page: self-contained, a mock bike shop, masked columns shown as ***, no script and no web address', async ({ request }) => {
+test('the Schema Docs sample is the package page: self-contained, a mock bike shop, masked columns shown as ***, one tiny script and no web address', async ({ request }) => {
   const r = await request.get(DICT);
   expect(r.status()).toBe(200);
   const html = await r.text();
@@ -130,11 +139,14 @@ test('the Schema Docs sample is the package page: self-contained, a mock bike sh
   expect(html).toContain('role="status">12 tables, 1 view, 55 columns, 11 foreign keys and 15 indexes. 51 of 55 columns have a description. Needs A Description: 4 columns and 1 table or view.</');
   expect((html.match(/\*\*\*/g) || []).length).toBeGreaterThan(10);
   expect(html).not.toMatch(/https?:\/\//);
-  expect(html).not.toMatch(/<(link|img|iframe|script|form|input)\b/i);
+  // The only script is the shared theme toggle, and the page's own security policy allows exactly that script by its hash.
+  expect(html).not.toMatch(/<(link|img|iframe|form|input)\b|<script[^>]*\ssrc=/i);
+  expect((html.match(/<script/g) || []).length).toBe(1);
+  expect(html).toMatch(/script-src 'sha256-[A-Za-z0-9+/=]+'/);
   expect(html).not.toMatch(/\son[a-z]+=/i);
   expect(html).not.toContain('\r');
   expect(html).toMatch(/<html lang="en/);
-  expect(fs.statSync(new URL(`..${DICT}`, import.meta.url)).size).toBeLessThan(40 * 1024);
+  expect(fs.statSync(new URL(`..${DICT}`, import.meta.url)).size).toBeLessThan(56 * 1024); // 40 KB before the shared look
 });
 
 test('the Schema Docs page says the masked columns show *** and that the sample database is a mock bike shop', async ({ page }) => {
@@ -178,7 +190,7 @@ const REPORTS = [
 ];
 
 for (const s of REPORTS) {
-  test(`the ${s.name} sample report is one self-contained page with the tool's numbers, no web address and no script`, async ({ request }) => {
+  test(`the ${s.name} sample report is one self-contained page with the tool's numbers, no web address and one tiny script`, async ({ request }) => {
     const r = await request.get(s.file);
     expect(r.status()).toBe(200);
     const html = await r.text();
@@ -186,7 +198,8 @@ for (const s of REPORTS) {
     expect(html).toContain(`role="status">${s.status}</p>`);
     for (const w of s.has) expect(html, w).toContain(w);
     expect(html).not.toMatch(/https?:\/\//);
-    expect(html).not.toMatch(/<(link|img|iframe|script|form|input)\b/i);
+    expect(html).not.toMatch(/<(link|img|iframe|form|input)\b|<script[^>]*\ssrc=/i);
+    expect((html.match(/<script/g) || []).length).toBe(1); // the shared theme toggle
     expect(html).not.toMatch(/\son[a-z]+=/i);
     expect(html).toMatch(/<html lang="en">/);
     expect(html).toContain('prefers-color-scheme:dark');

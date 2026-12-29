@@ -3,15 +3,17 @@
 //   assets/rollout-gate/sample-report.html  from  rollout-gate --scenario <name> --json  (all six built-in scenarios)
 //   assets/ap-controls/sample-report.html   from  ap-controls check ... --json  (the checked-in mock sample files)
 //   assets/knowledge-base/sample-search.html  from  the playbook's own playbook/knowledge-base/search.html, with its article links pointed at GitHub (see buildKnowledgeBase)
-// The other checked-in samples are plain copies of a package's own pages: assets/enablement-trackers/sample/ (examples/report/) and
-// assets/schema-docs/sample-dictionary.html (examples/sample/docs/data-dictionary.html), both with line endings made LF.
+// Two more are copies of a package's own pages with LF line endings, then restyled: assets/enablement-trackers/sample/ (examples/report/) and
+// assets/schema-docs/sample-dictionary.html (examples/sample/docs/data-dictionary.html).
 // Run: npm run samples:build [rollout-gate|ap-controls|knowledge-base]   (PLATFORM_DIR points at the qa-automation-platform checkout and
 // PLAYBOOK_DIR at the success-enablement-playbook checkout; the defaults are the folders next to this repository). The packages exit 1 on purpose when they find something; only exit 2 is an error.
-// Each report is one self-contained page: no network, no script, no web address, light and dark themes, and every value is escaped.
+// Every page then gets the one shared look (scripts/sample-look.mjs: top bar, light and dark toggle, cards, chips, tables). The dashboard (assets/upload-audit/sample-dashboard.html) is hand-kept and restyled by: node scripts/sample-look.mjs
+// Each report is one self-contained page: no network, one tiny inline script for the theme toggle, no web address, light and dark themes, and every value is escaped.
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { applyLook, PAGES } from './sample-look.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PLATFORM = process.env.PLATFORM_DIR ? path.resolve(process.env.PLATFORM_DIR) : path.resolve(ROOT, '..', 'qa-automation-platform');
@@ -30,44 +32,6 @@ function runJson(pkg, args) {
   return JSON.parse(r.stdout);
 }
 
-const CSS = `:root{color-scheme:light dark;--bg:#ffffff;--fg:#1b1b1f;--muted:#4a4d57;--card:#f3f4f8;--line:#c9ccd6;--accent:#0b57d0;--bad:#b3261e;--ok:#146c2e;--warn:#7a4b00;--focus:#0b57d0}
-@media (prefers-color-scheme:dark){:root{--bg:#121316;--fg:#ececf1;--muted:#b4b7c4;--card:#1d1f26;--line:#3b3e4a;--accent:#8ab4f8;--bad:#f2b8b5;--ok:#7fd99a;--warn:#f0c674;--focus:#8ab4f8}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.5}
-main{max-width:1040px;margin:0 auto;padding:16px}
-h1{font-size:1.75rem;margin:.5rem 0}
-h2{font-size:1.25rem;margin:2rem 0 .5rem}
-p{margin:.4rem 0}
-.muted{color:var(--muted)}
-.skip{position:absolute;left:-999px;top:0;background:var(--bg);color:var(--fg);padding:12px 16px;border:2px solid var(--focus)}
-.skip:focus{left:8px;top:8px;z-index:2}
-a:focus-visible,button:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.status{padding:12px 16px;border:2px solid var(--line);border-radius:8px;background:var(--card);font-weight:600}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;padding:0;list-style:none;margin:0}
-.card{border:2px solid var(--line);border-radius:8px;padding:12px 16px;background:var(--card)}
-.card .count{font-size:2rem;font-weight:700;line-height:1.1}
-.card .state{font-weight:600}
-.card.bad{border-color:var(--bad)}.card.bad .state{color:var(--bad)}
-.card.ok .state{color:var(--ok)}
-.card.warn{border-color:var(--warn)}.card.warn .state{color:var(--warn)}
-.chip{display:inline-block;padding:2px 10px;border:2px solid var(--line);border-radius:999px;font-weight:700;font-size:.85rem;white-space:nowrap}
-.chip.bad{border-color:var(--bad);color:var(--bad)}
-.chip.ok{border-color:var(--ok);color:var(--ok)}
-.chip.warn{border-color:var(--warn);color:var(--warn)}
-.chip.off{border-style:dashed;color:var(--muted)}
-.box{border:2px solid var(--bad);border-radius:8px;padding:12px 16px;background:var(--card)}
-.box p{margin:.3rem 0}
-.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
-table{border-collapse:collapse;width:100%;font-size:.9rem}
-th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-td.num,th.num{text-align:right;white-space:nowrap}
-td.nw{white-space:nowrap}
-th{background:var(--card)}
-details{margin:12px 0}
-summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
-footer{margin:2rem 0 1rem;color:var(--muted);font-size:.9rem}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}`;
-
 function page({ title, sub, status, body, footer }) {
   return `<!DOCTYPE html>
 <html lang="en">
@@ -75,15 +39,12 @@ function page({ title, sub, status, body, footer }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-<style>
-${CSS}
-</style>
+<style></style>
 </head>
 <body>
-<a class="skip" href="#main">Skip To Main Content</a>
 <main id="main">
 <h1>${esc(title)}</h1>
-<p class="muted">${esc(sub)}</p>
+<p class="lede">${esc(sub)}</p>
 <p class="status" id="status" role="status">${esc(status)}</p>
 ${body}
 <footer>${esc(footer)}</footer>
@@ -104,7 +65,6 @@ function table(label, cols, rows) {
 ${trs}
 </tbody></table></div>`;
 }
-const SR = '.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}';
 
 // ---------------------------------------------------------------- rollout-gate
 const MARK = { CONTINUE: ['ok', '\u2713'], HOLD: ['warn', '!'], ROLLBACK: ['bad', '\u2715'], 'NOT REACHED': ['off', '\u2013'] };
@@ -148,7 +108,15 @@ function buildRolloutGate() {
 ${stageTable(`Stages of ${r.name}`, r.result)}
 ${r.result.rollback ? `<p><strong>Automatic rollback at ${esc(r.result.rollback.stage)}:</strong> gate ${esc(r.result.rollback.gate)}, saw ${esc(r.result.rollback.observed)}, limit ${esc(r.result.rollback.limit)}.</p>` : ''}
 </details>`).join('\n');
-  const body = `<h2>The Six Scenarios</h2>
+  const statTile = (cls, label, value, note, pill, sym) => `<div class="stat ${cls}"><span class="label">${label}</span><span class="value">${value}</span><span class="note">${note}</span><span class="pill ${cls}"><span aria-hidden="true">${sym}</span> ${pill}</span></div>`;
+  const stats = `<section class="stats" aria-label="Summary">
+${statTile('', 'Scenarios Run', runs.length, 'built-in mock scenarios', 'Complete', '\u2713')}
+${statTile('ok', 'Completed', n('completed'), `of ${runs.length} scenarios`, 'Reached 100%', '\u2713')}
+${statTile('warn', 'Held', n('held'), `of ${runs.length} scenarios`, 'Held', '!')}
+${statTile('bad', 'Rolled Back', n('rolled-back'), `of ${runs.length} scenarios`, 'Rolled Back', '\u2715')}
+</section>`;
+  const body = `${stats}
+<h2>The Six Scenarios</h2>
 ${summary}
 <h2>The Error Spike, Stage By Stage</h2>
 <p>${esc(shown.about)}</p>
@@ -162,7 +130,7 @@ ${others}`;
     sub: `${service}, release ${release} (a mock service). Every number below is the package's own output for its built-in scenarios.`,
     status, body,
     footer: 'Mock data only. Built from the package\'s --json output by scripts/build-samples.mjs, not typed.',
-  }).replace('</style>', `${SR}\n</style>`);
+  });
   write('assets/rollout-gate/sample-report.html', html);
 }
 
@@ -181,13 +149,14 @@ function buildApControls() {
   const held = r.vendors.held, clear = r.vendors.clear, pays = r.held_payments;
   const vendorCount = held.length + clear.length;
   const status = `${plural(lines, 'line')} checked: ${matched.length} matched, ${partial.length} partial, ${exceptions.length} ${exceptions.length === 1 ? 'exception' : 'exceptions'}. ${held.length} of ${vendorCount} vendors held. ${plural(pays.count, 'invoice line')} would pay a held vendor.`;
-  const cards = `<ul class="cards">
-<li class="card ok"><span class="count">${matched.length}</span> <span class="name">Matched</span><br><span class="state">Clear To Pay</span></li>
-<li class="card warn"><span class="count">${partial.length}</span> <span class="name">Partial</span><br><span class="state">Waiting</span></li>
-<li class="card bad"><span class="count">${exceptions.length}</span> <span class="name">Exceptions</span><br><span class="state">Look Before Paying</span></li>
-<li class="card bad"><span class="count">${held.length}</span> <span class="name">Vendors Held</span><br><span class="state">Of ${vendorCount}</span></li>
-<li class="card bad"><span class="count">${pays.count}</span> <span class="name">Held Payments</span><br><span class="state">${esc(cents(pays.amount_cents))}</span></li>
-</ul>`;
+  const tile = (cls, label, value, note, pill, sym) => `<div class="stat ${cls}"><span class="label">${label}</span><span class="value">${value}</span><span class="note">${note}</span><span class="pill ${cls}"><span aria-hidden="true">${sym}</span> ${pill}</span></div>`;
+  const cards = `<section class="stats" aria-label="Summary">
+${tile('ok', 'Matched', matched.length, `of ${lines} lines checked`, 'Clear To Pay', '\u2713')}
+${tile('warn', 'Partial', partial.length, `of ${lines} lines checked`, 'Waiting', '!')}
+${tile('bad', 'Exceptions', exceptions.length, `of ${lines} lines checked`, 'Look Before Paying', '\u2715')}
+${tile('bad', 'Vendors Held', held.length, `of ${vendorCount} vendors`, 'Held', '\u2715')}
+${tile('bad', 'Held Payments', pays.count, `amount ${esc(cents(pays.amount_cents))}`, 'Look Before Paying', '\u2715')}
+</section>`;
   const lineCols = [['Status', 'nw'], ['Invoice', 'nw'], ['Vendor', 'nw'], ['PO Line', 'nw'], ['Ordered', 'num'], ['Received', 'num'], ['Invoiced', 'num'], ['Amount', 'num'], ['Reason', '']];
   const lineRow = (x) => [matchChip(x.status), dash(x.invoice), dash(x.vendor), poLine(x), dash(x.qty_ordered), dash(x.qty_received), dash(x.qty_invoiced),
     esc(cents(x.invoice_amount_cents)), esc([...x.reasons, ...x.notes].join('; ') || '-')];
@@ -218,11 +187,13 @@ ${table('Clear vendors', [['Vendor', 'nw'], ['Name', ''], ['Insurance Expiry', '
     sub: 'Harbourline Supply Co. (a mock company): the three-way match, the vendor compliance gate and the combined check, from the package\'s own sample files.',
     status, body,
     footer: 'Mock data only. Built from the package\'s --json output by scripts/build-samples.mjs, not typed.',
-  }).replace('</style>', `${SR}\n</style>`);
+  });
   write('assets/ap-controls/sample-report.html', html);
 }
 
 function write(rel, html) {
+  const look = PAGES.find((p) => p.file === rel);
+  if (look) html = applyLook(html, look);
   const out = path.join(ROOT, rel);
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, html);
@@ -243,7 +214,19 @@ function buildKnowledgeBase() {
   write('assets/knowledge-base/sample-search.html', html);
 }
 
+// The Schema Docs and Enablement Trackers samples are the packages' own checked-in pages, copied with LF line endings and then given the shared look.
+function buildSchemaDocs() {
+  const src = path.join(PLATFORM, 'packages', 'schema-docs', 'examples', 'sample', 'docs', 'data-dictionary.html');
+  write('assets/schema-docs/sample-dictionary.html', fs.readFileSync(src, 'utf8').replace(/\r\n?/g, '\n'));
+}
+function buildTrackers() {
+  const dir = path.join(PLATFORM, 'packages', 'enablement-trackers', 'examples', 'report');
+  for (const n of ['index.html', 'onboarding.html', 'close.html', 'health.html']) write(`assets/enablement-trackers/sample/${n}`, fs.readFileSync(path.join(dir, n), 'utf8').replace(/\r\n?/g, '\n'));
+}
+
 const which = process.argv[2];
 if (!which || which === 'rollout-gate') buildRolloutGate();
 if (!which || which === 'ap-controls') buildApControls();
 if (!which || which === 'knowledge-base') buildKnowledgeBase();
+if (!which || which === 'schema-docs') buildSchemaDocs();
+if (!which || which === 'enablement-trackers') buildTrackers();

@@ -1,0 +1,186 @@
+// The one look shared by the nine sample pages under assets/ (the six samples; the Enablement Trackers sample is four pages).
+// Single sources: scripts/sample-shared.css (colours, top bar, cards, chips, tables, banner) and scripts/sample-shared.js (the light and dark toggle).
+// applyLook() puts both into a page between markers, adds the top bar (breadcrumb, Read Only pill, back link, theme toggle) and, for the
+// dashboard, rebuilds the Uploads Per Day heatmap from the page's own day table. It is safe to run again: it replaces what it put there before.
+// Run: node scripts/sample-look.mjs          (restyle every sample page in place)
+//      node scripts/sample-look.mjs --check  (exit 1 if any page is out of date; the specs use the same check)
+// scripts/build-samples.mjs calls applyLook() after it regenerates a page, so the look survives regeneration.
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const SHARED_CSS = fs.readFileSync(path.join(ROOT, 'scripts', 'sample-shared.css'), 'utf8').trim();
+export const SHARED_JS = fs.readFileSync(path.join(ROOT, 'scripts', 'sample-shared.js'), 'utf8').trim();
+const JS_HASH = `'sha256-${crypto.createHash('sha256').update(SHARED_JS).digest('base64')}'`;
+
+const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// ---- page-specific CSS (the shared block does the rest)
+const CSS_DASHBOARD = `.attn{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 16px;padding:8px 14px;border-radius:12px;background:var(--surface);box-shadow:0 0 0 1px var(--ring)}
+.attn .lead{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--warn-text)}
+.attn .filters{margin:0}
+.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:16px;margin:0 0 16px;align-items:start}
+@media (max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.two .card{margin:0}
+.bars{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.bar-row{display:grid;grid-template-columns:minmax(120px,170px) 1fr 24px;align-items:center;gap:12px;font-size:14px}
+.bar-row .cat{color:var(--muted);text-align:right}
+.bar-row .track{display:block;border-left:1px solid var(--axis)}
+.bar-row .fill{display:block;height:20px;min-width:4px;border-radius:0 4px 4px 0;background:var(--warn)}
+.bar-row .val{font-weight:600;font-variant-numeric:tabular-nums}
+.pr-latest{border-top:1px solid var(--grid);padding-top:12px;margin-top:16px;font-size:14px}
+.hmwrap{container-type:inline-size;margin:0 0 4px}
+.hm{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 8px}
+.hm-days{display:grid;grid-template-rows:repeat(5,40px);gap:4px;margin-top:24px;font-size:13px;color:var(--muted)}
+.hm-days span{display:flex;align-items:center}
+.hm-days .sp{display:none}
+.hm-weeks{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px}
+.wk{display:grid;grid-template-rows:20px repeat(5,40px);gap:4px}
+.wl{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden}
+.cell{display:grid;place-items:center;border-radius:6px;font-size:13px;font-variant-numeric:tabular-nums;color:var(--fg);box-shadow:inset 0 0 0 1px var(--ring);min-width:0}
+.cell.l1{background:color-mix(in srgb,var(--series) 18%,var(--surface))}
+.cell.l2{background:color-mix(in srgb,var(--series) 38%,var(--surface))}
+.cell.l3{background:color-mix(in srgb,var(--series) 62%,var(--surface))}
+.cell.l4{background:var(--series);color:var(--surface);font-weight:600}
+.cell.none,.sw.none{background:repeating-linear-gradient(135deg,var(--surface) 0 4px,color-mix(in srgb,var(--bad) 55%,var(--surface)) 4px 6px);box-shadow:inset 0 0 0 1.5px var(--bad)}
+.cell.none b{background:var(--surface);color:var(--fg);padding:1px 5px;border-radius:4px;font-size:12px}
+.cell.off,.sw.off{background:none;box-shadow:none;border:1px dashed var(--faint);color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:14px 0 0;padding:0;list-style:none;font-size:13px;color:var(--muted)}
+.legend li{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:18px;height:18px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--ring)}
+.sw.l1{background:color-mix(in srgb,var(--series) 18%,var(--surface))}
+.sw.l2{background:color-mix(in srgb,var(--series) 38%,var(--surface))}
+.sw.l3{background:color-mix(in srgb,var(--series) 62%,var(--surface))}
+.sw.l4{background:var(--series)}
+@container (max-width:520px){
+.hm{grid-template-columns:minmax(0,1fr)}
+.hm-days{grid-template-rows:none;grid-template-columns:64px repeat(5,minmax(0,1fr));margin:0 0 4px}
+.hm-days .sp{display:block}
+.hm-days span{justify-content:center}
+.hm-weeks{grid-template-columns:minmax(0,1fr)}
+.wk{grid-template-rows:none;grid-template-columns:64px repeat(5,minmax(0,1fr));grid-auto-rows:40px}
+.wl{align-self:center}
+}
+@media (max-width:520px){.bar-row{grid-template-columns:minmax(90px,120px) 1fr 24px}}`;
+
+const CSS_TRACKERS = `.cards .card h2{margin:0 0 4px}`;
+
+const CSS_KB = `#count{font-weight:600;margin:12px 0}
+#results{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+#results li,#empty{background:var(--surface);border-radius:12px;box-shadow:0 0 0 1px var(--ring);padding:16px 18px}
+#results h2{font-size:17px;margin:0}
+#results a{display:inline-flex;align-items:center;min-height:44px}
+.meta{color:var(--muted);font-size:14px;margin:0 0 6px}
+.err{margin:6px 0 0;font-size:15px}
+code{background:var(--raise);padding:1px 5px;border-radius:4px}
+.hint{color:var(--muted)}`;
+
+const PILL = 'Read Only \u00b7 Mock Data';
+const T = '../../../enablement/enablement-trackers/';
+const trackerPage = (file, name) => ({ file: `assets/enablement-trackers/sample/${file}`, section: 'Enablement', name, back: [T, 'Back To Enablement Trackers'], pill: PILL, w: '1200px', css: CSS_TRACKERS, csp: false });
+
+export const PAGES = [
+  { file: 'assets/upload-audit/sample-dashboard.html', section: 'Operations', name: 'Upload Audit Dashboard', back: ['../../operations/upload-audit/', 'Back To Upload Audit'], pill: PILL, w: '1440px', css: CSS_DASHBOARD, heatmap: true },
+  { file: 'assets/rollout-gate/sample-report.html', section: 'Operations', name: 'Rollout Gate Sample Report', back: ['../../operations/rollout-gate/', 'Back To Rollout Gate'], pill: PILL, w: '1200px', css: '' },
+  { file: 'assets/ap-controls/sample-report.html', section: 'Operations', name: 'AP Controls Sample Report', back: ['../../operations/ap-controls/', 'Back To AP Controls'], pill: PILL, w: '1200px', css: '' },
+  { file: 'assets/schema-docs/sample-dictionary.html', section: 'Operations', name: 'Schema Docs Sample Dictionary', back: ['../../operations/schema-docs/', 'Back To Schema Docs'], pill: PILL, w: '1200px', css: '', csp: true },
+  { file: 'assets/knowledge-base/sample-search.html', section: 'Enablement', name: 'Knowledge Base Sample Search', back: ['../../enablement/knowledge-base/', 'Back To Knowledge Base'], pill: 'Read Only \u00b7 Illustrative Examples', w: '760px', css: CSS_KB },
+  trackerPage('index.html', 'Enablement Trackers Sample'),
+  trackerPage('onboarding.html', 'Onboarding Tracker'),
+  trackerPage('close.html', 'Month-End Close'),
+  trackerPage('health.html', 'Process Health Check'),
+];
+
+const SUN = '<svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON = '<svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg>';
+const topbar = (c) => `<!--sample-topbar:start-->
+<a class="skip" href="#main">Skip To Main Content</a>
+<header class="topbar"><div class="topbar-in"><nav class="crumbs" aria-label="You are here"><strong>Iqrar Rizvi</strong><span class="sep" aria-hidden="true">/</span><span>${esc(c.section)}</span><span class="sep" aria-hidden="true">/</span><span aria-current="page">${esc(c.name)}</span></nav><div class="toplinks"><span class="tb">${esc(c.pill)}</span><a class="tb" href="${c.back[0]}">${esc(c.back[1])} <span aria-hidden="true">&nearr;</span></a><button class="tb" id="theme-toggle" type="button" aria-label="Switch to Dark Mode" title="Switch to Dark Mode">${SUN}${MOON}</button></div></div></header>
+<script>${SHARED_JS}</script>
+<!--sample-topbar:end-->`;
+
+// ---- the heatmap: one column per week, one row per weekday, built from the page's own day table
+const WEEKDAY = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+const MONTH = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const level = (n) => (n <= 5 ? 1 : n <= 8 ? 2 : n <= 11 ? 3 : 4);
+
+export function heatmap(days) {
+  const byDay = new Map(days.map((d) => [d.day, d.lines]));
+  const utc = (s) => new Date(`${s}T00:00:00Z`);
+  const iso = (d) => d.toISOString().slice(0, 10);
+  const first = utc(days[0].day);
+  const start = new Date(first); start.setUTCDate(start.getUTCDate() - ((start.getUTCDay() + 6) % 7));
+  const last = utc(days[days.length - 1].day);
+  const weeks = [];
+  let seenMonth = -1;
+  for (let w = new Date(start); w <= last; w.setUTCDate(w.getUTCDate() + 7)) {
+    const cells = WEEKDAY.map((name, i) => {
+      const d = new Date(w); d.setUTCDate(d.getUTCDate() + i);
+      const key = iso(d);
+      if (!byDay.has(key)) return `<span class="cell off" role="img" aria-label="${key} ${name}: not a working day" title="${key} ${name}: not a working day"><span aria-hidden="true">\u2013</span></span>`;
+      const n = byDay.get(key);
+      if (n === 0) return `<span class="cell none" role="img" aria-label="${key} ${name}: no upload" title="${key} ${name}: no upload"><b aria-hidden="true">0</b></span>`;
+      const unit = n === 1 ? 'line' : 'lines';
+      return `<span class="cell l${level(n)}" role="img" aria-label="${key} ${name}: ${n} ${unit}" title="${key} ${name}: ${n} ${unit}"><span aria-hidden="true">${n}</span></span>`;
+    });
+    const label = w.getUTCMonth() !== seenMonth ? `${MONTH[w.getUTCMonth()]} ${w.getUTCDate()}` : String(w.getUTCDate());
+    seenMonth = w.getUTCMonth();
+    weeks.push(`<div class="wk"><span class="wl" aria-hidden="true">${label}</span>${cells.join('')}</div>`);
+  }
+  const nums = days.map((d) => d.lines);
+  const max = Math.max(...nums), maxDay = days.find((d) => d.lines === max).day;
+  const none = days.filter((d) => d.lines === 0).map((d) => d.day);
+  const avg = (nums.reduce((a, b) => a + b, 0) / nums.length).toFixed(1);
+  return `<!--heatmap:start-->
+<div class="hmwrap"><div class="hm" role="group" aria-label="Lines uploaded per working day, one cell per day, grouped by week">
+<div class="hm-days" aria-hidden="true"><span class="sp"></span>${['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((d) => `<span>${d}</span>`).join('')}</div>
+<div class="hm-weeks">
+${weeks.join('\n')}
+</div></div>
+<ul class="legend" aria-label="Legend"><li><span class="sw l1"></span>1 to 5 lines</li><li><span class="sw l2"></span>6 to 8</li><li><span class="sw l3"></span>9 to 11</li><li><span class="sw l4"></span>12 to 17</li><li><span class="sw none"></span>Hatched, 0: no upload</li><li><span class="sw off"></span>Dashed: not a working day</li></ul></div>
+<p class="sub">Average ${avg} lines a working day. Most in one day: ${max}, on ${maxDay}. Working days with no upload (${none.length}): ${none.join(', ')}.</p>
+<!--heatmap:end-->`;
+}
+
+function dayRows(html) {
+  const m = html.match(/<details><summary>Show The Numbers Behind The Chart<\/summary>[\s\S]*?<\/details>/);
+  if (!m) throw new Error('The numbers table behind the chart was not found');
+  return [...m[0].matchAll(/<tr><td>(\d{4}-\d{2}-\d{2})<\/td><td class="n">\d+<\/td><td class="n">(\d+)<\/td>/g)].map((r) => ({ day: r[1], lines: Number(r[2]) }));
+}
+
+export function applyLook(html, c) {
+  html = html.replace(/\r\n?/g, '\n');
+  const style = `<style>\n/*sample-shared:start*/\n${SHARED_CSS}\n/*sample-shared:end*/\n:root{--w:${c.w}}\n${c.css}\n</style>`;
+  if (!/<style>[\s\S]*?<\/style>/.test(html)) throw new Error(`${c.file}: no style block`);
+  html = html.replace(/<style>[\s\S]*?<\/style>/, () => style);
+  // top bar: replace ours, or the first-time page's own skip link and header
+  html = html.replace(/<!--sample-topbar:start-->[\s\S]*?<!--sample-topbar:end-->\n?/, '');
+  html = html.replace(/<a class="skip"[^>]*>[^<]*<\/a>\n?/, '').replace(/<header class="topbar">[\s\S]*?<\/header>\n?/, '');
+  html = html.replace(/<body>\n?/, () => `<body>\n${topbar(c)}\n`);
+  if (!/<main[^>]* id="main"/.test(html)) html = html.replace('<main>', '<main id="main">');
+  if (c.csp) html = html.replace(/(<meta http-equiv="Content-Security-Policy" content=")[^"]*(")/, `$1default-src 'none'; style-src 'unsafe-inline'; script-src ${JS_HASH}$2`);
+  if (c.heatmap) {
+    const hm = heatmap(dayRows(html));
+    if (html.includes('<!--heatmap:start-->')) html = html.replace(/<!--heatmap:start-->[\s\S]*?<!--heatmap:end-->/, () => hm);
+    else throw new Error('Put <!--heatmap:start--><!--heatmap:end--> where the chart goes first');
+  }
+  return html;
+}
+
+const here = fileURLToPath(import.meta.url);
+if (process.argv[1] && path.resolve(process.argv[1]) === here) {
+  const check = process.argv.includes('--check');
+  let stale = 0;
+  for (const c of PAGES) {
+    const file = path.join(ROOT, c.file);
+    const before = fs.readFileSync(file, 'utf8').replace(/\r\n?/g, '\n');
+    const after = applyLook(before, c);
+    if (after === before) continue;
+    stale += 1;
+    if (check) console.log(`${c.file} is out of date`);
+    else { fs.writeFileSync(file, after); console.log(`${c.file}: ${(Buffer.byteLength(after) / 1024).toFixed(1)} KB`); }
+  }
+  if (check && stale) process.exit(1);
+}
