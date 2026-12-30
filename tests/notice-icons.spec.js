@@ -7,7 +7,7 @@ import { PAGES } from '../scripts/sample-look.mjs';
 const SELECTORS = '.banner, .status, .box, .meta-strip .badge';
 const SITE_PAGES = ['/apps/alert-enrichment/'];
 const TOLERANCE = 2;
-const NO_NOTICE = new Set(['/assets/knowledge-base/sample-search.html']); // this page has no notice box
+const NO_NOTICE = new Set(['/assets/knowledge-base/sample-search.html', '/assets/schema-docs/sample-dictionary.html']); // these pages have no notice box
 
 async function measure(page) {
   return page.evaluate((sel) => {
