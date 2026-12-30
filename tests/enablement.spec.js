@@ -503,3 +503,23 @@ test('the onboarding funnel box stays inside the page at 390px', async ({ page }
     await page.keyboard.press('Escape');
   }
 });
+
+// Health Check and Month-End Close tiles carry a meaning colour (blue total, green good, red bad, amber watch) and keep their text label.
+test('the health check and month-end close tiles are colour coded by meaning and keep their text labels', async ({ page }) => {
+  const want = {
+    'health.html': [['Score', 'c-info'], ['No Answers', 'c-bad'], ['Sometimes Answers', 'c-warn'], ['Yes Answers', 'c-ok']],
+    'close.html': [['Tasks', 'c-info'], ['Done', 'c-ok'], ['Overdue', 'c-bad'], ['Tasks Blocking Sign-Off', 'c-warn']],
+  };
+  for (const [file, tiles] of Object.entries(want)) {
+    await page.goto(`/assets/enablement-trackers/sample/${file}`);
+    const cards = page.locator('.cards .card');
+    await expect(cards).toHaveCount(4);
+    for (const [i, [label, cls]] of tiles.entries()) {
+      await expect(cards.nth(i)).toHaveClass(new RegExp(cls));
+      await expect(cards.nth(i)).toContainText(label);
+    }
+    // The four tiles really differ in fill, not just in class name.
+    const fills = await cards.evaluateAll((l) => l.map((c) => getComputedStyle(c).backgroundColor));
+    expect(new Set(fills).size).toBe(4);
+  }
+});

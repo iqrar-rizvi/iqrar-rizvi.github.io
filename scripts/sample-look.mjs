@@ -88,6 +88,14 @@ const CSS_TRACKERS = `.cards .card h2{margin:0 0 4px}
 .cards .card.t-gap b{color:var(--gap)}
 .cards .card.t-find{background:color-mix(in srgb,var(--warn) 11%,var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,var(--warn) 65%,var(--ring))}
 .cards .card.t-find b{color:var(--warn-text)}
+.cards .card.c-info{background:color-mix(in srgb,var(--series) 9%,var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,var(--series) 45%,var(--ring))}
+.cards .card.c-info b{color:var(--series)}
+.cards .card.c-ok{background:color-mix(in srgb,var(--ok) 10%,var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,var(--ok) 50%,var(--ring))}
+.cards .card.c-ok b{color:var(--ok)}
+.cards .card.c-bad{background:color-mix(in srgb,var(--bad) 10%,var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,var(--bad) 50%,var(--ring))}
+.cards .card.c-bad b{color:var(--bad)}
+.cards .card.c-warn{background:color-mix(in srgb,var(--warn) 11%,var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,var(--warn) 65%,var(--ring))}
+.cards .card.c-warn b{color:var(--warn-text)}
 .tbar{display:block;width:100%;height:8px;margin-top:10px;border-radius:4px;background:var(--raise);box-shadow:inset 0 0 0 1px var(--ring);overflow:hidden}
 .tbar span{display:block;height:100%;background:var(--series)}
 .filters button .cnt{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;margin-left:8px;padding:0 6px;border-radius:999px;background:var(--gap);color:var(--on-gap);font-size:12px;font-weight:600}
@@ -163,8 +171,8 @@ export const PAGES = [
   { file: 'assets/knowledge-base/sample-search.html', section: 'Enablement', name: 'Knowledge Base Sample Search', back: ['../../enablement/knowledge-base/', 'Back To Knowledge Base'], pill: 'Read Only \u00b7 Illustrative Examples', w: '1200px', css: CSS_KB, topics: true },
   trackerPage('index.html', 'Enablement Trackers Sample'),
   { ...trackerPage('onboarding.html', 'Onboarding Tracker'), board: true },
-  trackerPage('close.html', 'Month-End Close'),
-  trackerPage('health.html', 'Process Health Check'),
+  { ...trackerPage('close.html', 'Month-End Close'), tint: true },
+  { ...trackerPage('health.html', 'Process Health Check'), tint: true },
 ];
 
 const SUN = '<svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
@@ -395,6 +403,19 @@ export function matrixFunnel(html) {
   return html.slice(0, a) + seg + html.slice(z);
 }
 
+// ---- close and health tiles: a meaning colour each (blue total, green good, red bad, amber watch); the text label stays, so colour is never the only cue
+const TINT = { 'Score': 'c-info', 'No Answers': 'c-bad', 'Sometimes Answers': 'c-warn', 'Yes Answers': 'c-ok', 'Tasks': 'c-info', 'Done': 'c-ok', 'Overdue': 'c-bad', 'Tasks Blocking Sign-Off': 'c-warn' };
+export function tint(html) {
+  let n = 0;
+  html = html.replace(/<div class="card(?: c-\w+)?"><b>([^<]*)<\/b>([^<]*)<\/div>/g, (m, v, l) => {
+    if (!TINT[l.trim()]) throw new Error('tracker page: unknown stat tile ' + l);
+    n++;
+    return `<div class="card ${TINT[l.trim()]}"><b>${v}</b>${l}</div>`;
+  });
+  if (n !== 4) throw new Error('tracker page: expected 4 stat tiles, found ' + n);
+  return html;
+}
+
 const FILTER_JS = `<script>(function(){/*onb*/var g=document.getElementById('filters');if(!g)return;
 var s=document.getElementById('status'),base=s.textContent,clear=document.getElementById('clearf'),none=document.getElementById('nomatch');
 var btns=[].slice.call(g.querySelectorAll('button[data-filter]')),prow=[].slice.call(document.querySelectorAll('tr[data-tags]')),cards=[].slice.call(document.querySelectorAll('.kcard')),mrows=[].slice.call(document.querySelectorAll('tr[data-mx]')),fb=[].slice.call(document.querySelectorAll('.fbtn'));
@@ -451,6 +472,7 @@ export function applyLook(html, c) {
     }
     html = filterScript(matrixFunnel(funnels(matrix(tiles(html)))));
   }
+  if (c.tint) html = tint(html);
   if (c.chart) {
     const ch = chart(dayRows(html));
     if (html.includes('<!--chart:start-->')) html = html.replace(/<!--chart:start-->[\s\S]*?<!--chart:end-->/, () => ch);

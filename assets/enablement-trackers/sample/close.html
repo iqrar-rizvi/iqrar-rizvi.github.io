@@ -139,6 +139,14 @@ main:focus{outline:none}
 .cards .card.t-gap b{color:var(--gap)}
 .cards .card.t-find{background:color-mix(in srgb,var(--warn) 11%,var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,var(--warn) 65%,var(--ring))}
 .cards .card.t-find b{color:var(--warn-text)}
+.cards .card.c-info{background:color-mix(in srgb,var(--series) 9%,var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,var(--series) 45%,var(--ring))}
+.cards .card.c-info b{color:var(--series)}
+.cards .card.c-ok{background:color-mix(in srgb,var(--ok) 10%,var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,var(--ok) 50%,var(--ring))}
+.cards .card.c-ok b{color:var(--ok)}
+.cards .card.c-bad{background:color-mix(in srgb,var(--bad) 10%,var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,var(--bad) 50%,var(--ring))}
+.cards .card.c-bad b{color:var(--bad)}
+.cards .card.c-warn{background:color-mix(in srgb,var(--warn) 11%,var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,var(--warn) 65%,var(--ring))}
+.cards .card.c-warn b{color:var(--warn-text)}
 .tbar{display:block;width:100%;height:8px;margin-top:10px;border-radius:4px;background:var(--raise);box-shadow:inset 0 0 0 1px var(--ring);overflow:hidden}
 .tbar span{display:block;height:100%;background:var(--series)}
 .filters button .cnt{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;margin-left:8px;padding:0 6px;border-radius:999px;background:var(--gap);color:var(--on-gap);font-size:12px;font-weight:600}
@@ -203,7 +211,7 @@ addEventListener('scroll',check,{passive:true});addEventListener('resize',check)
 <nav aria-label="Pages"><a href="index.html">Overview</a><a href="onboarding.html">Onboarding Tracker</a><a href="close.html" aria-current="page">Month-End Close</a><a href="health.html">Process Health Check</a></nav>
 <p class="status" id="status" role="status">As of 2027-01-08, business day 7 of the close: 4 of 20 tasks done, 2 tasks overdue, 7 findings.</p>
 <div class="filters" id="filters" role="group" aria-label="Filter rows"><button type="button" data-filter="all" aria-pressed="true">All Tasks</button><button type="button" data-filter="open" aria-pressed="false">Unfinished Tasks</button><button type="button" data-filter="overdue" aria-pressed="false">Overdue Tasks</button></div>
-<div class="cards"><div class="card"><b>20</b>Tasks</div><div class="card"><b>4</b>Done</div><div class="card"><b>2</b>Overdue</div><div class="card"><b>12</b>Tasks Blocking Sign-Off</div></div>
+<div class="cards"><div class="card c-info"><b>20</b>Tasks</div><div class="card c-ok"><b>4</b>Done</div><div class="card c-bad"><b>2</b>Overdue</div><div class="card c-warn"><b>12</b>Tasks Blocking Sign-Off</div></div>
 <h2>What Blocks The Close</h2><div class="banner bad">12 unfinished tasks hold up the sign-off, C-20 Controller Sign-Off.</div><p>The longest chain is C-07 Accrue Utilities (Zara Whitfield, due business day 6, 2027-01-07, doing), then C-11 Reconcile Receivables (Dana Okafor, due business day 10, 2027-01-13, todo), then C-12 Review Receivables Aging (Isla Brennan, due business day 9, 2027-01-12, todo), then C-17 Draft Management Report (Callum Reid, due business day 10, 2027-01-13, todo), then C-19 Hold Close Review Meeting (Isla Brennan, due business day 11, 2027-01-14, todo), then C-20 Controller Sign-Off (Callum Reid, due business day 12, 2027-01-15, todo).</p><p>Can start now: C-05, C-07, C-15.</p><p>Waiting for tasks that are not in the file: C-99.</p><h3>The Longest Chain</h3><ol class="chain"><li><b>C-07</b> Accrue Utilities: Zara Whitfield, due 2027-01-07, In Progress</li><li><b>C-11</b> Reconcile Receivables: Dana Okafor, due 2027-01-13, To Do</li><li><b>C-12</b> Review Receivables Aging: Isla Brennan, due 2027-01-12, To Do</li><li><b>C-17</b> Draft Management Report: Callum Reid, due 2027-01-13, To Do</li><li><b>C-19</b> Hold Close Review Meeting: Isla Brennan, due 2027-01-14, To Do</li><li><b>C-20</b> Controller Sign-Off: Callum Reid, due 2027-01-15, To Do</li></ol>
 <h2>Tasks</h2>
 <div class="scroll" role="region" aria-label="Tasks" tabindex="0"><table><thead><tr><th scope="col">Task</th><th scope="col">Name</th><th scope="col">Owner</th><th scope="col">Due</th><th scope="col">Waits For</th><th scope="col">Status</th></tr></thead><tbody>

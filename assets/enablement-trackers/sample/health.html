@@ -139,6 +139,14 @@ main:focus{outline:none}
 .cards .card.t-gap b{color:var(--gap)}
 .cards .card.t-find{background:color-mix(in srgb,var(--warn) 11%,var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,var(--warn) 65%,var(--ring))}
 .cards .card.t-find b{color:var(--warn-text)}
+.cards .card.c-info{background:color-mix(in srgb,var(--series) 9%,var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,var(--series) 45%,var(--ring))}
+.cards .card.c-info b{color:var(--series)}
+.cards .card.c-ok{background:color-mix(in srgb,var(--ok) 10%,var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,var(--ok) 50%,var(--ring))}
+.cards .card.c-ok b{color:var(--ok)}
+.cards .card.c-bad{background:color-mix(in srgb,var(--bad) 10%,var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,var(--bad) 50%,var(--ring))}
+.cards .card.c-bad b{color:var(--bad)}
+.cards .card.c-warn{background:color-mix(in srgb,var(--warn) 11%,var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,var(--warn) 65%,var(--ring))}
+.cards .card.c-warn b{color:var(--warn-text)}
 .tbar{display:block;width:100%;height:8px;margin-top:10px;border-radius:4px;background:var(--raise);box-shadow:inset 0 0 0 1px var(--ring);overflow:hidden}
 .tbar span{display:block;height:100%;background:var(--series)}
 .filters button .cnt{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;margin-left:8px;padding:0 6px;border-radius:999px;background:var(--gap);color:var(--on-gap);font-size:12px;font-weight:600}
@@ -203,7 +211,7 @@ addEventListener('scroll',check,{passive:true});addEventListener('resize',check)
 <nav aria-label="Pages"><a href="index.html">Overview</a><a href="onboarding.html">Onboarding Tracker</a><a href="close.html">Month-End Close</a><a href="health.html" aria-current="page">Process Health Check</a></nav>
 <p class="status" id="status" role="status">Returns Handling: 8 of 16 points, 3 no answers. Flagged: 3 or more no answers.</p>
 <div class="banner bad">Flagged: 3 no answers</div>
-<div class="cards"><div class="card"><b>8 of 16</b>Score</div><div class="card"><b>3</b>No Answers</div><div class="card"><b>2</b>Sometimes Answers</div><div class="card"><b>3</b>Yes Answers</div></div>
+<div class="cards"><div class="card c-info"><b>8 of 16</b>Score</div><div class="card c-bad"><b>3</b>No Answers</div><div class="card c-warn"><b>2</b>Sometimes Answers</div><div class="card c-ok"><b>3</b>Yes Answers</div></div>
 <h2>Results</h2>
 <div class="scroll" role="region" aria-label="Results" tabindex="0"><table><thead><tr><th scope="col">Question</th><th scope="col">Text</th><th scope="col">Answer</th><th scope="col">Points</th><th scope="col">What It Means</th></tr></thead><tbody>
 <tr><th scope="row">Q-1</th><td>Is every step of the process written down where the team can find it?</td><td><span class="tag ok">Yes</span></td><td>2</td><td>Nothing to do.</td></tr>
