@@ -459,14 +459,22 @@ test('the onboarding funnel filters narrow the table, the board and the matrix t
   await expect(visible('tr[data-mx]')).toHaveCount(7);
   await expect(funnel(page, 'role')).toHaveAttribute('data-on', 'false');
   await expect(clear).toBeHidden();
-  // Name text
+  // Names are picked from a list, not typed.
   await funnel(page, 'person').click();
-  await page.getByLabel('Name Contains').fill('OK');
+  await expect(page.getByLabel('Name Contains')).toHaveCount(0);
+  await page.getByRole('checkbox', { name: 'Dana Okafor' }).check();
+  await page.getByRole('checkbox', { name: 'Kenji Aoki' }).check();
   await expect(visible('tr[data-tags]').locator('th')).toHaveText([/Dana Okafor/, /Kenji Aoki/]);
   await expect(visible('tr[data-mx]')).toHaveCount(2);
-  await page.getByLabel('Name Contains').fill('zzz');
-  await expect(status).toHaveText('Showing 0 of 7 people');
-  await expect(page.locator('#nomatch')).toBeVisible();
+  await expect(status).toHaveText('Showing 2 of 7 people');
+  // The matrix has its own picker and shares the same selection.
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Filter matrix by person' }).click();
+  await expect(page.locator('#fp-mname input:checked')).toHaveCount(2);
+  await page.locator('#fp-mname').getByRole('checkbox', { name: 'Kenji Aoki' }).uncheck();
+  await expect(visible('tr[data-mx]')).toHaveCount(1);
+  await expect(visible('tr[data-tags]')).toHaveCount(1);
+  await expect(page.locator('#fp-name input:checked')).toHaveCount(1);
   await clear.click();
   // Skill gaps choice
   await funnel(page, 'skill gaps').click();

@@ -81,3 +81,20 @@ for (const c of PAGES) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   });
 }
+
+// Like the main site pages, every sample page gets a Top button once the bottom is reached; it returns to the top and puts focus on the main area.
+for (const c of PAGES) {
+  test(`${c.file}: a Top button appears at the bottom of the page and returns to the top`, async ({ page }) => {
+    await page.setViewportSize({ width: 800, height: 500 });
+    await page.goto(urlOf(c.file));
+    const top = page.getByRole('button', { name: 'Back to top' });
+    await expect(top).toBeHidden();
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    await expect(top).toBeVisible();
+    const box = await top.boundingBox();
+    expect(Math.round(box.height)).toBeGreaterThanOrEqual(44);
+    await top.click();
+    await expect(page.locator('#main')).toBeFocused();
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  });
+}
