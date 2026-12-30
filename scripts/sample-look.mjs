@@ -83,7 +83,47 @@ const CSS_TRACKERS = `.cards .card h2{margin:0 0 4px}
 .kcard .bar{display:block;width:100%;margin:10px 0 6px}
 .kcard .steps{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
 .kempty{margin:10px 0 0;font-size:13px;color:var(--muted)}
-@media (max-width:760px){.board{grid-template-columns:minmax(0,1fr)}}`;
+@media (max-width:760px){.board{grid-template-columns:minmax(0,1fr)}}
+.cards .card.t-people{box-shadow:0 0 0 1px var(--ring),inset 0 4px 0 color-mix(in srgb,var(--accent) 45%,transparent)}
+.cards .card.t-prog{background:color-mix(in srgb,var(--series) 9%,var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,var(--series) 45%,var(--ring))}
+.cards .card.t-prog b{color:var(--series)}
+.cards .card.t-gap{background:color-mix(in srgb,var(--gap) 11%,var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,var(--gap) 55%,var(--ring))}
+.cards .card.t-gap b{color:var(--gap)}
+.cards .card.t-find{background:color-mix(in srgb,var(--warn) 11%,var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,var(--warn) 65%,var(--ring))}
+.cards .card.t-find b{color:var(--warn-text)}
+.tbar{display:block;width:100%;height:8px;margin-top:10px;border-radius:4px;background:var(--raise);box-shadow:inset 0 0 0 1px var(--ring);overflow:hidden}
+.tbar span{display:block;height:100%;background:var(--series)}
+.filters button .cnt{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;margin-left:8px;padding:0 6px;border-radius:999px;background:var(--gap);color:var(--on-gap);font-size:12px;font-weight:600}
+.filters button[hidden]{display:none}
+.mlegend{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.mlegend .lg-ok{color:var(--ok);font-weight:700}
+.mlegend .lg-gap{color:var(--gap);font-weight:700}
+.mx th:first-child,.mx td:first-child{min-width:150px}
+.mx th[scope=row] .pn{display:block;font-weight:600;color:var(--fg)}
+.mx .pr{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.mx td.sk{font-weight:400;white-space:nowrap}
+.mx td.ok{background:color-mix(in srgb,var(--ok) 13%,var(--surface))}
+.mx td.gap{background:color-mix(in srgb,var(--gap) 17%,var(--surface))}
+.mx td.ok [aria-hidden]{color:var(--ok);font-weight:700}
+.mx td.gap .gp{color:var(--gap);font-weight:700}
+.mx td.na{color:var(--muted);text-align:center}
+.mx .v{font-weight:600;font-variant-numeric:tabular-nums}
+.fwrap,.scroll{position:relative}
+.fh{display:inline-flex;align-items:center}
+.fbtn{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;min-width:44px;min-height:44px;margin:-12px -10px -12px 2px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--muted);cursor:pointer}
+.fbtn:hover{color:var(--fg);background:var(--raise)}
+.fbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.fbtn[data-on=true]{color:var(--accent)}
+.fbtn[data-on=true] svg{fill:color-mix(in srgb,var(--accent) 25%,transparent)}
+.fbtn[data-on=true]::after{content:"\\2713";position:absolute;top:9px;right:7px;font-size:11px;font-weight:700;line-height:1}
+.fpop{position:absolute;z-index:5;width:min(280px,100%);padding:6px 14px 8px;background:var(--surface);border-radius:12px;box-shadow:0 0 0 1px var(--ring),0 8px 24px rgba(0,0,0,.18)}
+.fpop label{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;font-weight:400;cursor:pointer}
+.fpop label.lab{display:block;min-height:0;margin:8px 0 6px;font-weight:600;cursor:default}
+.fpop input[type=checkbox],.fpop input[type=radio]{width:20px;height:20px;margin:0;accent-color:var(--accent)}
+.fpop input[type=search]{width:100%;margin-bottom:6px}
+:root{--gap:#a9470a;--on-gap:#ffffff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--gap:#ff9a5c;--on-gap:#0e1013}}
+:root[data-theme=dark]{--gap:#ff9a5c;--on-gap:#0e1013}`;
 
 const CSS_KB = `#count{font-weight:600;margin:12px 0}
 #results{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));align-items:stretch}
@@ -233,6 +273,114 @@ ${COLS.map(col).join('\n')}
 <!--board:end-->`;
 }
 
+// ---- onboarding tiles: each stat tile gets a meaning colour and keeps its text label; the gaps button gets a count badge from the tile
+const TILE_CLASS = { 'People': 't-people', 'Average Steps Done': 't-prog', 'People With Gaps': 't-gap', 'Findings': 't-find' };
+export function tiles(html) {
+  const m = html.match(/<div class="cards">((?:<div class="card[^"]*">[\s\S]*?<\/div>)+)<\/div>/);
+  if (!m) throw new Error('onboarding page: stat tiles not found');
+  const cards = [...m[1].matchAll(/<div class="card[^"]*"><b>([^<]*)<\/b>([^<]*)/g)].map((c) => ({ value: c[1], label: c[2].trim() }));
+  for (const c of cards) if (!TILE_CLASS[c.label]) throw new Error('onboarding page: unknown stat tile ' + c.label);
+  const out = cards.map((c) => `<div class="card ${TILE_CLASS[c.label]}"><b>${c.value}</b>${c.label}${c.label === 'Average Steps Done' ? `<span class="tbar" aria-hidden="true"><span style="width:${parseInt(c.value, 10)}%"></span></span>` : ''}</div>`).join('');
+  html = html.replace(m[0], () => `<div class="cards">${out}</div>`);
+  const gaps = cards.find((c) => c.label === 'People With Gaps').value;
+  const btn = /<button type="button" data-filter="gaps" aria-pressed="(\w+)">People With Gaps(?:<span class="cnt">\d+<\/span>)?<\/button>/;
+  if (!btn.test(html)) throw new Error('onboarding page: People With Gaps button not found');
+  return html.replace(btn, (_, p) => `<button type="button" data-filter="gaps" aria-pressed="${p}">People With Gaps<span class="cnt">${gaps}</span></button>`);
+}
+
+// ---- onboarding skills matrix: a compact value and a tint per cell, one legend, role under the name. Numbers come from the page's own cells.
+const nice = (s) => s.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
+export function matrix(html) {
+  if (html.includes('<!--matrix:start-->')) return html;
+  const re = /<h2>Skills Matrix<\/h2><p class="sub">[^<]*<\/p>\n<div class="scroll" role="region" aria-label="Skills matrix" tabindex="0"><table>(<thead>[\s\S]*?<\/thead>)<tbody>\n([\s\S]*?)<\/tbody><\/table><\/div>/;
+  const m = html.match(re);
+  if (!m) throw new Error('onboarding page: skills matrix not found');
+  const rows = [...m[2].matchAll(/<tr><th scope="row">([^<]*?) <small>\(([^)]*)\)<\/small><\/th>([\s\S]*?)<\/tr>/g)].map((r) => {
+    const cells = [...r[3].matchAll(/<td>([\s\S]*?)<\/td>/g)].map((c) => {
+      const v = c[1].match(/^(\d+) of (\d+) <span class="tag (ok|bad)">/);
+      if (v) {
+        const sr = v[3] === 'ok' ? ' <span aria-hidden="true">\u2713</span><span class="sr">Meets target</span>' : ' <span class="gp">Gap</span>';
+        return `<td class="sk ${v[3] === 'ok' ? 'ok' : 'gap'}"><span class="v">${v[1]} of ${v[2]}</span>${sr}</td>`;
+      }
+      if (/Not Needed/.test(c[1])) return '<td class="sk na"><span aria-hidden="true">\u2013</span><span class="sr">Not needed</span></td>';
+      throw new Error('onboarding page: unknown matrix cell ' + c[1]);
+    });
+    return `<tr data-mx="${r[1]}"><th scope="row"><span class="pn">${r[1]}</span><small class="pr">${nice(r[2])}</small></th>${cells.join('')}</tr>`;
+  });
+  if (rows.length < 3) throw new Error('onboarding page: matrix rows not found');
+  return html.replace(re, () => `<!--matrix:start-->
+<h2>Skills Matrix</h2>
+<p class="sub mlegend"><span class="lg"><span class="lg-ok" aria-hidden="true">\u2713</span> Meets target</span><span class="lg"><span class="lg-gap">Gap</span> Below target</span><span class="lg"><span aria-hidden="true">\u2013</span> Not needed for the role</span><span class="lg">Each cell is level of target. Levels run from 0 (new) to 3 (can teach it).</span></p>
+<div class="scroll" role="region" aria-label="Skills matrix" tabindex="0"><table class="mx">${m[1]}<tbody>
+${rows.join('\n')}
+</tbody></table></div>
+<!--matrix:end-->`);
+}
+
+// ---- onboarding funnel filters on the Progress Per Person headers; the board and the matrix follow the same filters (see FILTER_JS)
+const FUNNEL = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h18l-7 8.5V20l-4-2v-4.5z"/></svg>';
+const FCOLS = [['Person', 'name', 'person'], ['Role', 'role', 'role'], ['Skill Gaps', 'gaps', 'skill gaps']];
+export function funnels(html) {
+  const a = html.indexOf('<h2>Progress Per Person</h2>');
+  const z = html.indexOf('<!--matrix:start-->');
+  if (a < 0 || z < a) throw new Error('onboarding page: progress table or matrix marker not found');
+  let seg = html.slice(a, z);
+  seg = seg.replace('<!--fui:start--><div class="fwrap">\n', '').replace(/<!--fui-pops:start-->[\s\S]*?<!--fui-pops:end-->\n?<\/div><!--fui:end-->\n?/, '');
+  const roles = [];
+  for (const r of seg.matchAll(/<tr data-tags="[^"]*"><th scope="row">[^<]*<small>[^<]*<\/small><\/th><td>([^<]*)<\/td>/g)) if (!roles.includes(r[1])) roles.push(r[1]);
+  if (!roles.length) throw new Error('onboarding page: roles not found');
+  for (const [label, key, words] of FCOLS) {
+    const re = new RegExp(`<th scope="col">(?:<span class="fh">)?${label}(?:<button[\\s\\S]*?<\\/button><\\/span>)?<\\/th>`);
+    if (!re.test(seg)) throw new Error('onboarding page: header not found ' + label);
+    seg = seg.replace(re, () => `<th scope="col"><span class="fh">${label}<button type="button" class="fbtn" data-f="${key}" aria-expanded="false" aria-controls="fp-${key}">${FUNNEL}<span class="sr">Filter by ${words}</span><span class="sr act"></span></button></span></th>`);
+  }
+  const radio = (v, t, on) => `<label><input type="radio" name="fgap" value="${v}"${on ? ' checked' : ''}> ${t}</label>`;
+  const pops = `<!--fui-pops:start-->
+<p class="kempty" id="nomatch" hidden>No people match these filters.</p>
+<div class="fpop" id="fp-name" role="group" aria-label="Filter by person" hidden><label class="lab" for="fi-name">Name Contains</label><input type="search" id="fi-name" autocomplete="off"></div>
+<div class="fpop" id="fp-role" role="group" aria-label="Filter by role" hidden>${roles.map((r) => `<label><input type="checkbox" name="frole" value="${r}"> ${r}</label>`).join('')}</div>
+<div class="fpop" id="fp-gaps" role="group" aria-label="Filter by skill gaps" hidden>${radio('all', 'All', true)}${radio('none', 'No Gaps')}${radio('has', 'Has A Gap')}</div>
+<!--fui-pops:end-->`;
+  seg = seg.replace('<h2>Progress Per Person</h2>\n', () => '<h2>Progress Per Person</h2>\n<!--fui:start--><div class="fwrap">\n');
+  seg = seg.replace(/(<\/table><\/div>)\n?$/, (_, t) => `${t}\n${pops}\n</div><!--fui:end-->\n`);
+  html = html.slice(0, a) + seg + html.slice(z);
+  html = html.replace(/<button type="button" id="clearf" hidden>Clear Filters<\/button>/, '');
+  return html.replace(/(<\/button>)(<\/div>\n<div class="cards">)/, (_, b, d) => `${b}<button type="button" id="clearf" hidden>Clear Filters</button>${d}`);
+}
+
+const FILTER_JS = `<script>(function(){/*onb*/var g=document.getElementById('filters');if(!g)return;
+var s=document.getElementById('status'),base=s.textContent,clear=document.getElementById('clearf'),none=document.getElementById('nomatch');
+var btns=[].slice.call(g.querySelectorAll('button[data-filter]')),prow=[].slice.call(document.querySelectorAll('tr[data-tags]')),cards=[].slice.call(document.querySelectorAll('.kcard')),mrows=[].slice.call(document.querySelectorAll('tr[data-mx]')),fb=[].slice.call(document.querySelectorAll('.fbtn'));
+function nameOf(el){return el.firstChild.textContent.trim()}
+var ppl={},N=prow.length,st={f:'all',q:'',roles:[],gap:'all'},open=null,pops={};
+prow.forEach(function(r){ppl[nameOf(r.firstElementChild)]={role:r.children[1].textContent.trim(),gaps:r.getAttribute('data-tags').indexOf('gaps')>=0}});
+function ok(n){var p=ppl[n];if(!p)return true;if(st.f==='gaps'&&!p.gaps)return false;if(st.q&&n.toLowerCase().indexOf(st.q)<0)return false;if(st.roles.length&&st.roles.indexOf(p.role)<0)return false;if(st.gap==='none'&&p.gaps)return false;if(st.gap==='has'&&!p.gaps)return false;return true}
+function apply(){var n=0;prow.forEach(function(r){var k=ok(nameOf(r.firstElementChild));r.hidden=!k;if(k)n++});
+cards.forEach(function(c){c.hidden=!ok(nameOf(c.querySelector('b')))});
+mrows.forEach(function(r){r.hidden=!ok(r.getAttribute('data-mx'))});
+[].forEach.call(document.querySelectorAll('.kcol'),function(c){c.querySelector('.kn').textContent=c.querySelectorAll('.kcard:not([hidden])').length});
+btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-filter')===st.f?'true':'false')});
+var on={name:!!st.q,role:st.roles.length>0,gaps:st.gap!=='all'};
+fb.forEach(function(b){var k=on[b.getAttribute('data-f')];b.setAttribute('data-on',k?'true':'false');b.querySelector('.act').textContent=k?' (filter on)':''});
+var any=st.f!=='all'||on.name||on.role||on.gaps;clear.hidden=!any;none.hidden=n>0;
+s.textContent=any?'Showing '+n+' of '+N+' people':base}
+function close(back){if(!open)return;var b=open;pops[b.getAttribute('data-f')].hidden=true;b.setAttribute('aria-expanded','false');open=null;if(back)b.focus()}
+function show(b){close(false);var p=pops[b.getAttribute('data-f')];p.hidden=false;b.setAttribute('aria-expanded','true');open=b;var w=p.parentNode.getBoundingClientRect(),r=b.getBoundingClientRect();p.style.left=Math.max(0,Math.min(r.left-w.left,w.width-p.offsetWidth))+'px';p.style.top=(r.bottom-w.top+4)+'px';var f=p.querySelector('input:checked')||p.querySelector('input');if(f)f.focus()}
+fb.forEach(function(b){pops[b.getAttribute('data-f')]=document.getElementById(b.getAttribute('aria-controls'));b.addEventListener('click',function(){if(open===b)close(true);else show(b)})});
+btns.forEach(function(b){b.addEventListener('click',function(){st.f=b.getAttribute('data-filter');apply()})});
+document.getElementById('fi-name').addEventListener('input',function(e){st.q=e.target.value.trim().toLowerCase();apply()});
+[].forEach.call(document.querySelectorAll('input[name=frole]'),function(i){i.addEventListener('change',function(){st.roles=[].filter.call(document.querySelectorAll('input[name=frole]'),function(x){return x.checked}).map(function(x){return x.value});apply()})});
+[].forEach.call(document.querySelectorAll('input[name=fgap]'),function(i){i.addEventListener('change',function(){st.gap=i.value;apply()})});
+clear.addEventListener('click',function(){st={f:'all',q:'',roles:[],gap:'all'};document.getElementById('fi-name').value='';[].forEach.call(document.querySelectorAll('input[name=frole]'),function(x){x.checked=false});document.querySelector('input[name=fgap][value=all]').checked=true;close(false);apply();btns[0].focus()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close(true)});
+document.addEventListener('click',function(e){if(open&&!pops[open.getAttribute('data-f')].contains(e.target)&&!open.contains(e.target))close(false)});
+})();</script>`;
+export function filterScript(html) {
+  const re = /<script>\(function\(\)\{(?:\/\*onb\*\/)?var g=document\.getElementById\('filters'\)[\s\S]*?<\/script>/;
+  if (!re.test(html)) throw new Error('onboarding page: filter script not found');
+  return html.replace(re, () => FILTER_JS);
+}
+
 export function applyLook(html, c) {
   html = html.replace(/\r\n?/g, '\n');
   const style = `<style>\n/*sample-shared:start*/\n${SHARED_CSS}\n/*sample-shared:end*/\n:root{--w:${c.w}}\n${c.css}\n</style>`;
@@ -254,6 +402,7 @@ export function applyLook(html, c) {
       html = html.replace("querySelectorAll('[data-tags]'));", () => "querySelectorAll('tr[data-tags]'));var cardsK=[].slice.call(document.querySelectorAll('.kcard'));");
       html = html.replace("btns.forEach(function(x){", () => "cardsK.forEach(function(k){var ok=f==='all'||(' '+k.getAttribute('data-tags')+' ').indexOf(' '+f+' ')>=0;k.hidden=!ok});[].forEach.call(document.querySelectorAll('.kcol'),function(c){c.querySelector('.kn').textContent=c.querySelectorAll('.kcard:not([hidden])').length});btns.forEach(function(x){");
     }
+    html = filterScript(funnels(matrix(tiles(html))));
   }
   if (c.heatmap) {
     const hm = heatmap(dayRows(html));

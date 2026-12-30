@@ -125,6 +125,46 @@ footer{margin:2rem 0 1rem;color:var(--muted);font-size:14px}
 .kcard .steps{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
 .kempty{margin:10px 0 0;font-size:13px;color:var(--muted)}
 @media (max-width:760px){.board{grid-template-columns:minmax(0,1fr)}}
+.cards .card.t-people{box-shadow:0 0 0 1px var(--ring),inset 0 4px 0 color-mix(in srgb,var(--accent) 45%,transparent)}
+.cards .card.t-prog{background:color-mix(in srgb,var(--series) 9%,var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,var(--series) 45%,var(--ring))}
+.cards .card.t-prog b{color:var(--series)}
+.cards .card.t-gap{background:color-mix(in srgb,var(--gap) 11%,var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,var(--gap) 55%,var(--ring))}
+.cards .card.t-gap b{color:var(--gap)}
+.cards .card.t-find{background:color-mix(in srgb,var(--warn) 11%,var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,var(--warn) 65%,var(--ring))}
+.cards .card.t-find b{color:var(--warn-text)}
+.tbar{display:block;width:100%;height:8px;margin-top:10px;border-radius:4px;background:var(--raise);box-shadow:inset 0 0 0 1px var(--ring);overflow:hidden}
+.tbar span{display:block;height:100%;background:var(--series)}
+.filters button .cnt{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;margin-left:8px;padding:0 6px;border-radius:999px;background:var(--gap);color:var(--on-gap);font-size:12px;font-weight:600}
+.filters button[hidden]{display:none}
+.mlegend{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.mlegend .lg-ok{color:var(--ok);font-weight:700}
+.mlegend .lg-gap{color:var(--gap);font-weight:700}
+.mx th:first-child,.mx td:first-child{min-width:150px}
+.mx th[scope=row] .pn{display:block;font-weight:600;color:var(--fg)}
+.mx .pr{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.mx td.sk{font-weight:400;white-space:nowrap}
+.mx td.ok{background:color-mix(in srgb,var(--ok) 13%,var(--surface))}
+.mx td.gap{background:color-mix(in srgb,var(--gap) 17%,var(--surface))}
+.mx td.ok [aria-hidden]{color:var(--ok);font-weight:700}
+.mx td.gap .gp{color:var(--gap);font-weight:700}
+.mx td.na{color:var(--muted);text-align:center}
+.mx .v{font-weight:600;font-variant-numeric:tabular-nums}
+.fwrap,.scroll{position:relative}
+.fh{display:inline-flex;align-items:center}
+.fbtn{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;min-width:44px;min-height:44px;margin:-12px -10px -12px 2px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--muted);cursor:pointer}
+.fbtn:hover{color:var(--fg);background:var(--raise)}
+.fbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.fbtn[data-on=true]{color:var(--accent)}
+.fbtn[data-on=true] svg{fill:color-mix(in srgb,var(--accent) 25%,transparent)}
+.fbtn[data-on=true]::after{content:"\2713";position:absolute;top:9px;right:7px;font-size:11px;font-weight:700;line-height:1}
+.fpop{position:absolute;z-index:5;width:min(280px,100%);padding:6px 14px 8px;background:var(--surface);border-radius:12px;box-shadow:0 0 0 1px var(--ring),0 8px 24px rgba(0,0,0,.18)}
+.fpop label{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;font-weight:400;cursor:pointer}
+.fpop label.lab{display:block;min-height:0;margin:8px 0 6px;font-weight:600;cursor:default}
+.fpop input[type=checkbox],.fpop input[type=radio]{width:20px;height:20px;margin:0;accent-color:var(--accent)}
+.fpop input[type=search]{width:100%;margin-bottom:6px}
+:root{--gap:#a9470a;--on-gap:#ffffff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--gap:#ff9a5c;--on-gap:#0e1013}}
+:root[data-theme=dark]{--gap:#ff9a5c;--on-gap:#0e1013}
 </style>
 </head>
 <body>
@@ -143,8 +183,8 @@ if(b)b.addEventListener('click',function(){var n=r.getAttribute('data-theme')===
 <p class="sub">Tamarack Row Goods</p>
 <nav aria-label="Pages"><a href="index.html">Overview</a><a href="onboarding.html" aria-current="page">Onboarding Tracker</a><a href="close.html">Month-End Close</a><a href="health.html">Process Health Check</a></nav>
 <p class="status" id="status" role="status">7 people, 34% of path steps done on average, 2 people below a skill target, 8 findings.</p>
-<div class="filters" id="filters" role="group" aria-label="Filter rows"><button type="button" data-filter="all" aria-pressed="true">All People</button><button type="button" data-filter="gaps" aria-pressed="false">People With Gaps</button></div>
-<div class="cards"><div class="card"><b>7</b>People</div><div class="card"><b>34%</b>Average Steps Done</div><div class="card"><b>2</b>People With Gaps</div><div class="card"><b>8</b>Findings</div></div>
+<div class="filters" id="filters" role="group" aria-label="Filter rows"><button type="button" data-filter="all" aria-pressed="true">All People</button><button type="button" data-filter="gaps" aria-pressed="false">People With Gaps<span class="cnt">2</span></button><button type="button" id="clearf" hidden>Clear Filters</button></div>
+<div class="cards"><div class="card t-people"><b>7</b>People</div><div class="card t-prog"><b>34%</b>Average Steps Done<span class="tbar" aria-hidden="true"><span style="width:34%"></span></span></div><div class="card t-gap"><b>2</b>People With Gaps</div><div class="card t-find"><b>8</b>Findings</div></div>
 <!--board:start-->
 <h2>Onboarding Board</h2>
 <p class="sub">Each card is one person, placed by the share of path steps done. Read-only: nothing here can be dragged.</p>
@@ -162,7 +202,8 @@ if(b)b.addEventListener('click',function(){var n=r.getAttribute('data-theme')===
 </div>
 <!--board:end-->
 <h2>Progress Per Person</h2>
-<div class="scroll" role="region" aria-label="Progress per person" tabindex="0"><table><thead><tr><th scope="col">Person</th><th scope="col">Role</th><th scope="col">Path Progress</th><th scope="col">Skill Gaps</th></tr></thead><tbody>
+<!--fui:start--><div class="fwrap">
+<div class="scroll" role="region" aria-label="Progress per person" tabindex="0"><table><thead><tr><th scope="col"><span class="fh">Person<button type="button" class="fbtn" data-f="name" aria-expanded="false" aria-controls="fp-name"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h18l-7 8.5V20l-4-2v-4.5z"/></svg><span class="sr">Filter by person</span><span class="sr act"></span></button></span></th><th scope="col"><span class="fh">Role<button type="button" class="fbtn" data-f="role" aria-expanded="false" aria-controls="fp-role"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h18l-7 8.5V20l-4-2v-4.5z"/></svg><span class="sr">Filter by role</span><span class="sr act"></span></button></span></th><th scope="col">Path Progress</th><th scope="col"><span class="fh">Skill Gaps<button type="button" class="fbtn" data-f="gaps" aria-expanded="false" aria-controls="fp-gaps"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h18l-7 8.5V20l-4-2v-4.5z"/></svg><span class="sr">Filter by skill gaps</span><span class="sr act"></span></button></span></th></tr></thead><tbody>
 <tr data-tags="clear"><th scope="row">Callum Reid <small>(P-01)</small></th><td>Support Agent</td><td><span class="bar" aria-hidden="true"><span style="width:57%"></span></span>4 of 7 steps done (57%), 1 in progress</td><td><span class="tag ok">No Gaps</span></td></tr>
 <tr data-tags="clear"><th scope="row">Omar Haddad <small>(P-02)</small></th><td>Support Agent</td><td><span class="bar" aria-hidden="true"><span style="width:29%"></span></span>2 of 7 steps done (29%), 1 in progress</td><td><span class="tag ok">No Gaps</span></td></tr>
 <tr data-tags="gaps"><th scope="row">Dana Okafor <small>(P-03)</small></th><td>Support Agent</td><td><span class="bar" aria-hidden="true"><span style="width:29%"></span></span>2 of 7 steps done (29%)</td><td><span class="tag bad">Gap: ticket-triage 1 of 2</span></td></tr>
@@ -171,16 +212,26 @@ if(b)b.addEventListener('click',function(){var n=r.getAttribute('data-theme')===
 <tr data-tags="clear"><th scope="row">Sofia Lindqvist <small>(P-06)</small></th><td>Billing Clerk</td><td><span class="bar" aria-hidden="true"><span style="width:50%"></span></span>2 of 4 steps done (50%), 1 in progress</td><td><span class="tag ok">No Gaps</span></td></tr>
 <tr data-tags="clear"><th scope="row">Kenji Aoki <small>(P-07)</small></th><td>Warehouse Associate</td><td><span class="bar" aria-hidden="true"><span style="width:20%"></span></span>1 of 5 steps done (20%)</td><td><span class="tag ok">No Gaps</span></td></tr>
 </tbody></table></div>
-<h2>Skills Matrix</h2><p class="sub">Each cell is the current level and the target for the role. Levels run from 0 (new) to 3 (can teach it).</p>
-<div class="scroll" role="region" aria-label="Skills matrix" tabindex="0"><table><thead><tr><th scope="col">Person</th><th scope="col">Ticket Triage</th><th scope="col">Refund Policy</th><th scope="col">Pick And Pack</th><th scope="col">Label Printing</th><th scope="col">Invoice Entry</th><th scope="col">Month-End Basics</th></tr></thead><tbody>
-<tr><th scope="row">Callum Reid <small>(support-agent)</small></th><td>2 of 2 <span class="tag ok">Meets Target</span></td><td>2 of 2 <span class="tag ok">Meets Target</span></td><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td></tr>
-<tr><th scope="row">Omar Haddad <small>(support-agent)</small></th><td>2 of 2 <span class="tag ok">Meets Target</span></td><td>3 of 2 <span class="tag ok">Meets Target</span></td><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td></tr>
-<tr><th scope="row">Dana Okafor <small>(support-agent)</small></th><td>1 of 2 <span class="tag bad">Gap</span></td><td>2 of 2 <span class="tag ok">Meets Target</span></td><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td></tr>
-<tr><th scope="row">Zara Whitfield <small>(warehouse-associate)</small></th><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td><td>3 of 2 <span class="tag ok">Meets Target</span></td><td>2 of 1 <span class="tag ok">Meets Target</span></td><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td></tr>
-<tr><th scope="row">Isla Brennan <small>(support-agent)</small></th><td>3 of 2 <span class="tag ok">Meets Target</span></td><td>0 of 2 <span class="tag bad">Gap</span></td><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td></tr>
-<tr><th scope="row">Sofia Lindqvist <small>(billing-clerk)</small></th><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td><td>2 of 2 <span class="tag ok">Meets Target</span></td><td>1 of 1 <span class="tag ok">Meets Target</span></td></tr>
-<tr><th scope="row">Kenji Aoki <small>(warehouse-associate)</small></th><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td><td>2 of 2 <span class="tag ok">Meets Target</span></td><td>1 of 1 <span class="tag ok">Meets Target</span></td><td><span class="tag plain">Not Needed</span></td><td><span class="tag plain">Not Needed</span></td></tr>
+<!--fui-pops:start-->
+<p class="kempty" id="nomatch" hidden>No people match these filters.</p>
+<div class="fpop" id="fp-name" role="group" aria-label="Filter by person" hidden><label class="lab" for="fi-name">Name Contains</label><input type="search" id="fi-name" autocomplete="off"></div>
+<div class="fpop" id="fp-role" role="group" aria-label="Filter by role" hidden><label><input type="checkbox" name="frole" value="Support Agent"> Support Agent</label><label><input type="checkbox" name="frole" value="Warehouse Associate"> Warehouse Associate</label><label><input type="checkbox" name="frole" value="Billing Clerk"> Billing Clerk</label></div>
+<div class="fpop" id="fp-gaps" role="group" aria-label="Filter by skill gaps" hidden><label><input type="radio" name="fgap" value="all" checked> All</label><label><input type="radio" name="fgap" value="none"> No Gaps</label><label><input type="radio" name="fgap" value="has"> Has A Gap</label></div>
+<!--fui-pops:end-->
+</div><!--fui:end-->
+<!--matrix:start-->
+<h2>Skills Matrix</h2>
+<p class="sub mlegend"><span class="lg"><span class="lg-ok" aria-hidden="true">✓</span> Meets target</span><span class="lg"><span class="lg-gap">Gap</span> Below target</span><span class="lg"><span aria-hidden="true">–</span> Not needed for the role</span><span class="lg">Each cell is level of target. Levels run from 0 (new) to 3 (can teach it).</span></p>
+<div class="scroll" role="region" aria-label="Skills matrix" tabindex="0"><table class="mx"><thead><tr><th scope="col">Person</th><th scope="col">Ticket Triage</th><th scope="col">Refund Policy</th><th scope="col">Pick And Pack</th><th scope="col">Label Printing</th><th scope="col">Invoice Entry</th><th scope="col">Month-End Basics</th></tr></thead><tbody>
+<tr data-mx="Callum Reid"><th scope="row"><span class="pn">Callum Reid</span><small class="pr">Support Agent</small></th><td class="sk ok"><span class="v">2 of 2</span> <span aria-hidden="true">✓</span><span class="sr">Meets target</span></td><td class="sk ok"><span class="v">2 of 2</span> <span aria-hidden="true">✓</span><span class="sr">Meets target</span></td><td class="sk na"><span aria-hidden="true">–</span><span class="sr">Not needed</span></td><td class="sk na"><span aria-hidden="true">–</span><span class="sr">Not needed</span></td><td class="sk na"><span aria-hidden="true">–</span><span class="sr">Not needed</span></td><td class="sk na"><span aria-hidden="true">–</span><span class="sr">Not needed</span></td></tr>
+<tr data-mx="Omar Haddad"><th scope="row"><span class="pn">Omar Haddad</span><small class="pr">Support Agent</small></th><td class="sk ok"><span class="v">2 of 2</span> <span aria-hidden="true">✓</span><span class="sr">Meets target</span></td><td class="sk ok"><span class="v">3 of 2</span> <span aria-hidden="true">✓</span><span class="sr">Meets target</span></td><td class="sk na"><span aria-hidden="true">–</span><span class="sr">Not needed</span></td><td class="sk na"><span aria-hidden="true">–</span><span class="sr">Not needed</span></td><td class="sk na"><span aria-hidden="true">–</span><span class="sr">Not needed</span></td><td class="sk na"><span aria-hidden="true">–</span><span class="sr">Not needed</span></td></tr>
+<tr data-mx="Dana Okafor"><th scope="row"><span class="pn">Dana Okafor</span><small class="pr">Support Agent</small></th><td class="sk gap"><span class="v">1 of 2</span> <span class="gp">Gap</span></td><td class="sk ok"><span class="v">2 of 2</span> <span aria-hidden="true">✓</span><span class="sr">Meets target</span></td><td class="sk na"><span aria-hidden="true">–</span><span class="sr">Not needed</span></td><td class="sk na"><span aria-hidden="true">–</span><span class="sr">Not needed</span></td><td class="sk na"><span aria-hidden="true">–</span><span class="sr">Not needed</span></td><td class="sk na"><span aria-hidden="true">–</span><span class="sr">Not needed</span></td></tr>
+<tr data-mx="Zara Whitfield"><th scope="row"><span class="pn">Zara Whitfield</span><small class="pr">Warehouse Associate</small></th><td class="sk na"><span aria-hidden="true">–</span><span class="sr">Not needed</span></td><td class="sk na"><span aria-hidden="true">–</span><span class="sr">Not needed</span></td><td class="sk ok"><span class="v">3 of 2</span> <span aria-hidden="true">✓</span><span class="sr">Meets target</span></td><td class="sk ok"><span class="v">2 of 1</span> <span aria-hidden="true">✓</span><span class="sr">Meets target</span></td><td class="sk na"><span aria-hidden="true">–</span><span class="sr">Not needed</span></td><td class="sk na"><span aria-hidden="true">–</span><span class="sr">Not needed</span></td></tr>
+<tr data-mx="Isla Brennan"><th scope="row"><span class="pn">Isla Brennan</span><small class="pr">Support Agent</small></th><td class="sk ok"><span class="v">3 of 2</span> <span aria-hidden="true">✓</span><span class="sr">Meets target</span></td><td class="sk gap"><span class="v">0 of 2</span> <span class="gp">Gap</span></td><td class="sk na"><span aria-hidden="true">–</span><span class="sr">Not needed</span></td><td class="sk na"><span aria-hidden="true">–</span><span class="sr">Not needed</span></td><td class="sk na"><span aria-hidden="true">–</span><span class="sr">Not needed</span></td><td class="sk na"><span aria-hidden="true">–</span><span class="sr">Not needed</span></td></tr>
+<tr data-mx="Sofia Lindqvist"><th scope="row"><span class="pn">Sofia Lindqvist</span><small class="pr">Billing Clerk</small></th><td class="sk na"><span aria-hidden="true">–</span><span class="sr">Not needed</span></td><td class="sk na"><span aria-hidden="true">–</span><span class="sr">Not needed</span></td><td class="sk na"><span aria-hidden="true">–</span><span class="sr">Not needed</span></td><td class="sk na"><span aria-hidden="true">–</span><span class="sr">Not needed</span></td><td class="sk ok"><span class="v">2 of 2</span> <span aria-hidden="true">✓</span><span class="sr">Meets target</span></td><td class="sk ok"><span class="v">1 of 1</span> <span aria-hidden="true">✓</span><span class="sr">Meets target</span></td></tr>
+<tr data-mx="Kenji Aoki"><th scope="row"><span class="pn">Kenji Aoki</span><small class="pr">Warehouse Associate</small></th><td class="sk na"><span aria-hidden="true">–</span><span class="sr">Not needed</span></td><td class="sk na"><span aria-hidden="true">–</span><span class="sr">Not needed</span></td><td class="sk ok"><span class="v">2 of 2</span> <span aria-hidden="true">✓</span><span class="sr">Meets target</span></td><td class="sk ok"><span class="v">1 of 1</span> <span aria-hidden="true">✓</span><span class="sr">Meets target</span></td><td class="sk na"><span aria-hidden="true">–</span><span class="sr">Not needed</span></td><td class="sk na"><span aria-hidden="true">–</span><span class="sr">Not needed</span></td></tr>
 </tbody></table></div>
+<!--matrix:end-->
 <h2>Check-In Plan</h2>
 <div class="scroll" role="region" aria-label="Check-in plan" tabindex="0"><table><thead><tr><th scope="col">Role</th><th scope="col">Day 1</th><th scope="col">Day 7</th><th scope="col">Day 30</th><th scope="col">Day 60</th><th scope="col">Day 90</th></tr></thead><tbody>
 <tr><th scope="row">Support Agent</th><td><span class="tag ok">Planned</span></td><td><span class="tag ok">Planned</span></td><td><span class="tag ok">Planned</span></td><td><span class="tag ok">Planned</span></td><td><span class="tag ok">Planned</span></td></tr>
@@ -223,8 +274,32 @@ if(b)b.addEventListener('click',function(){var n=r.getAttribute('data-theme')===
 </tbody></table></div>
 <footer>Mock data. Generated by enablement-trackers. This page loads nothing from the network.</footer>
 </main>
-<script>(function(){var g=document.getElementById('filters');if(!g)return;var rows=[].slice.call(document.querySelectorAll('tr[data-tags]'));var cardsK=[].slice.call(document.querySelectorAll('.kcard'));var s=document.getElementById('status');var base=s.textContent;var btns=[].slice.call(g.querySelectorAll('button'));
-function show(f,b){var n=0;rows.forEach(function(r){var ok=f==='all'||(' '+r.getAttribute('data-tags')+' ').indexOf(' '+f+' ')>=0;r.hidden=!ok;if(ok)n++});cardsK.forEach(function(k){var ok=f==='all'||(' '+k.getAttribute('data-tags')+' ').indexOf(' '+f+' ')>=0;k.hidden=!ok});[].forEach.call(document.querySelectorAll('.kcol'),function(c){c.querySelector('.kn').textContent=c.querySelectorAll('.kcard:not([hidden])').length});btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});s.textContent=f==='all'?base:'Showing '+n+' of '+rows.length+' rows: '+b.textContent+'.'}
-btns.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-filter'),b)})})})();</script>
+<script>(function(){/*onb*/var g=document.getElementById('filters');if(!g)return;
+var s=document.getElementById('status'),base=s.textContent,clear=document.getElementById('clearf'),none=document.getElementById('nomatch');
+var btns=[].slice.call(g.querySelectorAll('button[data-filter]')),prow=[].slice.call(document.querySelectorAll('tr[data-tags]')),cards=[].slice.call(document.querySelectorAll('.kcard')),mrows=[].slice.call(document.querySelectorAll('tr[data-mx]')),fb=[].slice.call(document.querySelectorAll('.fbtn'));
+function nameOf(el){return el.firstChild.textContent.trim()}
+var ppl={},N=prow.length,st={f:'all',q:'',roles:[],gap:'all'},open=null,pops={};
+prow.forEach(function(r){ppl[nameOf(r.firstElementChild)]={role:r.children[1].textContent.trim(),gaps:r.getAttribute('data-tags').indexOf('gaps')>=0}});
+function ok(n){var p=ppl[n];if(!p)return true;if(st.f==='gaps'&&!p.gaps)return false;if(st.q&&n.toLowerCase().indexOf(st.q)<0)return false;if(st.roles.length&&st.roles.indexOf(p.role)<0)return false;if(st.gap==='none'&&p.gaps)return false;if(st.gap==='has'&&!p.gaps)return false;return true}
+function apply(){var n=0;prow.forEach(function(r){var k=ok(nameOf(r.firstElementChild));r.hidden=!k;if(k)n++});
+cards.forEach(function(c){c.hidden=!ok(nameOf(c.querySelector('b')))});
+mrows.forEach(function(r){r.hidden=!ok(r.getAttribute('data-mx'))});
+[].forEach.call(document.querySelectorAll('.kcol'),function(c){c.querySelector('.kn').textContent=c.querySelectorAll('.kcard:not([hidden])').length});
+btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-filter')===st.f?'true':'false')});
+var on={name:!!st.q,role:st.roles.length>0,gaps:st.gap!=='all'};
+fb.forEach(function(b){var k=on[b.getAttribute('data-f')];b.setAttribute('data-on',k?'true':'false');b.querySelector('.act').textContent=k?' (filter on)':''});
+var any=st.f!=='all'||on.name||on.role||on.gaps;clear.hidden=!any;none.hidden=n>0;
+s.textContent=any?'Showing '+n+' of '+N+' people':base}
+function close(back){if(!open)return;var b=open;pops[b.getAttribute('data-f')].hidden=true;b.setAttribute('aria-expanded','false');open=null;if(back)b.focus()}
+function show(b){close(false);var p=pops[b.getAttribute('data-f')];p.hidden=false;b.setAttribute('aria-expanded','true');open=b;var w=p.parentNode.getBoundingClientRect(),r=b.getBoundingClientRect();p.style.left=Math.max(0,Math.min(r.left-w.left,w.width-p.offsetWidth))+'px';p.style.top=(r.bottom-w.top+4)+'px';var f=p.querySelector('input:checked')||p.querySelector('input');if(f)f.focus()}
+fb.forEach(function(b){pops[b.getAttribute('data-f')]=document.getElementById(b.getAttribute('aria-controls'));b.addEventListener('click',function(){if(open===b)close(true);else show(b)})});
+btns.forEach(function(b){b.addEventListener('click',function(){st.f=b.getAttribute('data-filter');apply()})});
+document.getElementById('fi-name').addEventListener('input',function(e){st.q=e.target.value.trim().toLowerCase();apply()});
+[].forEach.call(document.querySelectorAll('input[name=frole]'),function(i){i.addEventListener('change',function(){st.roles=[].filter.call(document.querySelectorAll('input[name=frole]'),function(x){return x.checked}).map(function(x){return x.value});apply()})});
+[].forEach.call(document.querySelectorAll('input[name=fgap]'),function(i){i.addEventListener('change',function(){st.gap=i.value;apply()})});
+clear.addEventListener('click',function(){st={f:'all',q:'',roles:[],gap:'all'};document.getElementById('fi-name').value='';[].forEach.call(document.querySelectorAll('input[name=frole]'),function(x){x.checked=false});document.querySelector('input[name=fgap][value=all]').checked=true;close(false);apply();btns[0].focus()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close(true)});
+document.addEventListener('click',function(e){if(open&&!pops[open.getAttribute('data-f')].contains(e.target)&&!open.contains(e.target))close(false)});
+})();</script>
 </body>
 </html>

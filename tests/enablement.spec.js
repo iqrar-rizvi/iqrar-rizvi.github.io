@@ -346,7 +346,7 @@ test('the onboarding tracker sample has a read-only board that places each perso
   await page.getByRole('button', { name: 'People With Gaps' }).click();
   await expect(page.locator('.kcard:visible')).toHaveCount(2);
   await expect(cols.nth(2).locator('.kn')).toHaveText('0');
-  await expect(page.locator('#status')).toHaveText(/Showing 2 of 7 rows/);
+  await expect(page.locator('#status')).toHaveText('Showing 2 of 7 people');
 });
 
 for (const scheme of ['light', 'dark']) {
@@ -358,3 +358,140 @@ for (const scheme of ['light', 'dark']) {
     expect(r.violations.flatMap((v) => v.nodes.map((x) => `${v.id}: ${x.html.slice(0, 80)} ${x.any[0]?.message ?? ''}`))).toEqual([]);
   });
 }
+
+// Onboarding Tracker sample upgrades: meaning-coloured tiles, a compact skills matrix and funnel filters on the people table.
+const ONB = '/assets/enablement-trackers/sample/onboarding.html';
+const funnel = (page, name) => page.getByRole('button', { name: new RegExp(`^Filter by ${name}`) });
+
+test('the onboarding tracker tiles are coloured by meaning, each keeps its text label, and the gaps button carries the tile count', async ({ page }) => {
+  await page.goto(ONB);
+  const tiles = page.locator('.cards .card');
+  await expect(tiles).toHaveCount(4);
+  const want = [['t-people', '7', 'People'], ['t-prog', '34%', 'Average Steps Done'], ['t-gap', '2', 'People With Gaps'], ['t-find', '8', 'Findings']];
+  for (const [i, [cls, n, label]] of want.entries()) {
+    await expect(tiles.nth(i)).toHaveClass(new RegExp(cls));
+    await expect(tiles.nth(i).locator('b')).toHaveText(n);
+    await expect(tiles.nth(i)).toContainText(label);
+  }
+  await expect(tiles.nth(1).locator('.tbar span')).toHaveAttribute('style', /width:34%/);
+  const num = (i) => tiles.nth(i).locator('b').evaluate((e) => getComputedStyle(e).color);
+  expect(new Set([await num(1), await num(2), await num(3)]).size).toBe(3);
+  const gaps = page.getByRole('button', { name: /People With Gaps/ });
+  await expect(gaps.locator('.cnt')).toHaveText('2');
+  await expect(page.getByRole('button', { name: 'All People' }).locator('.cnt')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'All People' })).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('the onboarding skills matrix shows compact values with one legend, tinted cells, and screen-reader text for skills that are not needed', async ({ page }) => {
+  await page.goto(ONB);
+  const t = page.locator('table.mx');
+  await expect(page.locator('.mlegend')).toContainText('Meets target');
+  await expect(page.locator('.mlegend')).toContainText('Gap');
+  await expect(page.locator('.mlegend')).toContainText('Not needed');
+  await expect(page.locator('.mlegend')).toContainText('0 (new) to 3 (can teach it)');
+  await expect(page.locator('.tag')).not.toContainText(['Meets Target', 'Not Needed']);
+  await expect(t.locator('thead th')).toHaveCount(7);
+  await expect(t.locator('tbody tr')).toHaveCount(7);
+  const dana = t.locator('tr[data-mx="Dana Okafor"]');
+  await expect(dana.locator('.pn')).toHaveText('Dana Okafor');
+  await expect(dana.locator('.pr')).toHaveText('Support Agent');
+  await expect(dana.locator('td').nth(0)).toHaveClass(/gap/);
+  await expect(dana.locator('td').nth(0)).toContainText('1 of 2');
+  await expect(dana.locator('td').nth(0).locator('.gp')).toHaveText('Gap');
+  await expect(dana.locator('td').nth(1)).toHaveClass(/ok/);
+  await expect(dana.locator('td').nth(1)).toContainText('2 of 2');
+  await expect(dana.locator('td').nth(1).locator('.sr')).toHaveText('Meets target');
+  const na = dana.locator('td.na');
+  await expect(na).toHaveCount(4);
+  await expect(na.first().locator('.sr')).toHaveText('Not needed');
+  await expect(na.first().locator('[aria-hidden]')).toHaveText('\u2013');
+  const tint = (l) => l.evaluate((e) => getComputedStyle(e).backgroundColor);
+  expect(await tint(dana.locator('td').nth(0))).not.toBe(await tint(dana.locator('td').nth(1)));
+  await expect(page.locator('div[aria-label="Skills matrix"]')).toHaveAttribute('tabindex', '0');
+  // Numbers match the people table: 2 gaps, the rest meet target.
+  await expect(t.locator('td.gap')).toHaveCount(2);
+  await expect(t.locator('td.ok')).toHaveCount(12);
+});
+
+test('the onboarding funnel buttons are 44px, named, and open a box that Escape and an outside click close', async ({ page }) => {
+  await page.goto(ONB);
+  for (const [n, id] of [['person', 'fp-name'], ['role', 'fp-role'], ['skill gaps', 'fp-gaps']]) {
+    const b = funnel(page, n);
+    await expect(b).toHaveAttribute('aria-controls', id);
+    await expect(b).toHaveAttribute('aria-expanded', 'false');
+    const box = await b.boundingBox();
+    expect(Math.round(box.width)).toBeGreaterThanOrEqual(44);
+    expect(Math.round(box.height)).toBeGreaterThanOrEqual(44);
+  }
+  const role = funnel(page, 'role');
+  await role.click();
+  await expect(role).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#fp-role label')).toHaveText([/Support Agent/, /Warehouse Associate/, /Billing Clerk/]);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#fp-role')).toBeHidden();
+  await expect(role).toBeFocused();
+  await role.click();
+  await page.locator('h1').click();
+  await expect(page.locator('#fp-role')).toBeHidden();
+  await expect(role).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('the onboarding funnel filters narrow the table, the board and the matrix together, and Clear Filters resets them', async ({ page }) => {
+  await page.goto(ONB);
+  const status = page.locator('#status');
+  const clear = page.getByRole('button', { name: 'Clear Filters' });
+  await expect(clear).toBeHidden();
+  const visible = (sel) => page.locator(`${sel}:not([hidden])`);
+  // Role checklist
+  await funnel(page, 'role').click();
+  await page.getByRole('checkbox', { name: 'Warehouse Associate' }).check();
+  await expect(status).toHaveText('Showing 2 of 7 people');
+  await expect(visible('tr[data-tags]')).toHaveCount(2);
+  await expect(visible('.kcard')).toHaveCount(2);
+  await expect(visible('tr[data-mx]')).toHaveCount(2);
+  await expect(page.locator('.kcol .kn')).toHaveText(['1', '1', '0']);
+  await expect(funnel(page, 'role')).toHaveAttribute('data-on', 'true');
+  await expect(clear).toBeVisible();
+  await page.getByRole('checkbox', { name: 'Billing Clerk' }).check();
+  await expect(status).toHaveText('Showing 3 of 7 people');
+  await clear.click();
+  await expect(status).toHaveText(/^7 people, 34%/);
+  await expect(visible('tr[data-mx]')).toHaveCount(7);
+  await expect(funnel(page, 'role')).toHaveAttribute('data-on', 'false');
+  await expect(clear).toBeHidden();
+  // Name text
+  await funnel(page, 'person').click();
+  await page.getByLabel('Name Contains').fill('OK');
+  await expect(visible('tr[data-tags]').locator('th')).toHaveText([/Dana Okafor/, /Kenji Aoki/]);
+  await expect(visible('tr[data-mx]')).toHaveCount(2);
+  await page.getByLabel('Name Contains').fill('zzz');
+  await expect(status).toHaveText('Showing 0 of 7 people');
+  await expect(page.locator('#nomatch')).toBeVisible();
+  await clear.click();
+  // Skill gaps choice
+  await funnel(page, 'skill gaps').click();
+  await page.getByRole('radio', { name: 'Has A Gap' }).check();
+  await expect(visible('tr[data-tags]').locator('th')).toHaveText([/Dana Okafor/, /Isla Brennan/]);
+  await expect(visible('.kcard')).toHaveCount(2);
+  await page.getByRole('radio', { name: 'No Gaps' }).check();
+  await expect(status).toHaveText('Showing 5 of 7 people');
+  // Combines with the People With Gaps button: no gaps AND has gaps is nothing.
+  await page.getByRole('button', { name: /People With Gaps/ }).click();
+  await expect(status).toHaveText('Showing 0 of 7 people');
+  await clear.click();
+  await expect(page.getByRole('button', { name: 'All People' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(status).toHaveText(/^7 people/);
+});
+
+test('the onboarding funnel box stays inside the page at 390px', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto(ONB);
+  for (const n of ['person', 'role', 'skill gaps']) {
+    await funnel(page, n).click();
+    const box = await page.locator('.fpop:not([hidden])').boundingBox();
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(390);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    await page.keyboard.press('Escape');
+  }
+});
