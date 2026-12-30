@@ -353,10 +353,10 @@ a.card-link:hover{border-color:var(--accent)}
 .prose .ap-try b{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--text-3)}
 .prose .ap-try a{font-weight:700;font-size:17px}
 .prose .ap-try span{color:var(--text-2);font-size:15px}
-html video.appvid.vd{display:none}
-:root[data-theme=dark] video.appvid.vl{display:none}
-:root[data-theme=dark] video.appvid.vd{display:block}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) video.appvid.vl{display:none}:root:not([data-theme=light]) video.appvid.vd{display:block}}
+html .appvid.vd{display:none}
+:root[data-theme=dark] .appvid.vl{display:none}
+:root[data-theme=dark] .appvid.vd{display:block}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .appvid.vl{display:none}:root:not([data-theme=light]) .appvid.vd{display:block}}
 .thumb.big video,.hero-art .hero-big,.live-win video{background:var(--page)}
 
 /* v30: header, one text list, About first, picture tiles (see the redesign) */

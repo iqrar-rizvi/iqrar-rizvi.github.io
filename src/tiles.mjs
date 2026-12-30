@@ -45,6 +45,16 @@ ART['Release Test Plan'] = () => win('release-test-plan · sample notes', `
 ${R(32, 72, 300, 440, { rx: 14 })}${PILL(56, 96, 'release notes', 'sl', 190)}${['Fixed login timeout', 'Export now adds PDF', 'Billing tax rounding', 'Removed old report'].map((l, i) => T(56, 196 + i * 62, '• ' + l, { size: 22, fill: 'var(--text-2)' })).join('')}
 ${[['Login', '1 check', 'Fix: repeat the steps'], ['Export', '3 checks', 'New: every format'], ['Billing', '2 checks', 'Change: old and new']].map(([n, c, ex], i) => `${R(356, 72 + i * 152, 572, 128, { rx: 14 })}${TICK(404, 136 + i * 152)}${T(448, 126 + i * 152, n, { size: 32, w: 700 })}${T(448, 168 + i * 152, ex, { size: 22, fill: 'var(--text-3)' })}${PILL(752, 90 + i * 152, c, 'em', 150)}`).join('')}`);
 
+// Form Template Linter: three templates, each with its four checks as pills that carry a word (ok or fail), so colour never stands alone.
+const LINT = [['Invoice', 'ok', 'ok', 'ok', 'ok'], ['Receipt', 'ok', 'fail', 'ok', 'fail'], ['Statement', 'fail', 'ok', 'fail', 'ok']];
+ART['Form Template Linter'] = () => win('form-template-linter · 3 templates', `
+${LINT.map(([n, ...r], i) => { const y = 72 + i * 150; let x = 290; return `${R(32, y, 896, 126, { rx: 14 })}${T(60, y + 74, n, { size: 30, w: 700 })}${['Logo', 'Fields', 'Fonts', 'Page'].map((c, j) => { const ok = r[j] === 'ok'; const s = `${c} ${r[j]}`; const w = Math.round(s.length * 12.6 + 34); const p = PILL(x, y + 44, s, ok ? 'em' : 'rd', w, 40); x += w + 12; return p; }).join('')}`; }).join('')}`);
+
+// Test Evidence Pack: four test rows with a status word and a page number, as the pages of one PDF.
+const EV = [['Passed', 'Login with a saved account', 'em'], ['Failed', 'Export a monthly report', 'rd'], ['Flaky', 'Search after a sync', 'am'], ['Skipped', 'Print a statement', 'sl']];
+ART['Test Evidence Pack'] = () => win('test-evidence-pack.pdf · 4 tests', `
+${EV.map(([s, n, c], i) => `${R(32, 72 + i * 112, 896, 96, { rx: 14 })}${PILL(56, 100 + i * 112, s, c, 140, 40)}${T(224, 128 + i * 112, n, { size: 28, w: 600 })}${T(904, 128 + i * 112, 'page ' + (i + 2), { size: 24, fill: 'var(--text-3)', anchor: 'end' })}`).join('')}`);
+
 // Escalation Router: a ticket on the left, the route through three tiers on the right.
 ART['Escalation Router'] = () => win('escalation-router · sample ticket', `
 ${R(32, 72, 300, 440, { rx: 14 })}${PILL(56, 96, 'High', 'rd', 90)}${PILL(160, 96, 'Business', 'am', 150)}${["Login fails for", "every user on", "the team account"].map((l, i) => T(56, 216 + i * 44, l, { size: 24, fill: 'var(--text-2)' })).join('')}

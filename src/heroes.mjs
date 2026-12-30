@@ -81,6 +81,22 @@ export const HEROES = {
     facts: ['For: a team lead or operations manager asked whether AI help is working', 'Decides: how merge time, review rounds, size and quick fixes compare, and whether a group is too small to compare', 'Stack: React and Vite, installable', 'Privacy: runs in your browser, nothing is sent'],
     caption: 'The real app: finished changes in, numbers side by side out.',
   },
+  '/apps/form-template-linter/': {
+    color: APPS,
+    shots: '/assets/apps/form-template-linter',
+    alt: 'The real app: print form templates and a field list are pasted in, and each template shows four checks (logo, fields, fonts and page number) with what to fix.',
+    line: 'Paste print form templates and the fields your data has, and see which are missing a logo, use an unknown field, mix fonts or lack a page number.',
+    facts: ['For: a support or operations lead who owns printed forms', 'Decides: which templates are safe to print, and what to fix in the rest', 'Stack: React and Vite, installable', 'Privacy: runs in your browser, nothing is sent'],
+    caption: 'The real app: templates and fields in, four checks for each out.',
+  },
+  '/apps/test-evidence-pack/': {
+    color: APPS,
+    shots: '/assets/apps/test-evidence-pack',
+    alt: 'The real app: test results and screenshots are loaded, and a PDF is built with a summary page and a page for each test with its status, proof and picture.',
+    line: 'Load test results and screenshots and get one PDF: a summary page, then a page for each test with its status, proof and picture.',
+    facts: ['For: a QA or release lead who has to hand over proof of a test run', 'Decides: what each test shows, as a word as well as a colour', 'Stack: React and Vite, installable', 'Privacy: runs in your browser, nothing is sent'],
+    caption: 'The real app: results and screenshots in, one PDF out.',
+  },
   '/training/qa-automation-onboarding/': {
     color: TRAINING,
     line: 'Ten one-hour days take a tester who has never written code to a running Playwright test.',
@@ -198,12 +214,15 @@ export function withHero(html, url, note, art) {
   // A page with a large illustration shows that one; the others show the small animation.
   // A recording comes in two files, one recorded in the light theme and one in the dark theme; the one that matches the theme shows.
   const recording = (f, st, cls) => `<video class="hero-big appvid ${cls}" muted playsinline preload="none" poster="${f}.png" style="background:url(${f}.png) center/cover no-repeat" data-start="${st}" aria-label="${esc(hero.alt)}" width="1200" height="630"><source src="${f}.webm" type="video/webm"></video>`;
-  const picture = hero.vid
+  const shot = (f, cls) => `<img class="hero-big appvid ${cls}" src="${f}.png" alt="${esc(hero.alt)}" width="1280" height="800">`;
+  const picture = hero.shots
+    ? shot(hero.shots + '-light', 'vl') + shot(hero.shots + '-dark', 'vd')
+    : hero.vid
     ? recording(hero.vid + '-light', hero.start[0], 'vl') + recording(hero.vid + '-dark', hero.start[1], 'vd')
     : hero.image
     ? `<img class="hero-big" src="${hero.image}" alt="${esc((fs.readFileSync(new URL('..' + hero.image, import.meta.url), 'utf8').match(/<desc[^>]*>([^<]+)<\/desc>/) || [, hero.alt])[1])}" width="1200" height="630">`
     : `<div class="thumb run" role="img" aria-label="${esc(hero.alt)}">${art(hero.art)}</div>`;
-  const show = `<figure class="hero-art" style="--sc:${hero.color}">${picture}<figcaption>${esc(hero.caption)}${hero.vid ? '' : ' <span class="vbtns"><button type="button" class="replay">Replay</button></span>'}</figcaption></figure>`;
+  const show = `<figure class="hero-art" style="--sc:${hero.color}">${picture}<figcaption>${esc(hero.caption)}${hero.vid || hero.shots ? '' : ' <span class="vbtns"><button type="button" class="replay">Replay</button></span>'}</figcaption></figure>`;
   // "At a Glance" heads both columns instead of sitting beside an empty heading.
   return html
     .replace(/<th>At a Glance<\/th>\s*<th><\/th>/, '<th colspan="2">At a Glance</th>')

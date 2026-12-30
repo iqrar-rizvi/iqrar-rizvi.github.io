@@ -91,11 +91,11 @@ test('the Automation Platform tile ties its footer to the package count, and the
   expect(rows).toContain('I. Rizvi');
 });
 
-test('the Workbench picture says 9 tools, and the Release row keeps a gap above Support', async ({ page, request }) => {
+test('the Workbench picture says 11 tools, and the Release row keeps a gap above Support', async ({ page, request }) => {
   for (const f of ['light', 'dark']) {
     const svg = await (await request.get(`/assets/tiles/workbench-${f}.svg`)).text();
-    expect(svg).toContain('TOOLS (9)');
-    expect(svg).toContain('+ 5 more');
+    expect(svg).toContain('TOOLS (11)');
+    expect(svg).toContain('+ 7 more');
   }
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
@@ -104,9 +104,9 @@ test('the Workbench picture says 9 tools, and the Release row keeps a gap above 
   expect(await page.locator('.try .cat dd').first().evaluate((e) => parseFloat(getComputedStyle(e).rowGap))).toBeGreaterThanOrEqual(8);
 });
 
-const DETAIL = ['/apps/release-test-plan/', '/apps/escalation-router/', '/apps/alert-enrichment/', '/apps/delivery-metrics/', '/operations/upload-audit/'];
+const DETAIL = ['/apps/release-test-plan/', '/apps/escalation-router/', '/apps/alert-enrichment/', '/apps/delivery-metrics/', '/apps/form-template-linter/', '/apps/test-evidence-pack/', '/operations/upload-audit/'];
 
-test('the five Workbench detail pages put the title first, then one line, then the buttons, then a two-row facts strip', async ({ page }) => {
+test('the seven Workbench detail pages put the title first, then one line, then the buttons, then a two-row facts strip', async ({ page }) => {
   for (const url of DETAIL) {
     await page.goto(url);
     await expect(page.locator('.hero-text > h1:first-child + .lead + .crumb + .meta-strip'), url).toHaveCount(1);
@@ -199,7 +199,7 @@ test('Release Test Plan: the facts are one At a Glance card with a footer line, 
 });
 
 // Proof visuals (added 2026-12-29): colour carries meaning (coral this app or package, blue the wider suite, green clean or passing, amber something to watch), and the words and numbers always stay visible.
-const PROOF_PAGES = ['/apps/release-test-plan/', '/apps/release-gate/', '/apps/escalation-router/', '/apps/alert-enrichment/', '/apps/delivery-metrics/', '/operations/upload-audit/', '/operations/schema-docs/', '/operations/ap-controls/', '/operations/rollout-gate/'];
+const PROOF_PAGES = ['/apps/release-test-plan/', '/apps/release-gate/', '/apps/escalation-router/', '/apps/alert-enrichment/', '/apps/delivery-metrics/', '/apps/form-template-linter/', '/apps/test-evidence-pack/', '/operations/upload-audit/', '/operations/schema-docs/', '/operations/ap-controls/', '/operations/rollout-gate/'];
 for (const scheme of ['dark', 'light']) {
   test(`every Operations proof tile has a coloured top accent and no icon and a readable lead number (${scheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme });

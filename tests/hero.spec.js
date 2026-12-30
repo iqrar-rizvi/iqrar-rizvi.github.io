@@ -4,7 +4,7 @@ import { HEROES } from '../src/heroes.mjs';
 // Named here so that losing a panel fails, not just loses its tests.
 test('these pages have a top panel', () => {
   expect(Object.keys(HEROES)).toEqual([
-    '/apps/release-triage/', '/apps/release-gate/', '/apps/release-test-plan/', '/apps/escalation-router/', '/apps/claim-finder/', '/apps/alert-enrichment/', '/apps/omitted-steps/', '/apps/delivery-metrics/',
+    '/apps/release-triage/', '/apps/release-gate/', '/apps/release-test-plan/', '/apps/escalation-router/', '/apps/claim-finder/', '/apps/alert-enrichment/', '/apps/omitted-steps/', '/apps/delivery-metrics/', '/apps/form-template-linter/', '/apps/test-evidence-pack/',
     '/training/qa-automation-onboarding/',
     '/training/git-workflow-guide/',
     '/training/jira-workflow-guide/',
@@ -70,7 +70,7 @@ test('the top panels do not take their padding from the home page', async ({ pag
 test('every tile on the home page is a drawing with the same shape, and the Workbench picture is there', async ({ request, page }) => {
   await page.goto('/');
   const shapes = await page.locator('a.card .shot.thumb').evaluateAll((l) => l.map((e) => Math.round((e.getBoundingClientRect().width / e.getBoundingClientRect().height) * 100)));
-  expect(shapes.length).toBe(35);
+  expect(shapes.length).toBe(37);
   expect(new Set(shapes).size).toBe(1);
   for (const src of ['/assets/tiles/workbench-light.svg', '/assets/tiles/workbench-dark.svg']) {
     const r = await request.get(src);

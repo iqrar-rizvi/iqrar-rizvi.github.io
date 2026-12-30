@@ -11,10 +11,12 @@ const APPS = [
   ['alert-enrichment', 'Alert Enrichment'],
   ['omitted-steps', 'Omitted-Step Finder'],
   ['delivery-metrics', 'AI Delivery Metrics'],
+  ['form-template-linter', 'Form Template Linter'],
+  ['test-evidence-pack', 'Test Evidence Pack'],
 ];
 const SECTIONS = ['The Problem', 'Who It Is For', 'How It Decides', 'How It Was Checked', 'Limits'];
 // Release Gate says who it is for in the top panel, so it has no card for it.
-const sectionsFor = (slug) => (slug === 'release-gate' || slug === 'release-test-plan' || slug === 'escalation-router' || slug === 'claim-finder' || slug === 'alert-enrichment' || slug === 'omitted-steps' || slug === 'delivery-metrics' ? SECTIONS.filter((s) => s !== 'Who It Is For') : SECTIONS);
+const sectionsFor = (slug) => (slug === 'release-gate' || slug === 'release-test-plan' || slug === 'escalation-router' || slug === 'claim-finder' || slug === 'alert-enrichment' || slug === 'omitted-steps' || slug === 'delivery-metrics' || slug === 'form-template-linter' || slug === 'test-evidence-pack' ? SECTIONS.filter((s) => s !== 'Who It Is For') : SECTIONS);
 
 test('the Workbench panel covers the suite and Release Gate is a tile in Operations, and each opens its detail page or the app', async ({ page }) => {
   await page.goto('/');
@@ -115,3 +117,14 @@ test('Release Gate: the top is text only, with no recording and no Replay or Pau
   await expect(page.locator('.hero').getByRole('button')).toHaveCount(0);
 });
 
+
+test('the two newest tool pages show their own run counts and the Workbench full-suite count, and the share bar adds up', async ({ page }) => {
+  for (const [slug, own] of [['form-template-linter', 62], ['test-evidence-pack', 60]]) {
+    await page.goto(`/apps/${slug}/`);
+    await expect(page.locator('.proof .k-app b')).toHaveText(String(own));
+    await expect(page.locator('.proof .k-all b')).toHaveText('960');
+    await expect(page.locator('.pf-total b')).toHaveText('960');
+    const keys = await page.locator('.fn-key li b').allTextContents();
+    expect(Number(keys[0]) + Number(keys[1])).toBe(960);
+  }
+});
