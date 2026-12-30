@@ -28,9 +28,12 @@ const CSS_DASHBOARD = `.attn{display:flex;flex-wrap:wrap;align-items:center;gap:
 .bar-row{display:grid;grid-template-columns:minmax(120px,170px) 1fr 24px;align-items:center;gap:12px;font-size:14px}
 .bar-row .cat{color:var(--muted);text-align:right}
 .bar-row .track{display:block;border-left:1px solid var(--axis)}
-.bar-row .fill{display:block;height:20px;min-width:4px;border-radius:0 4px 4px 0;background:var(--warn)}
+.bar-row .fill{display:block;height:20px;min-width:4px;border-radius:0 4px 4px 0;background:var(--bad)}
 .bar-row .val{font-weight:600;font-variant-numeric:tabular-nums}
 .pr-latest{border-top:1px solid var(--grid);padding-top:12px;margin-top:16px;font-size:14px}
+:root{--bad:#a94d2b}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bad:#d97757}}
+:root[data-theme=dark]{--bad:#d97757}
 .hmwrap{container-type:inline-size;margin:0 0 4px}
 .hm{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 8px}
 .hm-days{display:grid;grid-template-rows:repeat(5,40px);gap:4px;margin-top:24px;font-size:13px;color:var(--muted)}
@@ -83,7 +86,13 @@ const trackerPage = (file, name) => ({ file: `assets/enablement-trackers/sample/
 
 export const PAGES = [
   { file: 'assets/upload-audit/sample-dashboard.html', section: 'Operations', name: 'Upload Audit Dashboard', back: ['../../operations/upload-audit/', 'Back To Upload Audit'], pill: PILL, w: '1440px', css: CSS_DASHBOARD, heatmap: true },
-  { file: 'assets/rollout-gate/sample-report.html', section: 'Operations', name: 'Rollout Gate Sample Report', back: ['../../operations/rollout-gate/', 'Back To Rollout Gate'], pill: PILL, w: '1200px', css: '' },
+  { file: 'assets/rollout-gate/sample-report.html', section: 'Operations', name: 'Rollout Gate Sample Report', back: ['../../operations/rollout-gate/', 'Back To Rollout Gate'], pill: PILL, w: '1200px', css: `.scn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;align-items:start}
+.scn{margin:0;background:var(--surface);border-radius:12px;box-shadow:0 0 0 1px var(--ring);padding:4px 16px}
+.scn[open]{grid-column:1/-1;margin:0;padding-bottom:12px}
+.scn summary{display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:4px;padding:10px 0;min-height:44px;align-items:start;color:var(--fg)}
+.scn summary::before{grid-row:1/3}
+.scn summary code{font-weight:700}
+.scn-meta{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:400;color:var(--muted)}` },
   { file: 'assets/ap-controls/sample-report.html', section: 'Operations', name: 'AP Controls Sample Report', back: ['../../operations/ap-controls/', 'Back To AP Controls'], pill: PILL, w: '1200px', css: '' },
   { file: 'assets/schema-docs/sample-dictionary.html', section: 'Operations', name: 'Schema Docs Sample Dictionary', back: ['../../operations/schema-docs/', 'Back To Schema Docs'], pill: PILL, w: '1200px', css: '', csp: true },
   { file: 'assets/knowledge-base/sample-search.html', section: 'Enablement', name: 'Knowledge Base Sample Search', back: ['../../enablement/knowledge-base/', 'Back To Knowledge Base'], pill: 'Read Only \u00b7 Illustrative Examples', w: '760px', css: CSS_KB },

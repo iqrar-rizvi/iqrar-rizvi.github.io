@@ -103,11 +103,11 @@ function buildRolloutGate() {
 <p>Traffic is back to ${esc(rb.trafficPreviousVersion)}% on the previous version and ${esc(rb.trafficNewVersion)}% on the new one. No later stage can start.</p>
 <p class="muted">${esc(rb.reason)}. Observations ignored for stages that were not reached: ${esc(shown.result.ignoredObservations)}.</p>
 </div>`;
-  const others = runs.filter((r) => r !== shown).map((r) => `<details><summary>${esc(r.name)}: ${esc(where(r.result))}</summary>
+  const others = '<div class="scn-grid">\n' + runs.filter((r) => r !== shown).map((r) => `<details class="scn"><summary><code>${esc(r.name)}</code><span class="scn-meta">${outcomeChip(r.result.outcome)} ${esc(where(r.result))}</span></summary>
 <p>${esc(r.about)}</p>
 ${stageTable(`Stages of ${r.name}`, r.result)}
 ${r.result.rollback ? `<p><strong>Automatic rollback at ${esc(r.result.rollback.stage)}:</strong> gate ${esc(r.result.rollback.gate)}, saw ${esc(r.result.rollback.observed)}, limit ${esc(r.result.rollback.limit)}.</p>` : ''}
-</details>`).join('\n');
+</details>`).join('\n') + '\n</div>';
   const statTile = (cls, label, value, note, pill, sym) => `<div class="stat ${cls}"><span class="label">${label}</span><span class="value">${value}</span><span class="note">${note}</span><span class="pill ${cls}"><span aria-hidden="true">${sym}</span> ${pill}</span></div>`;
   const stats = `<section class="stats" aria-label="Summary">
 ${statTile('', 'Scenarios Run', runs.length, 'built-in mock scenarios', 'Complete', '\u2713')}

@@ -86,7 +86,6 @@ td.nw{white-space:nowrap}
 td:first-child{font-weight:600}
 td.m{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:13px;white-space:nowrap}
 tbody tr:nth-child(even) td,tbody tr:nth-child(even) th{background:var(--zebra)}
-tbody tr:hover td,tbody tr:hover th{background:color-mix(in srgb,var(--series) 10%,var(--surface))}
 tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
 .null{font-style:italic;color:var(--muted)}
 .bar{display:inline-block;width:120px;height:10px;border:1px solid var(--ring);border-radius:5px;vertical-align:middle;margin-right:8px;overflow:hidden}
@@ -95,7 +94,10 @@ pre{overflow-x:auto;padding:12px;border-radius:12px;background:var(--page);box-s
 ul.facts{padding-left:20px}
 details{margin:12px 0 0}
 details[open]{margin-bottom:18px}
-summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--muted);font-size:14px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font-weight:700;font-size:18px;line-height:1;color:var(--accent);width:1ch;text-align:center}
+details[open]>summary::before{content:"\2212"}
+summary{list-style:none;gap:10px;min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--muted);font-size:14px;font-weight:600}
 section[hidden],[hidden]{display:none}
 form{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
 label{display:block;font-weight:600;margin:0 0 4px;width:100%}
@@ -120,9 +122,12 @@ footer{margin:2rem 0 1rem;color:var(--muted);font-size:14px}
 .bar-row{display:grid;grid-template-columns:minmax(120px,170px) 1fr 24px;align-items:center;gap:12px;font-size:14px}
 .bar-row .cat{color:var(--muted);text-align:right}
 .bar-row .track{display:block;border-left:1px solid var(--axis)}
-.bar-row .fill{display:block;height:20px;min-width:4px;border-radius:0 4px 4px 0;background:var(--warn)}
+.bar-row .fill{display:block;height:20px;min-width:4px;border-radius:0 4px 4px 0;background:var(--bad)}
 .bar-row .val{font-weight:600;font-variant-numeric:tabular-nums}
 .pr-latest{border-top:1px solid var(--grid);padding-top:12px;margin-top:16px;font-size:14px}
+:root{--bad:#a94d2b}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bad:#d97757}}
+:root[data-theme=dark]{--bad:#d97757}
 .hmwrap{container-type:inline-size;margin:0 0 4px}
 .hm{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 8px}
 .hm-days{display:grid;grid-template-rows:repeat(5,40px);gap:4px;margin-top:24px;font-size:13px;color:var(--muted)}
