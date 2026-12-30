@@ -56,7 +56,7 @@ test('the sample dashboard is the package file: one self-contained page with 8 q
   const r = await request.get('/assets/upload-audit/sample-dashboard.html');
   expect(r.status()).toBe(200);
   const html = await r.text();
-  expect(html).toContain('8 queries run. 20 problems flagged in 6 of 6 problem checks.');
+  expect(html).toContain('20 problems flagged in 6 of 6 checks.');
   expect(html).not.toMatch(/https?:\/\//);
   expect(html).not.toMatch(/<(link|img|iframe)\b|<script[^>]*\ssrc=/i);
   expect(fs.statSync(new URL('../assets/upload-audit/sample-dashboard.html', import.meta.url)).size).toBeLessThan(80 * 1024); // 40 KB before the shared look; about 69 KB with the KPI chips, collapsible cards, diagram, filter and Missing Docs list (about 9 KB of CSS) and the heatmap
@@ -70,30 +70,43 @@ test('the Upload Audit sample has the dashboard look: top bar, Watch banner, fiv
   await expect(page.locator('header.topbar')).toContainText('Read Only');
   await expect(page.locator('header.topbar a.tb')).toHaveAttribute('href', '../../operations/upload-audit/');
   await expect(page.locator('h1')).toHaveText('Upload Audit Dashboard');
-  expect(await page.locator('h2').allTextContents()).toEqual(['Uploads Per Day', 'Problems By Type', 'Flagged Rows', 'Usage By Uploader']);
+  expect(await page.locator('h2').allTextContents()).toEqual(['Daily Upload Volume & Gaps (Jan 5 – Apr 10)', 'Problems By Type', 'Flagged Rows', 'Usage By Uploader']);
   await expect(page.locator('#status')).toContainText('Watch:');
-  await expect(page.locator('#status')).toContainText('8 queries run. 20 problems flagged in 6 of 6 problem checks. 3 working days with no upload.');
-  // Five stat cards: every one carries a word (Complete, Flagged, Needs A Look), and the numbers come from the page data.
+  await expect(page.locator('#status')).toContainText('Watch: 20 problems flagged in 6 of 6 checks. 3 working days with no upload.');
+  // Five stat cards: every one carries a word (Complete, Flagged, Gaps) and an icon, and the numbers come from the page data.
   const stats = page.locator('.stats .stat');
   await expect(stats).toHaveCount(5);
   expect(await stats.locator('.value').allTextContents()).toEqual(['8', '20', '6 of 6', '3', '584']);
-  for (const t of await stats.locator('.pill').allTextContents()) expect(t).toMatch(/Complete|Flagged|Needs A Look/);
-  await expect(page.locator('.stat.warn')).toHaveCount(3);
-  // The side card has one proportional bar per problem type, with the number as text.
+  expect(await stats.locator('.label').allTextContents()).toEqual(['Queries Run', 'Problems Flagged', 'Checks With Findings', 'No-Upload Days', 'Lines Uploaded']);
+  expect(await stats.locator('.note').allTextContents()).toEqual(['Read only', 'across 6 checks', 'every problem check flagged rows', 'of 68 working days', 'in 65 files from 3 uploaders']);
+  expect((await stats.locator('.pill').allTextContents()).map((t) => t.replace(/\s+/g, ' ').trim())).toEqual(['✓ Complete', '⚠︎ 20 Flagged', '⚠︎ Flagged', '⚠︎ 3 Gaps', '✓ Complete']);
+  await expect(stats.locator('.pill.ok')).toHaveCount(2);
+  await expect(stats.locator('.pill.bad')).toHaveCount(2);
+  await expect(stats.locator('.pill.warn')).toHaveCount(1);
+  // The side card has one proportional bar per problem type, largest first, with the number as text.
   const rows = page.locator('.bars .bar-row');
   await expect(rows).toHaveCount(6);
-  expect(await rows.locator('.val').allTextContents()).toEqual(['4', '2', '4', '5', '2', '3']);
+  expect(await rows.locator('.cat').allTextContents()).toEqual(['Late Entries', 'Closed Order Charges', 'Duplicate Lines', 'Upload Gaps', 'Cost Drift', 'Row Count Mismatch']);
+  expect(await rows.locator('.val').allTextContents()).toEqual(['5', '4', '4', '3', '2', '2']);
+  await expect(page.locator('.pr-latest')).toHaveText('Most flagged: Late Entries (5 of 20)');
   const sideBySide = await page.evaluate(() => { const [a, b] = [...document.querySelectorAll('.two > .card')].map((e) => e.getBoundingClientRect()); return b.left >= a.right - 1 && Math.abs(a.top - b.top) < 4; });
   expect(sideBySide).toBe(true);
-  // The calendar heatmap: 14 weeks by Monday to Friday, 68 working days plus 2 holidays that are not working days, 3 hatched no-upload days.
-  await expect(page.locator('.hm .wk')).toHaveCount(14);
-  await expect(page.locator('.hm .cell')).toHaveCount(70);
-  await expect(page.locator('.hm .cell.off')).toHaveCount(2);
-  await expect(page.locator('.hm .cell.none')).toHaveCount(3);
-  expect(await page.locator('.hm .cell.none').evaluateAll((l) => l.map((e) => e.getAttribute('aria-label')))).toEqual(['2026-01-22 Thursday: no upload', '2026-02-26 Thursday: no upload', '2026-03-19 Thursday: no upload']);
-  await expect(page.locator('.hm .cell[aria-label="2026-01-13 Tuesday: 17 lines"]')).toHaveAttribute('title', '2026-01-13 Tuesday: 17 lines');
-  await expect(page.locator('.hmwrap .legend li')).toHaveCount(6);
-  await expect(page.locator('#h-chart ~ .sub').last()).toContainText('Average 8.6 lines a working day. Most in one day: 17, on 2026-01-13.');
+  // The bar chart: one bar per working day (68), three no-upload tags with their dates, the y and x axis labels, the summary computed from the day table, and no heatmap left.
+  const svg = page.locator('.cw svg:visible');
+  await expect(svg).toHaveCount(1);
+  await expect(svg).toHaveAttribute('role', 'img');
+  await expect(svg.locator('title').first()).toHaveText('Lines uploaded per working day');
+  await expect(svg.locator('desc')).toContainText('68 working days');
+  await expect(svg.locator('rect.dbar')).toHaveCount(68);
+  await expect(svg.locator('rect.zero')).toHaveCount(3);
+  expect(await svg.locator('.tag text:not(.bang)').allTextContents()).toEqual(['No Upload (Jan 22)', 'No Upload (Feb 26)', 'No Upload (Mar 19)']);
+  expect(await svg.locator('.tick').allTextContents()).toEqual(['0', '5', '10', '15', '20', 'Jan 5', 'Jan 19', 'Feb 2', 'Feb 16', 'Mar 2', 'Mar 16', 'Mar 30', 'Apr 6']);
+  await expect(svg.locator('.ylab')).toHaveText('Lines Uploaded');
+  await expect(svg.locator('rect.dbar', { has: page.locator('title', { hasText: '2026-01-13: 17 lines' }) })).toHaveCount(1);
+  await expect(page.locator('#h-chart')).toHaveText('Daily Upload Volume & Gaps (Jan 5 – Apr 10)');
+  await expect(page.locator('.chart-sum')).toHaveText('Average 8.6 lines/day · Peak: 17 on Jan 13 · 3 days with no upload: Jan 22, Feb 26, Mar 19');
+  await expect(page.locator('.hm, .hmwrap, .cell')).toHaveCount(0);
+  expect(await page.locator('details table tbody tr').count()).toBe(68);
   await expect(page.locator('section[data-problem]')).toHaveCount(6);
   await expect(page.locator('footer')).toContainText('Read-only');
   // Chips: at least 44px, one pressed at a time, and a pick hides the other problem cards.
@@ -112,10 +125,13 @@ test('the Upload Audit sample has the dashboard look: top bar, Watch banner, fiv
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   const stacked = await page.evaluate(() => { const [a, b] = [...document.querySelectorAll('.two > .card')].map((e) => e.getBoundingClientRect()); return b.top >= a.bottom - 1; });
   expect(stacked).toBe(true);
-  // At 390px the heatmap turns so each row is a week; it still has no sideways scroll of its own.
-  const rotated = await page.evaluate(() => { const [a, b] = [...document.querySelectorAll('.wk')].map((e) => e.getBoundingClientRect()); return b.top >= a.bottom - 1; });
-  expect(rotated).toBe(true);
-  expect(await page.evaluate(() => { const h = document.querySelector('.hmwrap'); return h.scrollWidth <= h.clientWidth; })).toBe(true);
+  // At 390px the chart switches to its narrow layout (fewer date labels), still one bar per working day, and has no sideways scroll of its own.
+  const narrow = page.locator('.cw svg:visible');
+  await expect(narrow).toHaveCount(1);
+  await expect(narrow.locator('rect.dbar')).toHaveCount(68);
+  expect(await narrow.locator('.tick').allTextContents()).toEqual(['0', '5', '10', '15', '20', 'Jan 5', 'Feb 2', 'Mar 2', 'Mar 30']);
+  expect(await narrow.locator('.tag text:not(.bang)').allTextContents()).toEqual(['No Upload (Jan 22)', 'No Upload (Feb 26)', 'No Upload (Mar 19)']);
+  expect(await page.evaluate(() => { const h = document.querySelector('.cw'); return h.scrollWidth <= h.clientWidth; })).toBe(true);
 });
 
 for (const scheme of ['light', 'dark']) {

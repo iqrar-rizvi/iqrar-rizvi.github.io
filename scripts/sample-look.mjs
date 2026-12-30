@@ -1,7 +1,7 @@
 // The one look shared by the nine sample pages under assets/ (the six samples; the Enablement Trackers sample is four pages).
 // Single sources: scripts/sample-shared.css (colours, top bar, cards, chips, tables, banner) and scripts/sample-shared.js (the light and dark toggle).
 // applyLook() puts both into a page between markers, adds the top bar (breadcrumb, Read Only pill, back link, theme toggle) and, for the
-// dashboard, rebuilds the Uploads Per Day heatmap from the page's own day table. It is safe to run again: it replaces what it put there before.
+// dashboard, rebuilds the daily upload bar chart from the page's own day table. It is safe to run again: it replaces what it put there before.
 // Run: node scripts/sample-look.mjs          (restyle every sample page in place)
 //      node scripts/sample-look.mjs --check  (exit 1 if any page is out of date; the specs use the same check)
 // scripts/build-samples.mjs calls applyLook() after it regenerates a page, so the look survives regeneration.
@@ -37,38 +37,33 @@ const CSS_DASHBOARD = `.attn{display:flex;flex-wrap:wrap;align-items:center;gap:
 :root{--bad:#a94d2b}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bad:#d97757}}
 :root[data-theme=dark]{--bad:#d97757}
-.hmwrap{container-type:inline-size;margin:0 0 4px}
-.hm{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 8px}
-.hm-days{display:grid;grid-template-rows:repeat(5,40px);gap:4px;margin-top:24px;font-size:13px;color:var(--muted)}
-.hm-days span{display:flex;align-items:center}
-.hm-days .sp{display:none}
-.hm-weeks{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px}
-.wk{display:grid;grid-template-rows:20px repeat(5,40px);gap:4px}
-.wl{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden}
-.cell{display:grid;place-items:center;border-radius:6px;font-size:13px;font-variant-numeric:tabular-nums;color:var(--fg);box-shadow:inset 0 0 0 1px var(--ring);min-width:0}
-.cell.l1{background:color-mix(in srgb,var(--series) 18%,var(--surface))}
-.cell.l2{background:color-mix(in srgb,var(--series) 38%,var(--surface))}
-.cell.l3{background:color-mix(in srgb,var(--series) 62%,var(--surface))}
-.cell.l4{background:var(--series);color:var(--surface);font-weight:600}
-.cell.none,.sw.none{background:repeating-linear-gradient(135deg,var(--surface) 0 4px,color-mix(in srgb,var(--bad) 55%,var(--surface)) 4px 6px);box-shadow:inset 0 0 0 1.5px var(--bad)}
-.cell.none b{background:var(--surface);color:var(--fg);padding:1px 5px;border-radius:4px;font-size:12px}
-.cell.off,.sw.off{background:none;box-shadow:none;border:1px dashed var(--faint);color:var(--muted)}
-.legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:14px 0 0;padding:0;list-style:none;font-size:13px;color:var(--muted)}
+:root{--bar-a:#2f7a80;--bar-b:#55709b}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bar-a:#5fb0b4;--bar-b:#8aa4d6}}
+:root[data-theme=dark]{--bar-a:#5fb0b4;--bar-b:#8aa4d6}
+.cw{container-type:inline-size;margin:0 0 4px}
+.cw svg{display:block;width:100%;height:auto;font-family:inherit}
+.cw .svg-narrow{display:none}
+@container (max-width:560px){.cw .svg-wide{display:none}.cw .svg-narrow{display:block}}
+.cw .grid{stroke:var(--grid);stroke-width:1}
+.cw .tick,.cw .ylab{fill:var(--muted);font-size:12px}
+.cw .dbar.w0{fill:var(--bar-a)}
+.cw .dbar.w1{fill:var(--bar-b)}
+.cw .band{fill:color-mix(in srgb,var(--bad) 16%,transparent)}
+.cw .zero{fill:var(--bad)}
+.cw .off{stroke:var(--faint);stroke-width:1;stroke-dasharray:3 3}
+.cw .lead{stroke:var(--bad);stroke-width:1}
+.cw .tag rect{fill:color-mix(in srgb,var(--bad) 12%,var(--surface));stroke:var(--bad);stroke-width:1}
+.cw .tag text{fill:var(--bad);font-size:12px;font-weight:600}
+.cw .tag .tri{fill:var(--bad)}
+.cw .tag .bang{fill:var(--surface);font-size:9px;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:12px 0 0;padding:0;list-style:none;font-size:13px;color:var(--muted)}
 .legend li{display:inline-flex;align-items:center;gap:6px}
-.sw{display:inline-block;width:18px;height:18px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--ring)}
-.sw.l1{background:color-mix(in srgb,var(--series) 18%,var(--surface))}
-.sw.l2{background:color-mix(in srgb,var(--series) 38%,var(--surface))}
-.sw.l3{background:color-mix(in srgb,var(--series) 62%,var(--surface))}
-.sw.l4{background:var(--series)}
-@container (max-width:520px){
-.hm{grid-template-columns:minmax(0,1fr)}
-.hm-days{grid-template-rows:none;grid-template-columns:64px repeat(5,minmax(0,1fr));margin:0 0 4px}
-.hm-days .sp{display:block}
-.hm-days span{justify-content:center}
-.hm-weeks{grid-template-columns:minmax(0,1fr)}
-.wk{grid-template-rows:none;grid-template-columns:64px repeat(5,minmax(0,1fr));grid-auto-rows:40px}
-.wl{align-self:center}
-}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px}
+.sw.w0{background:var(--bar-a)}
+.sw.w1{background:var(--bar-b);margin-left:-3px}
+.sw.gap{background:color-mix(in srgb,var(--bad) 30%,var(--surface));box-shadow:inset 0 -3px 0 var(--bad)}
+.sw.offd{width:0;height:16px;border-radius:0;border-left:1px dashed var(--faint);margin:0 6px}
+.chart-sum{margin:12px 0 0;color:var(--fg)}
 @media (max-width:520px){.bar-row{grid-template-columns:minmax(90px,120px) 1fr 24px}}`;
 
 const CSS_TRACKERS = `.cards .card h2{margin:0 0 4px}
@@ -148,7 +143,7 @@ const T = '../../../enablement/enablement-trackers/';
 const trackerPage = (file, name) => ({ file: `assets/enablement-trackers/sample/${file}`, section: 'Enablement', name, back: [T, 'Back To Enablement Trackers'], pill: PILL, w: '1200px', css: CSS_TRACKERS, csp: false });
 
 export const PAGES = [
-  { file: 'assets/upload-audit/sample-dashboard.html', section: 'Operations', name: 'Upload Audit Dashboard', back: ['../../operations/upload-audit/', 'Back To Upload Audit'], pill: PILL, w: '1440px', css: CSS_DASHBOARD, heatmap: true },
+  { file: 'assets/upload-audit/sample-dashboard.html', section: 'Operations', name: 'Upload Audit Dashboard', back: ['../../operations/upload-audit/', 'Back To Upload Audit'], pill: PILL, w: '1440px', css: CSS_DASHBOARD, chart: true },
   { file: 'assets/rollout-gate/sample-report.html', section: 'Operations', name: 'Rollout Gate Sample Report', back: ['../../operations/rollout-gate/', 'Back To Rollout Gate'], pill: PILL, w: '1200px', css: `.scn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;align-items:start}
 .scn{margin:0;background:var(--surface);border-radius:12px;box-shadow:0 0 0 1px var(--ring);padding:4px 16px}
 .scn[open]{grid-column:1/-1;margin:0;padding-bottom:12px}
@@ -173,47 +168,74 @@ const topbar = (c) => `<!--sample-topbar:start-->
 <script>${SHARED_JS}</script>
 <!--sample-topbar:end-->`;
 
-// ---- the heatmap: one column per week, one row per weekday, built from the page's own day table
-const WEEKDAY = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+// ---- the bar chart: one bar per working day, built from the page's own day table (inline SVG, two layouts: wide and narrow)
 const MONTH = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const level = (n) => (n <= 5 ? 1 : n <= 8 ? 2 : n <= 11 ? 3 : 4);
+const short = (iso) => `${MONTH[Number(iso.slice(5, 7)) - 1]} ${Number(iso.slice(8, 10))}`;
+const GEOM = {
+  wide: { id: 'w', W: 760, H: 330, L: 56, R: 12, T: 52, B: 34, fs: 12, tagRows: 1, every: 2 },
+  narrow: { id: 'n', W: 340, H: 372, L: 44, R: 8, T: 78, B: 34, fs: 12, tagRows: 3, every: 4 },
+};
 
-export function heatmap(days) {
+function svgChart(days, g) {
   const byDay = new Map(days.map((d) => [d.day, d.lines]));
   const utc = (s) => new Date(`${s}T00:00:00Z`);
   const iso = (d) => d.toISOString().slice(0, 10);
-  const first = utc(days[0].day);
-  const start = new Date(first); start.setUTCDate(start.getUTCDate() - ((start.getUTCDay() + 6) % 7));
+  const start = new Date(utc(days[0].day)); start.setUTCDate(start.getUTCDate() - ((start.getUTCDay() + 6) % 7));
   const last = utc(days[days.length - 1].day);
-  const weeks = [];
-  let seenMonth = -1;
-  for (let w = new Date(start); w <= last; w.setUTCDate(w.getUTCDate() + 7)) {
-    const cells = WEEKDAY.map((name, i) => {
-      const d = new Date(w); d.setUTCDate(d.getUTCDate() + i);
-      const key = iso(d);
-      if (!byDay.has(key)) return `<span class="cell off" role="img" aria-label="${key} ${name}: not a working day" title="${key} ${name}: not a working day"><span aria-hidden="true">\u2013</span></span>`;
-      const n = byDay.get(key);
-      if (n === 0) return `<span class="cell none" role="img" aria-label="${key} ${name}: no upload" title="${key} ${name}: no upload"><b aria-hidden="true">0</b></span>`;
-      const unit = n === 1 ? 'line' : 'lines';
-      return `<span class="cell l${level(n)}" role="img" aria-label="${key} ${name}: ${n} ${unit}" title="${key} ${name}: ${n} ${unit}"><span aria-hidden="true">${n}</span></span>`;
-    });
-    const label = w.getUTCMonth() !== seenMonth ? `${MONTH[w.getUTCMonth()]} ${w.getUTCDate()}` : String(w.getUTCDate());
-    seenMonth = w.getUTCMonth();
-    weeks.push(`<div class="wk"><span class="wl" aria-hidden="true">${label}</span>${cells.join('')}</div>`);
+  const slots = [];
+  for (const w = new Date(start); w <= last; w.setUTCDate(w.getUTCDate() + 7)) {
+    for (let i = 0; i < 5; i += 1) { const d = new Date(w); d.setUTCDate(d.getUTCDate() + i); slots.push(iso(d)); }
   }
+  const YMAX = 20, plotW = g.W - g.L - g.R, plotH = g.H - g.T - g.B, slot = plotW / slots.length, bw = Math.max(2.5, slot * 0.72);
+  const y = (n) => +(g.T + plotH - (n / YMAX) * plotH).toFixed(1);
+  const f = (n) => +n.toFixed(1);
+  const out = [];
+  for (const t of [0, 5, 10, 15, 20]) out.push(`<line class="grid" x1="${g.L}" x2="${g.W - g.R}" y1="${y(t)}" y2="${y(t)}"/><text class="tick" x="${g.L - 6}" y="${y(t) + 4}" text-anchor="end">${t}</text>`);
+  out.push(`<text class="ylab" transform="translate(${g.fs} ${f(g.T + plotH / 2)}) rotate(-90)" text-anchor="middle">Lines Uploaded</text>`);
+  const gaps = [];
+  slots.forEach((day, i) => {
+    const cx = g.L + slot * i + slot / 2, x = f(cx - bw / 2);
+    if (!byDay.has(day)) { out.push(`<line class="off" x1="${f(cx)}" x2="${f(cx)}" y1="${g.T}" y2="${y(0)}"/>`); return; }
+    const n = byDay.get(day);
+    if (n === 0) {
+      gaps.push({ day, cx });
+      out.push(`<rect class="band" x="${f(cx - slot / 2)}" y="${g.T}" width="${f(slot)}" height="${f(plotH)}"/><rect class="dbar zero" x="${x}" y="${y(0) - 3}" width="${f(bw)}" height="3"/>`);
+      return;
+    }
+    out.push(`<rect class="dbar w${Math.floor(i / 5) % 2}" x="${x}" y="${y(n)}" width="${f(bw)}" height="${f(y(0) - y(n))}"><title>${day}: ${n} ${n === 1 ? 'line' : 'lines'}</title></rect>`);
+  });
+  slots.forEach((day, i) => {
+    if (i % 5 !== 0) return;
+    const wk = i / 5, last = wk === slots.length / 5 - 1;
+    if (wk % g.every !== 0 && !(g.every === 2 && last)) return;
+    out.push(`<text class="tick" x="${f(g.L + slot * i + slot / 2)}" y="${g.H - g.B + 18}" text-anchor="middle">${short(day)}</text>`);
+  });
+  gaps.forEach((gp, k) => {
+    const label = `No Upload (${short(gp.day)})`, tw = label.length * 6.3 + 28, row = k % g.tagRows;
+    const ty = g.T - 14 - (g.tagRows - 1 - row) * 24;
+    const tx = Math.min(Math.max(gp.cx - tw / 2, 0), g.W - tw);
+    out.push(`<line class="lead" x1="${f(gp.cx)}" x2="${f(gp.cx)}" y1="${ty + 9}" y2="${g.T}"/><g class="tag" transform="translate(${f(tx)} ${ty - 9})"><rect width="${f(tw)}" height="20" rx="10"/><path class="tri" d="M12 4l6 11H6z"/><text class="bang" x="12" y="14" text-anchor="middle">!</text><text x="24" y="14.5">${label}</text></g>`);
+  });
+  const total = `${days.length} working days`;
+  const nums = days.map((d) => d.lines), none = days.filter((d) => d.lines === 0).map((d) => short(d.day));
+  const desc = `Vertical bars, one per working day, ${total}, ${days[0].day} to ${days[days.length - 1].day}. The most in one day is ${Math.max(...nums)}. ${none.length} working days have no upload: ${none.join(', ')}. The numbers are in the table below the chart.`;
+  return `<svg class="svg-${g.id === 'w' ? 'wide' : 'narrow'}" viewBox="0 0 ${g.W} ${g.H}" role="img" aria-labelledby="ct-${g.id} cd-${g.id}" focusable="false"><title id="ct-${g.id}">Lines uploaded per working day</title><desc id="cd-${g.id}">${esc(desc)}</desc>
+${out.join('\n')}
+</svg>`;
+}
+
+export function chart(days) {
   const nums = days.map((d) => d.lines);
   const max = Math.max(...nums), maxDay = days.find((d) => d.lines === max).day;
-  const none = days.filter((d) => d.lines === 0).map((d) => d.day);
+  const none = days.filter((d) => d.lines === 0).map((d) => short(d.day));
   const avg = (nums.reduce((a, b) => a + b, 0) / nums.length).toFixed(1);
-  return `<!--heatmap:start-->
-<div class="hmwrap"><div class="hm" role="group" aria-label="Lines uploaded per working day, one cell per day, grouped by week">
-<div class="hm-days" aria-hidden="true"><span class="sp"></span>${['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((d) => `<span>${d}</span>`).join('')}</div>
-<div class="hm-weeks">
-${weeks.join('\n')}
-</div></div>
-<ul class="legend" aria-label="Legend"><li><span class="sw l1"></span>1 to 5 lines</li><li><span class="sw l2"></span>6 to 8</li><li><span class="sw l3"></span>9 to 11</li><li><span class="sw l4"></span>12 to 17</li><li><span class="sw none"></span>Hatched, 0: no upload</li><li><span class="sw off"></span>Dashed: not a working day</li></ul></div>
-<p class="sub">Average ${avg} lines a working day. Most in one day: ${max}, on ${maxDay}. Working days with no upload (${none.length}): ${none.join(', ')}.</p>
-<!--heatmap:end-->`;
+  return `<!--chart:start-->
+<div class="cw">
+${svgChart(days, GEOM.wide)}
+${svgChart(days, GEOM.narrow)}
+<ul class="legend" aria-label="Legend"><li><span class="sw w0"></span><span class="sw w1"></span>Lines uploaded (the shade changes each week)</li><li><span class="sw gap"></span>No upload</li><li><span class="sw offd"></span>Dashed line: not a working day</li></ul></div>
+<p class="sub chart-sum">Average ${avg} lines/day \u00b7 Peak: ${max} on ${short(maxDay)} \u00b7 ${none.length} days with no upload: ${none.join(', ')}</p>
+<!--chart:end-->`;
 }
 
 function dayRows(html) {
@@ -404,10 +426,10 @@ export function applyLook(html, c) {
     }
     html = filterScript(funnels(matrix(tiles(html))));
   }
-  if (c.heatmap) {
-    const hm = heatmap(dayRows(html));
-    if (html.includes('<!--heatmap:start-->')) html = html.replace(/<!--heatmap:start-->[\s\S]*?<!--heatmap:end-->/, () => hm);
-    else throw new Error('Put <!--heatmap:start--><!--heatmap:end--> where the chart goes first');
+  if (c.chart) {
+    const ch = chart(dayRows(html));
+    if (html.includes('<!--chart:start-->')) html = html.replace(/<!--chart:start-->[\s\S]*?<!--chart:end-->/, () => ch);
+    else throw new Error('Put <!--chart:start--><!--chart:end--> where the chart goes first');
   }
   return html;
 }

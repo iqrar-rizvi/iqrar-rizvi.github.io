@@ -44,8 +44,8 @@ button.tb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:
 .skip{position:absolute;left:-999px;top:0;background:var(--surface);color:var(--fg);padding:12px 16px;border:2px solid var(--focus)}
 .skip:focus{left:8px;top:8px;z-index:2}
 a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.banner,.status,.box{display:flex;gap:10px;align-items:baseline;margin:0 0 16px;padding:12px 16px;border-radius:12px;font-size:15px;background:color-mix(in srgb,var(--warn) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--warn) 60%,var(--ring))}
-.banner::before,.status::before{content:"!";flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--warn);color:#0b0b0b;font-size:12px;font-weight:700;transform:translateY(3px)}
+.banner,.status,.box{display:flex;gap:10px;align-items:flex-start;--fs:15px;--lh:1.5;line-height:var(--lh);margin:0 0 16px;padding:12px 16px;border-radius:12px;font-size:var(--fs);background:color-mix(in srgb,var(--warn) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--warn) 60%,var(--ring))}
+.banner::before,.status::before{content:"!";flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--warn);color:#0b0b0b;font-size:12px;line-height:1;font-weight:700;margin-block:calc((var(--fs) * var(--lh) - 20px) / 2)}
 .banner.ok{background:color-mix(in srgb,var(--ok) 10%,var(--surface));border-color:color-mix(in srgb,var(--ok) 55%,var(--ring))}
 .banner.ok::before{content:"\2713";background:var(--ok);color:var(--surface)}
 .banner.bad,.box{background:color-mix(in srgb,var(--bad) 9%,var(--surface));border-color:color-mix(in srgb,var(--bad) 55%,var(--ring))}
@@ -128,38 +128,33 @@ footer{margin:2rem 0 1rem;color:var(--muted);font-size:14px}
 :root{--bad:#a94d2b}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bad:#d97757}}
 :root[data-theme=dark]{--bad:#d97757}
-.hmwrap{container-type:inline-size;margin:0 0 4px}
-.hm{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 8px}
-.hm-days{display:grid;grid-template-rows:repeat(5,40px);gap:4px;margin-top:24px;font-size:13px;color:var(--muted)}
-.hm-days span{display:flex;align-items:center}
-.hm-days .sp{display:none}
-.hm-weeks{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px}
-.wk{display:grid;grid-template-rows:20px repeat(5,40px);gap:4px}
-.wl{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden}
-.cell{display:grid;place-items:center;border-radius:6px;font-size:13px;font-variant-numeric:tabular-nums;color:var(--fg);box-shadow:inset 0 0 0 1px var(--ring);min-width:0}
-.cell.l1{background:color-mix(in srgb,var(--series) 18%,var(--surface))}
-.cell.l2{background:color-mix(in srgb,var(--series) 38%,var(--surface))}
-.cell.l3{background:color-mix(in srgb,var(--series) 62%,var(--surface))}
-.cell.l4{background:var(--series);color:var(--surface);font-weight:600}
-.cell.none,.sw.none{background:repeating-linear-gradient(135deg,var(--surface) 0 4px,color-mix(in srgb,var(--bad) 55%,var(--surface)) 4px 6px);box-shadow:inset 0 0 0 1.5px var(--bad)}
-.cell.none b{background:var(--surface);color:var(--fg);padding:1px 5px;border-radius:4px;font-size:12px}
-.cell.off,.sw.off{background:none;box-shadow:none;border:1px dashed var(--faint);color:var(--muted)}
-.legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:14px 0 0;padding:0;list-style:none;font-size:13px;color:var(--muted)}
+:root{--bar-a:#2f7a80;--bar-b:#55709b}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bar-a:#5fb0b4;--bar-b:#8aa4d6}}
+:root[data-theme=dark]{--bar-a:#5fb0b4;--bar-b:#8aa4d6}
+.cw{container-type:inline-size;margin:0 0 4px}
+.cw svg{display:block;width:100%;height:auto;font-family:inherit}
+.cw .svg-narrow{display:none}
+@container (max-width:560px){.cw .svg-wide{display:none}.cw .svg-narrow{display:block}}
+.cw .grid{stroke:var(--grid);stroke-width:1}
+.cw .tick,.cw .ylab{fill:var(--muted);font-size:12px}
+.cw .dbar.w0{fill:var(--bar-a)}
+.cw .dbar.w1{fill:var(--bar-b)}
+.cw .band{fill:color-mix(in srgb,var(--bad) 16%,transparent)}
+.cw .zero{fill:var(--bad)}
+.cw .off{stroke:var(--faint);stroke-width:1;stroke-dasharray:3 3}
+.cw .lead{stroke:var(--bad);stroke-width:1}
+.cw .tag rect{fill:color-mix(in srgb,var(--bad) 12%,var(--surface));stroke:var(--bad);stroke-width:1}
+.cw .tag text{fill:var(--bad);font-size:12px;font-weight:600}
+.cw .tag .tri{fill:var(--bad)}
+.cw .tag .bang{fill:var(--surface);font-size:9px;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:12px 0 0;padding:0;list-style:none;font-size:13px;color:var(--muted)}
 .legend li{display:inline-flex;align-items:center;gap:6px}
-.sw{display:inline-block;width:18px;height:18px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--ring)}
-.sw.l1{background:color-mix(in srgb,var(--series) 18%,var(--surface))}
-.sw.l2{background:color-mix(in srgb,var(--series) 38%,var(--surface))}
-.sw.l3{background:color-mix(in srgb,var(--series) 62%,var(--surface))}
-.sw.l4{background:var(--series)}
-@container (max-width:520px){
-.hm{grid-template-columns:minmax(0,1fr)}
-.hm-days{grid-template-rows:none;grid-template-columns:64px repeat(5,minmax(0,1fr));margin:0 0 4px}
-.hm-days .sp{display:block}
-.hm-days span{justify-content:center}
-.hm-weeks{grid-template-columns:minmax(0,1fr)}
-.wk{grid-template-rows:none;grid-template-columns:64px repeat(5,minmax(0,1fr));grid-auto-rows:40px}
-.wl{align-self:center}
-}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px}
+.sw.w0{background:var(--bar-a)}
+.sw.w1{background:var(--bar-b);margin-left:-3px}
+.sw.gap{background:color-mix(in srgb,var(--bad) 30%,var(--surface));box-shadow:inset 0 -3px 0 var(--bad)}
+.sw.offd{width:0;height:16px;border-radius:0;border-left:1px dashed var(--faint);margin:0 6px}
+.chart-sum{margin:12px 0 0;color:var(--fg)}
 @media (max-width:520px){.bar-row{grid-template-columns:minmax(90px,120px) 1fr 24px}}
 </style>
 </head>
@@ -176,40 +171,197 @@ if(b)b.addEventListener('click',function(){var n=r.getAttribute('data-theme')===
 <!--sample-topbar:end-->
 <main id="main">
 <h1>Upload Audit Dashboard</h1>
-<p class="lede">Results of <strong>8 queries</strong> over <strong>584 lines</strong> in <strong>65 uploaded files</strong> for <strong>Tasklane Field Services</strong> (mock data), <strong>2026-01-05 to 2026-04-10</strong>, 68 working days. The run is read only: nothing here changes the database.</p>
-<p class="banner" id="status" role="status"><span><strong>Watch:</strong> <span id="status-text">8 queries run. 20 problems flagged in 6 of 6 problem checks. 3 working days with no upload.</span></span></p>
+<p class="lede">Results of <strong>8 queries</strong> over <strong>584 lines</strong> in <strong>65 uploaded files</strong> for <strong>Tasklane Field Services</strong> (mock data), <strong>2026-01-05 to 2026-04-10</strong>, 68 working days. Read-only audit.</p>
+<p class="banner" id="status" role="status"><span><strong>Watch:</strong> <span id="status-text">20 problems flagged in 6 of 6 checks. 3 working days with no upload.</span></span></p>
 <section class="stats" aria-label="Summary">
-<div class="stat"><span class="label">Queries Run</span><span class="value">8</span><span class="note">Read only, nothing changed</span><span class="pill ok"><span aria-hidden="true">&#10003;</span> Complete</span></div>
-<div class="stat warn"><span class="label">Problems Flagged</span><span class="value">20</span><span class="note">across 6 problem types</span><span class="pill warn"><span aria-hidden="true">!</span> Flagged</span></div>
-<div class="stat warn"><span class="label">Checks That Found Something</span><span class="value">6 of 6</span><span class="note">every problem check flagged rows</span><span class="pill warn"><span aria-hidden="true">!</span> Flagged</span></div>
-<div class="stat warn"><span class="label">Working Days With No Upload</span><span class="value">3</span><span class="note">of 68 working days</span><span class="pill warn"><span aria-hidden="true">!</span> Needs A Look</span></div>
+<div class="stat"><span class="label">Queries Run</span><span class="value">8</span><span class="note">Read only</span><span class="pill ok"><span aria-hidden="true">&#10003;</span> Complete</span></div>
+<div class="stat bad"><span class="label">Problems Flagged</span><span class="value">20</span><span class="note">across 6 checks</span><span class="pill bad"><span aria-hidden="true">&#9888;&#xFE0E;</span> 20 Flagged</span></div>
+<div class="stat bad"><span class="label">Checks With Findings</span><span class="value">6 of 6</span><span class="note">every problem check flagged rows</span><span class="pill bad"><span aria-hidden="true">&#9888;&#xFE0E;</span> Flagged</span></div>
+<div class="stat warn"><span class="label">No-Upload Days</span><span class="value">3</span><span class="note">of 68 working days</span><span class="pill warn"><span aria-hidden="true">&#9888;&#xFE0E;</span> 3 Gaps</span></div>
 <div class="stat"><span class="label">Lines Uploaded</span><span class="value">584</span><span class="note">in 65 files from 3 uploaders</span><span class="pill ok"><span aria-hidden="true">&#10003;</span> Complete</span></div>
 </section>
 <div class="attn" role="group" aria-label="Needs attention, filter flagged rows by problem type"><span class="lead">Needs Attention</span><div class="filters" id="filters"></div></div>
 <div class="two">
-<section class="card" aria-labelledby="h-chart"><h2 id="h-chart">Uploads Per Day</h2><p class="sub">Each cell is one working day (Monday to Friday), grouped by week and shaded by the lines uploaded. Hatched cells are the 3 days with no upload.</p>
-<!--heatmap:start-->
-<div class="hmwrap"><div class="hm" role="group" aria-label="Lines uploaded per working day, one cell per day, grouped by week">
-<div class="hm-days" aria-hidden="true"><span class="sp"></span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
-<div class="hm-weeks">
-<div class="wk"><span class="wl" aria-hidden="true">Jan 5</span><span class="cell l2" role="img" aria-label="2026-01-05 Monday: 6 lines" title="2026-01-05 Monday: 6 lines"><span aria-hidden="true">6</span></span><span class="cell l4" role="img" aria-label="2026-01-06 Tuesday: 15 lines" title="2026-01-06 Tuesday: 15 lines"><span aria-hidden="true">15</span></span><span class="cell l2" role="img" aria-label="2026-01-07 Wednesday: 7 lines" title="2026-01-07 Wednesday: 7 lines"><span aria-hidden="true">7</span></span><span class="cell l3" role="img" aria-label="2026-01-08 Thursday: 9 lines" title="2026-01-08 Thursday: 9 lines"><span aria-hidden="true">9</span></span><span class="cell l4" role="img" aria-label="2026-01-09 Friday: 12 lines" title="2026-01-09 Friday: 12 lines"><span aria-hidden="true">12</span></span></div>
-<div class="wk"><span class="wl" aria-hidden="true">12</span><span class="cell l2" role="img" aria-label="2026-01-12 Monday: 7 lines" title="2026-01-12 Monday: 7 lines"><span aria-hidden="true">7</span></span><span class="cell l4" role="img" aria-label="2026-01-13 Tuesday: 17 lines" title="2026-01-13 Tuesday: 17 lines"><span aria-hidden="true">17</span></span><span class="cell l4" role="img" aria-label="2026-01-14 Wednesday: 13 lines" title="2026-01-14 Wednesday: 13 lines"><span aria-hidden="true">13</span></span><span class="cell l4" role="img" aria-label="2026-01-15 Thursday: 12 lines" title="2026-01-15 Thursday: 12 lines"><span aria-hidden="true">12</span></span><span class="cell l2" role="img" aria-label="2026-01-16 Friday: 6 lines" title="2026-01-16 Friday: 6 lines"><span aria-hidden="true">6</span></span></div>
-<div class="wk"><span class="wl" aria-hidden="true">19</span><span class="cell l1" role="img" aria-label="2026-01-19 Monday: 5 lines" title="2026-01-19 Monday: 5 lines"><span aria-hidden="true">5</span></span><span class="cell l3" role="img" aria-label="2026-01-20 Tuesday: 9 lines" title="2026-01-20 Tuesday: 9 lines"><span aria-hidden="true">9</span></span><span class="cell l3" role="img" aria-label="2026-01-21 Wednesday: 10 lines" title="2026-01-21 Wednesday: 10 lines"><span aria-hidden="true">10</span></span><span class="cell none" role="img" aria-label="2026-01-22 Thursday: no upload" title="2026-01-22 Thursday: no upload"><b aria-hidden="true">0</b></span><span class="cell l3" role="img" aria-label="2026-01-23 Friday: 10 lines" title="2026-01-23 Friday: 10 lines"><span aria-hidden="true">10</span></span></div>
-<div class="wk"><span class="wl" aria-hidden="true">26</span><span class="cell l3" role="img" aria-label="2026-01-26 Monday: 11 lines" title="2026-01-26 Monday: 11 lines"><span aria-hidden="true">11</span></span><span class="cell l3" role="img" aria-label="2026-01-27 Tuesday: 11 lines" title="2026-01-27 Tuesday: 11 lines"><span aria-hidden="true">11</span></span><span class="cell l2" role="img" aria-label="2026-01-28 Wednesday: 7 lines" title="2026-01-28 Wednesday: 7 lines"><span aria-hidden="true">7</span></span><span class="cell l2" role="img" aria-label="2026-01-29 Thursday: 6 lines" title="2026-01-29 Thursday: 6 lines"><span aria-hidden="true">6</span></span><span class="cell l4" role="img" aria-label="2026-01-30 Friday: 12 lines" title="2026-01-30 Friday: 12 lines"><span aria-hidden="true">12</span></span></div>
-<div class="wk"><span class="wl" aria-hidden="true">Feb 2</span><span class="cell l3" role="img" aria-label="2026-02-02 Monday: 9 lines" title="2026-02-02 Monday: 9 lines"><span aria-hidden="true">9</span></span><span class="cell l3" role="img" aria-label="2026-02-03 Tuesday: 10 lines" title="2026-02-03 Tuesday: 10 lines"><span aria-hidden="true">10</span></span><span class="cell l3" role="img" aria-label="2026-02-04 Wednesday: 10 lines" title="2026-02-04 Wednesday: 10 lines"><span aria-hidden="true">10</span></span><span class="cell l2" role="img" aria-label="2026-02-05 Thursday: 7 lines" title="2026-02-05 Thursday: 7 lines"><span aria-hidden="true">7</span></span><span class="cell l3" role="img" aria-label="2026-02-06 Friday: 10 lines" title="2026-02-06 Friday: 10 lines"><span aria-hidden="true">10</span></span></div>
-<div class="wk"><span class="wl" aria-hidden="true">9</span><span class="cell l2" role="img" aria-label="2026-02-09 Monday: 6 lines" title="2026-02-09 Monday: 6 lines"><span aria-hidden="true">6</span></span><span class="cell l2" role="img" aria-label="2026-02-10 Tuesday: 6 lines" title="2026-02-10 Tuesday: 6 lines"><span aria-hidden="true">6</span></span><span class="cell l2" role="img" aria-label="2026-02-11 Wednesday: 8 lines" title="2026-02-11 Wednesday: 8 lines"><span aria-hidden="true">8</span></span><span class="cell l3" role="img" aria-label="2026-02-12 Thursday: 9 lines" title="2026-02-12 Thursday: 9 lines"><span aria-hidden="true">9</span></span><span class="cell l4" role="img" aria-label="2026-02-13 Friday: 15 lines" title="2026-02-13 Friday: 15 lines"><span aria-hidden="true">15</span></span></div>
-<div class="wk"><span class="wl" aria-hidden="true">16</span><span class="cell off" role="img" aria-label="2026-02-16 Monday: not a working day" title="2026-02-16 Monday: not a working day"><span aria-hidden="true">–</span></span><span class="cell l4" role="img" aria-label="2026-02-17 Tuesday: 12 lines" title="2026-02-17 Tuesday: 12 lines"><span aria-hidden="true">12</span></span><span class="cell l4" role="img" aria-label="2026-02-18 Wednesday: 13 lines" title="2026-02-18 Wednesday: 13 lines"><span aria-hidden="true">13</span></span><span class="cell l2" role="img" aria-label="2026-02-19 Thursday: 8 lines" title="2026-02-19 Thursday: 8 lines"><span aria-hidden="true">8</span></span><span class="cell l4" role="img" aria-label="2026-02-20 Friday: 14 lines" title="2026-02-20 Friday: 14 lines"><span aria-hidden="true">14</span></span></div>
-<div class="wk"><span class="wl" aria-hidden="true">23</span><span class="cell l2" role="img" aria-label="2026-02-23 Monday: 7 lines" title="2026-02-23 Monday: 7 lines"><span aria-hidden="true">7</span></span><span class="cell l2" role="img" aria-label="2026-02-24 Tuesday: 8 lines" title="2026-02-24 Tuesday: 8 lines"><span aria-hidden="true">8</span></span><span class="cell l2" role="img" aria-label="2026-02-25 Wednesday: 8 lines" title="2026-02-25 Wednesday: 8 lines"><span aria-hidden="true">8</span></span><span class="cell none" role="img" aria-label="2026-02-26 Thursday: no upload" title="2026-02-26 Thursday: no upload"><b aria-hidden="true">0</b></span><span class="cell l4" role="img" aria-label="2026-02-27 Friday: 14 lines" title="2026-02-27 Friday: 14 lines"><span aria-hidden="true">14</span></span></div>
-<div class="wk"><span class="wl" aria-hidden="true">Mar 2</span><span class="cell l2" role="img" aria-label="2026-03-02 Monday: 6 lines" title="2026-03-02 Monday: 6 lines"><span aria-hidden="true">6</span></span><span class="cell l3" role="img" aria-label="2026-03-03 Tuesday: 10 lines" title="2026-03-03 Tuesday: 10 lines"><span aria-hidden="true">10</span></span><span class="cell l3" role="img" aria-label="2026-03-04 Wednesday: 10 lines" title="2026-03-04 Wednesday: 10 lines"><span aria-hidden="true">10</span></span><span class="cell l3" role="img" aria-label="2026-03-05 Thursday: 9 lines" title="2026-03-05 Thursday: 9 lines"><span aria-hidden="true">9</span></span><span class="cell l2" role="img" aria-label="2026-03-06 Friday: 7 lines" title="2026-03-06 Friday: 7 lines"><span aria-hidden="true">7</span></span></div>
-<div class="wk"><span class="wl" aria-hidden="true">9</span><span class="cell l1" role="img" aria-label="2026-03-09 Monday: 3 lines" title="2026-03-09 Monday: 3 lines"><span aria-hidden="true">3</span></span><span class="cell l3" role="img" aria-label="2026-03-10 Tuesday: 9 lines" title="2026-03-10 Tuesday: 9 lines"><span aria-hidden="true">9</span></span><span class="cell l2" role="img" aria-label="2026-03-11 Wednesday: 7 lines" title="2026-03-11 Wednesday: 7 lines"><span aria-hidden="true">7</span></span><span class="cell l1" role="img" aria-label="2026-03-12 Thursday: 5 lines" title="2026-03-12 Thursday: 5 lines"><span aria-hidden="true">5</span></span><span class="cell l1" role="img" aria-label="2026-03-13 Friday: 5 lines" title="2026-03-13 Friday: 5 lines"><span aria-hidden="true">5</span></span></div>
-<div class="wk"><span class="wl" aria-hidden="true">16</span><span class="cell l2" role="img" aria-label="2026-03-16 Monday: 8 lines" title="2026-03-16 Monday: 8 lines"><span aria-hidden="true">8</span></span><span class="cell l4" role="img" aria-label="2026-03-17 Tuesday: 14 lines" title="2026-03-17 Tuesday: 14 lines"><span aria-hidden="true">14</span></span><span class="cell l2" role="img" aria-label="2026-03-18 Wednesday: 8 lines" title="2026-03-18 Wednesday: 8 lines"><span aria-hidden="true">8</span></span><span class="cell none" role="img" aria-label="2026-03-19 Thursday: no upload" title="2026-03-19 Thursday: no upload"><b aria-hidden="true">0</b></span><span class="cell l4" role="img" aria-label="2026-03-20 Friday: 12 lines" title="2026-03-20 Friday: 12 lines"><span aria-hidden="true">12</span></span></div>
-<div class="wk"><span class="wl" aria-hidden="true">23</span><span class="cell l1" role="img" aria-label="2026-03-23 Monday: 5 lines" title="2026-03-23 Monday: 5 lines"><span aria-hidden="true">5</span></span><span class="cell l3" role="img" aria-label="2026-03-24 Tuesday: 11 lines" title="2026-03-24 Tuesday: 11 lines"><span aria-hidden="true">11</span></span><span class="cell l2" role="img" aria-label="2026-03-25 Wednesday: 7 lines" title="2026-03-25 Wednesday: 7 lines"><span aria-hidden="true">7</span></span><span class="cell l3" role="img" aria-label="2026-03-26 Thursday: 10 lines" title="2026-03-26 Thursday: 10 lines"><span aria-hidden="true">10</span></span><span class="cell l1" role="img" aria-label="2026-03-27 Friday: 4 lines" title="2026-03-27 Friday: 4 lines"><span aria-hidden="true">4</span></span></div>
-<div class="wk"><span class="wl" aria-hidden="true">30</span><span class="cell l4" role="img" aria-label="2026-03-30 Monday: 12 lines" title="2026-03-30 Monday: 12 lines"><span aria-hidden="true">12</span></span><span class="cell l2" role="img" aria-label="2026-03-31 Tuesday: 7 lines" title="2026-03-31 Tuesday: 7 lines"><span aria-hidden="true">7</span></span><span class="cell l2" role="img" aria-label="2026-04-01 Wednesday: 6 lines" title="2026-04-01 Wednesday: 6 lines"><span aria-hidden="true">6</span></span><span class="cell l2" role="img" aria-label="2026-04-02 Thursday: 7 lines" title="2026-04-02 Thursday: 7 lines"><span aria-hidden="true">7</span></span><span class="cell off" role="img" aria-label="2026-04-03 Friday: not a working day" title="2026-04-03 Friday: not a working day"><span aria-hidden="true">–</span></span></div>
-<div class="wk"><span class="wl" aria-hidden="true">Apr 6</span><span class="cell l2" role="img" aria-label="2026-04-06 Monday: 6 lines" title="2026-04-06 Monday: 6 lines"><span aria-hidden="true">6</span></span><span class="cell l4" role="img" aria-label="2026-04-07 Tuesday: 13 lines" title="2026-04-07 Tuesday: 13 lines"><span aria-hidden="true">13</span></span><span class="cell l2" role="img" aria-label="2026-04-08 Wednesday: 8 lines" title="2026-04-08 Wednesday: 8 lines"><span aria-hidden="true">8</span></span><span class="cell l2" role="img" aria-label="2026-04-09 Thursday: 6 lines" title="2026-04-09 Thursday: 6 lines"><span aria-hidden="true">6</span></span><span class="cell l3" role="img" aria-label="2026-04-10 Friday: 10 lines" title="2026-04-10 Friday: 10 lines"><span aria-hidden="true">10</span></span></div>
-</div></div>
-<ul class="legend" aria-label="Legend"><li><span class="sw l1"></span>1 to 5 lines</li><li><span class="sw l2"></span>6 to 8</li><li><span class="sw l3"></span>9 to 11</li><li><span class="sw l4"></span>12 to 17</li><li><span class="sw none"></span>Hatched, 0: no upload</li><li><span class="sw off"></span>Dashed: not a working day</li></ul></div>
-<p class="sub">Average 8.6 lines a working day. Most in one day: 17, on 2026-01-13. Working days with no upload (3): 2026-01-22, 2026-02-26, 2026-03-19.</p>
-<!--heatmap:end-->
+<section class="card" aria-labelledby="h-chart"><h2 id="h-chart">Daily Upload Volume &amp; Gaps (Jan 5 – Apr 10)</h2><p class="sub">Daily upload volume across 14 weeks. Orange markers show working days with no upload.</p>
+<!--chart:start-->
+<div class="cw">
+<svg class="svg-wide" viewBox="0 0 760 330" role="img" aria-labelledby="ct-w cd-w" focusable="false"><title id="ct-w">Lines uploaded per working day</title><desc id="cd-w">Vertical bars, one per working day, 68 working days, 2026-01-05 to 2026-04-10. The most in one day is 17. 3 working days have no upload: Jan 22, Feb 26, Mar 19. The numbers are in the table below the chart.</desc>
+<line class="grid" x1="56" x2="748" y1="296" y2="296"/><text class="tick" x="50" y="300" text-anchor="end">0</text>
+<line class="grid" x1="56" x2="748" y1="235" y2="235"/><text class="tick" x="50" y="239" text-anchor="end">5</text>
+<line class="grid" x1="56" x2="748" y1="174" y2="174"/><text class="tick" x="50" y="178" text-anchor="end">10</text>
+<line class="grid" x1="56" x2="748" y1="113" y2="113"/><text class="tick" x="50" y="117" text-anchor="end">15</text>
+<line class="grid" x1="56" x2="748" y1="52" y2="52"/><text class="tick" x="50" y="56" text-anchor="end">20</text>
+<text class="ylab" transform="translate(12 174) rotate(-90)" text-anchor="middle">Lines Uploaded</text>
+<rect class="dbar w0" x="57.4" y="222.8" width="7.1" height="73.2"><title>2026-01-05: 6 lines</title></rect>
+<rect class="dbar w0" x="67.3" y="113" width="7.1" height="183"><title>2026-01-06: 15 lines</title></rect>
+<rect class="dbar w0" x="77.2" y="210.6" width="7.1" height="85.4"><title>2026-01-07: 7 lines</title></rect>
+<rect class="dbar w0" x="87" y="186.2" width="7.1" height="109.8"><title>2026-01-08: 9 lines</title></rect>
+<rect class="dbar w0" x="96.9" y="149.6" width="7.1" height="146.4"><title>2026-01-09: 12 lines</title></rect>
+<rect class="dbar w1" x="106.8" y="210.6" width="7.1" height="85.4"><title>2026-01-12: 7 lines</title></rect>
+<rect class="dbar w1" x="116.7" y="88.6" width="7.1" height="207.4"><title>2026-01-13: 17 lines</title></rect>
+<rect class="dbar w1" x="126.6" y="137.4" width="7.1" height="158.6"><title>2026-01-14: 13 lines</title></rect>
+<rect class="dbar w1" x="136.5" y="149.6" width="7.1" height="146.4"><title>2026-01-15: 12 lines</title></rect>
+<rect class="dbar w1" x="146.4" y="222.8" width="7.1" height="73.2"><title>2026-01-16: 6 lines</title></rect>
+<rect class="dbar w0" x="156.2" y="235" width="7.1" height="61"><title>2026-01-19: 5 lines</title></rect>
+<rect class="dbar w0" x="166.1" y="186.2" width="7.1" height="109.8"><title>2026-01-20: 9 lines</title></rect>
+<rect class="dbar w0" x="176" y="174" width="7.1" height="122"><title>2026-01-21: 10 lines</title></rect>
+<rect class="band" x="184.5" y="52" width="9.9" height="244"/><rect class="dbar zero" x="185.9" y="293" width="7.1" height="3"/>
+<rect class="dbar w0" x="195.8" y="174" width="7.1" height="122"><title>2026-01-23: 10 lines</title></rect>
+<rect class="dbar w1" x="205.7" y="161.8" width="7.1" height="134.2"><title>2026-01-26: 11 lines</title></rect>
+<rect class="dbar w1" x="215.6" y="161.8" width="7.1" height="134.2"><title>2026-01-27: 11 lines</title></rect>
+<rect class="dbar w1" x="225.4" y="210.6" width="7.1" height="85.4"><title>2026-01-28: 7 lines</title></rect>
+<rect class="dbar w1" x="235.3" y="222.8" width="7.1" height="73.2"><title>2026-01-29: 6 lines</title></rect>
+<rect class="dbar w1" x="245.2" y="149.6" width="7.1" height="146.4"><title>2026-01-30: 12 lines</title></rect>
+<rect class="dbar w0" x="255.1" y="186.2" width="7.1" height="109.8"><title>2026-02-02: 9 lines</title></rect>
+<rect class="dbar w0" x="265" y="174" width="7.1" height="122"><title>2026-02-03: 10 lines</title></rect>
+<rect class="dbar w0" x="274.9" y="174" width="7.1" height="122"><title>2026-02-04: 10 lines</title></rect>
+<rect class="dbar w0" x="284.8" y="210.6" width="7.1" height="85.4"><title>2026-02-05: 7 lines</title></rect>
+<rect class="dbar w0" x="294.6" y="174" width="7.1" height="122"><title>2026-02-06: 10 lines</title></rect>
+<rect class="dbar w1" x="304.5" y="222.8" width="7.1" height="73.2"><title>2026-02-09: 6 lines</title></rect>
+<rect class="dbar w1" x="314.4" y="222.8" width="7.1" height="73.2"><title>2026-02-10: 6 lines</title></rect>
+<rect class="dbar w1" x="324.3" y="198.4" width="7.1" height="97.6"><title>2026-02-11: 8 lines</title></rect>
+<rect class="dbar w1" x="334.2" y="186.2" width="7.1" height="109.8"><title>2026-02-12: 9 lines</title></rect>
+<rect class="dbar w1" x="344.1" y="113" width="7.1" height="183"><title>2026-02-13: 15 lines</title></rect>
+<line class="off" x1="357.5" x2="357.5" y1="52" y2="296"/>
+<rect class="dbar w0" x="363.8" y="149.6" width="7.1" height="146.4"><title>2026-02-17: 12 lines</title></rect>
+<rect class="dbar w0" x="373.7" y="137.4" width="7.1" height="158.6"><title>2026-02-18: 13 lines</title></rect>
+<rect class="dbar w0" x="383.6" y="198.4" width="7.1" height="97.6"><title>2026-02-19: 8 lines</title></rect>
+<rect class="dbar w0" x="393.5" y="125.2" width="7.1" height="170.8"><title>2026-02-20: 14 lines</title></rect>
+<rect class="dbar w1" x="403.4" y="210.6" width="7.1" height="85.4"><title>2026-02-23: 7 lines</title></rect>
+<rect class="dbar w1" x="413.3" y="198.4" width="7.1" height="97.6"><title>2026-02-24: 8 lines</title></rect>
+<rect class="dbar w1" x="423.2" y="198.4" width="7.1" height="97.6"><title>2026-02-25: 8 lines</title></rect>
+<rect class="band" x="431.7" y="52" width="9.9" height="244"/><rect class="dbar zero" x="433" y="293" width="7.1" height="3"/>
+<rect class="dbar w1" x="442.9" y="125.2" width="7.1" height="170.8"><title>2026-02-27: 14 lines</title></rect>
+<rect class="dbar w0" x="452.8" y="222.8" width="7.1" height="73.2"><title>2026-03-02: 6 lines</title></rect>
+<rect class="dbar w0" x="462.7" y="174" width="7.1" height="122"><title>2026-03-03: 10 lines</title></rect>
+<rect class="dbar w0" x="472.6" y="174" width="7.1" height="122"><title>2026-03-04: 10 lines</title></rect>
+<rect class="dbar w0" x="482.5" y="186.2" width="7.1" height="109.8"><title>2026-03-05: 9 lines</title></rect>
+<rect class="dbar w0" x="492.4" y="210.6" width="7.1" height="85.4"><title>2026-03-06: 7 lines</title></rect>
+<rect class="dbar w1" x="502.2" y="259.4" width="7.1" height="36.6"><title>2026-03-09: 3 lines</title></rect>
+<rect class="dbar w1" x="512.1" y="186.2" width="7.1" height="109.8"><title>2026-03-10: 9 lines</title></rect>
+<rect class="dbar w1" x="522" y="210.6" width="7.1" height="85.4"><title>2026-03-11: 7 lines</title></rect>
+<rect class="dbar w1" x="531.9" y="235" width="7.1" height="61"><title>2026-03-12: 5 lines</title></rect>
+<rect class="dbar w1" x="541.8" y="235" width="7.1" height="61"><title>2026-03-13: 5 lines</title></rect>
+<rect class="dbar w0" x="551.7" y="198.4" width="7.1" height="97.6"><title>2026-03-16: 8 lines</title></rect>
+<rect class="dbar w0" x="561.6" y="125.2" width="7.1" height="170.8"><title>2026-03-17: 14 lines</title></rect>
+<rect class="dbar w0" x="571.4" y="198.4" width="7.1" height="97.6"><title>2026-03-18: 8 lines</title></rect>
+<rect class="band" x="579.9" y="52" width="9.9" height="244"/><rect class="dbar zero" x="581.3" y="293" width="7.1" height="3"/>
+<rect class="dbar w0" x="591.2" y="149.6" width="7.1" height="146.4"><title>2026-03-20: 12 lines</title></rect>
+<rect class="dbar w1" x="601.1" y="235" width="7.1" height="61"><title>2026-03-23: 5 lines</title></rect>
+<rect class="dbar w1" x="611" y="161.8" width="7.1" height="134.2"><title>2026-03-24: 11 lines</title></rect>
+<rect class="dbar w1" x="620.9" y="210.6" width="7.1" height="85.4"><title>2026-03-25: 7 lines</title></rect>
+<rect class="dbar w1" x="630.8" y="174" width="7.1" height="122"><title>2026-03-26: 10 lines</title></rect>
+<rect class="dbar w1" x="640.6" y="247.2" width="7.1" height="48.8"><title>2026-03-27: 4 lines</title></rect>
+<rect class="dbar w0" x="650.5" y="149.6" width="7.1" height="146.4"><title>2026-03-30: 12 lines</title></rect>
+<rect class="dbar w0" x="660.4" y="210.6" width="7.1" height="85.4"><title>2026-03-31: 7 lines</title></rect>
+<rect class="dbar w0" x="670.3" y="222.8" width="7.1" height="73.2"><title>2026-04-01: 6 lines</title></rect>
+<rect class="dbar w0" x="680.2" y="210.6" width="7.1" height="85.4"><title>2026-04-02: 7 lines</title></rect>
+<line class="off" x1="693.6" x2="693.6" y1="52" y2="296"/>
+<rect class="dbar w1" x="700" y="222.8" width="7.1" height="73.2"><title>2026-04-06: 6 lines</title></rect>
+<rect class="dbar w1" x="709.8" y="137.4" width="7.1" height="158.6"><title>2026-04-07: 13 lines</title></rect>
+<rect class="dbar w1" x="719.7" y="198.4" width="7.1" height="97.6"><title>2026-04-08: 8 lines</title></rect>
+<rect class="dbar w1" x="729.6" y="222.8" width="7.1" height="73.2"><title>2026-04-09: 6 lines</title></rect>
+<rect class="dbar w1" x="739.5" y="174" width="7.1" height="122"><title>2026-04-10: 10 lines</title></rect>
+<text class="tick" x="60.9" y="314" text-anchor="middle">Jan 5</text>
+<text class="tick" x="159.8" y="314" text-anchor="middle">Jan 19</text>
+<text class="tick" x="258.7" y="314" text-anchor="middle">Feb 2</text>
+<text class="tick" x="357.5" y="314" text-anchor="middle">Feb 16</text>
+<text class="tick" x="456.4" y="314" text-anchor="middle">Mar 2</text>
+<text class="tick" x="555.2" y="314" text-anchor="middle">Mar 16</text>
+<text class="tick" x="654.1" y="314" text-anchor="middle">Mar 30</text>
+<text class="tick" x="703.5" y="314" text-anchor="middle">Apr 6</text>
+<line class="lead" x1="189.5" x2="189.5" y1="47" y2="52"/><g class="tag" transform="translate(118.8 29)"><rect width="141.4" height="20" rx="10"/><path class="tri" d="M12 4l6 11H6z"/><text class="bang" x="12" y="14" text-anchor="middle">!</text><text x="24" y="14.5">No Upload (Jan 22)</text></g>
+<line class="lead" x1="436.6" x2="436.6" y1="47" y2="52"/><g class="tag" transform="translate(365.9 29)"><rect width="141.4" height="20" rx="10"/><path class="tri" d="M12 4l6 11H6z"/><text class="bang" x="12" y="14" text-anchor="middle">!</text><text x="24" y="14.5">No Upload (Feb 26)</text></g>
+<line class="lead" x1="584.9" x2="584.9" y1="47" y2="52"/><g class="tag" transform="translate(514.2 29)"><rect width="141.4" height="20" rx="10"/><path class="tri" d="M12 4l6 11H6z"/><text class="bang" x="12" y="14" text-anchor="middle">!</text><text x="24" y="14.5">No Upload (Mar 19)</text></g>
+</svg>
+<svg class="svg-narrow" viewBox="0 0 340 372" role="img" aria-labelledby="ct-n cd-n" focusable="false"><title id="ct-n">Lines uploaded per working day</title><desc id="cd-n">Vertical bars, one per working day, 68 working days, 2026-01-05 to 2026-04-10. The most in one day is 17. 3 working days have no upload: Jan 22, Feb 26, Mar 19. The numbers are in the table below the chart.</desc>
+<line class="grid" x1="44" x2="332" y1="338" y2="338"/><text class="tick" x="38" y="342" text-anchor="end">0</text>
+<line class="grid" x1="44" x2="332" y1="273" y2="273"/><text class="tick" x="38" y="277" text-anchor="end">5</text>
+<line class="grid" x1="44" x2="332" y1="208" y2="208"/><text class="tick" x="38" y="212" text-anchor="end">10</text>
+<line class="grid" x1="44" x2="332" y1="143" y2="143"/><text class="tick" x="38" y="147" text-anchor="end">15</text>
+<line class="grid" x1="44" x2="332" y1="78" y2="78"/><text class="tick" x="38" y="82" text-anchor="end">20</text>
+<text class="ylab" transform="translate(12 208) rotate(-90)" text-anchor="middle">Lines Uploaded</text>
+<rect class="dbar w0" x="44.6" y="260" width="3" height="78"><title>2026-01-05: 6 lines</title></rect>
+<rect class="dbar w0" x="48.7" y="143" width="3" height="195"><title>2026-01-06: 15 lines</title></rect>
+<rect class="dbar w0" x="52.8" y="247" width="3" height="91"><title>2026-01-07: 7 lines</title></rect>
+<rect class="dbar w0" x="56.9" y="221" width="3" height="117"><title>2026-01-08: 9 lines</title></rect>
+<rect class="dbar w0" x="61" y="182" width="3" height="156"><title>2026-01-09: 12 lines</title></rect>
+<rect class="dbar w1" x="65.1" y="247" width="3" height="91"><title>2026-01-12: 7 lines</title></rect>
+<rect class="dbar w1" x="69.3" y="117" width="3" height="221"><title>2026-01-13: 17 lines</title></rect>
+<rect class="dbar w1" x="73.4" y="169" width="3" height="169"><title>2026-01-14: 13 lines</title></rect>
+<rect class="dbar w1" x="77.5" y="182" width="3" height="156"><title>2026-01-15: 12 lines</title></rect>
+<rect class="dbar w1" x="81.6" y="260" width="3" height="78"><title>2026-01-16: 6 lines</title></rect>
+<rect class="dbar w0" x="85.7" y="273" width="3" height="65"><title>2026-01-19: 5 lines</title></rect>
+<rect class="dbar w0" x="89.8" y="221" width="3" height="117"><title>2026-01-20: 9 lines</title></rect>
+<rect class="dbar w0" x="93.9" y="208" width="3" height="130"><title>2026-01-21: 10 lines</title></rect>
+<rect class="band" x="97.5" y="78" width="4.1" height="260"/><rect class="dbar zero" x="98.1" y="335" width="3" height="3"/>
+<rect class="dbar w0" x="102.2" y="208" width="3" height="130"><title>2026-01-23: 10 lines</title></rect>
+<rect class="dbar w1" x="106.3" y="195" width="3" height="143"><title>2026-01-26: 11 lines</title></rect>
+<rect class="dbar w1" x="110.4" y="195" width="3" height="143"><title>2026-01-27: 11 lines</title></rect>
+<rect class="dbar w1" x="114.5" y="247" width="3" height="91"><title>2026-01-28: 7 lines</title></rect>
+<rect class="dbar w1" x="118.6" y="260" width="3" height="78"><title>2026-01-29: 6 lines</title></rect>
+<rect class="dbar w1" x="122.7" y="182" width="3" height="156"><title>2026-01-30: 12 lines</title></rect>
+<rect class="dbar w0" x="126.9" y="221" width="3" height="117"><title>2026-02-02: 9 lines</title></rect>
+<rect class="dbar w0" x="131" y="208" width="3" height="130"><title>2026-02-03: 10 lines</title></rect>
+<rect class="dbar w0" x="135.1" y="208" width="3" height="130"><title>2026-02-04: 10 lines</title></rect>
+<rect class="dbar w0" x="139.2" y="247" width="3" height="91"><title>2026-02-05: 7 lines</title></rect>
+<rect class="dbar w0" x="143.3" y="208" width="3" height="130"><title>2026-02-06: 10 lines</title></rect>
+<rect class="dbar w1" x="147.4" y="260" width="3" height="78"><title>2026-02-09: 6 lines</title></rect>
+<rect class="dbar w1" x="151.5" y="260" width="3" height="78"><title>2026-02-10: 6 lines</title></rect>
+<rect class="dbar w1" x="155.7" y="234" width="3" height="104"><title>2026-02-11: 8 lines</title></rect>
+<rect class="dbar w1" x="159.8" y="221" width="3" height="117"><title>2026-02-12: 9 lines</title></rect>
+<rect class="dbar w1" x="163.9" y="143" width="3" height="195"><title>2026-02-13: 15 lines</title></rect>
+<line class="off" x1="169.5" x2="169.5" y1="78" y2="338"/>
+<rect class="dbar w0" x="172.1" y="182" width="3" height="156"><title>2026-02-17: 12 lines</title></rect>
+<rect class="dbar w0" x="176.2" y="169" width="3" height="169"><title>2026-02-18: 13 lines</title></rect>
+<rect class="dbar w0" x="180.3" y="234" width="3" height="104"><title>2026-02-19: 8 lines</title></rect>
+<rect class="dbar w0" x="184.5" y="156" width="3" height="182"><title>2026-02-20: 14 lines</title></rect>
+<rect class="dbar w1" x="188.6" y="247" width="3" height="91"><title>2026-02-23: 7 lines</title></rect>
+<rect class="dbar w1" x="192.7" y="234" width="3" height="104"><title>2026-02-24: 8 lines</title></rect>
+<rect class="dbar w1" x="196.8" y="234" width="3" height="104"><title>2026-02-25: 8 lines</title></rect>
+<rect class="band" x="200.3" y="78" width="4.1" height="260"/><rect class="dbar zero" x="200.9" y="335" width="3" height="3"/>
+<rect class="dbar w1" x="205" y="156" width="3" height="182"><title>2026-02-27: 14 lines</title></rect>
+<rect class="dbar w0" x="209.1" y="260" width="3" height="78"><title>2026-03-02: 6 lines</title></rect>
+<rect class="dbar w0" x="213.3" y="208" width="3" height="130"><title>2026-03-03: 10 lines</title></rect>
+<rect class="dbar w0" x="217.4" y="208" width="3" height="130"><title>2026-03-04: 10 lines</title></rect>
+<rect class="dbar w0" x="221.5" y="221" width="3" height="117"><title>2026-03-05: 9 lines</title></rect>
+<rect class="dbar w0" x="225.6" y="247" width="3" height="91"><title>2026-03-06: 7 lines</title></rect>
+<rect class="dbar w1" x="229.7" y="299" width="3" height="39"><title>2026-03-09: 3 lines</title></rect>
+<rect class="dbar w1" x="233.8" y="221" width="3" height="117"><title>2026-03-10: 9 lines</title></rect>
+<rect class="dbar w1" x="237.9" y="247" width="3" height="91"><title>2026-03-11: 7 lines</title></rect>
+<rect class="dbar w1" x="242.1" y="273" width="3" height="65"><title>2026-03-12: 5 lines</title></rect>
+<rect class="dbar w1" x="246.2" y="273" width="3" height="65"><title>2026-03-13: 5 lines</title></rect>
+<rect class="dbar w0" x="250.3" y="234" width="3" height="104"><title>2026-03-16: 8 lines</title></rect>
+<rect class="dbar w0" x="254.4" y="156" width="3" height="182"><title>2026-03-17: 14 lines</title></rect>
+<rect class="dbar w0" x="258.5" y="234" width="3" height="104"><title>2026-03-18: 8 lines</title></rect>
+<rect class="band" x="262.1" y="78" width="4.1" height="260"/><rect class="dbar zero" x="262.6" y="335" width="3" height="3"/>
+<rect class="dbar w0" x="266.7" y="182" width="3" height="156"><title>2026-03-20: 12 lines</title></rect>
+<rect class="dbar w1" x="270.9" y="273" width="3" height="65"><title>2026-03-23: 5 lines</title></rect>
+<rect class="dbar w1" x="275" y="195" width="3" height="143"><title>2026-03-24: 11 lines</title></rect>
+<rect class="dbar w1" x="279.1" y="247" width="3" height="91"><title>2026-03-25: 7 lines</title></rect>
+<rect class="dbar w1" x="283.2" y="208" width="3" height="130"><title>2026-03-26: 10 lines</title></rect>
+<rect class="dbar w1" x="287.3" y="286" width="3" height="52"><title>2026-03-27: 4 lines</title></rect>
+<rect class="dbar w0" x="291.4" y="182" width="3" height="156"><title>2026-03-30: 12 lines</title></rect>
+<rect class="dbar w0" x="295.5" y="247" width="3" height="91"><title>2026-03-31: 7 lines</title></rect>
+<rect class="dbar w0" x="299.7" y="260" width="3" height="78"><title>2026-04-01: 6 lines</title></rect>
+<rect class="dbar w0" x="303.8" y="247" width="3" height="91"><title>2026-04-02: 7 lines</title></rect>
+<line class="off" x1="309.4" x2="309.4" y1="78" y2="338"/>
+<rect class="dbar w1" x="312" y="260" width="3" height="78"><title>2026-04-06: 6 lines</title></rect>
+<rect class="dbar w1" x="316.1" y="169" width="3" height="169"><title>2026-04-07: 13 lines</title></rect>
+<rect class="dbar w1" x="320.2" y="234" width="3" height="104"><title>2026-04-08: 8 lines</title></rect>
+<rect class="dbar w1" x="324.3" y="260" width="3" height="78"><title>2026-04-09: 6 lines</title></rect>
+<rect class="dbar w1" x="328.5" y="208" width="3" height="130"><title>2026-04-10: 10 lines</title></rect>
+<text class="tick" x="46.1" y="356" text-anchor="middle">Jan 5</text>
+<text class="tick" x="128.3" y="356" text-anchor="middle">Feb 2</text>
+<text class="tick" x="210.6" y="356" text-anchor="middle">Mar 2</text>
+<text class="tick" x="292.9" y="356" text-anchor="middle">Mar 30</text>
+<line class="lead" x1="99.5" x2="99.5" y1="25" y2="78"/><g class="tag" transform="translate(28.8 7)"><rect width="141.4" height="20" rx="10"/><path class="tri" d="M12 4l6 11H6z"/><text class="bang" x="12" y="14" text-anchor="middle">!</text><text x="24" y="14.5">No Upload (Jan 22)</text></g>
+<line class="lead" x1="202.4" x2="202.4" y1="49" y2="78"/><g class="tag" transform="translate(131.7 31)"><rect width="141.4" height="20" rx="10"/><path class="tri" d="M12 4l6 11H6z"/><text class="bang" x="12" y="14" text-anchor="middle">!</text><text x="24" y="14.5">No Upload (Feb 26)</text></g>
+<line class="lead" x1="264.1" x2="264.1" y1="73" y2="78"/><g class="tag" transform="translate(193.4 55)"><rect width="141.4" height="20" rx="10"/><path class="tri" d="M12 4l6 11H6z"/><text class="bang" x="12" y="14" text-anchor="middle">!</text><text x="24" y="14.5">No Upload (Mar 19)</text></g>
+</svg>
+<ul class="legend" aria-label="Legend"><li><span class="sw w0"></span><span class="sw w1"></span>Lines uploaded (the shade changes each week)</li><li><span class="sw gap"></span>No upload</li><li><span class="sw offd"></span>Dashed line: not a working day</li></ul></div>
+<p class="sub chart-sum">Average 8.6 lines/day · Peak: 17 on Jan 13 · 3 days with no upload: Jan 22, Feb 26, Mar 19</p>
+<!--chart:end-->
 <details><summary>Show The Numbers Behind The Chart</summary>
 <div class="scroll" role="region" aria-label="Lines uploaded per working day" tabindex="0"><table><thead><tr><th scope="col">day</th><th scope="col" class="n">files</th><th scope="col" class="n">lines</th><th scope="col" class="n">amount_cents</th><th scope="col" class="n">cost_cents</th></tr></thead><tbody>
 <tr><td>2026-01-05</td><td class="n">1</td><td class="n">6</td><td class="n">138320</td><td class="n">100130</td></tr>
@@ -283,16 +435,16 @@ if(b)b.addEventListener('click',function(){var n=r.getAttribute('data-theme')===
 </tbody></table></div>
 </details>
 </section>
-<section class="card" aria-labelledby="h-types"><h2 id="h-types">Problems By Type</h2><p class="sub">20 problems flagged in 6 problem checks; each bar is that check&#39;s count.</p>
+<section class="card" aria-labelledby="h-types"><h2 id="h-types">Problems By Type</h2><p class="sub">20 problems flagged in 6 checks; each bar is that check&#39;s count.</p>
 <ul class="bars">
-<li class="bar-row"><span class="cat">Closed Order Charges</span><span class="track"><span class="fill" style="width:80%"></span></span><span class="val">4</span></li>
-<li class="bar-row"><span class="cat">Cost Drift</span><span class="track"><span class="fill" style="width:40%"></span></span><span class="val">2</span></li>
-<li class="bar-row"><span class="cat">Duplicate Lines</span><span class="track"><span class="fill" style="width:80%"></span></span><span class="val">4</span></li>
 <li class="bar-row"><span class="cat">Late Entries</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val">5</span></li>
-<li class="bar-row"><span class="cat">Row Count Mismatch</span><span class="track"><span class="fill" style="width:40%"></span></span><span class="val">2</span></li>
+<li class="bar-row"><span class="cat">Closed Order Charges</span><span class="track"><span class="fill" style="width:80%"></span></span><span class="val">4</span></li>
+<li class="bar-row"><span class="cat">Duplicate Lines</span><span class="track"><span class="fill" style="width:80%"></span></span><span class="val">4</span></li>
 <li class="bar-row"><span class="cat">Upload Gaps</span><span class="track"><span class="fill" style="width:60%"></span></span><span class="val">3</span></li>
+<li class="bar-row"><span class="cat">Cost Drift</span><span class="track"><span class="fill" style="width:40%"></span></span><span class="val">2</span></li>
+<li class="bar-row"><span class="cat">Row Count Mismatch</span><span class="track"><span class="fill" style="width:40%"></span></span><span class="val">2</span></li>
 </ul>
-<p class="pr-latest"><strong>Most flagged:</strong> Late Entries, 5 of 20.</p></section>
+<p class="pr-latest"><strong>Most flagged:</strong> Late Entries (5 of 20)</p></section>
 </div>
 <h2 class="big">Flagged Rows</h2>
 <section class="card" id="closed-order-charges" data-problem="1" data-title="Closed Order Charges" data-count="4" aria-labelledby="h-closed-order-charges">
