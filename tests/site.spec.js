@@ -30,7 +30,7 @@ test('the page is all in the HTML: About first, then the four sections, Projects
   await expect(page.locator('h1')).toHaveText('Iqrar Rizvi');
   await expect(page.locator('main section h2')).toHaveText(WORDS);
   await expect(page.locator('#rail a.item')).toHaveText(['About Me', ...WORDS]);
-  await expect(page.locator('a.card')).toHaveCount(38);
+  await expect(page.locator('a.card')).toHaveCount(37);
   await ctx.close();
 });
 
@@ -158,7 +158,7 @@ test('each list item goes to its section, and the heading is not hidden under th
 test('every tile opens the page it names, other sites in a new tab and this site in the same tab, and none is a dead link', async ({ page }) => {
   await page.goto('/');
   const cards = await page.locator('a.card').evaluateAll((l) => l.map((a) => [a.querySelector('b').textContent.replace('(opens in a new tab)', '').trim(), a.getAttribute('href'), a.getAttribute('target')]));
-  expect(cards.length).toBe(38);
+  expect(cards.length).toBe(37);
   for (const [title, href, target] of cards) {
     expect(href, title).toBeTruthy();
     expect(href, title).not.toBe('#');
@@ -186,15 +186,15 @@ test('each tile has a drawing, a bold title and one result line', async ({ page 
   }
 });
 
-test('Art shows Lost Tones, Windows Hum and Pocket Fleet as new-tab links, each result on one line', async ({ page }) => {
+test('Art shows Lost Tones and Windows Hum as new-tab links, each result on one line', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
   const cards = page.locator('#art a.card');
-  await expect(cards).toHaveCount(3);
-  await expect(cards.locator('b')).toHaveText([/^Lost Tones/, /^Windows Hum/, /^Pocket Fleet/]);
-  for (let i = 0; i < 3; i++) {
+  await expect(cards).toHaveCount(2);
+  await expect(cards.locator('b')).toHaveText([/^Lost Tones/, /^Windows Hum/]);
+  for (let i = 0; i < 2; i++) {
     await expect(cards.nth(i)).toHaveAttribute('target', '_blank');
-    await expect(cards.nth(i)).toHaveAttribute('href', i < 2 ? /iqrar-ai-art/ : /pocket-fleet-web/);
+    await expect(cards.nth(i)).toHaveAttribute('href', /iqrar-ai-art/);
     const lines = await cards.nth(i).locator('span:not(.sr-only)').last().evaluate((el) => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight)));
     expect(lines).toBe(1);
   }
@@ -229,11 +229,11 @@ test('a section with nothing in it yet shows one placeholder that is not a link'
 test('Workbench shows the whole suite: a one-line summary, a link for each tool in three category rows, and one button that opens the Workbench', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#try h2')).toHaveText('Projects');
-  await expect(page.locator('#try h3')).toHaveText('Workbench');
-  await expect(page.locator('#try .tools-l')).toHaveText('11 interactive QA & ops tools · runs locally, no sign-in');
-  await expect(page.locator('#try .cat dt')).toHaveText(['Release', 'Support', 'Ops & AI']);
-  await expect(page.locator('#try .try p')).toHaveText('Paste release notes, tickets, or metrics for local verdicts, checklists, and briefs.');
-  const chips = page.locator('#try .cat a');
+  await expect(page.locator('#try h3').first()).toHaveText('Workbench');
+  await expect(page.locator('#try .tools-l').first()).toHaveText('11 interactive QA & ops tools · runs locally, no sign-in');
+  await expect(page.locator('#try .try').first().locator('.cat dt')).toHaveText(['Release', 'Support', 'Ops & AI']);
+  await expect(page.locator('#try .try p').first()).toHaveText('Paste release notes, tickets, or metrics for local verdicts, checklists, and briefs.');
+  const chips = page.locator('#try .try').first().locator('.cat a');
   await expect(chips).toHaveText([/Story Readiness/, /Release Triage/, /Release Gate/, /Release Test Plan/, /Test Evidence Pack/, /Escalation Router/, /Repeated Claim Finder/, /Alert Enrichment/, /Omitted-Step Finder/, /Form Template Linter/, /AI Delivery Metrics/]);
   await expect(chips.first()).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/#/story-readiness');
   await expect(chips.nth(1)).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/#/release-triage');
@@ -246,7 +246,7 @@ test('Workbench shows the whole suite: a one-line summary, a link for each tool 
   await expect(chips.nth(8)).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/#/omitted-steps');
   await expect(chips.nth(9)).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/#/form-template-linter');
   await expect(chips.last()).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/#/delivery-metrics');
-  const go = page.locator('#try a.go');
+  const go = page.locator('#try a.go').first();
   await expect(go).toContainText('Open Workbench');
   await expect(go).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/');
   await expect(go).toHaveAttribute('target', '_blank');
@@ -255,7 +255,7 @@ test('Workbench shows the whole suite: a one-line summary, a link for each tool 
 
 test('page stays under the size budget', async () => {
   const total = ['index.html', 'assets/site.css', 'assets/site.js'].reduce((n, f) => n + fs.statSync(f).size, 0);
-  expect(total).toBeLessThan(268 * 1024); // 260 until the Form Template Linter and Test Evidence Pack tiles and the two new Workbench links (about 8.5 KB: two Operations tiles of 2.6 and 4.2 KB, 1.6 KB of links; 264.8 KB with them); 256 until the Help Desk Home Labs and C# Playwright Starter tiles (about 3.6 KB of drawings, 257.7 KB with them); 248 until the eight new Tools logos (Grafana and Kubernetes are the heavy ones, about 8 KB for the eight, 252.6 KB with them); 240 until the proof tile icons, colours and share bars (about 5 KB of CSS, 243.6 KB with them); 236 until the At a Glance card, share bar and plus and minus drawers (3.9 KB of CSS, 238.7 KB with them); 232 was never used; 228 until the Data Analysis Portfolio tile and the Training companion; 224 until the Free DevOps Toolchain tile (225.9 KB with it, 3.1 KB a tile); 216 until the Schema Docs, Enablement Trackers and Support Knowledge Base Starter tiles (221.9 KB with them, the home page grew by 8.5 KB, 2.8 KB a tile); 208 until the Rollout Gate and AP Controls tiles (213.4 KB with them, the home page grew by 7.1 KB); 204 until the Upload Audit tile (206.2 KB with it, the home page grew by 5.3 KB); 200 until the Omitted-Step Finder tile (196.9 KB with it); 196 until the Alert Enrichment tile (193.5 KB with it); 192 after the Escalation Router and Repeated Claim Finder tiles; 184 until the Release Test Plan tile and card (about 2 KB) made the twentieth card
+  expect(total).toBeLessThan(272 * 1024); // 268 until the Pocket Fleet panel under Workbench moved out of Art (about 4 KB: the panel text and CSS, 268.5 KB with it); 260 until the Form Template Linter and Test Evidence Pack tiles and the two new Workbench links (about 8.5 KB: two Operations tiles of 2.6 and 4.2 KB, 1.6 KB of links; 264.8 KB with them); 256 until the Help Desk Home Labs and C# Playwright Starter tiles (about 3.6 KB of drawings, 257.7 KB with them); 248 until the eight new Tools logos (Grafana and Kubernetes are the heavy ones, about 8 KB for the eight, 252.6 KB with them); 240 until the proof tile icons, colours and share bars (about 5 KB of CSS, 243.6 KB with them); 236 until the At a Glance card, share bar and plus and minus drawers (3.9 KB of CSS, 238.7 KB with them); 232 was never used; 228 until the Data Analysis Portfolio tile and the Training companion; 224 until the Free DevOps Toolchain tile (225.9 KB with it, 3.1 KB a tile); 216 until the Schema Docs, Enablement Trackers and Support Knowledge Base Starter tiles (221.9 KB with them, the home page grew by 8.5 KB, 2.8 KB a tile); 208 until the Rollout Gate and AP Controls tiles (213.4 KB with them, the home page grew by 7.1 KB); 204 until the Upload Audit tile (206.2 KB with it, the home page grew by 5.3 KB); 200 until the Omitted-Step Finder tile (196.9 KB with it); 196 until the Alert Enrichment tile (193.5 KB with it); 192 after the Escalation Router and Repeated Claim Finder tiles; 184 until the Release Test Plan tile and card (about 2 KB) made the twentieth card
 });
 
 test('clicking the name goes to the site home page', async ({ page }) => {

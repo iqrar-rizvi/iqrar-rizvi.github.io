@@ -715,6 +715,7 @@ main:has(.rg-preview) .card-sec td:first-child{white-space:nowrap}
 .try .cat dd a:hover,.try .cat dd a:focus-visible{color:var(--accent);text-decoration:underline}
 .try .cat .sep{color:var(--text-2);flex-shrink:0}
 .try .cat .it:last-child .sep{display:none}
+.try.fleet{margin-top:16px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}@media(max-width:760px){.try.fleet{grid-template-columns:minmax(0,1fr)}}.try.fleet .cat .it,.try.fleet .cat dd a{white-space:normal}.try.fleet .win{margin:0}.try.fleet .cat dd{color:var(--text-2)}.try.fleet .cat dd a{color:var(--text)}
 .check-why{margin:0 0 8px;font-size:14px;color:var(--text-2)}
 /* Section sub-lines, origin pills and per-card tags (2026-12-24) */
 .sec-hd{display:block;margin-bottom:18px}.sec-hd h2{margin:0 0 6px}

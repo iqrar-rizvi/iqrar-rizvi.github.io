@@ -283,14 +283,18 @@ test('the playbook page lists the newer guides on GitHub, and the DevOps page na
   await expect(page.locator('main a[href="https://github.com/rizvihiqrar/cicd-pipeline-demo"]')).toHaveCount(1);
 });
 
-// Pocket Fleet sits in Art as one card that opens the hosted web app in a new tab; its three scan results say their answer in words, not colour alone.
-test('the Pocket Fleet card is in Art, opens the web app in a new tab, and its drawing says each answer in words', async ({ page }) => {
+// Pocket Fleet is the second panel under Projects, below Workbench (not in Art); its drawing says each scan answer in words, and its links open in a new tab.
+test('the Pocket Fleet panel is under Projects after Workbench, not in Art, and its drawing says each answer in words', async ({ page }) => {
   await page.goto('/');
-  const card = page.locator('#art a.card', { hasText: 'Pocket Fleet' });
-  await expect(card).toHaveCount(1);
-  await expect(card).toHaveAttribute('href', 'https://rizvihiqrar.github.io/pocket-fleet-web/');
-  await expect(card).toHaveAttribute('target', '_blank');
-  await expect(card).toContainText('1 scan: owned, wanted or new');
-  const art = await card.locator('svg').first().textContent();
+  await expect(page.locator('#art a.card', { hasText: 'Pocket Fleet' })).toHaveCount(0);
+  const panels = page.locator('#try .try');
+  await expect(panels.locator('h3')).toHaveText(['Workbench', 'Pocket Fleet']);
+  const fleet = panels.nth(1);
+  const go = fleet.locator('a.go');
+  await expect(go).toHaveAttribute('href', 'https://rizvihiqrar.github.io/pocket-fleet-web/');
+  await expect(go).toHaveAttribute('target', '_blank');
+  await expect(fleet.locator('.cat dt')).toHaveText(['Scan', 'Sort', 'Apps']);
+  await expect(fleet.locator('.cat a')).toHaveText([/Web app/, /Expo app/, /Web app code/]);
+  const art = await fleet.locator('svg').first().textContent();
   for (const w of ['Not Owned', 'Already Owned x2', 'On Wishlist']) expect(art).toContain(w);
 });
