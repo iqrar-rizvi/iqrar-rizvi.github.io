@@ -30,7 +30,7 @@ test('the page is all in the HTML: About first, then the four sections, Projects
   await expect(page.locator('h1')).toHaveText('Iqrar Rizvi');
   await expect(page.locator('main section h2')).toHaveText(WORDS);
   await expect(page.locator('#rail a.item')).toHaveText(['About Me', ...WORDS]);
-  await expect(page.locator('a.card')).toHaveCount(37);
+  await expect(page.locator('a.card')).toHaveCount(38);
   await ctx.close();
 });
 
@@ -158,7 +158,7 @@ test('each list item goes to its section, and the heading is not hidden under th
 test('every tile opens the page it names, other sites in a new tab and this site in the same tab, and none is a dead link', async ({ page }) => {
   await page.goto('/');
   const cards = await page.locator('a.card').evaluateAll((l) => l.map((a) => [a.querySelector('b').textContent.replace('(opens in a new tab)', '').trim(), a.getAttribute('href'), a.getAttribute('target')]));
-  expect(cards.length).toBe(37);
+  expect(cards.length).toBe(38);
   for (const [title, href, target] of cards) {
     expect(href, title).toBeTruthy();
     expect(href, title).not.toBe('#');
@@ -186,15 +186,15 @@ test('each tile has a drawing, a bold title and one result line', async ({ page 
   }
 });
 
-test('Art shows Lost Tones and Windows Hum as new-tab links, each result on one line', async ({ page }) => {
+test('Art shows Lost Tones, Windows Hum and Pocket Fleet as new-tab links, each result on one line', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
   const cards = page.locator('#art a.card');
-  await expect(cards).toHaveCount(2);
-  await expect(cards.locator('b')).toHaveText([/^Lost Tones/, /^Windows Hum/]);
-  for (let i = 0; i < 2; i++) {
+  await expect(cards).toHaveCount(3);
+  await expect(cards.locator('b')).toHaveText([/^Lost Tones/, /^Windows Hum/, /^Pocket Fleet/]);
+  for (let i = 0; i < 3; i++) {
     await expect(cards.nth(i)).toHaveAttribute('target', '_blank');
-    await expect(cards.nth(i)).toHaveAttribute('href', /iqrar-ai-art/);
+    await expect(cards.nth(i)).toHaveAttribute('href', i < 2 ? /iqrar-ai-art/ : /pocket-fleet-web/);
     const lines = await cards.nth(i).locator('span:not(.sr-only)').last().evaluate((el) => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight)));
     expect(lines).toBe(1);
   }

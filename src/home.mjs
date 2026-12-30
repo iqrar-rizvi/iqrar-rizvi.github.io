@@ -53,6 +53,7 @@ const ROWS = [
   { id: 'art', title: 'Art', color: '#4d7c0f', sub: 'Interactive sound and visual experiments made outside of work.', origin: 'Side projects', cards: [
     ['Lost Tones', null, 'A chorus of 84 forgotten ringtones'],
     ['Windows Hum', null, 'A skyline that sings a lullaby at night'],
+    ['Pocket Fleet', null, '1 scan: owned, wanted or new'],
   ] },
 ];
 

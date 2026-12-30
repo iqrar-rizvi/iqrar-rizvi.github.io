@@ -324,6 +324,11 @@ ART['C# Playwright Starter'] = () => win('csharp-playwright-starter', `
 ${CS_ROWS.map(([n, v, c], i) => { const y = 84 + i * 76; return `${T(48, y + 34, n, { size: 28, w: 600 })}<rect x="300" y="${y + 8}" width="${v * 100}" height="36" rx="9" fill="${COL[c][0]}" stroke="${COL[c][1]}" stroke-width="1.5"/>${T(300 + v * 100 + 22, y + 36, String(v), { size: 28, w: 700, fill: COL[c][1] })}`; }).join('')}
 ${R(32, 316, 896, 190, { rx: 14 })}${T(60, 362, 'dotnet test --filter "Category=Smoke"', { size: 26, mono: true })}${T(60, 410, 'Trace and screenshot kept only on failure', { size: 24, fill: 'var(--text-2)' })}${PILL(60, 440, 'Chromium', 'sl', 150, 40)}${PILL(226, 440, 'Firefox', 'sl', 130, 40)}${PILL(372, 440, '.NET 10', 'sl', 130, 40)}`);
 
+// Pocket Fleet: three scan results as a shop trip shows them, each a car with its answer in words, an icon colour and a pill.
+const PF_ROWS = [['1989 Toyota Corolla', 'Silver · Loose', 'Not Owned', 'em'], ['1967 Chevrolet Camaro', 'Blue · Carded', 'Already Owned x2', 'rd'], ['Twin Mill', 'Orange · Carded', 'On Wishlist', 'am']];
+ART['Pocket Fleet'] = () => win('pocket-fleet', `
+${PF_ROWS.map(([n, d, a, c], i) => `${R(32, 72 + i * 140, 896, 124, { rx: 14 })}${T(60, 124 + i * 140, n, { size: 30, w: 700 })}${T(60, 164 + i * 140, d, { size: 24, fill: 'var(--text-2)' })}${PILL(660, 90 + i * 140, a, c, 248, 38)}`).join('')}`);
+
 // Git for New Testers: a main line, a short feature branch, a merged pull request, and the command that starts it.
 ART['Git for New Testers'] = () => win('git practice · sample history', '<path d="M48 250H912" stroke="var(--t-line2)" stroke-width="5" stroke-linecap="round"/>' +
   '<path d="M196 250C236 250 236 150 290 150H470C524 150 524 250 568 250" fill="none" stroke="var(--t-bl)" stroke-width="5" stroke-dasharray="3 12" stroke-linecap="round"/>' +

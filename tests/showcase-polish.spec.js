@@ -282,3 +282,15 @@ test('the playbook page lists the newer guides on GitHub, and the DevOps page na
   await expect(page.locator('main')).toContainText('Required Reviewers setting on the staging and terraform-apply environments is not switched on yet');
   await expect(page.locator('main a[href="https://github.com/rizvihiqrar/cicd-pipeline-demo"]')).toHaveCount(1);
 });
+
+// Pocket Fleet sits in Art as one card that opens the hosted web app in a new tab; its three scan results say their answer in words, not colour alone.
+test('the Pocket Fleet card is in Art, opens the web app in a new tab, and its drawing says each answer in words', async ({ page }) => {
+  await page.goto('/');
+  const card = page.locator('#art a.card', { hasText: 'Pocket Fleet' });
+  await expect(card).toHaveCount(1);
+  await expect(card).toHaveAttribute('href', 'https://rizvihiqrar.github.io/pocket-fleet-web/');
+  await expect(card).toHaveAttribute('target', '_blank');
+  await expect(card).toContainText('1 scan: owned, wanted or new');
+  const art = await card.locator('svg').first().textContent();
+  for (const w of ['Not Owned', 'Already Owned x2', 'On Wishlist']) expect(art).toContain(w);
+});
