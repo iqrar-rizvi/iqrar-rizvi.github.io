@@ -115,9 +115,11 @@ footer{margin:2rem 0 1rem;color:var(--muted);font-size:14px}
 /*sample-shared:end*/
 :root{--w:1200px}
 #count{font-weight:600;margin:12px 0}
-#results{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));align-items:start}
+#results{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));align-items:stretch}
 #results li,#empty{background:var(--surface);border-radius:12px;box-shadow:0 0 0 1px var(--ring);padding:16px 18px}
 #results h2{font-size:17px;margin:0}
+@media (min-width:760px){#results h2{min-height:calc(2 * 1.3em)}}
+#results li{display:flex;flex-direction:column}
 #results a{display:inline-flex;align-items:center;min-height:44px}
 .meta{color:var(--muted);font-size:14px;margin:0 0 6px}
 .err{margin:6px 0 0;font-size:15px}

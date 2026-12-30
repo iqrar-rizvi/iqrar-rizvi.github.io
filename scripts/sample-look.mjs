@@ -9,11 +9,14 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { CSS_DICT, DICT_JS, dictionary } from './sample-dictionary.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const SHARED_CSS = fs.readFileSync(path.join(ROOT, 'scripts', 'sample-shared.css'), 'utf8').trim();
 export const SHARED_JS = fs.readFileSync(path.join(ROOT, 'scripts', 'sample-shared.js'), 'utf8').trim();
-const JS_HASH = `'sha256-${crypto.createHash('sha256').update(SHARED_JS).digest('base64')}'`;
+const hashOf = (js) => `'sha256-${crypto.createHash('sha256').update(js).digest('base64')}'`;
+const JS_HASH = hashOf(SHARED_JS);
+export const DICT_HASH = hashOf(DICT_JS);
 
 const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -83,9 +86,11 @@ const CSS_TRACKERS = `.cards .card h2{margin:0 0 4px}
 @media (max-width:760px){.board{grid-template-columns:minmax(0,1fr)}}`;
 
 const CSS_KB = `#count{font-weight:600;margin:12px 0}
-#results{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));align-items:start}
+#results{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));align-items:stretch}
 #results li,#empty{background:var(--surface);border-radius:12px;box-shadow:0 0 0 1px var(--ring);padding:16px 18px}
 #results h2{font-size:17px;margin:0}
+@media (min-width:760px){#results h2{min-height:calc(2 * 1.3em)}}
+#results li{display:flex;flex-direction:column}
 #results a{display:inline-flex;align-items:center;min-height:44px}
 .meta{color:var(--muted);font-size:14px;margin:0 0 6px}
 .err{margin:6px 0 0;font-size:15px}
@@ -106,7 +111,7 @@ export const PAGES = [
 .scn summary code{font-weight:700}
 .scn-meta{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:400;color:var(--muted)}` },
   { file: 'assets/ap-controls/sample-report.html', section: 'Operations', name: 'AP Controls Sample Report', back: ['../../operations/ap-controls/', 'Back To AP Controls'], pill: PILL, w: '1200px', css: '' },
-  { file: 'assets/schema-docs/sample-dictionary.html', section: 'Operations', name: 'Schema Docs Sample Dictionary', back: ['../../operations/schema-docs/', 'Back To Schema Docs'], pill: PILL, w: '1200px', css: '', csp: true },
+  { file: 'assets/schema-docs/sample-dictionary.html', section: 'Operations', name: 'Schema Docs Sample Dictionary', back: ['../../operations/schema-docs/', 'Back To Schema Docs'], pill: PILL, w: '1200px', css: CSS_DICT, csp: true, dict: true },
   { file: 'assets/knowledge-base/sample-search.html', section: 'Enablement', name: 'Knowledge Base Sample Search', back: ['../../enablement/knowledge-base/', 'Back To Knowledge Base'], pill: 'Read Only \u00b7 Illustrative Examples', w: '1200px', css: CSS_KB, topics: true },
   trackerPage('index.html', 'Enablement Trackers Sample'),
   { ...trackerPage('onboarding.html', 'Onboarding Tracker'), board: true },
@@ -232,7 +237,8 @@ export function applyLook(html, c) {
   html = html.replace(/<a class="skip"[^>]*>[^<]*<\/a>\n?/, '').replace(/<header class="topbar">[\s\S]*?<\/header>\n?/, '');
   html = html.replace(/<body>\n?/, () => `<body>\n${topbar(c)}\n`);
   if (!/<main[^>]* id="main"/.test(html)) html = html.replace('<main>', '<main id="main">');
-  if (c.csp) html = html.replace(/(<meta http-equiv="Content-Security-Policy" content=")[^"]*(")/, `$1default-src 'none'; style-src 'unsafe-inline'; script-src ${JS_HASH}$2`);
+  if (c.csp) html = html.replace(/(<meta http-equiv="Content-Security-Policy" content=")[^"]*(")/, `$1default-src 'none'; style-src 'unsafe-inline'; script-src ${JS_HASH}${c.dict ? ' ' + DICT_HASH : ''}$2`);
+  if (c.dict) html = dictionary(html);
   if (c.topics) html = topics(html);
   if (c.board) {
     const b = board(html.replace(/<!--board:start-->[\s\S]*?<!--board:end-->\n?/, ''));

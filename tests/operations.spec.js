@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 
 // Each Operations page: its tile, its page and the numbers that must match the platform package's own docs, and its checked-in sample.
 const PAGES = [
@@ -58,7 +59,7 @@ test('the sample dashboard is the package file: one self-contained page with 8 q
   expect(html).toContain('8 queries run. 20 problems flagged in 6 of 6 problem checks.');
   expect(html).not.toMatch(/https?:\/\//);
   expect(html).not.toMatch(/<(link|img|iframe)\b|<script[^>]*\ssrc=/i);
-  expect(fs.statSync(new URL('../assets/upload-audit/sample-dashboard.html', import.meta.url)).size).toBeLessThan(56 * 1024); // 40 KB before the shared look (about 9 KB of CSS) and the heatmap
+  expect(fs.statSync(new URL('../assets/upload-audit/sample-dashboard.html', import.meta.url)).size).toBeLessThan(80 * 1024); // 40 KB before the shared look; about 69 KB with the KPI chips, collapsible cards, diagram, filter and Missing Docs list (about 9 KB of CSS) and the heatmap
 });
 
 // The Upload Audit sample follows the look of the CI dashboard (header band, summary tiles, pills, rounded tables) in this site's palette.
@@ -136,17 +137,26 @@ test('the Schema Docs sample is the package page: self-contained, a mock bike sh
   expect(r.status()).toBe(200);
   const html = await r.text();
   expect(html).toContain('<h1>Data Dictionary: Spokeline Cycle Works</h1>');
-  expect(html).toContain('role="status">12 tables, 1 view, 55 columns, 11 foreign keys and 15 indexes. 51 of 55 columns have a description. Needs A Description: 4 columns and 1 table or view.</');
-  expect((html.match(/\*\*\*/g) || []).length).toBeGreaterThan(10);
+  // The summary line became four KPI cards and a Needs Attention strip, all computed from the page's own tables (see tests/schema-dictionary.spec.js).
+  expect(html).toContain('<span class="value">13</span><span class="label">Objects</span>');
+  expect(html).toContain('<span class="value">51 of 55</span>');
+  // 6 masked sample cells and the one shared legend (the 13 per-table footnotes are gone).
+  expect((html.match(/\*\*\*/g) || []).length).toBeGreaterThanOrEqual(7);
   expect(html).not.toMatch(/https?:\/\//);
-  // The only script is the shared theme toggle, and the page's own security policy allows exactly that script by its hash.
-  expect(html).not.toMatch(/<(link|img|iframe|form|input)\b|<script[^>]*\ssrc=/i);
-  expect((html.match(/<script/g) || []).length).toBe(1);
-  expect(html).toMatch(/script-src 'sha256-[A-Za-z0-9+/=]+'/);
+  // Two inline scripts at most: the shared theme toggle and the page's own filter and toggle script. None has a src, and the page's own
+  // security policy allows exactly those scripts by their sha256 hashes (a changed script text without a new hash is blocked).
+  expect(html).not.toMatch(/<(link|img|iframe|form)\b|<script[^>]*\ssrc=/i);
+  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+  expect(scripts.length).toBeGreaterThanOrEqual(1);
+  expect(scripts.length).toBeLessThanOrEqual(2);
+  expect((html.match(/<script/g) || []).length).toBe(scripts.length);
+  const hashes = [...html.match(/script-src ([^"]*)"/)[1].matchAll(/'sha256-([A-Za-z0-9+/=]+)'/g)].map((m) => m[1]).sort();
+  expect(hashes).toEqual(scripts.map((t) => crypto.createHash('sha256').update(t).digest('base64')).sort());
+  expect(html).not.toMatch(/innerHTML|eval\(|new Function/);
   expect(html).not.toMatch(/\son[a-z]+=/i);
   expect(html).not.toContain('\r');
   expect(html).toMatch(/<html lang="en/);
-  expect(fs.statSync(new URL(`..${DICT}`, import.meta.url)).size).toBeLessThan(56 * 1024); // 40 KB before the shared look
+  expect(fs.statSync(new URL(`..${DICT}`, import.meta.url)).size).toBeLessThan(80 * 1024); // 40 KB before the shared look; about 69 KB with the KPI chips, collapsible cards, diagram, filter and Missing Docs list
 });
 
 test('the Schema Docs page says the masked columns show *** and that the sample database is a mock bike shop', async ({ page }) => {
