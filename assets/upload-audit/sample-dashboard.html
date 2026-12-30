@@ -115,6 +115,8 @@ footer{margin:2rem 0 1rem;color:var(--muted);font-size:14px}
 .attn{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 16px;padding:8px 14px;border-radius:12px;background:var(--surface);box-shadow:0 0 0 1px var(--ring)}
 .attn .lead{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--warn-text)}
 .attn .filters{margin:0}
+.lede{max-width:none;font-size:15px}
+@media (min-width:1400px){.lede{white-space:nowrap}}
 .two{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:16px;margin:0 0 16px;align-items:start}
 @media (max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
 .two .card{margin:0}
@@ -180,7 +182,6 @@ if(b)b.addEventListener('click',function(){var n=r.getAttribute('data-theme')===
 <div class="stat warn"><span class="label">No-Upload Days</span><span class="value">3</span><span class="note">of 68 working days</span><span class="pill warn"><span aria-hidden="true">&#9888;&#xFE0E;</span> 3 Gaps</span></div>
 <div class="stat"><span class="label">Lines Uploaded</span><span class="value">584</span><span class="note">in 65 files from 3 uploaders</span><span class="pill ok"><span aria-hidden="true">&#10003;</span> Complete</span></div>
 </section>
-<div class="attn" role="group" aria-label="Needs attention, filter flagged rows by problem type"><span class="lead">Needs Attention</span><div class="filters" id="filters"></div></div>
 <div class="two">
 <section class="card" aria-labelledby="h-chart"><h2 id="h-chart">Daily Upload Volume &amp; Gaps (Jan 5 – Apr 10)</h2><p class="sub">Daily upload volume across 14 weeks. Orange markers show working days with no upload.</p>
 <!--chart:start-->
@@ -446,6 +447,7 @@ if(b)b.addEventListener('click',function(){var n=r.getAttribute('data-theme')===
 </ul>
 <p class="pr-latest"><strong>Most flagged:</strong> Late Entries (5 of 20)</p></section>
 </div>
+<div class="attn" role="group" aria-label="Needs attention, filter flagged rows by problem type"><span class="lead">Needs Attention</span><div class="filters" id="filters"></div></div>
 <h2 class="big">Flagged Rows</h2>
 <section class="card" id="closed-order-charges" data-problem="1" data-title="Closed Order Charges" data-count="4" aria-labelledby="h-closed-order-charges">
 <div class="card-head"><h3 id="h-closed-order-charges">Closed Order Charges</h3><span class="count">4 flagged</span></div>

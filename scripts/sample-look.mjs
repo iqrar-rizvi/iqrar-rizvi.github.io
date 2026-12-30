@@ -24,6 +24,8 @@ const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const CSS_DASHBOARD = `.attn{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 16px;padding:8px 14px;border-radius:12px;background:var(--surface);box-shadow:0 0 0 1px var(--ring)}
 .attn .lead{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--warn-text)}
 .attn .filters{margin:0}
+.lede{max-width:none;font-size:15px}
+@media (min-width:1400px){.lede{white-space:nowrap}}
 .two{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:16px;margin:0 0 16px;align-items:start}
 @media (max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
 .two .card{margin:0}
