@@ -83,7 +83,7 @@ const CSS_TRACKERS = `.cards .card h2{margin:0 0 4px}
 @media (max-width:760px){.board{grid-template-columns:minmax(0,1fr)}}`;
 
 const CSS_KB = `#count{font-weight:600;margin:12px 0}
-#results{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+#results{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));align-items:start}
 #results li,#empty{background:var(--surface);border-radius:12px;box-shadow:0 0 0 1px var(--ring);padding:16px 18px}
 #results h2{font-size:17px;margin:0}
 #results a{display:inline-flex;align-items:center;min-height:44px}
@@ -107,7 +107,7 @@ export const PAGES = [
 .scn-meta{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:400;color:var(--muted)}` },
   { file: 'assets/ap-controls/sample-report.html', section: 'Operations', name: 'AP Controls Sample Report', back: ['../../operations/ap-controls/', 'Back To AP Controls'], pill: PILL, w: '1200px', css: '' },
   { file: 'assets/schema-docs/sample-dictionary.html', section: 'Operations', name: 'Schema Docs Sample Dictionary', back: ['../../operations/schema-docs/', 'Back To Schema Docs'], pill: PILL, w: '1200px', css: '', csp: true },
-  { file: 'assets/knowledge-base/sample-search.html', section: 'Enablement', name: 'Knowledge Base Sample Search', back: ['../../enablement/knowledge-base/', 'Back To Knowledge Base'], pill: 'Read Only \u00b7 Illustrative Examples', w: '760px', css: CSS_KB, topics: true },
+  { file: 'assets/knowledge-base/sample-search.html', section: 'Enablement', name: 'Knowledge Base Sample Search', back: ['../../enablement/knowledge-base/', 'Back To Knowledge Base'], pill: 'Read Only \u00b7 Illustrative Examples', w: '1200px', css: CSS_KB, topics: true },
   trackerPage('index.html', 'Enablement Trackers Sample'),
   { ...trackerPage('onboarding.html', 'Onboarding Tracker'), board: true },
   trackerPage('close.html', 'Month-End Close'),
