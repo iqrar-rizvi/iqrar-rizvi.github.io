@@ -120,6 +120,12 @@ footer{margin:2rem 0 1rem;color:var(--muted);font-size:14px}
 #results h2{font-size:17px;margin:0}
 @media (min-width:760px){#results h2{min-height:calc(2 * 1.3em)}}
 #results li{display:flex;flex-direction:column}
+#results li{position:relative;cursor:pointer}
+#results h2 a::after{content:"";position:absolute;inset:0;border-radius:12px}
+#results li:hover{background:var(--raise);box-shadow:0 0 0 1px var(--accent)}
+#results li:hover a{color:var(--fg)}
+#results li:has(a:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+#results a:focus-visible{outline:none}
 #results a{display:inline-flex;align-items:center;min-height:44px}
 .meta{color:var(--muted);font-size:14px;margin:0 0 6px}
 .err{margin:6px 0 0;font-size:15px}

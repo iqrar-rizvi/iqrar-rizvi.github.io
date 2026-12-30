@@ -325,6 +325,17 @@ test('the knowledge base sample has one pill per topic with its article count, a
   for (const b of await pills.all()) expect((await b.boundingBox()).height).toBeGreaterThanOrEqual(44);
 });
 
+test('the knowledge base sample cards are one big link: the whole card highlights and a click anywhere on it opens the article', async ({ page, context }) => {
+  await page.goto(KB_PAGE);
+  const card = page.locator('#results li').nth(1);
+  const before = await card.evaluate((el) => getComputedStyle(el).backgroundColor);
+  await card.hover({ position: { x: 20, y: 110 } });
+  await expect.poll(() => card.evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe(before);
+  const popup = context.waitForEvent('page');
+  await card.click({ position: { x: 20, y: 110 } });
+  expect((await popup).url()).toContain(KB_ARTICLE);
+});
+
 test('the onboarding tracker sample has a read-only board that places each person from the table and follows the filter', async ({ page }) => {
   await page.goto('/assets/enablement-trackers/sample/onboarding.html');
   const cols = page.locator('.kcol');
