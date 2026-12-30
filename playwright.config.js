@@ -11,6 +11,6 @@ export default defineConfig({
     { name: 'firefox', use: { browserName: 'firefox' } },
   ],
   // A failed test keeps a trace, so a one-off failure can still be read afterwards.
-  use: { baseURL: 'http://127.0.0.1:4173', trace: 'retain-on-failure' },
-  webServer: { command: 'node scripts/serve.mjs', url: 'http://127.0.0.1:4173', reuseExistingServer: true },
+  use: { baseURL: `http://127.0.0.1:${process.env.SITE_PORT || 4173}`, trace: 'retain-on-failure' },
+  webServer: { command: 'node scripts/serve.mjs', url: `http://127.0.0.1:${process.env.SITE_PORT || 4173}`, reuseExistingServer: true },
 });

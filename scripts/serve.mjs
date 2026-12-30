@@ -11,4 +11,4 @@ http.createServer((req, res) => {
   if (!f.startsWith(root + path.sep) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end('not found'); }
   res.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' });
   fs.createReadStream(f).pipe(res);
-}).listen(4173, '127.0.0.1');
+}).listen(Number(process.env.SITE_PORT || 4173), '127.0.0.1');
