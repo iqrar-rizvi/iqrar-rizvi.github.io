@@ -304,6 +304,40 @@ test('the knowledge base sample searches by error code and by words, and each re
   await expect(page.locator('#count')).toHaveText('8 Articles');
 });
 
+test('the knowledge base sample has one pill per topic with its article count, and a pill narrows the list and the search', async ({ page }) => {
+  await page.goto(KB_PAGE);
+  const pills = page.locator('#topics button');
+  await expect(pills).toHaveText(['All Topics (8)', 'Reminders (2)', 'Saved Filters (2)', 'Sign-in (4)']);
+  await expect(pills.first()).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Sign-in (4)' }).click();
+  await expect(page.locator('#count')).toHaveText('4 Articles In Sign-in');
+  await expect(page.locator('#results li')).toHaveCount(4);
+  await expect(page.getByRole('button', { name: 'Sign-in (4)' })).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('#q').fill('reset');
+  await expect(page.locator('#count')).toHaveText('1 Result In Sign-in');
+  await page.locator('#q').fill('reminder');
+  await expect(page.locator('#count')).toHaveText('No Results');
+  await page.locator('#all').click();
+  await expect(page.locator('#count')).toHaveText('8 Articles');
+  await page.getByRole('button', { name: 'Reminders (2)' }).click();
+  await page.getByRole('button', { name: 'Reminders (2)' }).click();
+  await expect(page.locator('#count')).toHaveText('8 Articles');
+  for (const b of await pills.all()) expect((await b.boundingBox()).height).toBeGreaterThanOrEqual(44);
+});
+
+test('the onboarding tracker sample has a read-only board that places each person from the table and follows the filter', async ({ page }) => {
+  await page.goto('/assets/enablement-trackers/sample/onboarding.html');
+  const cols = page.locator('.kcol');
+  await expect(cols.locator('h3')).toHaveText([/Just Started\s*2/, /Under Way\s*3/, /Past Halfway\s*2/]);
+  await expect(page.locator('.kcard')).toHaveCount(7);
+  await expect(page.locator('[draggable], .kcard[tabindex]')).toHaveCount(0);
+  await expect(cols.nth(2).locator('.kcard b')).toHaveText([/Callum Reid/, /Sofia Lindqvist/]);
+  await page.getByRole('button', { name: 'People With Gaps' }).click();
+  await expect(page.locator('.kcard:visible')).toHaveCount(2);
+  await expect(cols.nth(2).locator('.kn')).toHaveText('0');
+  await expect(page.locator('#status')).toHaveText(/Showing 2 of 7 rows/);
+});
+
 for (const scheme of ['light', 'dark']) {
   test(`the knowledge base sample has no serious accessibility problems (${scheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });

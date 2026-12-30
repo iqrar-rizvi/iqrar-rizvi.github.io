@@ -113,6 +113,18 @@ footer{margin:2rem 0 1rem;color:var(--muted);font-size:14px}
 /*sample-shared:end*/
 :root{--w:1200px}
 .cards .card h2{margin:0 0 4px}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start;margin:8px 0 24px}
+.kcol{background:var(--raise);border-radius:12px;padding:12px 12px 14px;box-shadow:0 0 0 1px var(--ring)}
+.kcol h3{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;font-size:15px;color:var(--fg)}
+.kcol h3 .kn{min-width:28px;padding:2px 8px;border-radius:999px;text-align:center;font-size:13px;background:var(--surface);box-shadow:0 0 0 1px var(--ring)}
+.kcard{background:var(--surface);border-radius:10px;box-shadow:0 0 0 1px var(--ring);padding:12px;margin-top:10px}
+.kcard b{display:block;font-size:15px}
+.kcard small{color:var(--muted);font-weight:400}
+.kcard .role{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.kcard .bar{display:block;width:100%;margin:10px 0 6px}
+.kcard .steps{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
+.kempty{margin:10px 0 0;font-size:13px;color:var(--muted)}
+@media (max-width:760px){.board{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>

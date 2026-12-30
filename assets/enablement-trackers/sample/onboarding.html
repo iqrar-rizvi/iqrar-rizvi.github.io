@@ -113,6 +113,18 @@ footer{margin:2rem 0 1rem;color:var(--muted);font-size:14px}
 /*sample-shared:end*/
 :root{--w:1200px}
 .cards .card h2{margin:0 0 4px}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start;margin:8px 0 24px}
+.kcol{background:var(--raise);border-radius:12px;padding:12px 12px 14px;box-shadow:0 0 0 1px var(--ring)}
+.kcol h3{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;font-size:15px;color:var(--fg)}
+.kcol h3 .kn{min-width:28px;padding:2px 8px;border-radius:999px;text-align:center;font-size:13px;background:var(--surface);box-shadow:0 0 0 1px var(--ring)}
+.kcard{background:var(--surface);border-radius:10px;box-shadow:0 0 0 1px var(--ring);padding:12px;margin-top:10px}
+.kcard b{display:block;font-size:15px}
+.kcard small{color:var(--muted);font-weight:400}
+.kcard .role{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.kcard .bar{display:block;width:100%;margin:10px 0 6px}
+.kcard .steps{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
+.kempty{margin:10px 0 0;font-size:13px;color:var(--muted)}
+@media (max-width:760px){.board{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -133,6 +145,22 @@ if(b)b.addEventListener('click',function(){var n=r.getAttribute('data-theme')===
 <p class="status" id="status" role="status">7 people, 34% of path steps done on average, 2 people below a skill target, 8 findings.</p>
 <div class="filters" id="filters" role="group" aria-label="Filter rows"><button type="button" data-filter="all" aria-pressed="true">All People</button><button type="button" data-filter="gaps" aria-pressed="false">People With Gaps</button></div>
 <div class="cards"><div class="card"><b>7</b>People</div><div class="card"><b>34%</b>Average Steps Done</div><div class="card"><b>2</b>People With Gaps</div><div class="card"><b>8</b>Findings</div></div>
+<!--board:start-->
+<h2>Onboarding Board</h2>
+<p class="sub">Each card is one person, placed by the share of path steps done. Read-only: nothing here can be dragged.</p>
+<div class="board">
+<section class="kcol" aria-label="Just Started, under a quarter of the path done"><h3>Just Started <span class="kn">2</span></h3>
+<div class="kcard" data-col="Just Started" data-tags="gaps"><b>Isla Brennan <small>(P-05)</small></b><span class="role">Support Agent</span><span class="bar" aria-hidden="true"><span style="width:14%"></span></span><span class="steps">1 of 7 steps done (14%)</span><span class="tag bad">Gap: refund-policy 0 of 2 (not rated)</span></div>
+<div class="kcard" data-col="Just Started" data-tags="clear"><b>Kenji Aoki <small>(P-07)</small></b><span class="role">Warehouse Associate</span><span class="bar" aria-hidden="true"><span style="width:20%"></span></span><span class="steps">1 of 5 steps done (20%)</span><span class="tag ok">No Gaps</span></div></section>
+<section class="kcol" aria-label="Under Way, a quarter to under half done"><h3>Under Way <span class="kn">3</span></h3>
+<div class="kcard" data-col="Under Way" data-tags="clear"><b>Omar Haddad <small>(P-02)</small></b><span class="role">Support Agent</span><span class="bar" aria-hidden="true"><span style="width:29%"></span></span><span class="steps">2 of 7 steps done (29%), 1 in progress</span><span class="tag ok">No Gaps</span></div>
+<div class="kcard" data-col="Under Way" data-tags="gaps"><b>Dana Okafor <small>(P-03)</small></b><span class="role">Support Agent</span><span class="bar" aria-hidden="true"><span style="width:29%"></span></span><span class="steps">2 of 7 steps done (29%)</span><span class="tag bad">Gap: ticket-triage 1 of 2</span></div>
+<div class="kcard" data-col="Under Way" data-tags="clear"><b>Zara Whitfield <small>(P-04)</small></b><span class="role">Warehouse Associate</span><span class="bar" aria-hidden="true"><span style="width:40%"></span></span><span class="steps">2 of 5 steps done (40%), 1 in progress</span><span class="tag ok">No Gaps</span></div></section>
+<section class="kcol" aria-label="Past Halfway, half or more done"><h3>Past Halfway <span class="kn">2</span></h3>
+<div class="kcard" data-col="Past Halfway" data-tags="clear"><b>Callum Reid <small>(P-01)</small></b><span class="role">Support Agent</span><span class="bar" aria-hidden="true"><span style="width:57%"></span></span><span class="steps">4 of 7 steps done (57%), 1 in progress</span><span class="tag ok">No Gaps</span></div>
+<div class="kcard" data-col="Past Halfway" data-tags="clear"><b>Sofia Lindqvist <small>(P-06)</small></b><span class="role">Billing Clerk</span><span class="bar" aria-hidden="true"><span style="width:50%"></span></span><span class="steps">2 of 4 steps done (50%), 1 in progress</span><span class="tag ok">No Gaps</span></div></section>
+</div>
+<!--board:end-->
 <h2>Progress Per Person</h2>
 <div class="scroll" role="region" aria-label="Progress per person" tabindex="0"><table><thead><tr><th scope="col">Person</th><th scope="col">Role</th><th scope="col">Path Progress</th><th scope="col">Skill Gaps</th></tr></thead><tbody>
 <tr data-tags="clear"><th scope="row">Callum Reid <small>(P-01)</small></th><td>Support Agent</td><td><span class="bar" aria-hidden="true"><span style="width:57%"></span></span>4 of 7 steps done (57%), 1 in progress</td><td><span class="tag ok">No Gaps</span></td></tr>
@@ -195,8 +223,8 @@ if(b)b.addEventListener('click',function(){var n=r.getAttribute('data-theme')===
 </tbody></table></div>
 <footer>Mock data. Generated by enablement-trackers. This page loads nothing from the network.</footer>
 </main>
-<script>(function(){var g=document.getElementById('filters');if(!g)return;var rows=[].slice.call(document.querySelectorAll('[data-tags]'));var s=document.getElementById('status');var base=s.textContent;var btns=[].slice.call(g.querySelectorAll('button'));
-function show(f,b){var n=0;rows.forEach(function(r){var ok=f==='all'||(' '+r.getAttribute('data-tags')+' ').indexOf(' '+f+' ')>=0;r.hidden=!ok;if(ok)n++});btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});s.textContent=f==='all'?base:'Showing '+n+' of '+rows.length+' rows: '+b.textContent+'.'}
+<script>(function(){var g=document.getElementById('filters');if(!g)return;var rows=[].slice.call(document.querySelectorAll('tr[data-tags]'));var cardsK=[].slice.call(document.querySelectorAll('.kcard'));var s=document.getElementById('status');var base=s.textContent;var btns=[].slice.call(g.querySelectorAll('button'));
+function show(f,b){var n=0;rows.forEach(function(r){var ok=f==='all'||(' '+r.getAttribute('data-tags')+' ').indexOf(' '+f+' ')>=0;r.hidden=!ok;if(ok)n++});cardsK.forEach(function(k){var ok=f==='all'||(' '+k.getAttribute('data-tags')+' ').indexOf(' '+f+' ')>=0;k.hidden=!ok});[].forEach.call(document.querySelectorAll('.kcol'),function(c){c.querySelector('.kn').textContent=c.querySelectorAll('.kcard:not([hidden])').length});btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});s.textContent=f==='all'?base:'Showing '+n+' of '+rows.length+' rows: '+b.textContent+'.'}
 btns.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-filter'),b)})})})();</script>
 </body>
 </html>

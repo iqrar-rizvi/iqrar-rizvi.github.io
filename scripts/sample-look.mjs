@@ -68,7 +68,19 @@ const CSS_DASHBOARD = `.attn{display:flex;flex-wrap:wrap;align-items:center;gap:
 }
 @media (max-width:520px){.bar-row{grid-template-columns:minmax(90px,120px) 1fr 24px}}`;
 
-const CSS_TRACKERS = `.cards .card h2{margin:0 0 4px}`;
+const CSS_TRACKERS = `.cards .card h2{margin:0 0 4px}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start;margin:8px 0 24px}
+.kcol{background:var(--raise);border-radius:12px;padding:12px 12px 14px;box-shadow:0 0 0 1px var(--ring)}
+.kcol h3{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;font-size:15px;color:var(--fg)}
+.kcol h3 .kn{min-width:28px;padding:2px 8px;border-radius:999px;text-align:center;font-size:13px;background:var(--surface);box-shadow:0 0 0 1px var(--ring)}
+.kcard{background:var(--surface);border-radius:10px;box-shadow:0 0 0 1px var(--ring);padding:12px;margin-top:10px}
+.kcard b{display:block;font-size:15px}
+.kcard small{color:var(--muted);font-weight:400}
+.kcard .role{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.kcard .bar{display:block;width:100%;margin:10px 0 6px}
+.kcard .steps{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
+.kempty{margin:10px 0 0;font-size:13px;color:var(--muted)}
+@media (max-width:760px){.board{grid-template-columns:minmax(0,1fr)}}`;
 
 const CSS_KB = `#count{font-weight:600;margin:12px 0}
 #results{list-style:none;margin:0;padding:0;display:grid;gap:12px}
@@ -95,9 +107,9 @@ export const PAGES = [
 .scn-meta{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:400;color:var(--muted)}` },
   { file: 'assets/ap-controls/sample-report.html', section: 'Operations', name: 'AP Controls Sample Report', back: ['../../operations/ap-controls/', 'Back To AP Controls'], pill: PILL, w: '1200px', css: '' },
   { file: 'assets/schema-docs/sample-dictionary.html', section: 'Operations', name: 'Schema Docs Sample Dictionary', back: ['../../operations/schema-docs/', 'Back To Schema Docs'], pill: PILL, w: '1200px', css: '', csp: true },
-  { file: 'assets/knowledge-base/sample-search.html', section: 'Enablement', name: 'Knowledge Base Sample Search', back: ['../../enablement/knowledge-base/', 'Back To Knowledge Base'], pill: 'Read Only \u00b7 Illustrative Examples', w: '760px', css: CSS_KB },
+  { file: 'assets/knowledge-base/sample-search.html', section: 'Enablement', name: 'Knowledge Base Sample Search', back: ['../../enablement/knowledge-base/', 'Back To Knowledge Base'], pill: 'Read Only \u00b7 Illustrative Examples', w: '760px', css: CSS_KB, topics: true },
   trackerPage('index.html', 'Enablement Trackers Sample'),
-  trackerPage('onboarding.html', 'Onboarding Tracker'),
+  { ...trackerPage('onboarding.html', 'Onboarding Tracker'), board: true },
   trackerPage('close.html', 'Month-End Close'),
   trackerPage('health.html', 'Process Health Check'),
 ];
@@ -159,6 +171,57 @@ function dayRows(html) {
   return [...m[0].matchAll(/<tr><td>(\d{4}-\d{2}-\d{2})<\/td><td class="n">\d+<\/td><td class="n">(\d+)<\/td>/g)].map((r) => ({ day: r[1], lines: Number(r[2]) }));
 }
 
+// ---- topic pills for the knowledge base search: built from each article's own area, so no new content
+const TOPIC_JS = `  var topic = '';
+  var topicBox = document.getElementById('topics');
+  var areas = [];
+  data.forEach(function (a) { if (areas.indexOf(a.area) < 0) areas.push(a.area); });
+  areas.sort();
+  function inTopic(area) { return data.filter(function (a) { return !area || a.area === area; }).length; }
+  function buildTopics() {
+    topicBox.textContent = '';
+    [''].concat(areas).forEach(function (area) {
+      var b = make('button', '', (area || 'All Topics') + ' (' + inTopic(area) + ')');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(topic === area));
+      b.addEventListener('click', function () { topic = topic === area ? '' : area; buildTopics(); show(box.value); });
+      topicBox.appendChild(b);
+    });
+  }
+  buildTopics();
+`;
+export function topics(html) {
+  if (html.includes('<!--topics:start-->')) return html;
+  const swap = (a, b) => { if (!html.includes(a)) throw new Error('knowledge base page changed: ' + a.slice(0, 40)); html = html.replace(a, () => b); };
+  swap('</form>', '</form>\n<!--topics:start--><div id="topics" class="filters" role="group" aria-label="Filter by topic"></div><!--topics:end-->');
+  swap('data.forEach(function (a) {\n      var s = words.length', 'data.forEach(function (a) {\n      if (topic && a.area !== topic) return;\n      var s = words.length');
+  swap("text(count, n + (n === 1 ? ' Article' : ' Articles'))", "text(count, n + (n === 1 ? ' Article' : ' Articles') + (topic ? ' In ' + topic : ''))");
+  swap("text(count, n === 0 ? 'No Results' : n + (n === 1 ? ' Result' : ' Results'))", "text(count, n === 0 ? 'No Results' : n + (n === 1 ? ' Result' : ' Results') + (topic ? ' In ' + topic : ''))");
+  swap("document.getElementById('all').addEventListener('click', function () { box.value = '';", "document.getElementById('all').addEventListener('click', function () { topic = ''; buildTopics(); box.value = '';");
+  swap("  form.addEventListener('submit'", TOPIC_JS + "  form.addEventListener('submit'");
+  return html;
+}
+
+// ---- onboarding board: a read-only kanban built from the page's own people table (no new numbers)
+const COLS = [['Just Started', 'under a quarter of the path done', (p) => p < 25], ['Under Way', 'a quarter to under half done', (p) => p >= 25 && p < 50], ['Past Halfway', 'half or more done', (p) => p >= 50]];
+export function board(html) {
+  const rows = [...html.matchAll(/<tr data-tags="([^"]*)"><th scope="row">([^<]*?) <small>\(([^)]*)\)<\/small><\/th><td>([^<]*)<\/td><td><span class="bar" aria-hidden="true"><span style="width:(\d+)%"><\/span><\/span>([^<]*)<\/td><td>(<span class="tag[^>]*>[^<]*<\/span>)<\/td><\/tr>/g)];
+  if (rows.length < 3) throw new Error('onboarding page: people table not found');
+  const people = rows.map((m) => ({ tags: m[1], name: m[2], id: m[3], role: m[4], pct: Number(m[5]), text: m[6], tag: m[7] }));
+  const col = ([title, note, test]) => {
+    const ps = people.filter((p) => test(p.pct));
+    const cards = ps.map((p) => `<div class="kcard" data-col="${title}" data-tags="${p.tags}"><b>${p.name} <small>(${p.id})</small></b><span class="role">${p.role}</span><span class="bar" aria-hidden="true"><span style="width:${p.pct}%"></span></span><span class="steps">${p.text}</span>${p.tag}</div>`).join('\n');
+    return `<section class="kcol" aria-label="${title}, ${note}"><h3>${title} <span class="kn">${ps.length}</span></h3>\n${cards}</section>`;
+  };
+  return `<!--board:start-->
+<h2>Onboarding Board</h2>
+<p class="sub">Each card is one person, placed by the share of path steps done. Read-only: nothing here can be dragged.</p>
+<div class="board">
+${COLS.map(col).join('\n')}
+</div>
+<!--board:end-->`;
+}
+
 export function applyLook(html, c) {
   html = html.replace(/\r\n?/g, '\n');
   const style = `<style>\n/*sample-shared:start*/\n${SHARED_CSS}\n/*sample-shared:end*/\n:root{--w:${c.w}}\n${c.css}\n</style>`;
@@ -170,6 +233,16 @@ export function applyLook(html, c) {
   html = html.replace(/<body>\n?/, () => `<body>\n${topbar(c)}\n`);
   if (!/<main[^>]* id="main"/.test(html)) html = html.replace('<main>', '<main id="main">');
   if (c.csp) html = html.replace(/(<meta http-equiv="Content-Security-Policy" content=")[^"]*(")/, `$1default-src 'none'; style-src 'unsafe-inline'; script-src ${JS_HASH}$2`);
+  if (c.topics) html = topics(html);
+  if (c.board) {
+    const b = board(html.replace(/<!--board:start-->[\s\S]*?<!--board:end-->\n?/, ''));
+    html = html.replace(/<!--board:start-->[\s\S]*?<!--board:end-->\n?/, '');
+    html = html.replace('<h2>Progress Per Person</h2>', () => b + '\n<h2>Progress Per Person</h2>');
+    if (!html.includes('cardsK')) {
+      html = html.replace("querySelectorAll('[data-tags]'));", () => "querySelectorAll('tr[data-tags]'));var cardsK=[].slice.call(document.querySelectorAll('.kcard'));");
+      html = html.replace("btns.forEach(function(x){", () => "cardsK.forEach(function(k){var ok=f==='all'||(' '+k.getAttribute('data-tags')+' ').indexOf(' '+f+' ')>=0;k.hidden=!ok});[].forEach.call(document.querySelectorAll('.kcol'),function(c){c.querySelector('.kn').textContent=c.querySelectorAll('.kcard:not([hidden])').length});btns.forEach(function(x){");
+    }
+  }
   if (c.heatmap) {
     const hm = heatmap(dayRows(html));
     if (html.includes('<!--heatmap:start-->')) html = html.replace(/<!--heatmap:start-->[\s\S]*?<!--heatmap:end-->/, () => hm);

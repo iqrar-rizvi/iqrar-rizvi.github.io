@@ -145,6 +145,7 @@ if(b)b.addEventListener('click',function(){var n=r.getAttribute('data-theme')===
 <button class="primary" type="submit">Search</button>
 <button class="plain" type="button" id="clear">Clear</button>
 </form>
+<!--topics:start--><div id="topics" class="filters" role="group" aria-label="Filter by topic"></div><!--topics:end-->
 <p id="count" role="status" aria-live="polite"></p>
 <noscript><p>This page needs JavaScript to search. The articles are on GitHub as Markdown files.</p></noscript>
 <div id="empty" hidden>
@@ -183,6 +184,7 @@ if(b)b.addEventListener('click',function(){var n=r.getAttribute('data-theme')===
     var words = query.toLowerCase().split(/\s+/).filter(Boolean);
     var found = [];
     data.forEach(function (a) {
+      if (topic && a.area !== topic) return;
       var s = words.length ? score(a, words) : 1;
       if (s > 0) found.push({ a: a, s: s });
     });
@@ -209,14 +211,31 @@ if(b)b.addEventListener('click',function(){var n=r.getAttribute('data-theme')===
       list.appendChild(li);
     });
     var n = found.length;
-    if (!words.length) text(count, n + (n === 1 ? ' Article' : ' Articles'));
-    else text(count, n === 0 ? 'No Results' : n + (n === 1 ? ' Result' : ' Results'));
+    if (!words.length) text(count, n + (n === 1 ? ' Article' : ' Articles') + (topic ? ' In ' + topic : ''));
+    else text(count, n === 0 ? 'No Results' : n + (n === 1 ? ' Result' : ' Results') + (topic ? ' In ' + topic : ''));
     empty.hidden = n !== 0;
   }
+  var topic = '';
+  var topicBox = document.getElementById('topics');
+  var areas = [];
+  data.forEach(function (a) { if (areas.indexOf(a.area) < 0) areas.push(a.area); });
+  areas.sort();
+  function inTopic(area) { return data.filter(function (a) { return !area || a.area === area; }).length; }
+  function buildTopics() {
+    topicBox.textContent = '';
+    [''].concat(areas).forEach(function (area) {
+      var b = make('button', '', (area || 'All Topics') + ' (' + inTopic(area) + ')');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(topic === area));
+      b.addEventListener('click', function () { topic = topic === area ? '' : area; buildTopics(); show(box.value); });
+      topicBox.appendChild(b);
+    });
+  }
+  buildTopics();
   form.addEventListener('submit', function (ev) { ev.preventDefault(); show(box.value); });
   box.addEventListener('input', function () { show(box.value); });
   document.getElementById('clear').addEventListener('click', function () { box.value = ''; show(''); box.focus(); });
-  document.getElementById('all').addEventListener('click', function () { box.value = ''; show(''); box.focus(); });
+  document.getElementById('all').addEventListener('click', function () { topic = ''; buildTopics(); box.value = ''; show(''); box.focus(); });
   show('');
 })();
 </script>
