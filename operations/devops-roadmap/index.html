@@ -33,7 +33,7 @@
 <p class="crumb"><a class="ap-btn" href="https://github.com/rizvihiqrar/qa-automation-platform/tree/main/packages" target="_blank" rel="noopener">View The Packages On GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p><h1 id="free-devops-toolchain-roadmap">Free DevOps Toolchain Roadmap</h1><p class="note">Built with Claude and reviewed by me. Every example is illustrative.</p>
 <section class="card-sec" aria-labelledby="the-idea"><h2 id="the-idea">The Idea</h2>
 <p>Ten free tools, in the order I would learn them, each with one piece of work that proves it. Every proof piece is a package in one repository, run by the same CI, on a mock service called Desk Queue. No paid account is needed for nine of the ten.</p>
-<ul class="proof"><li class="k-app i-check"><b>9</b> proof pieces built and merged</li><li class="k-all i-suite"><b>1,044</b> checks across them, run in CI</li><li class="i-list"><b>1</b> step still planned: the free-tier cloud lab</li></ul>
+<ul class="proof"><li class="k-app i-check"><b>9</b> proof pieces built and merged</li><li class="k-all i-suite"><b>1,060</b> checks across them, run in CI</li><li class="i-list"><b>1</b> step still planned: the free-tier cloud lab</li></ul>
 
 </section>
 <section class="card-sec" aria-labelledby="the-learning-order"><h2 id="the-learning-order">The Learning Order</h2>
@@ -87,8 +87,8 @@
 <td>6</td>
 <td>Kubernetes</td>
 <td><a href="https://github.com/rizvihiqrar/qa-automation-platform/tree/main/packages/kubernetes-starter" target="_blank" rel="noopener">kubernetes-starter</a></td>
-<td align="right">94</td>
-<td>The same service runs on a local kind cluster, with 11 manifest rules checked and tests that run it for real.</td>
+<td align="right">110</td>
+<td>The same service runs on a local kind cluster, with 12 manifest rules checked (including a deny-all network policy) and tests that run it for real.</td>
 </tr>
 <tr>
 <td>7</td>
@@ -119,6 +119,16 @@
 <td>The same service on one free-tier provider with a cost guard. It waits on a cloud account, so nothing here is claimed yet.</td>
 </tr>
 </tbody></table></div>
+</section>
+<section class="card-sec" aria-labelledby="pipeline-safety-in-the-cicd-demo"><h2 id="pipeline-safety-in-the-cicd-demo">Pipeline Safety In The CI/CD Demo</h2>
+<p>The <a href="https://github.com/rizvihiqrar/cicd-pipeline-demo" target="_blank" rel="noopener">cicd-pipeline-demo</a> repository now carries the habits that keep a pipeline safe, with 110 unit tests:</p>
+<ul>
+<li><strong>Workflow policy checker:</strong> 8 rules read each workflow file and fail on risky habits.</li>
+<li><strong>Keyless sign-in demo:</strong> an OIDC workflow that gets a short-lived cloud credential instead of a stored secret, checked against a mock trust policy.</li>
+<li><strong>Approval gate drill:</strong> a practice run that shows a deploy waiting for a person.</li>
+<li><strong>Terraform pipeline:</strong> format, validate, tflint and checkov checks, a plan posted as a comment, and an apply behind an environment.</li>
+</ul>
+<p>The approval gate is checked in the workflow files and by the drill. The Required Reviewers setting on the staging and terraform-apply environments is not switched on yet; that setting is a GitHub step the repository owner takes, so the live gate is not claimed here.</p>
 </section>
 <section class="card-sec" aria-labelledby="how-it-was-checked"><h2 id="how-it-was-checked">How It Was Checked</h2>
 <ul>

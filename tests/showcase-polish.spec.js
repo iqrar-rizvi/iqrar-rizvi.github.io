@@ -11,13 +11,13 @@ test('the Data Analysis Portfolio tile opens the repo in a new tab and marks eac
   await expect(c).toHaveAttribute('href', 'https://github.com/rizvihiqrar/data-analysis-portfolio');
   await expect(c).toHaveAttribute('target', '_blank');
   const svg = c.locator('svg');
-  await expect(svg.locator('g.pill text', { hasText: 'Mock' })).toHaveCount(3);
+  await expect(svg.locator('g.pill text', { hasText: 'Mock' })).toHaveCount(4);
   await expect(svg.locator('g.pill text', { hasText: 'Generated' })).toHaveCount(1);
   await expect(svg.locator('g.pill text', { hasText: 'Public' })).toHaveCount(3);
-  // One header: the card line says 7 projects, 66 tests; the picture does not repeat either.
-  await expect(c.locator('> span')).toHaveText('7 projects · 66 tests · provenance tagged');
-  await expect(svg.locator('text', { hasText: /\d+ tests|7 projects/ })).toHaveCount(0);
-  const rows = ['Retail Sales', 'Funnel', 'A/B Test', 'Retention', 'Exec Dashboard', 'Citi Bike', 'NYC Taxi'];
+  // One header: the card line says 8 projects, 88 tests; the picture does not repeat either.
+  await expect(c.locator('> span')).toHaveText('8 projects · 88 tests · provenance tagged');
+  await expect(svg.locator('text', { hasText: /\d+ tests|8 projects/ })).toHaveCount(0);
+  const rows = ['Retail Sales', 'Funnel', 'A/B Test', 'Retention', 'Exec Dashboard', 'Citi Bike', 'NYC Taxi', 'Feedback Themes'];
   for (const r of rows) await expect(svg.locator('text', { hasText: new RegExp('^' + r + '$') })).toHaveCount(1);
   // The A/B row says the change is small beside its p value.
   await expect(svg.locator('text', { hasText: 'p = 0.0013, small change' })).toHaveCount(1);
@@ -249,4 +249,36 @@ test('Upload Audit and Schema Docs show their deliberate breaks as a green and a
     const w = await page.locator('.proof-share .fn-bar i').evaluateAll((l) => l.map((e) => e.getBoundingClientRect().width));
     expect(w[0]).toBeGreaterThan(w[1] * 10);
   }
+});
+
+test('the Help Desk Home Labs tile is in the Training row and opens the labs folder in a new tab', async ({ page }) => {
+  await page.goto('/');
+  const c = card(page, 'Help Desk Home Labs');
+  await expect(c).toHaveAttribute('href', 'https://github.com/rizvihiqrar/training-portfolio/tree/main/05-help-desk-labs');
+  await expect(c).toHaveAttribute('target', '_blank');
+  await expect(c.locator('> span')).toHaveText('3 labs · 13 hours · free tools');
+  for (const n of ['Active Directory Home Lab', 'Small-Office Network Lab', 'Help Desk Ticketing Lab']) await expect(c.locator('svg text', { hasText: new RegExp('^' + n + '$') })).toHaveCount(1);
+  await expect(page.locator('#training a.card')).toContainText([/QA Automation Onboarding/, /Git for New Testers/, /Jira for New Testers/, /Help Desk Home Labs/]);
+});
+
+test('the C# Playwright Starter tile is in the QA Automation row and opens the new repo in a new tab', async ({ page }) => {
+  await page.goto('/');
+  const c = card(page, 'C# Playwright Starter');
+  await expect(c).toHaveAttribute('href', 'https://github.com/rizvihiqrar/csharp-playwright-starter');
+  await expect(c).toHaveAttribute('target', '_blank');
+  await expect(c.locator('> span')).toHaveText('10 tests, 3 categories, 2 browsers');
+  for (const w of ['Smoke', 'Regression', 'Accessibility', 'Chromium', 'Firefox']) await expect(c.locator('svg text', { hasText: new RegExp('^' + w + '$') })).toHaveCount(1);
+  await expect(page.locator('#qa a.card')).toContainText([/Automation Platform/, /CI\/CD Pipeline/, /C# Playwright Starter/]);
+});
+
+test('the playbook page lists the newer guides on GitHub, and the DevOps page names the pipeline add-ons and the open gate setting', async ({ page }) => {
+  await page.goto('/enablement/playbook/');
+  await expect(page.locator('main')).toContainText('31 pages in 9 folders');
+  for (const f of ['leadership/escalation-coaching.md', 'product/roadmap-discovery-writeup.md', 'product/trade-off-writeups.md', 'projects/statement-of-work-template.md', 'projects/change-request-template.md', 'projects/example-statement-of-work.md', 'compliance/training-compliance-audit.md', 'ai-use/ai-use-policy-pack.md']) {
+    await expect(page.locator(`main a[href="https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/${f}"]`), f).toHaveCount(1);
+  }
+  await page.goto('/operations/devops-roadmap/');
+  await expect(page.locator('main')).toContainText('110 unit tests');
+  await expect(page.locator('main')).toContainText('Required Reviewers setting on the staging and terraform-apply environments is not switched on yet');
+  await expect(page.locator('main a[href="https://github.com/rizvihiqrar/cicd-pipeline-demo"]')).toHaveCount(1);
 });

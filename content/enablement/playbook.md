@@ -33,4 +33,16 @@ Nothing publishes by itself: the workflow drafts and assigns, and a person reads
 
 The [Support Knowledge Base Starter](/enablement/knowledge-base/) is a small help centre kept beside the guides: an article template, 8 example articles, an error lookup, an offline search page and a check for missing parts, broken links and old review dates. It is not a ninth guide. The [Enablement Trackers](/enablement/enablement-trackers/) package, from the platform repository, tracks onboarding paths, the month-end close and a process health check.
 
+### More Guides In The Repository
+
+The repository now holds 31 pages in 9 folders. This page shows the 8 guides above in full; the newer ones are read on GitHub, each with an owner, a review date and a product version.
+
+| Folder | What it holds |
+| --- | --- |
+| [Leadership](https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/leadership/escalation-coaching.md) | Team lead and escalation coaching: a weekly coaching routine and a one-minute escalation rule |
+| [Product](https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/product/) | A [roadmap and discovery write-up](https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/product/roadmap-discovery-writeup.md) and [system-design trade-off write-ups](https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/product/trade-off-writeups.md), with worked mock examples |
+| [Projects](https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/projects/) | A [statement of work template](https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/projects/statement-of-work-template.md), a [change request template](https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/projects/change-request-template.md) and a filled [example SOW](https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/projects/example-statement-of-work.md) |
+| [Compliance](https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/compliance/training-compliance-audit.md) | A training compliance audit with a printable checklist, mock sample records and a check script |
+| [AI Use](https://github.com/rizvihiqrar/success-enablement-playbook/blob/main/playbook/ai-use/ai-use-policy-pack.md) | An AI use policy pack, a tool register and a rollout and training checklist |
+
 The full source, tests and workflows are in the [success-enablement-playbook repository](https://github.com/rizvihiqrar/success-enablement-playbook).

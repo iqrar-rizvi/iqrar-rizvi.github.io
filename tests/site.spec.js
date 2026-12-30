@@ -30,7 +30,7 @@ test('the page is all in the HTML: About first, then the four sections, Projects
   await expect(page.locator('h1')).toHaveText('Iqrar Rizvi');
   await expect(page.locator('main section h2')).toHaveText(WORDS);
   await expect(page.locator('#rail a.item')).toHaveText(['About Me', ...WORDS]);
-  await expect(page.locator('a.card')).toHaveCount(33);
+  await expect(page.locator('a.card')).toHaveCount(35);
   await ctx.close();
 });
 
@@ -158,7 +158,7 @@ test('each list item goes to its section, and the heading is not hidden under th
 test('every tile opens the page it names, other sites in a new tab and this site in the same tab, and none is a dead link', async ({ page }) => {
   await page.goto('/');
   const cards = await page.locator('a.card').evaluateAll((l) => l.map((a) => [a.querySelector('b').textContent.replace('(opens in a new tab)', '').trim(), a.getAttribute('href'), a.getAttribute('target')]));
-  expect(cards.length).toBe(33);
+  expect(cards.length).toBe(35);
   for (const [title, href, target] of cards) {
     expect(href, title).toBeTruthy();
     expect(href, title).not.toBe('#');
@@ -253,7 +253,7 @@ test('Workbench shows the whole suite: a one-line summary, a link for each tool 
 
 test('page stays under the size budget', async () => {
   const total = ['index.html', 'assets/site.css', 'assets/site.js'].reduce((n, f) => n + fs.statSync(f).size, 0);
-  expect(total).toBeLessThan(256 * 1024); // 248 until the eight new Tools logos (Grafana and Kubernetes are the heavy ones, about 8 KB for the eight, 252.6 KB with them); 240 until the proof tile icons, colours and share bars (about 5 KB of CSS, 243.6 KB with them); 236 until the At a Glance card, share bar and plus and minus drawers (3.9 KB of CSS, 238.7 KB with them); 232 was never used; 228 until the Data Analysis Portfolio tile and the Training companion; 224 until the Free DevOps Toolchain tile (225.9 KB with it, 3.1 KB a tile); 216 until the Schema Docs, Enablement Trackers and Support Knowledge Base Starter tiles (221.9 KB with them, the home page grew by 8.5 KB, 2.8 KB a tile); 208 until the Rollout Gate and AP Controls tiles (213.4 KB with them, the home page grew by 7.1 KB); 204 until the Upload Audit tile (206.2 KB with it, the home page grew by 5.3 KB); 200 until the Omitted-Step Finder tile (196.9 KB with it); 196 until the Alert Enrichment tile (193.5 KB with it); 192 after the Escalation Router and Repeated Claim Finder tiles; 184 until the Release Test Plan tile and card (about 2 KB) made the twentieth card
+  expect(total).toBeLessThan(260 * 1024); // 256 until the Help Desk Home Labs and C# Playwright Starter tiles (about 3.6 KB of drawings, 257.7 KB with them); 248 until the eight new Tools logos (Grafana and Kubernetes are the heavy ones, about 8 KB for the eight, 252.6 KB with them); 240 until the proof tile icons, colours and share bars (about 5 KB of CSS, 243.6 KB with them); 236 until the At a Glance card, share bar and plus and minus drawers (3.9 KB of CSS, 238.7 KB with them); 232 was never used; 228 until the Data Analysis Portfolio tile and the Training companion; 224 until the Free DevOps Toolchain tile (225.9 KB with it, 3.1 KB a tile); 216 until the Schema Docs, Enablement Trackers and Support Knowledge Base Starter tiles (221.9 KB with them, the home page grew by 8.5 KB, 2.8 KB a tile); 208 until the Rollout Gate and AP Controls tiles (213.4 KB with them, the home page grew by 7.1 KB); 204 until the Upload Audit tile (206.2 KB with it, the home page grew by 5.3 KB); 200 until the Omitted-Step Finder tile (196.9 KB with it); 196 until the Alert Enrichment tile (193.5 KB with it); 192 after the Escalation Router and Repeated Claim Finder tiles; 184 until the Release Test Plan tile and card (about 2 KB) made the twentieth card
 });
 
 test('clicking the name goes to the site home page', async ({ page }) => {

@@ -225,10 +225,10 @@ ${T(32, 116, 'Linux', { size: 26, w: 700 })}${T(928, 116, 'GitOps', { size: 26, 
 ${Array.from({ length: 10 }, (_, i) => { const h = 60 + i * 26, x = 32 + i * 90, built = i < 9; return `<rect x="${x}" y="${470 - h}" width="82" height="${h}" rx="12" fill="${built ? 'var(--t-em-bg)' : 'none'}" stroke="${built ? 'var(--t-em)' : 'var(--t-line)'}" stroke-width="${built ? 2 : 1.5}"${built ? '' : ' stroke-dasharray="7 6"'}/>${T(x + 41, 470 - h + 40, String(i + 1), { size: 28, w: 700, fill: built ? 'var(--t-em)' : 'var(--text-3)', anchor: 'middle' })}`; }).join('')}
 ${T(32, 508, `${DEVOPS.built} packages built, ${DEVOPS.total.toLocaleString('en-US')} checks`, { size: 24, w: 600, fill: 'var(--text-2)' })}${T(928, 508, 'Step 10 planned', { size: 24, w: 600, fill: 'var(--text-3)', anchor: 'end' })}`);
 
-// Data Analysis Portfolio: seven projects, each with one proof figure and a pill that says whether its data is mock, generated or public. The card title and result line above the picture already say 7 projects and the test count, so the picture repeats neither. The A/B row keeps its small-change cue; the retention row shows no figure.
-const DA_ROWS = [['Retail Sales', '41 unbalanced orders, then 0', 'Mock', 'sl'], ['Funnel', '10.90% view to purchase', 'Mock', 'sl'], ['A/B Test', '-0.83 points, p = 0.0013, small change', 'Generated', 'em'], ['Retention', 'Monthly repeat buyers', 'Public', 'bl'], ['Exec Dashboard', '28 of 28 figures match', 'Mock', 'sl'], ['Citi Bike', '49,217 trips, 89 stations', 'Public', 'bl'], ['NYC Taxi', 'DuckDB 10 to 17 times faster', 'Public', 'bl']];
+// Data Analysis Portfolio: eight projects, each with one proof figure and a pill that says whether its data is mock, generated or public. The card title and result line above the picture already say 8 projects and the test count, so the picture repeats neither. The A/B row keeps its small-change cue; the retention row shows no figure.
+const DA_ROWS = [['Retail Sales', '41 unbalanced orders, then 0', 'Mock', 'sl'], ['Funnel', '10.90% view to purchase', 'Mock', 'sl'], ['A/B Test', '-0.83 points, p = 0.0013, small change', 'Generated', 'em'], ['Retention', 'Monthly repeat buyers', 'Public', 'bl'], ['Exec Dashboard', '28 of 28 figures match', 'Mock', 'sl'], ['Citi Bike', '49,217 trips, 89 stations', 'Public', 'bl'], ['NYC Taxi', 'DuckDB 10 to 17 times faster', 'Public', 'bl'], ['Feedback Themes', '20 of 20 built-in faults found', 'Mock', 'sl']];
 ART['Data Analysis Portfolio'] = () => win('data-analysis-portfolio', `
-${DA_ROWS.map(([n, proof, d, c], i) => `${R(32, 72 + i * 63, 896, 52, { rx: 11 })}${T(52, 106 + i * 63, n, { size: 24, w: 600 })}${T(268, 106 + i * 63, proof, { size: 22, fill: 'var(--text-2)' })}${PILL(782, 79 + i * 63, d, c, 128, 38)}`).join('')}`);
+${DA_ROWS.map(([n, proof, d, c], i) => `${R(32, 70 + i * 56, 896, 48, { rx: 11 })}${T(52, 102 + i * 56, n, { size: 24, w: 600 })}${T(268, 102 + i * 56, proof, { size: 22, fill: 'var(--text-2)' })}${PILL(782, 75 + i * 56, d, c, 128, 38)}`).join('')}`);
 
 // Data Validation Suite (the Applecroft page): three groups of checks, each shown failing on the raw records and passing after the repair. 2 + 2 + 1 = the 5 built-in faults; the 10 rules are on the Applecroft page.
 ART['Data Validation Suite'] = () => win('applecroft-checks · 10 rules', `
@@ -302,6 +302,17 @@ ART['Windows Hum'] = () => {
     tower + '<path class="unlit w" d="' + unlit + '"/><path class="lit w" d="' + lit + '"/>' + water +
     T(480, 522, 'Toronto at night', { size: 24, w: 600, fill: 'var(--hum-text)', anchor: 'middle' }));
 };
+
+// Help Desk Home Labs: three lab cards, each with its level and hours, and a pill for the free tool it uses.
+const LABS = [['Active Directory Home Lab', 'Beginner · 5 hours', 'VirtualBox', 'sl'], ['Small-Office Network Lab', 'Beginner · 4 hours', 'Packet Tracer', 'bl'], ['Help Desk Ticketing Lab', 'Beginner · 4 hours', 'osTicket', 'em']];
+ART['Help Desk Home Labs'] = () => win('05-help-desk-labs', `
+${LABS.map(([n, lv, tool, c], i) => `${R(32, 72 + i * 140, 896, 124, { rx: 14 })}${T(60, 124 + i * 140, n, { size: 30, w: 700 })}${T(60, 164 + i * 140, lv, { size: 24, fill: 'var(--text-2)' })}${PILL(738, 90 + i * 140, tool, c, 170, 38)}`).join('')}`);
+
+// C# Playwright Starter: the three test categories with their counts as bars, then the two browsers the CI file runs.
+const CS_ROWS = [['Smoke', 3, 'em'], ['Regression', 5, 'sl'], ['Accessibility', 2, 'bl']];
+ART['C# Playwright Starter'] = () => win('csharp-playwright-starter', `
+${CS_ROWS.map(([n, v, c], i) => { const y = 84 + i * 76; return `${T(48, y + 34, n, { size: 28, w: 600 })}<rect x="300" y="${y + 8}" width="${v * 100}" height="36" rx="9" fill="${COL[c][0]}" stroke="${COL[c][1]}" stroke-width="1.5"/>${T(300 + v * 100 + 22, y + 36, String(v), { size: 28, w: 700, fill: COL[c][1] })}`; }).join('')}
+${R(32, 316, 896, 190, { rx: 14 })}${T(60, 362, 'dotnet test --filter "Category=Smoke"', { size: 26, mono: true })}${T(60, 410, 'Trace and screenshot kept only on failure', { size: 24, fill: 'var(--text-2)' })}${PILL(60, 440, 'Chromium', 'sl', 150, 40)}${PILL(226, 440, 'Firefox', 'sl', 130, 40)}${PILL(372, 440, '.NET 10', 'sl', 130, 40)}`);
 
 // Git for New Testers: a main line, a short feature branch, a merged pull request, and the command that starts it.
 ART['Git for New Testers'] = () => win('git practice · sample history', '<path d="M48 250H912" stroke="var(--t-line2)" stroke-width="5" stroke-linecap="round"/>' +

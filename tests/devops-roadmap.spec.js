@@ -12,7 +12,7 @@ test('the roadmap page lists the ten steps in order, nine built with a link and 
   await page.goto(PAGE);
   await expect(page.locator('h1')).toHaveText('Free DevOps Toolchain Roadmap');
   await expect(page.locator('.note')).toHaveText('Built with Claude and reviewed by me. Every example is illustrative.');
-  expect(await page.locator('article h2').allTextContents()).toEqual(['The Idea', 'The Learning Order', 'How It Was Checked', 'Limits']);
+  expect(await page.locator('article h2').allTextContents()).toEqual(['The Idea', 'The Learning Order', 'Pipeline Safety In The CI/CD Demo', 'How It Was Checked', 'Limits']);
   await expect(page.locator('main')).toHaveAttribute('data-sec', 'operations');
   await expect(page.locator('#rail a[aria-current="true"]')).toHaveAttribute('href', '/#operations');
   const rows = page.locator('main tbody tr');

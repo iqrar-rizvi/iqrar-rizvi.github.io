@@ -18,7 +18,7 @@ const ROWS = [
     ['AP Controls', null, '29 lines, 16 built-in problems found'],
     ['Schema Docs', null, '11 built-in lint problems, 5 stale differences'],
     ['Free DevOps Toolchain', null, `${DEVOPS.built} packages, ${DEVOPS.total.toLocaleString('en-US')} checks, one learning order`],
-    ['Data Analysis Portfolio', null, '7 projects · 66 tests · provenance tagged'],
+    ['Data Analysis Portfolio', null, '8 projects · 88 tests · provenance tagged'],
     ['Live CI Dashboard', null, 'Live pass, fail and flaky counts'],
     ['Organizing Ideas', null, fillIdeas('{{ideas.done}} of {{ideas.active}} ideas built, by size')],
     ['Testing Decisions', null, '75% fewer live-site runs, chosen by risk'],
@@ -28,7 +28,7 @@ const ROWS = [
   { id: 'enablement', title: 'Enablement', color: '#0f766e', sub: 'Playbooks, simulators, and guidance modelled on real support teams.', origin: 'Real workflows', cards: [
     ['Release-to-Knowledge-Base Workflow', 'Release to Knowledge Base', 'Customer changes open a review task'],
     ['Triage Simulator', null, '3 scenarios with feedback on each'],
-    ['Success Enablement Playbook', null, `${PLAYBOOK_GUIDES.length} guides with owners and review dates`],
+    ['Success Enablement Playbook', null, `${PLAYBOOK_GUIDES.length} guides here, 31 pages in the repo`],
     ['One Change, Three Readers', null, 'One note, three tailored views'],
     ['Repeated Claim Finder', null, '2 pages, 1 claim that drifted'],
     ['Omitted-Step Finder', null, '1 claim, 3 pages, 3 steps left out'],
@@ -38,6 +38,7 @@ const ROWS = [
   { id: 'qa', title: 'QA Automation', color: '#1d4ed8', sub: 'Automated test suites, pipelines, and program checks.', origin: 'Portfolio', cards: [
     ['Automation Platform'],
     ['CI/CD Pipeline'],
+    ['C# Playwright Starter', null, '10 tests, 3 categories, 2 browsers'],
     ['Program Management Pages', null, '3 documents, 5 built-in problems caught'],
     ['Data Validation Suite', null, '10 checks across 5 built-in faults, repaired in place'],
   ] },
@@ -45,6 +46,7 @@ const ROWS = [
     ['QA Automation Onboarding', null, '10 days · 1 hour each'],
     ['Git for New Testers', null, '4 sessions · 30 minutes each'],
     ['Jira for New Testers', null, '3 sessions · 30 minutes each'],
+    ['Help Desk Home Labs', null, '3 labs · 13 hours · free tools'],
   ] },
   { id: 'art', title: 'Art', color: '#4d7c0f', sub: 'Interactive sound and visual experiments made outside of work.', origin: 'Side projects', cards: [
     ['Lost Tones', null, 'A chorus of 84 forgotten ringtones'],

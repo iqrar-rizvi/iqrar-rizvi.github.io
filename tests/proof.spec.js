@@ -25,7 +25,7 @@ const result = (page, href) => page.locator(`a.card[href="${href}"] > span:not(.
 test('every tile has one short result line under its title', async ({ page }) => {
   await page.goto('/');
   const cards = await page.locator('a.card').evaluateAll((c) => c.map((x) => [x.querySelector('b').textContent.trim(), [...x.children].filter((e) => e.tagName === 'SPAN' && !e.classList.contains('sr-only')).map((e) => e.textContent.trim())]));
-  expect(cards.length).toBe(33);
+  expect(cards.length).toBe(35);
   for (const [title, lines] of cards) {
     expect(lines.length, title).toBe(1);
     expect(lines[0], title).not.toBe('');
@@ -42,9 +42,9 @@ test('the figure on each tile is also on the page behind it', async ({ page }) =
   }
 });
 
-test('the playbook tile says 8 guides, and the playbook lists 8', async ({ page }) => {
+test('the playbook tile says 8 guides and 31 pages in the repo, and the playbook lists 8', async ({ page }) => {
   await page.goto('/');
-  await expect(result(page, '/enablement/playbook/')).toContainText('8 guides');
+  await expect(result(page, '/enablement/playbook/')).toContainText('8 guides here, 31 pages in the repo');
   await page.goto('/enablement/playbook/');
   await expect(page.locator('main tbody tr:has(a[href^="/enablement/playbook/"])')).toHaveCount(8);
 });

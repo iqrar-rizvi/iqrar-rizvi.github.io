@@ -1,78 +1,12 @@
 {
-  "asOf": "2026-12-29",
-  "runs": 26,
+  "asOf": "2026-12-30",
+  "runs": 21,
   "passPct": 100,
-  "medianMinutes": 4.7,
+  "medianMinutes": 5.1,
   "flakyJobs": 1,
   "failingNow": 0,
-  "packages": 68,
+  "packages": 70,
   "trend": [
-    {
-      "n": 876,
-      "min": 3.6,
-      "ok": true,
-      "event": "push"
-    },
-    {
-      "n": 877,
-      "min": 3.8,
-      "ok": true,
-      "event": "schedule"
-    },
-    {
-      "n": 881,
-      "min": 4.8,
-      "ok": true,
-      "event": "push"
-    },
-    {
-      "n": 883,
-      "min": 3.8,
-      "ok": true,
-      "event": "push"
-    },
-    {
-      "n": 885,
-      "min": 3.9,
-      "ok": true,
-      "event": "push"
-    },
-    {
-      "n": 888,
-      "min": 5.4,
-      "ok": true,
-      "event": "push"
-    },
-    {
-      "n": 891,
-      "min": 5.3,
-      "ok": true,
-      "event": "push"
-    },
-    {
-      "n": 894,
-      "min": 3.7,
-      "ok": true,
-      "event": "push"
-    },
-    {
-      "n": 896,
-      "min": 5.7,
-      "ok": true,
-      "event": "push"
-    },
-    {
-      "n": 898,
-      "min": 3.9,
-      "ok": true,
-      "event": "push"
-    },
-    {
-      "n": 900,
-      "min": 4.7,
-      "ok": true,
-      "event": "push"
-    },
     {
       "n": 902,
       "min": 3.7,
@@ -162,8 +96,44 @@
       "min": 4.2,
       "ok": true,
       "event": "push"
+    },
+    {
+      "n": 958,
+      "min": 5.5,
+      "ok": true,
+      "event": "push"
+    },
+    {
+      "n": 960,
+      "min": 6.2,
+      "ok": true,
+      "event": "push"
+    },
+    {
+      "n": 963,
+      "min": 5.7,
+      "ok": true,
+      "event": "push"
+    },
+    {
+      "n": 966,
+      "min": 4.7,
+      "ok": true,
+      "event": "push"
+    },
+    {
+      "n": 973,
+      "min": 4.3,
+      "ok": true,
+      "event": "push"
+    },
+    {
+      "n": 980,
+      "min": 5.9,
+      "ok": true,
+      "event": "push"
     }
   ],
-  "platformPackages": 68,
-  "platformChecks": 8490
+  "platformPackages": 70,
+  "platformChecks": 8640
 }
