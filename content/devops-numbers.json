@@ -1,11 +1,11 @@
 {
   "built": 9,
-  "total": 1060,
+  "total": 1077,
   "packages": {
     "linux-drill": 146,
     "git-habits": 186,
     "python-ops-toolkit": 186,
-    "docker-packaging": 84,
+    "docker-packaging": 101,
     "release-pipeline": 135,
     "kubernetes-starter": 110,
     "terraform-stack": 76,

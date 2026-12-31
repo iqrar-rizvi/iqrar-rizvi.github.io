@@ -1,36 +1,12 @@
 {
-  "asOf": "2026-12-30",
+  "asOf": "2026-12-31",
   "runs": 21,
   "passPct": 100,
-  "medianMinutes": 5.1,
+  "medianMinutes": 5.6,
   "flakyJobs": 1,
   "failingNow": 0,
-  "packages": 70,
+  "packages": 74,
   "trend": [
-    {
-      "n": 902,
-      "min": 3.7,
-      "ok": true,
-      "event": "push"
-    },
-    {
-      "n": 904,
-      "min": 3.5,
-      "ok": true,
-      "event": "push"
-    },
-    {
-      "n": 906,
-      "min": 5.9,
-      "ok": true,
-      "event": "push"
-    },
-    {
-      "n": 908,
-      "min": 0.6,
-      "ok": true,
-      "event": "push"
-    },
     {
       "n": 918,
       "min": 3.7,
@@ -132,8 +108,32 @@
       "min": 5.9,
       "ok": true,
       "event": "push"
+    },
+    {
+      "n": 981,
+      "min": 5.6,
+      "ok": true,
+      "event": "schedule"
+    },
+    {
+      "n": 985,
+      "min": 6.6,
+      "ok": true,
+      "event": "push"
+    },
+    {
+      "n": 987,
+      "min": 1.5,
+      "ok": true,
+      "event": "push"
+    },
+    {
+      "n": 990,
+      "min": 6.1,
+      "ok": true,
+      "event": "push"
     }
   ],
-  "platformPackages": 70,
-  "platformChecks": 8640
+  "platformPackages": 74,
+  "platformChecks": 8890
 }

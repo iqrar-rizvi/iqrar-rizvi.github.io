@@ -294,7 +294,7 @@ test('the Pocket Fleet panel is under Projects after Workbench, not in Art, and 
   await expect(go).toHaveAttribute('href', 'https://rizvihiqrar.github.io/pocket-fleet-web/');
   await expect(go).toHaveAttribute('target', '_blank');
   await expect(fleet.locator('.cat dt')).toHaveText(['Scan', 'Sort', 'Apps']);
-  await expect(fleet.locator('.cat a')).toHaveText([/Web app/, /Expo app/, /Web app code/]);
+  await expect(fleet.locator('.cat a')).toHaveText([/^Web app\b(?! code)/, /Web app code/, /Expo app/]);
   const art = await fleet.locator('svg').first().textContent();
   for (const w of ['Not Owned', 'Already Owned x2', 'On Wishlist']) expect(art).toContain(w);
 });
