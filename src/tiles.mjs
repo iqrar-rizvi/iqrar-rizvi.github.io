@@ -313,10 +313,10 @@ ART['Windows Hum'] = () => {
     T(480, 522, 'Toronto at night', { size: 24, w: 600, fill: 'var(--hum-text)', anchor: 'middle' }));
 };
 
-// Help Desk Home Labs: three lab cards, each with its level and hours, and a pill for the free tool it uses.
-const LABS = [['Active Directory Home Lab', 'Beginner · 5 hours', 'VirtualBox', 'sl'], ['Small-Office Network Lab', 'Beginner · 4 hours', 'Packet Tracer', 'bl'], ['Help Desk Ticketing Lab', 'Beginner · 4 hours', 'osTicket', 'em']];
+// Help Desk Home Labs: four lab cards, each with its level and hours, and a pill for the free tool it uses.
+const LABS = [['Active Directory Home Lab', 'Beginner · 5 hours', 'VirtualBox', 'sl'], ['Small-Office Network Lab', 'Beginner · 4 hours', 'Packet Tracer', 'bl'], ['Help Desk Ticketing Lab', 'Beginner · 4 hours', 'osTicket', 'em'], ['DNS and DHCP Checks Lab', 'Beginner · 3 hours', 'Built-in tools', 'am']];
 ART['Help Desk Home Labs'] = () => win('05-help-desk-labs', `
-${LABS.map(([n, lv, tool, c], i) => `${R(32, 72 + i * 140, 896, 124, { rx: 14 })}${T(60, 124 + i * 140, n, { size: 30, w: 700 })}${T(60, 164 + i * 140, lv, { size: 24, fill: 'var(--text-2)' })}${PILL(738, 90 + i * 140, tool, c, 170, 38)}`).join('')}`);
+${LABS.map(([n, lv, tool, c], i) => `${R(32, 66 + i * 112, 896, 100, { rx: 14 })}${T(60, 108 + i * 112, n, { size: 30, w: 700 })}${T(60, 144 + i * 112, lv, { size: 24, fill: 'var(--text-2)' })}${PILL(698, 82 + i * 112, tool, c, 210, 38)}`).join('')}`);
 
 // C# Playwright Starter: the three test categories with their counts as bars, then the two browsers the CI file runs.
 const CS_ROWS = [['Smoke', 3, 'em'], ['Regression', 5, 'sl'], ['Accessibility', 2, 'bl']];

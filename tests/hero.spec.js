@@ -4,7 +4,7 @@ import { HEROES } from '../src/heroes.mjs';
 // Named here so that losing a panel fails, not just loses its tests.
 test('these pages have a top panel', () => {
   expect(Object.keys(HEROES)).toEqual([
-    '/apps/release-triage/', '/apps/release-gate/', '/apps/release-test-plan/', '/apps/escalation-router/', '/apps/claim-finder/', '/apps/alert-enrichment/', '/apps/omitted-steps/', '/apps/delivery-metrics/', '/apps/form-template-linter/', '/apps/test-evidence-pack/',
+    '/apps/release-triage/', '/apps/release-gate/', '/apps/release-test-plan/', '/apps/escalation-router/', '/apps/claim-finder/', '/apps/alert-enrichment/', '/apps/omitted-steps/', '/apps/delivery-metrics/', '/apps/form-template-linter/', '/apps/test-evidence-pack/', '/apps/image-icon-slot-audit/', '/apps/duration-balanced-shards/', '/apps/tests-as-diagrams/',
     '/training/qa-automation-onboarding/',
     '/training/git-workflow-guide/',
     '/training/jira-workflow-guide/',

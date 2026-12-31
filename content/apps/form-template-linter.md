@@ -21,8 +21,8 @@ Paste the templates, one after another, each starting with a line such as === In
 
 ## How It Was Checked
 
-<ul class="proof"><li class="k-app i-run"><b>62</b> browser runs for this app</li><li class="k-all i-suite"><b>960</b> browser runs in the full suite</li><li class="i-browser"><b>2</b> browsers used</li></ul>
-<div class="proof-share"><div class="fn-bar" aria-hidden="true"><i class="fz-a" style="flex:62"></i><i class="fz-r" style="flex:898"></i></div><div class="pf-row"><ul class="fn-key"><li><i class="fz-a" aria-hidden="true"></i><b>62</b> this app<small>6% of the suite</small></li><li><i class="fz-r" aria-hidden="true"></i><b>898</b> rest of the full suite<small>94%</small></li></ul><p class="pf-total"><b>960</b> runs in total</p></div></div>
+<ul class="proof"><li class="k-app i-run"><b>62</b> browser runs for this app</li><li class="k-all i-suite"><b>1158</b> browser runs in the full suite</li><li class="i-browser"><b>2</b> browsers used</li></ul>
+<div class="proof-share"><div class="fn-bar" aria-hidden="true"><i class="fz-a" style="flex:62"></i><i class="fz-r" style="flex:1096"></i></div><div class="pf-row"><ul class="fn-key"><li><i class="fz-a" aria-hidden="true"></i><b>62</b> this app<small>5% of the suite</small></li><li><i class="fz-r" aria-hidden="true"></i><b>1096</b> rest of the full suite<small>95%</small></li></ul><p class="pf-total"><b>1158</b> runs in total</p></div></div>
 
 - **The rules:** tested apart from the page, with each check passing, failing and not applicable, marks on field names, generic font names, and the CSS page counter.
 - **The screen:** browser tests in Chromium and Firefox paste templates and fields, read the results, copy and download the report, and reload to find the draft kept. The full suite is the count in the latest CI run of the Workbench repository.
