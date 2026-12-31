@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 780" width="1000" height="780" font-family="Roboto, Arial, Helvetica, sans-serif">
+<rect width="1000" height="780" fill="#ffffff"/>
+<rect x="0.75" y="0.75" width="998.5" height="778.5" rx="14" fill="#ffffff" stroke="#dfe3e8" stroke-width="1.5"/>
+<path d="M0 15a15 15 0 0 1 15-15h970a15 15 0 0 1 15 15v39H0z" fill="#f0f2f5"/><line x1="0" y1="54" x2="1000" y2="54" stroke="#dfe3e8"/>
+<circle cx="32" cy="27" r="8" fill="#ff5f57"/><circle cx="58" cy="27" r="8" fill="#febc2e"/><circle cx="84" cy="27" r="8" fill="#28c840"/>
+<text x="500" y="34" text-anchor="middle" font-size="24" font-weight="500" fill="#5b6472" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace">pocket-fleet · 42 cars</text>
+<path d="M1 55h249v710a14 14 0 0 1-14 14H15a14 14 0 0 1-14-14z" fill="#f3f4f7"/><line x1="250" y1="55" x2="250" y2="778" stroke="#dfe3e8"/>
+<text x="36" y="116" font-size="22" font-weight="700" fill="#5b6472" letter-spacing="1.5">MY FLEET (42)</text>
+<rect x="0" y="150" width="250" height="56" fill="#A94D2B" fill-opacity="0.14"/><rect x="0" y="150" width="5" height="56" fill="#A94D2B"/><circle cx="36" cy="178" r="5.5" fill="#A94D2B"/><text x="58" y="187" font-size="27" font-weight="700" fill="#14171c">Scan</text><circle cx="36" cy="244" r="5.5" fill="#5b6472"/><text x="58" y="253" font-size="27" font-weight="500" fill="#5b6472">Cars</text><circle cx="36" cy="310" r="5.5" fill="#5b6472"/><text x="58" y="319" font-size="27" font-weight="500" fill="#5b6472">Collections</text><circle cx="36" cy="376" r="5.5" fill="#5b6472"/><text x="58" y="385" font-size="27" font-weight="500" fill="#5b6472">Wishlist</text><text x="58" y="450" font-size="26" font-weight="500" fill="#5b6472">+ 2 more</text>
+<text x="290" y="126" font-size="46" font-weight="700" fill="#14171c">Scan result</text>
+<text x="290" y="166" font-size="24" fill="#5b6472">QR label read at the shop</text>
+<rect x="290" y="198" width="670" height="104" rx="16" fill="#f6f7f9" stroke="#dfe3e8" stroke-width="1.5"/><rect x="290" y="198" width="8" height="104" rx="4" fill="#a8432f"/>
+<text x="326" y="248" font-size="38" font-weight="700" fill="#a8432f">Already owned x2</text><text x="326" y="282" font-size="24" fill="#5b6472">1967 Chevrolet Camaro</text>
+<line x1="290" y1="330" x2="960" y2="330" stroke="#dfe3e8"/><text x="290" y="372" font-size="28" fill="#5b6472">Colour</text><text x="960" y="372" text-anchor="end" font-size="30" font-weight="700" fill="#14171c">Blue</text><line x1="290" y1="394" x2="960" y2="394" stroke="#dfe3e8"/><text x="290" y="436" font-size="28" fill="#5b6472">Packaging</text><text x="960" y="436" text-anchor="end" font-size="30" font-weight="700" fill="#14171c">Carded</text>
+<line x1="290" y1="458" x2="960" y2="458" stroke="#dfe3e8"/>
+<text x="290" y="510" font-size="24" font-weight="700" fill="#5b6472" letter-spacing="1.5">RECENT SCANS</text>
+<text x="290" y="568" font-size="27" font-weight="500" fill="#14171c">1989 Toyota Corolla</text><rect x="750" y="536" width="210" height="44" rx="22" fill="#e3f3ec" stroke="#0f6b4f" stroke-opacity=".55" stroke-width="1.5"/><text x="855" y="567" text-anchor="middle" font-size="22" font-weight="700" fill="#0f6b4f">Not owned</text><text x="290" y="626" font-size="27" font-weight="500" fill="#14171c">Twin Mill</text><rect x="750" y="594" width="210" height="44" rx="22" fill="#f4ebdc" stroke="#8a5a24" stroke-opacity=".55" stroke-width="1.5"/><text x="855" y="625" text-anchor="middle" font-size="22" font-weight="700" fill="#8a5a24">On wishlist</text>
+<rect x="290" y="676" width="264" height="58" rx="29" fill="#14171c"/><text x="422" y="712" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">Scan next car</text>
+</svg>

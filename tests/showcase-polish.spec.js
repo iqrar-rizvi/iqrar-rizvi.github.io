@@ -295,6 +295,11 @@ test('the Pocket Fleet panel is under Projects after Workbench, not in Art, and 
   await expect(go).toHaveAttribute('target', '_blank');
   await expect(fleet.locator('.cat dt')).toHaveText(['Scan', 'Sort', 'Apps']);
   await expect(fleet.locator('.cat a')).toHaveText([/^Web app\b(?! code)/, /Web app code/, /Expo app/]);
-  const art = await fleet.locator('svg').first().textContent();
-  for (const w of ['Not Owned', 'Already Owned x2', 'On Wishlist']) expect(art).toContain(w);
+  const alt = await fleet.locator('img.l').getAttribute('alt');
+  for (const w of ['Already owned x2', '1967 Chevrolet Camaro', 'Scan, Cars, Collections and Wishlist']) expect(alt).toContain(w);
+  await expect(fleet.locator('.tools-l')).toContainText('Hot Wheels collection keeper');
+  await expect(page.locator('main')).not.toContainText(/diecast/i);
+  // the two pictures are the same width
+  const widths = await page.locator('#try .try').evaluateAll((l) => l.map((e) => Math.round(e.querySelector('img:not([style*=none])') ? e.querySelector('a').getBoundingClientRect().width : 0)));
+  expect(Math.abs(widths[0] - widths[1])).toBeLessThanOrEqual(1);
 });
