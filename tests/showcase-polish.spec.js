@@ -299,7 +299,14 @@ test('the Pocket Fleet panel is under Projects after Workbench, not in Art, and 
   for (const w of ['Already owned x2', '1967 Chevrolet Camaro', 'Scan, Cars, Collections and Wishlist']) expect(alt).toContain(w);
   await expect(fleet.locator('.tools-l')).toContainText('Hot Wheels collection keeper');
   await expect(page.locator('main')).not.toContainText(/diecast/i);
-  // the two pictures are the same width
-  const widths = await page.locator('#try .try').evaluateAll((l) => l.map((e) => Math.round(e.querySelector('img:not([style*=none])') ? e.querySelector('a').getBoundingClientRect().width : 0)));
-  expect(Math.abs(widths[0] - widths[1])).toBeLessThanOrEqual(1);
+  // the two pictures, the visible one in each panel, are the same width on a desktop window, and the Apps chips are 44px tall on a phone
+  const pics = () => page.locator('#try .try').evaluateAll((l) => l.map((p) => { const i = [...p.querySelectorAll('img')].find((x) => x.offsetParent !== null); return i ? Math.round(i.getBoundingClientRect().width) : 0; }));
+  for (const w of [1440, 1280]) {
+    await page.setViewportSize({ width: w, height: 900 });
+    const [wb, pf] = await pics();
+    expect(wb, 'Workbench picture width at ' + w).toBeGreaterThan(200);
+    expect(Math.abs(wb - pf), 'Pocket Fleet picture width at ' + w).toBeLessThanOrEqual(1);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const h of await fleet.locator('dd.chips a').evaluateAll((l) => l.map((a) => Math.round(a.getBoundingClientRect().height)))) expect(h).toBeGreaterThanOrEqual(44);
 });

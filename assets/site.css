@@ -716,7 +716,7 @@ main:has(.rg-preview) .card-sec td:first-child{white-space:nowrap}
 .try .cat .sep{color:var(--text-2);flex-shrink:0}
 .try .cat .it:last-child .sep{display:none}
 .try.fleet{margin-top:16px}
-.try.fleet .cat dd{color:var(--text-2);gap:6px 8px}.try.fleet .cat dd.chips{gap:8px}.try.fleet .cat dd.chips a{display:inline-flex;align-items:center;min-height:32px;padding:2px 14px;border:1px solid var(--border);border-radius:999px;background:var(--page);color:var(--text);font-size:14px;white-space:normal}.try.fleet .cat dd.chips a:hover,.try.fleet .cat dd.chips a:focus-visible{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.try.fleet .cat dd{color:var(--text-2);gap:6px 8px}.try.fleet .cat dd.chips{gap:8px}.try.fleet .cat dd.chips a{display:inline-flex;align-items:center;min-height:32px;padding:2px 14px;border:1px solid var(--border);border-radius:999px;background:var(--page);color:var(--text);font-size:14px;white-space:normal}.try.fleet .cat dd.chips a:hover,.try.fleet .cat dd.chips a:focus-visible{border-color:var(--accent);color:var(--accent);text-decoration:none}@media(max-width:760px){.try.fleet .cat dd.chips a{min-height:44px}}
 .check-why{margin:0 0 8px;font-size:14px;color:var(--text-2)}
 /* Section sub-lines, origin pills and per-card tags (2026-12-24) */
 .sec-hd{display:block;margin-bottom:18px}.sec-hd h2{margin:0 0 6px}
