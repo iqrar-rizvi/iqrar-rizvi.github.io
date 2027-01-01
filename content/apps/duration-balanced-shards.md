@@ -23,8 +23,8 @@ Paste one test on each line as a name and a duration, such as Login works and 12
 
 ## How It Was Checked
 
-<ul class="proof"><li class="k-app i-run"><b>56</b> browser runs for this app</li><li class="k-all i-suite"><b>1158</b> browser runs in the full suite</li><li class="i-browser"><b>2</b> browsers used</li></ul>
-<div class="proof-share"><div class="fn-bar" aria-hidden="true"><i class="fz-a" style="flex:56"></i><i class="fz-r" style="flex:1102"></i></div><div class="pf-row"><ul class="fn-key"><li><i class="fz-a" aria-hidden="true"></i><b>56</b> this app<small>5% of the suite</small></li><li><i class="fz-r" aria-hidden="true"></i><b>1102</b> rest of the full suite<small>95%</small></li></ul><p class="pf-total"><b>1158</b> runs in total</p></div></div>
+<ul class="proof"><li class="k-app i-run"><b>56</b> browser runs for this app</li><li class="k-all i-suite"><b>1386</b> browser runs in the full suite</li><li class="i-browser"><b>2</b> browsers used</li></ul>
+<div class="proof-share"><div class="fn-bar" aria-hidden="true"><i class="fz-a" style="flex:56"></i><i class="fz-r" style="flex:1330"></i></div><div class="pf-row"><ul class="fn-key"><li><i class="fz-a" aria-hidden="true"></i><b>56</b> this app<small>4% of the suite</small></li><li><i class="fz-r" aria-hidden="true"></i><b>1330</b> rest of the full suite<small>96%</small></li></ul><p class="pf-total"><b>1386</b> runs in total</p></div></div>
 
 - **The rules:** tested apart from the page, for reading durations, longest first, the usual split, the saving and its rounding, the floor, the limits and the Markdown.
 - **200 mock lists:** for each, the balanced split is never under the lower bound and never over 4/3 of it, and both splits add up to the total.

@@ -22,8 +22,8 @@ Paste or load the results and add the screenshots. The format is chosen by the f
 
 ## How It Was Checked
 
-<ul class="proof"><li class="k-app i-run"><b>60</b> browser runs for this app</li><li class="k-all i-suite"><b>1158</b> browser runs in the full suite</li><li class="i-browser"><b>2</b> browsers used</li></ul>
-<div class="proof-share"><div class="fn-bar" aria-hidden="true"><i class="fz-a" style="flex:60"></i><i class="fz-r" style="flex:1098"></i></div><div class="pf-row"><ul class="fn-key"><li><i class="fz-a" aria-hidden="true"></i><b>60</b> this app<small>5% of the suite</small></li><li><i class="fz-r" aria-hidden="true"></i><b>1098</b> rest of the full suite<small>95%</small></li></ul><p class="pf-total"><b>1158</b> runs in total</p></div></div>
+<ul class="proof"><li class="k-app i-run"><b>60</b> browser runs for this app</li><li class="k-all i-suite"><b>1386</b> browser runs in the full suite</li><li class="i-browser"><b>2</b> browsers used</li></ul>
+<div class="proof-share"><div class="fn-bar" aria-hidden="true"><i class="fz-a" style="flex:60"></i><i class="fz-r" style="flex:1326"></i></div><div class="pf-row"><ul class="fn-key"><li><i class="fz-a" aria-hidden="true"></i><b>60</b> this app<small>4% of the suite</small></li><li><i class="fz-r" aria-hidden="true"></i><b>1326</b> rest of the full suite<small>96%</small></li></ul><p class="pf-total"><b>1386</b> runs in total</p></div></div>
 
 - **The rules:** tested apart from the page, for each of the three formats, nested suites, colour codes removed from errors, screenshot matching, and the limits.
 - **The PDF itself:** it is written by a small writer with no library, so the tests read the file back and check the cross-reference table byte by byte, the page count against the page tree, and the text on each page. The full suite is the count in the latest CI run of the Workbench repository.

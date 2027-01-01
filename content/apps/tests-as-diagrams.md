@@ -23,8 +23,8 @@ Paste the steps of one test, one on each line, or a list of test titles with > b
 
 ## How It Was Checked
 
-<ul class="proof"><li class="k-app i-run"><b>68</b> browser runs for this app</li><li class="k-all i-suite"><b>1158</b> browser runs in the full suite</li><li class="i-browser"><b>2</b> browsers used</li></ul>
-<div class="proof-share"><div class="fn-bar" aria-hidden="true"><i class="fz-a" style="flex:68"></i><i class="fz-r" style="flex:1090"></i></div><div class="pf-row"><ul class="fn-key"><li><i class="fz-a" aria-hidden="true"></i><b>68</b> this app<small>6% of the suite</small></li><li><i class="fz-r" aria-hidden="true"></i><b>1090</b> rest of the full suite<small>94%</small></li></ul><p class="pf-total"><b>1158</b> runs in total</p></div></div>
+<ul class="proof"><li class="k-app i-run"><b>68</b> browser runs for this app</li><li class="k-all i-suite"><b>1386</b> browser runs in the full suite</li><li class="i-browser"><b>2</b> browsers used</li></ul>
+<div class="proof-share"><div class="fn-bar" aria-hidden="true"><i class="fz-a" style="flex:68"></i><i class="fz-r" style="flex:1318"></i></div><div class="pf-row"><ul class="fn-key"><li><i class="fz-a" aria-hidden="true"></i><b>68</b> this app<small>5% of the suite</small></li><li><i class="fz-r" aria-hidden="true"></i><b>1318</b> rest of the full suite<small>95%</small></li></ul><p class="pf-total"><b>1386</b> runs in total</p></div></div>
 
 - **The rules:** tested apart from the page, for steps, decisions and titles, word wrapping, escaping, the Mermaid text, the written version and the limits.
 - **The picture itself:** the browser reads the SVG back with its own XML parser, so a broken tag or a loose character fails, and no two boxes may overlap. A label with markup, quotes or an ampersand cannot add an element to the picture or break a Mermaid line.

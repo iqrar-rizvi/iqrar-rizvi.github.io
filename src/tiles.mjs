@@ -55,6 +55,23 @@ const EV = [['Passed', 'Login with a saved account', 'em'], ['Failed', 'Export a
 ART['Test Evidence Pack'] = () => win('test-evidence-pack.pdf · 4 tests', `
 ${EV.map(([s, n, c], i) => `${R(32, 72 + i * 112, 896, 96, { rx: 14 })}${PILL(56, 100 + i * 112, s, c, 140, 40)}${T(224, 128 + i * 112, n, { size: 28, w: 600 })}${T(904, 128 + i * 112, 'page ' + (i + 2), { size: 24, fill: 'var(--text-3)', anchor: 'end' })}`).join('')}`);
 
+// Workflow Hygiene Check: four flagged issues from an export, each with the finding as a pill that carries a word, worst first.
+const HYG = [['No owner', 'Add audit log export', 'HD-102', 'rd'], ['Stale', 'Update onboarding checklist', 'HD-103', 'am'], ['No resolution', 'Fix duplicate email', 'HD-104', 'rd'], ['Missing field', 'Archive old articles', 'HD-106', 'sl']];
+ART['Workflow Hygiene Check'] = () => win('workflow-hygiene-check · 12 issues', `
+${HYG.map(([f, n, k, c], i) => `${R(32, 72 + i * 112, 896, 96, { rx: 14 })}${PILL(56, 100 + i * 112, f, c, 200, 40)}${T(286, 128 + i * 112, n, { size: 28, w: 600 })}${T(904, 128 + i * 112, k, { size: 24, fill: 'var(--text-3)', anchor: 'end' })}`).join('')}`);
+
+// Sort-Option Comparison: two click rates as bars on the left, the plain answer and the size of the gap on the right.
+const SORTS = [['Newest first', 13, 312, 'sl'], ['Most relevant first', 16, 384, 'bl']];
+ART['Sort-Option Comparison'] = () => win('sort-option-comparison · 2 sort orders', `
+${R(32, 72, 560, 440, { rx: 14 })}${T(60, 124, 'Click rate', { size: 24, w: 600, fill: 'var(--text-2)' })}
+${SORTS.map(([n, p, , c], i) => { const y = 168 + i * 150; return `${T(60, y + 30, n, { size: 28, w: 600 })}${T(564, y + 30, p + '.0%', { size: 28, w: 700, anchor: 'end' })}<rect x="60" y="${y + 50}" width="504" height="30" rx="15" fill="var(--t-line)" fill-opacity=".35"/><rect x="60" y="${y + 50}" width="${Math.round(504 * p / 20)}" height="30" rx="15" fill="var(--t-${c})"/>`; }).join('')}
+${R(616, 72, 312, 440, { rx: 14, stroke: 'var(--t-em)', fill: 'var(--t-em-bg)', sw: 2 })}${T(640, 124, 'ANSWER', { size: 22, w: 600, fill: 'var(--text-2)' })}${PILL(640, 150, 'Bigger than noise', 'em', 262)}${T(640, 270, '+3.0 points', { size: 44, w: 800, fill: 'var(--t-em)' })}${T(640, 320, 'chance 0.003', { size: 26, fill: 'var(--text-2)' })}${T(640, 364, '2,400 views each', { size: 24, fill: 'var(--text-3)' })}`);
+
+// Shadow-Mode Comparator: only the differences, one row for each kind, with a count, as the page lists them.
+const SHADOW = [['Changed result', 'approved \u2192 declined', '2', 'rd'], ['Number moved', '8.00 \u2192 8.40', '1', 'am'], ['Missing from new', 'Q-1008', '1', 'rd'], ['Only in new', 'Q-1011, Q-1012', '2', 'bl'], ['Formatting only', 'Standard \u2192 standard', '1', 'sl']];
+ART['Shadow-Mode Comparator'] = () => win('shadow-mode-comparator · 5 of 9 match', `
+${SHADOW.map(([n, d, c, col], i) => `${R(32, 68 + i * 89, 896, 77, { rx: 14 })}${T(56, 118 + i * 89, n, { size: 27, w: 600 })}${T(420, 118 + i * 89, d, { size: 23, fill: 'var(--text-2)' })}${PILL(776, 86 + i * 89, c + (c === '1' ? ' request' : ' requests'), col, 132, 40)}`).join('')}`);
+
 // Escalation Router: a ticket on the left, the route through three tiers on the right.
 ART['Escalation Router'] = () => win('escalation-router · sample ticket', `
 ${R(32, 72, 300, 440, { rx: 14 })}${PILL(56, 96, 'High', 'rd', 90)}${PILL(160, 96, 'Business', 'am', 150)}${["Login fails for", "every user on", "the team account"].map((l, i) => T(56, 216 + i * 44, l, { size: 24, fill: 'var(--text-2)' })).join('')}

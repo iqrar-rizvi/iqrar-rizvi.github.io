@@ -16,10 +16,13 @@ const APPS = [
   ['image-icon-slot-audit', 'Image and Icon Slot Audit'],
   ['duration-balanced-shards', 'Duration-Balanced Shards'],
   ['tests-as-diagrams', 'Tests as Diagrams'],
+  ['workflow-hygiene-check', 'Workflow Hygiene Check'],
+  ['sort-option-comparison', 'Sort-Option Comparison'],
+  ['shadow-mode-comparator', 'Shadow-Mode Comparator'],
 ];
 const SECTIONS = ['The Problem', 'Who It Is For', 'How It Decides', 'How It Was Checked', 'Limits'];
 // Release Gate says who it is for in the top panel, so it has no card for it.
-const sectionsFor = (slug) => (slug === 'release-gate' || slug === 'release-test-plan' || slug === 'escalation-router' || slug === 'claim-finder' || slug === 'alert-enrichment' || slug === 'omitted-steps' || slug === 'delivery-metrics' || slug === 'form-template-linter' || slug === 'test-evidence-pack' || slug === 'image-icon-slot-audit' || slug === 'duration-balanced-shards' || slug === 'tests-as-diagrams' ? SECTIONS.filter((s) => s !== 'Who It Is For') : SECTIONS);
+const sectionsFor = (slug) => (slug === 'release-gate' || slug === 'release-test-plan' || slug === 'escalation-router' || slug === 'claim-finder' || slug === 'alert-enrichment' || slug === 'omitted-steps' || slug === 'delivery-metrics' || slug === 'form-template-linter' || slug === 'test-evidence-pack' || slug === 'image-icon-slot-audit' || slug === 'duration-balanced-shards' || slug === 'tests-as-diagrams' || slug === 'workflow-hygiene-check' || slug === 'sort-option-comparison' || slug === 'shadow-mode-comparator' ? SECTIONS.filter((s) => s !== 'Who It Is For') : SECTIONS);
 
 test('the Workbench panel covers the suite and Release Gate is a tile in Operations, and each opens its detail page or the app', async ({ page }) => {
   await page.goto('/');
@@ -121,13 +124,13 @@ test('Release Gate: the top is text only, with no recording and no Replay or Pau
 });
 
 
-test('the five newest tool pages show their own run counts and the Workbench full-suite count, and the share bar adds up', async ({ page }) => {
-  for (const [slug, own] of [['form-template-linter', 62], ['test-evidence-pack', 60], ['image-icon-slot-audit', 74], ['duration-balanced-shards', 56], ['tests-as-diagrams', 68]]) {
+test('the eight newest tool pages show their own run counts and the Workbench full-suite count, and the share bar adds up', async ({ page }) => {
+  for (const [slug, own] of [['form-template-linter', 62], ['test-evidence-pack', 60], ['image-icon-slot-audit', 74], ['duration-balanced-shards', 56], ['tests-as-diagrams', 68], ['workflow-hygiene-check', 72], ['sort-option-comparison', 60], ['shadow-mode-comparator', 58]]) {
     await page.goto(`/apps/${slug}/`);
     await expect(page.locator('.proof .k-app b')).toHaveText(String(own));
-    await expect(page.locator('.proof .k-all b')).toHaveText('1158');
-    await expect(page.locator('.pf-total b')).toHaveText('1158');
+    await expect(page.locator('.proof .k-all b')).toHaveText('1386');
+    await expect(page.locator('.pf-total b')).toHaveText('1386');
     const keys = await page.locator('.fn-key li b').allTextContents();
-    expect(Number(keys[0]) + Number(keys[1])).toBe(1158);
+    expect(Number(keys[0]) + Number(keys[1])).toBe(1386);
   }
 });
