@@ -232,7 +232,7 @@ test('Workbench shows the whole suite: a one-line summary, a link for each tool 
   await expect(page.locator('#try h3').first()).toHaveText('Workbench');
   await expect(page.locator('#try .tools-l').first()).toHaveText('17 interactive QA & ops tools · runs locally, no sign-in');
   await expect(page.locator('#try .try').first().locator('.cat dt')).toHaveText(['Release', 'Support', 'Ops & AI']);
-  await expect(page.locator('#try .try p').first()).toHaveText('Paste release notes, tickets, or metrics for local verdicts, checklists, and briefs.');
+  await expect(page.locator('#try .try p').first()).toHaveText('Paste release notes, tickets or metrics; get local verdicts, checklists and briefs.');
   const chips = page.locator('#try .try').first().locator('.cat a');
   await expect(chips).toHaveText([/Story Readiness/, /Release Triage/, /Release Gate/, /Release Test Plan/, /Test Evidence Pack/, /Duration-Balanced Shards/, /Tests as Diagrams/, /Shadow-Mode Comparator/, /Escalation Router/, /Repeated Claim Finder/, /Alert Enrichment/, /Omitted-Step Finder/, /Form Template Linter/, /Image and Icon Slot Audit/, /Workflow Hygiene Check/, /Sort-Option Comparison/, /AI Delivery Metrics/]);
   await expect(chips.first()).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/#/story-readiness');

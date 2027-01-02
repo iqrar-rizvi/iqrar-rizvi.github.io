@@ -100,8 +100,8 @@ test('the Workbench picture says 17 tools, and the Release row keeps a gap above
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
   const cats = await page.locator('.try .cat').evaluateAll((l) => l.map((e) => e.getBoundingClientRect()));
-  expect(cats[1].top - cats[0].bottom).toBeGreaterThanOrEqual(16);
-  expect(await page.locator('.try .cat dd').first().evaluate((e) => parseFloat(getComputedStyle(e).rowGap))).toBeGreaterThanOrEqual(8);
+  expect(cats[1].top - cats[0].bottom).toBeGreaterThanOrEqual(12);
+  expect(await page.locator('.try .cat dd').first().evaluate((e) => parseFloat(getComputedStyle(e).rowGap))).toBeGreaterThanOrEqual(4);
 });
 
 const DETAIL = ['/apps/release-test-plan/', '/apps/escalation-router/', '/apps/alert-enrichment/', '/apps/delivery-metrics/', '/apps/form-template-linter/', '/apps/test-evidence-pack/', '/apps/image-icon-slot-audit/', '/apps/duration-balanced-shards/', '/apps/tests-as-diagrams/', '/apps/workflow-hygiene-check/', '/apps/sort-option-comparison/', '/apps/shadow-mode-comparator/', '/operations/upload-audit/'];
@@ -309,4 +309,27 @@ test('the Pocket Fleet panel is under Projects after Workbench, not in Art, and 
   }
   await page.setViewportSize({ width: 390, height: 844 });
   for (const h of await fleet.locator('dd.chips a').evaluateAll((l) => l.map((a) => Math.round(a.getBoundingClientRect().height)))) expect(h).toBeGreaterThanOrEqual(44);
+});
+
+// Projects is compact (2027-01-01): a one-line subtext, shorter cards, and a header count that matches the tools listed.
+test('Projects has its new subtext, compact cards, and the Workbench count matches the tools listed and the picture', async ({ page, request }) => {
+  await page.goto('/');
+  await expect(page.locator('#try .sub-l span').first()).toHaveText('Local-first apps and browser tools across QA, operations, and collection tracking.');
+  const listed = await page.locator('#try .try').first().locator('.cat dd a').count();
+  const header = Number((await page.locator('#try .try').first().locator('.tools-l').innerText()).match(/^(\d+) interactive/)[1]);
+  expect(listed, 'tools listed under Release, Support and Ops & AI').toBe(header);
+  for (const f of ['light', 'dark']) {
+    const svg = await (await request.get('/assets/tiles/workbench-' + f + '.svg')).text();
+    expect(svg).toContain('TOOLS (' + header + ')');
+    expect(svg).toContain('+ ' + (header - 4) + ' more');
+  }
+  await expect(page.locator('#try .try').nth(1).locator('.cat dd').nth(1)).toHaveText('By colour, make, model, or year into auto-collections');
+  for (const w of [1440, 1280]) {
+    await page.setViewportSize({ width: w, height: 900 });
+    const h = await page.locator('#try .try').evaluateAll((l) => l.map((e) => Math.round(e.getBoundingClientRect().height)));
+    expect(h[0], 'Workbench card height at ' + w).toBeLessThanOrEqual(430);
+    expect(h[1], 'Pocket Fleet card height at ' + w).toBeLessThanOrEqual(320);
+    const tops = await page.locator('#try .try').nth(1).locator('dd.chips a').evaluateAll((l) => l.map((a) => Math.round(a.getBoundingClientRect().top)));
+    expect(new Set(tops).size, 'Apps chips on one row at ' + w).toBe(1);
+  }
 });
