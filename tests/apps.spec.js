@@ -27,8 +27,8 @@ const sectionsFor = (slug) => (slug === 'release-gate' || slug === 'release-test
 test('the Workbench panel covers the suite and Release Gate is a tile in Operations, and each opens its detail page or the app', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#try h2')).toHaveText('Projects');
-  await expect(page.locator('#try h3').first()).toHaveText('Workbench');
-  await expect(page.locator('#try a.go').first()).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/');
+  await expect(page.locator('#try a.card b').first()).toContainText('Workbench');
+  await expect(page.locator('#try a.card').first()).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/');
   const gate = page.locator('#operations a.card[href="/apps/release-gate/"]');
   await expect(gate).toHaveCount(1);
   await expect(gate.locator('b')).toContainText('Release Gate');

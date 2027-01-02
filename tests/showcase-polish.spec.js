@@ -91,19 +91,6 @@ test('the Automation Platform tile ties its footer to the package count, and the
   expect(rows).toContain('I. Rizvi');
 });
 
-test('the Workbench picture says 17 tools, and the Release row keeps a gap above Support', async ({ page, request }) => {
-  for (const f of ['light', 'dark']) {
-    const svg = await (await request.get(`/assets/tiles/workbench-${f}.svg`)).text();
-    expect(svg).toContain('TOOLS (17)');
-    expect(svg).toContain('+ 13 more');
-  }
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto('/');
-  const cats = await page.locator('.try .cat').evaluateAll((l) => l.map((e) => e.getBoundingClientRect()));
-  expect(cats[1].top - cats[0].bottom).toBeGreaterThanOrEqual(12);
-  expect(await page.locator('.try .cat dd').first().evaluate((e) => parseFloat(getComputedStyle(e).rowGap))).toBeGreaterThanOrEqual(4);
-});
-
 const DETAIL = ['/apps/release-test-plan/', '/apps/escalation-router/', '/apps/alert-enrichment/', '/apps/delivery-metrics/', '/apps/form-template-linter/', '/apps/test-evidence-pack/', '/apps/image-icon-slot-audit/', '/apps/duration-balanced-shards/', '/apps/tests-as-diagrams/', '/apps/workflow-hygiene-check/', '/apps/sort-option-comparison/', '/apps/shadow-mode-comparator/', '/operations/upload-audit/'];
 
 test('the thirteen Workbench detail pages put the title first, then one line, then the buttons, then a two-row facts strip', async ({ page }) => {
@@ -283,53 +270,34 @@ test('the playbook page lists the newer guides on GitHub, and the DevOps page na
   await expect(page.locator('main a[href="https://github.com/rizvihiqrar/cicd-pipeline-demo"]')).toHaveCount(1);
 });
 
-// Pocket Fleet is the second panel under Projects, below Workbench (not in Art); its drawing says each scan answer in words, and its links open in a new tab.
-test('the Pocket Fleet panel is under Projects after Workbench, not in Art, and its drawing says each answer in words', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('#art a.card', { hasText: 'Pocket Fleet' })).toHaveCount(0);
-  const panels = page.locator('#try .try');
-  await expect(panels.locator('h3')).toHaveText(['Workbench', 'Pocket Fleet']);
-  const fleet = panels.nth(1);
-  const go = fleet.locator('a.go');
-  await expect(go).toHaveAttribute('href', 'https://rizvihiqrar.github.io/pocket-fleet-web/');
-  await expect(go).toHaveAttribute('target', '_blank');
-  await expect(fleet.locator('.cat dt')).toHaveText(['Scan', 'Sort', 'Apps']);
-  await expect(fleet.locator('.cat a')).toHaveText([/^Web app\b(?! code)/, /Web app code/, /Expo app/]);
-  const alt = await fleet.locator('img.l').getAttribute('alt');
-  for (const w of ['Already owned x2', '1967 Chevrolet Camaro', 'Scan, Cars, Collections and Wishlist']) expect(alt).toContain(w);
-  await expect(fleet.locator('.tools-l')).toContainText('Hot Wheels collection keeper');
-  await expect(page.locator('main')).not.toContainText(/diecast/i);
-  // the two pictures, the visible one in each panel, are the same width on a desktop window, and the Apps chips are 44px tall on a phone
-  const pics = () => page.locator('#try .try').evaluateAll((l) => l.map((p) => { const i = [...p.querySelectorAll('img')].find((x) => x.offsetParent !== null); return i ? Math.round(i.getBoundingClientRect().width) : 0; }));
-  for (const w of [1440, 1280]) {
-    await page.setViewportSize({ width: w, height: 900 });
-    const [wb, pf] = await pics();
-    expect(wb, 'Workbench picture width at ' + w).toBeGreaterThan(200);
-    expect(Math.abs(wb - pf), 'Pocket Fleet picture width at ' + w).toBeLessThanOrEqual(1);
-  }
-  await page.setViewportSize({ width: 390, height: 844 });
-  for (const h of await fleet.locator('dd.chips a').evaluateAll((l) => l.map((a) => Math.round(a.getBoundingClientRect().height)))) expect(h).toBeGreaterThanOrEqual(44);
-});
-
-// Projects is compact (2027-01-01): a one-line subtext, shorter cards, and a header count that matches the tools listed.
-test('Projects has its new subtext, compact cards, and the Workbench count matches the tools listed and the picture', async ({ page, request }) => {
+// Projects (rebuilt 2027-01-02): Workbench and Pocket Fleet are the same small tiles as every other section; the full Workbench tool list sits in a closed drawer under them.
+test('Projects shows Workbench and Pocket Fleet as small tiles like the other sections, and the Workbench drawing counts its tools consistently', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#try .sub-l span').first()).toHaveText('Local-first apps and browser tools across QA, operations, and collection tracking.');
-  const listed = await page.locator('#try .try').first().locator('.cat dd a').count();
-  const header = Number((await page.locator('#try .try').first().locator('.tools-l').innerText()).match(/^(\d+) interactive/)[1]);
-  expect(listed, 'tools listed under Release, Support and Ops & AI').toBe(header);
-  for (const f of ['light', 'dark']) {
-    const svg = await (await request.get('/assets/tiles/workbench-' + f + '.svg')).text();
-    expect(svg).toContain('TOOLS (' + header + ')');
-    expect(svg).toContain('+ ' + (header - 4) + ' more');
-  }
-  await expect(page.locator('#try .try').nth(1).locator('.cat dd').nth(1)).toHaveText('By colour, make, model, or year into auto-collections');
-  for (const w of [1440, 1280]) {
+  const cards = page.locator('#try a.card');
+  await expect(cards.locator('b')).toHaveText([/^Workbench/, /^Pocket Fleet/]);
+  await expect(cards.first()).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/');
+  await expect(cards.nth(1)).toHaveAttribute('href', 'https://rizvihiqrar.github.io/pocket-fleet-web/');
+  for (const i of [0, 1]) await expect(cards.nth(i)).toHaveAttribute('target', '_blank');
+  // the same size as a tile in another section, at every width
+  for (const w of [1440, 1280, 390]) {
     await page.setViewportSize({ width: w, height: 900 });
-    const h = await page.locator('#try .try').evaluateAll((l) => l.map((e) => Math.round(e.getBoundingClientRect().height)));
-    expect(h[0], 'Workbench card height at ' + w).toBeLessThanOrEqual(430);
-    expect(h[1], 'Pocket Fleet card height at ' + w).toBeLessThanOrEqual(320);
-    const tops = await page.locator('#try .try').nth(1).locator('dd.chips a').evaluateAll((l) => l.map((a) => Math.round(a.getBoundingClientRect().top)));
-    expect(new Set(tops).size, 'Apps chips on one row at ' + w).toBe(1);
+    const size = (sel) => page.locator(sel).first().evaluate((e) => { const r = e.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height) }; });
+    const ops = await size('#operations a.card');
+    for (const i of [0, 1]) {
+      const r = await cards.nth(i).evaluate((e) => { const b = e.getBoundingClientRect(); return { w: Math.round(b.width), h: Math.round(b.height) }; });
+      expect(Math.abs(r.w - ops.w), 'tile width at ' + w).toBeLessThanOrEqual(1);
+      expect(Math.abs(r.h - ops.h), 'tile height at ' + w).toBeLessThanOrEqual(30);
+    }
   }
+  // the drawing's own count is consistent (the tile line carries no number, so it never needs updating)
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const header = Number((await cards.first().locator('svg text', { hasText: /^TOOLS \(\d+\)$/ }).textContent()).match(/\((\d+)\)/)[1]);
+  expect(header).toBeGreaterThan(4);
+  await expect(cards.first().locator('svg text', { hasText: 'TOOLS (' + header + ')' })).toHaveCount(1);
+  await expect(cards.first().locator('svg text', { hasText: '+ ' + (header - 4) + ' more' })).toHaveCount(1);
+  // Pocket Fleet: its picture says each answer in words, and the page has no diecast wording
+  await expect(cards.nth(1).locator('svg text', { hasText: 'Duplicate x2' })).toHaveCount(1);
+  await expect(page.locator('main')).not.toContainText(/diecast/i);
+  await expect(page.locator('#art a.card', { hasText: 'Pocket Fleet' })).toHaveCount(0);
 });

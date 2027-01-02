@@ -237,6 +237,22 @@ ${NEWEST.map((g, i) => `${R(32, 136 + i * 74, 896, 66, { rx: 11 })}${T(60, 162 +
 ${R(32, 442, 896, 70, { fill: 'var(--t-em-bg)', stroke: 'var(--t-em)', rx: 12 })}${T(480, 487, 'Owner approves every change', { size: 26, w: 600, fill: 'var(--t-em)', anchor: 'middle' })}`);
 
 
+// Workbench (Projects): the sidebar of tools with Release Gate lit, and its NO-GO verdict with three checks.
+const WB_SIDE = ['Triage', 'Gate', 'Test Plan', 'Escalation'];
+ART['Workbench'] = () => win('workbench · 17 local tools', `
+${R(32, 72, 250, 440, { fill: 'var(--page)', rx: 14 })}${T(56, 116, 'TOOLS (17)', { size: 22, w: 700, fill: 'var(--text-3)' })}
+${WB_SIDE.map((n, i) => (i === 1 ? R(44, 140 + i * 62, 226, 48, { fill: 'var(--t-rd-bg)', stroke: 'var(--t-rd)', rx: 10 }) : '') + T(64, 172 + i * 62, n, { size: 26, w: i === 1 ? 700 : 400, fill: i === 1 ? 'var(--t-rd)' : 'var(--text-2)' })).join('')}${T(64, 172 + 4 * 62, '+ 13 more', { size: 24, fill: 'var(--text-3)' })}
+${R(300, 72, 628, 440, { rx: 14 })}${T(326, 122, 'Release Gate', { size: 34, w: 700 })}${T(326, 154, 'Can this release ship, and why not?', { size: 22, fill: 'var(--text-2)' })}
+${R(326, 176, 576, 84, { fill: 'var(--t-rd-bg)', stroke: 'var(--t-rd)', rx: 12 })}${T(352, 236, 'NO-GO', { size: 52, w: 800, fill: 'var(--t-rd)' })}${T(878, 232, '2.4.0', { size: 26, fill: 'var(--text-2)', mono: true, anchor: 'end' })}
+${[['Smoke tests', 'Pass', 'em'], ['API contract', 'Fail', 'rd'], ['Performance', 'Pass', 'em']].map(([n, r, c], i) => T(326, 316 + i * 56, n, { size: 26, w: 600 }) + PILL(780, 288 + i * 56, r, c, 122, 38)).join('')}
+${T(326, 476, 'Blocking: API contract failed', { size: 24, fill: 'var(--t-rd)' })}`);
+
+// Pocket Fleet (Projects): three scan results in words, each with its answer pill.
+const PF_ROWS = [['1989 Toyota Corolla', 'Silver · Loose', 'New', 'em'], ['1967 Chevrolet Camaro', 'Blue · Carded', 'Duplicate x2', 'rd'], ['Twin Mill', 'Orange · Carded', 'Wishlist', 'am']];
+ART['Pocket Fleet'] = () => win('pocket-fleet', `
+${R(32, 60, 896, 52, { rx: 26, fill: 'var(--page)' })}<path d="M58 78v-6h6M80 72h6v6M86 94v6h-6M64 100h-6v-6M62 86h20" fill="none" stroke="var(--text-2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>${T(104, 94, 'QR · Barcode · Card text', { size: 24, fill: 'var(--text-2)' })}${T(904, 94, '3 scanned', { size: 22, fill: 'var(--text-3)', anchor: 'end' })}
+${PF_ROWS.map(([n, d, a, c], i) => R(32, 126 + i * 126, 896, 114, { rx: 14 }) + T(60, 174 + i * 126, n, { size: 30, w: 700 }) + T(60, 212 + i * 126, d, { size: 24, fill: 'var(--text-2)' }) + PILL(690, 163 + i * 126, a, c, 218, 40)).join('')}`);
+
 // 9. Release to Knowledge Base: a merged PR with its changed lines on the left, the review task it creates on the right.
 ART['Release-to-Knowledge-Base Workflow'] = () => win('release-to-kb · sample change', R(32, 72, 436, 336, { rx: 14 }) + PILL(56, 94, 'Merged PR', 'sl', 168) + PILL(236, 94, 'docs', 'bl', 100) + T(56, 184, 'Add totals row to export', { size: 26, w: 700 }) +
   R(56, 208, 388, 156, { fill: 'var(--page)', rx: 10 }) + T(72, 252, '- Export all rows', { size: 24, mono: true, fill: 'var(--t-rd)' }) + T(72, 296, '+ Export rows and totals', { size: 24, mono: true, fill: 'var(--t-em)' }) + T(72, 340, 'guide changes with it', { size: 22, fill: 'var(--text-3)' }) +

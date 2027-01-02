@@ -30,7 +30,7 @@ test('the page is all in the HTML: About first, then the four sections, Projects
   await expect(page.locator('h1')).toHaveText('Iqrar Rizvi');
   await expect(page.locator('main section h2')).toHaveText(WORDS);
   await expect(page.locator('#rail a.item')).toHaveText(['About Me', ...WORDS]);
-  await expect(page.locator('a.card')).toHaveCount(40);
+  await expect(page.locator('a.card')).toHaveCount(42);
   await ctx.close();
 });
 
@@ -49,7 +49,7 @@ test('About comes first, names the four words in orange, and nothing moves by it
 test('there are no See all links and no second copy of a card', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByText(/see all/i)).toHaveCount(0);
-  const hrefs = await page.locator('a.card, .try a.go').evaluateAll((l) => l.map((a) => a.getAttribute('href')));
+  const hrefs = await page.locator('a.card').evaluateAll((l) => l.map((a) => a.getAttribute('href')));
   expect(new Set(hrefs).size).toBe(hrefs.length);
 });
 
@@ -158,7 +158,7 @@ test('each list item goes to its section, and the heading is not hidden under th
 test('every tile opens the page it names, other sites in a new tab and this site in the same tab, and none is a dead link', async ({ page }) => {
   await page.goto('/');
   const cards = await page.locator('a.card').evaluateAll((l) => l.map((a) => [a.querySelector('b').textContent.replace('(opens in a new tab)', '').trim(), a.getAttribute('href'), a.getAttribute('target')]));
-  expect(cards.length).toBe(40);
+  expect(cards.length).toBe(42);
   for (const [title, href, target] of cards) {
     expect(href, title).toBeTruthy();
     expect(href, title).not.toBe('#');
@@ -226,34 +226,12 @@ test('a section with nothing in it yet shows one placeholder that is not a link'
   for (let i = 0; i < n; i++) await expect(page.locator('div.card.soon').nth(i)).not.toHaveAttribute('href', /.*/);
 });
 
-test('Workbench shows the whole suite: a one-line summary, a link for each tool in three category rows, and one button that opens the Workbench', async ({ page }) => {
+test('Projects has the Workbench tile, with its one-line summary, and it opens the Workbench in a new tab', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#try h2')).toHaveText('Projects');
-  await expect(page.locator('#try h3').first()).toHaveText('Workbench');
-  await expect(page.locator('#try .tools-l').first()).toHaveText('17 interactive QA & ops tools · runs locally, no sign-in');
-  await expect(page.locator('#try .try').first().locator('.cat dt')).toHaveText(['Release', 'Support', 'Ops & AI']);
-  await expect(page.locator('#try .try p').first()).toHaveText('Paste release notes, tickets or metrics; get local verdicts, checklists and briefs.');
-  const chips = page.locator('#try .try').first().locator('.cat a');
-  await expect(chips).toHaveText([/Story Readiness/, /Release Triage/, /Release Gate/, /Release Test Plan/, /Test Evidence Pack/, /Duration-Balanced Shards/, /Tests as Diagrams/, /Shadow-Mode Comparator/, /Escalation Router/, /Repeated Claim Finder/, /Alert Enrichment/, /Omitted-Step Finder/, /Form Template Linter/, /Image and Icon Slot Audit/, /Workflow Hygiene Check/, /Sort-Option Comparison/, /AI Delivery Metrics/]);
-  await expect(chips.first()).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/#/story-readiness');
-  await expect(chips.nth(1)).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/#/release-triage');
-  await expect(chips.nth(2)).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/#/release-gate');
-  await expect(chips.nth(3)).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/#/release-test-plan');
-  await expect(chips.nth(4)).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/#/test-evidence-pack');
-  await expect(chips.nth(5)).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/#/duration-balanced-shards');
-  await expect(chips.nth(6)).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/#/tests-as-diagrams');
-  await expect(chips.nth(7)).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/#/shadow-mode-comparator');
-  await expect(chips.nth(8)).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/#/escalation-router');
-  await expect(chips.nth(9)).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/#/claim-finder');
-  await expect(chips.nth(10)).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/#/alert-enrichment');
-  await expect(chips.nth(11)).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/#/omitted-steps');
-  await expect(chips.nth(12)).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/#/form-template-linter');
-  await expect(chips.nth(13)).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/#/image-icon-slot-audit');
-  await expect(chips.nth(14)).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/#/workflow-hygiene-check');
-  await expect(chips.nth(15)).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/#/sort-option-comparison');
-  await expect(chips.last()).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/#/delivery-metrics');
-  const go = page.locator('#try a.go').first();
-  await expect(go).toContainText('Open Workbench');
+  await expect(page.locator('#try a.card b').first()).toContainText('Workbench');
+  await expect(page.locator('#try a.card > span').first()).toHaveText('Interactive QA and ops tools, no sign-in');
+  const go = page.locator('#try a.card').first();
   await expect(go).toHaveAttribute('href', 'https://iqrar-rizvi.github.io/workbench/');
   await expect(go).toHaveAttribute('target', '_blank');
   await expect(page.getByText('Small Apps', { exact: false })).toHaveCount(0);

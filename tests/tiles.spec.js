@@ -32,7 +32,7 @@ test('each tile has its title and line above a 16:9 window, and every window is 
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
   const shapes = await page.locator('a.card .shot.thumb').evaluateAll((l) => l.map((e) => { const r = e.getBoundingClientRect(); return Math.round((r.width / r.height) * 100) / 100; }));
-  expect(shapes).toHaveLength(40);
+  expect(shapes).toHaveLength(42);
   for (const s of shapes) expect(s).toBeCloseTo(16 / 9, 1);
   for (const title of TILES) {
     const c = card(page, title);
@@ -57,7 +57,7 @@ for (const width of [1280, 1440]) {
     const out = await page.evaluate(() => {
       const bad = [];
       for (const svg of document.querySelectorAll('.t2 svg')) {
-        const name = svg.closest('a.card, .try').querySelector('b, h3').textContent.trim();
+        const name = svg.closest('a.card').querySelector('b, h3').textContent.trim();
         const [, , W, H] = svg.viewBox.baseVal ? [0, 0, svg.viewBox.baseVal.width, svg.viewBox.baseVal.height] : [0, 0, 960, 540];
         const scale = svg.getBoundingClientRect().width / W;
         const texts = [...svg.querySelectorAll('text')].map((t) => ({ t, b: t.getBBox(), s: t.textContent }));

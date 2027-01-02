@@ -19,14 +19,14 @@ test('in dark mode the stat cards, the Workbench box and every tile frame share 
   await page.addStyleTag({ content: '*{transition:none!important}' });
   await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
   const paint = (sel) => page.locator(sel).evaluateAll((l) => l.map((e) => { const s = getComputedStyle(e); return [s.backgroundColor, s.borderTopColor, s.borderTopWidth]; }));
-  const all = [...(await paint('.proof li')), ...(await paint('.try')), ...(await paint('.win')), ...(await paint('.shot.thumb'))];
-  expect(all.length).toBe(3 + 2 + 40 + 40);
+  const all = [...(await paint('.proof li')), ...(await paint('.win')), ...(await paint('.shot.thumb'))];
+  expect(all.length).toBe(3 + 42 + 42);
   for (const [bg, border, width] of all.filter((p) => p[2] !== '0px')) {
     expect(border).toBe('rgba(255, 255, 255, 0.08)');
     expect(parseFloat(width)).toBeGreaterThan(0.9);
     expect(parseFloat(width)).toBeLessThanOrEqual(1);
   }
-  const surfaces = new Set([...(await paint('.proof li')), ...(await paint('.try')), ...(await paint('.win'))].map((p) => p[0]));
+  const surfaces = new Set([...(await paint('.proof li')), ...(await paint('.win'))].map((p) => p[0]));
   expect([...surfaces]).toEqual(['rgb(21, 24, 29)']);
   expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(14, 16, 19)');
 });
@@ -170,14 +170,14 @@ test('the sticky header is solid and above the cards, the Art line is exact, and
   const hdr = await page.locator('header.site').evaluate((e) => { const c = getComputedStyle(e); return { bg: c.backgroundColor, z: Number(c.zIndex), pos: c.position }; });
   expect(hdr.pos).toBe('sticky');
   expect(hdr.bg, 'a solid colour, not see-through').toMatch(/^rgb\(/);
-  expect(hdr.z).toBeGreaterThan(Math.max(0, ...(await page.locator('a.card, .try').evaluateAll((l) => l.map((e) => Number(getComputedStyle(e).zIndex) || 0)))));
+  expect(hdr.z).toBeGreaterThan(Math.max(0, ...(await page.locator('a.card').evaluateAll((l) => l.map((e) => Number(getComputedStyle(e).zIndex) || 0)))));
   // Scroll until the cards pass under the header: it still reads clearly (nothing painted over it).
   await page.evaluate(() => scrollTo({ top: document.getElementById('operations').offsetTop + 300, behavior: 'instant' }));
   const top = await page.evaluate(() => { const r = document.querySelector('header.site').getBoundingClientRect(); const el = document.elementFromPoint(300, r.bottom - 4); return el.closest('header.site') ? 'header' : el.tagName; });
   expect(top).toBe('header');
   await expect(page.locator('#art .sub-l span').first()).toHaveText('Interactive sound and visual experiments made outside of work.');
   const alts = await page.locator('main img').evaluateAll((l) => l.map((i) => i.getAttribute('alt')));
-  expect(alts.length).toBeGreaterThan(0);
+  // the home page has no pictures of its own now (every tile is a drawing with the tile text beside it); any image that does appear needs real alt text
   for (const a of alts) expect((a ?? '').trim().length, 'every image has alt text').toBeGreaterThan(10);
 });
 test('the pill stays beside the sub-heading on desktop and wraps below it on a phone, with no gap above the tiles that differs by section', async ({ page }) => {

@@ -67,16 +67,12 @@ test('the top panels do not take their padding from the home page', async ({ pag
   await expect(page.locator('.hero')).toHaveCSS('padding-top', '0px');
 });
 
-test('every tile on the home page is a drawing with the same shape, and the Workbench picture is there', async ({ request, page }) => {
+test('every tile on the home page is a drawing with the same shape, and the Workbench and Pocket Fleet tiles are among them', async ({ request, page }) => {
   await page.goto('/');
   const shapes = await page.locator('a.card .shot.thumb').evaluateAll((l) => l.map((e) => Math.round((e.getBoundingClientRect().width / e.getBoundingClientRect().height) * 100)));
-  expect(shapes.length).toBe(40);
+  expect(shapes.length).toBe(42);
   expect(new Set(shapes).size).toBe(1);
-  for (const src of ['/assets/tiles/workbench-light.svg', '/assets/tiles/workbench-dark.svg']) {
-    const r = await request.get(src);
-    expect(r.status(), src).toBe(200);
-    expect((await r.body()).length, src).toBeGreaterThan(2_000);
-  }
+  await expect(page.locator('#try a.card .shot.thumb')).toHaveCount(2);
 });
 
 // A narrower panel than the page pushed the last word of a short line down on its own.

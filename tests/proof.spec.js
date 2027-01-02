@@ -25,7 +25,7 @@ const result = (page, href) => page.locator(`a.card[href="${href}"] > span:not(.
 test('every tile has one short result line under its title', async ({ page }) => {
   await page.goto('/');
   const cards = await page.locator('a.card').evaluateAll((c) => c.map((x) => [x.querySelector('b').textContent.trim(), [...x.children].filter((e) => e.tagName === 'SPAN' && !e.classList.contains('sr-only')).map((e) => e.textContent.trim())]));
-  expect(cards.length).toBe(40);
+  expect(cards.length).toBe(42);
   for (const [title, lines] of cards) {
     expect(lines.length, title).toBe(1);
     expect(lines[0], title).not.toBe('');
