@@ -163,7 +163,8 @@ test('every tile opens the page it names, other sites in a new tab and this site
     expect(href, title).toBeTruthy();
     expect(href, title).not.toBe('#');
     // a page on this same site (Applecroft) opens in the same tab; any other site opens in a new one
-    if (/^https?:/.test(href) && !href.startsWith('https://iqrar-rizvi.github.io/')) { expect(target, title).toBe('_blank'); } else { expect(target, title).toBeNull(); }
+    // The Workbench is a separate app on this host, so like other sites it opens in a new tab.
+    if (/^https?:/.test(href) && (!href.startsWith('https://iqrar-rizvi.github.io/') || href.startsWith('https://iqrar-rizvi.github.io/workbench/'))) { expect(target, title).toBe('_blank'); } else { expect(target, title).toBeNull(); }
   }
   const dvs = page.locator('a.card[href="https://iqrar-rizvi.github.io/applecroft/"]');
   await expect(dvs).toHaveCount(1);
